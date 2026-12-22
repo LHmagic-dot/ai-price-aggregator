@@ -1,1 +1,44 @@
-{"fx":{},"generated_at_utc":null,"note":"Run the Update prices GitHub Actions workflow to populate this snapshot.","providers":{},"scope":"Official personal subscription prices only; no resale, recharge, shared-account, or SMS-code prices."}
+{
+  "generated_at_utc": "2026-12-22T16:50:44.504445+00:00",
+  "providers": {
+    "chatgpt": {
+      "source": "https://puley.com/prices/data/apps/chatgpt.json",
+      "collected": "2026-12-22",
+      "fx_date": "2026-12-22",
+      "stores_read": 174,
+      "plans": 6,
+      "rows": 936
+    },
+    "claude": {
+      "source": "https://puley.com/prices/data/apps/claude.json",
+      "collected": "2026-12-22",
+      "fx_date": "2026-12-22",
+      "stores_read": 174,
+      "plans": 4,
+      "rows": 622
+    },
+    "gemini": {
+      "source": "https://puley.com/prices/data/apps/gemini.json",
+      "collected": "2026-12-22",
+      "fx_date": "2026-12-22",
+      "stores_read": 174,
+      "plans": 15,
+      "rows": 887
+    },
+    "grok": {
+      "source": "https://puley.com/prices/data/apps/grok.json",
+      "collected": "2026-12-22",
+      "fx_date": "2026-12-22",
+      "stores_read": 174,
+      "plans": 7,
+      "rows": 822
+    }
+  },
+  "fx": {
+    "source": "https://open.er-api.com/v6/latest/USD",
+    "base": "USD",
+    "cny": 6.71205,
+    "time_last_update_utc": "Tue, 22 Dec 2026 00:02:31 +0000"
+  },
+  "scope": "Official personal subscription prices only; no resale, recharge, shared-account, or SMS-code prices."
+}
