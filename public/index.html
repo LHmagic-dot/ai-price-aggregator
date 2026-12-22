@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>分享 AI 价格 · 10 国官方订阅对照</title>
+<meta name="description" content="ChatGPT、Claude、Gemini、Grok 在美国、英国、德国、日本、印度、巴西、埃及、澳大利亚、韩国、新加坡的官方个人订阅价格，人民币对照，打开自动更新。"/>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#06080e;--panel:#0d1119;--panel2:#121826;--line:#1f2940;--line2:#2a3752;--text:#eef1f8;--muted:#98a4bd;--faint:#6b7894;--gold:#f5c451;--green:#34d399;--red:#fb7185;--openai:#10a37f;--anthropic:#e08a63;--google:#5b9bff;--xai:#c9d1e0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));font-variant-numeric:tabular-nums}
+button{min-height:40px;font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(6,8,14,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{font-weight:900;font-size:17px;letter-spacing:.02em;white-space:nowrap}
+.brand span{color:var(--gold)}
+.topnav{display:flex;gap:4px;margin-left:6px}
+.topnav a{color:var(--muted);text-decoration:none;font-size:13.5px;padding:8px 10px;border-radius:8px}
+.topnav a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.topright{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#cfe6da;background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.35);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.pill .dotlive{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.5);animation:pulse 2s infinite}
+.pill.warn{color:#fde2c8;background:rgba(245,196,81,.10);border-color:rgba(245,196,81,.4)}
+.pill.warn .dotlive{background:var(--gold);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.45)}70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+@media(prefers-reduced-motion:reduce){.pill .dotlive{animation:none}html{scroll-behavior:auto}}
+.refresh{background:linear-gradient(92deg,#1d4ed8,#0ea5a4);border:none;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:800;color:#fff;white-space:nowrap}
+.refresh:disabled{opacity:.55;cursor:wait}
+.hero{position:relative;overflow:hidden;padding:64px 0 44px;background:radial-gradient(900px 440px at 12% -12%,rgba(66,133,244,.34),transparent 60%),radial-gradient(820px 420px at 92% -4%,rgba(224,138,99,.28),transparent 60%),radial-gradient(760px 400px at 55% 118%,rgba(16,163,127,.26),transparent 60%),linear-gradient(180deg,#0a0f1c,#06080e)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(92deg,transparent,var(--line2),transparent)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.hero h1{font-size:clamp(42px,7.5vw,76px);line-height:1.05;font-weight:900;letter-spacing:.01em;margin-top:10px}
+.hero h1 .grad{background:linear-gradient(92deg,#34d399,#5b9bff 48%,#e08a63 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{margin-top:18px;font-size:clamp(15px,2.4vw,19px);color:#c6cfe2;max-width:800px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+.stat{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stat .v{font-size:26px;font-weight:900}
+.stat .v small{font-size:13px;color:var(--muted);font-weight:600}
+.stat .k{font-size:12.5px;color:var(--muted);margin-top:2px}
+.statusbar{margin-top:14px;background:rgba(13,17,25,.75);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:13px;color:var(--muted)}
+.statusbar b{color:var(--text);font-weight:700}
+.statusbar .fail{color:#f5c451}
+section{padding:44px 0 4px}
+.sec-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h2{font-size:clamp(23px,3.6vw,32px);font-weight:900;letter-spacing:.01em}
+.lede{color:var(--muted);margin-top:6px;font-size:14.5px;max-width:840px}
+.toggle{margin-left:auto;display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+.toggle button{background:none;border:none;border-radius:999px;padding:6px 16px;min-height:36px;font-size:13.5px;color:var(--muted);font-weight:700}
+.toggle button.on{background:linear-gradient(92deg,#1d4ed8,#0ea5a4);color:#fff}
+.podium{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.pcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.pcard::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.pcard .plan{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.pcard .plan b{color:var(--text);font-size:15.5px}
+.pcard .save{color:var(--green);font-weight:800;white-space:nowrap}
+.pcard .big{font-size:38px;font-weight:900;margin-top:10px;letter-spacing:-.01em}
+.pcard .big small{font-size:14px;color:var(--muted);font-weight:600}
+.pcard .where{margin-top:6px;font-size:15px;color:var(--green);font-weight:800}
+.pcard .local{font-size:12.5px;color:var(--muted);margin-top:2px}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.pcard .us{margin-top:10px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.pcard .us b{color:var(--text)}
+.matrix{margin-top:22px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel)}
+.mrow{display:grid;grid-template-columns:1.2fr repeat(4,1fr);border-top:1px solid var(--line)}
+.mrow:first-child{border-top:none}
+.mrow.head{background:#0a0e17;font-size:13.5px}
+.mrow.head>div{padding:6px 8px}
+.sortbtn{background:none;border:none;font-weight:800;font-size:13.5px;padding:8px 6px;border-radius:8px;text-align:left;width:100%}
+.sortbtn:hover{background:rgba(255,255,255,.05)}
+.sortbtn .arr{color:var(--gold);font-size:11px}
+.mrow>div{padding:13px 14px;min-width:0}
+.mrow:not(.head):hover{background:rgba(255,255,255,.022)}
+.mrow .ctry{font-weight:800;display:flex;align-items:center;gap:9px}
+.flag{font-size:20px;line-height:1}
+.ctry .code{font-size:11px;color:var(--faint);font-weight:700;letter-spacing:.06em}
+.cell .rmb{font-weight:900;font-size:17px}
+.cell .loc{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.cell.best{background:rgba(52,211,153,.11)}
+.cell.best .rmb{color:var(--green)}
+.cell .tag{display:inline-block;font-size:10.5px;background:var(--green);color:#04240f;border-radius:999px;padding:1px 7px;font-weight:900;margin-left:6px;vertical-align:2px}
+.cell .pct{display:block;font-size:11px;color:var(--faint)}
+.cell .pct.down{color:var(--green)}
+.cell .pct.up{color:var(--red)}
+.mrow.egrow{box-shadow:inset 3px 0 0 var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:600}
+.chip:hover{border-color:var(--line2)}
+.chip.on{background:linear-gradient(92deg,#1d4ed8,#0ea5a4);border-color:transparent;font-weight:900;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.prov{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.prov h3{font-size:18px;display:flex;align-items:center;gap:9px}
+.prov h3 .cnt{margin-left:auto;font-size:12px;color:var(--faint);font-weight:600}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+.tier{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.tier:first-of-type{margin-top:10px}
+.tier .n{font-size:14.5px;font-weight:600}
+.tier .n .main-tag{font-size:10.5px;color:var(--gold);border:1px solid rgba(245,196,81,.45);border-radius:999px;padding:0 7px;margin-left:7px;font-weight:800;vertical-align:1px}
+.tier .p{text-align:right;white-space:nowrap}
+.tier .p b{font-size:17.5px}
+.tier .p span{display:block;font-size:11.5px;color:var(--muted)}
+.tier.missing .n{color:var(--faint)}
+.tier.missing .p{color:var(--faint);font-size:13px}
+.notes{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+.notes h2{font-size:20px}
+.notes ul{margin-top:10px}
+.notes li{margin:9px 0 9px 18px;color:#c6cfe2;font-size:14px}
+.notes a{color:#7db4ff;text-decoration:none;padding:3px 0;display:inline-block}
+.notes a:hover{text-decoration:underline}
+footer{padding:34px 0 48px;color:var(--faint);font-size:13px;text-align:center}
+@media(max-width:900px){.podium{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.topnav{display:none}}
+@media(max-width:680px){
+ .grid{grid-template-columns:1fr}
+ .mrow{grid-template-columns:1fr 1fr;grid-template-areas:"c c" "a b" "d e"}
+ .mrow.head{display:none}
+ .mrow .ctry{grid-area:c;background:#0a0e17}
+ .cell .planlab{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+ .pcard .big{font-size:30px}
+ .hero{padding:44px 0 34px}
+ .toggle{margin-left:0}
+}
+@media(min-width:681px){.cell .planlab{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<div class="brand">分享 <span>AI 价格</span></div>
+<nav class="topnav"><a href="#lowest">最低价</a><a href="#matrix-sec">10 国对照</a><a href="#explorer">按国家看</a><a href="#notes">口径与来源</a></nav>
+<div class="topright"><span class="pill warn" id="livePill"><span class="dotlive"></span><span id="liveText">正在拉取最新数据…</span></span><button class="refresh" id="refreshBtn" type="button">立即刷新</button></div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Official subscription prices · 10 countries</div>
+<h1>分享 <span class="grad">AI 价格</span></h1>
+<p class="sub">ChatGPT、Claude、Gemini、Grok 四家官方个人订阅，在 10 个国家的官方标价一页看清。主价为人民币约合，当地货币原价小字对照；页面打开时自动拉取最新可用价格与汇率，打开期间每 30 分钟再拉取一次。</p>
+<div class="stats">
+<div class="stat"><div class="v">10 <small>个国家</small></div><div class="k">美 · 英 · 德 · 日 · 印 · 巴西 · 埃及 · 澳 · 韩 · 新加坡</div></div>
+<div class="stat"><div class="v">4 <small>家官方订阅</small></div><div class="k">ChatGPT / Claude / Gemini / Grok</div></div>
+<div class="stat"><div class="v"><span id="count">—</span> <small>条档位价格</small></div><div class="k">全部官方个人订阅档位</div></div>
+<div class="stat"><div class="v" id="fxStat">¥6.7038</div><div class="k" id="fxStatK">1 美元约合人民币（2026-12-18 参考汇率）</div></div>
+</div>
+<div class="statusbar" id="statusbar">
+<span>价格源采集日：<b id="srcDate">2026-12-14</b></span>
+<span>汇率日期：<b id="fxDate">2026-12-18</b></span>
+<span>最后成功拉取：<b id="lastOk">尚未拉取，显示发布快照</b></span>
+<span id="nextInfo">自动更新：打开即拉取，之后每 30 分钟一次</span>
+</div>
+</div></header>
+
+<main class="wrap">
+<section id="lowest">
+<div class="sec-head"><div><h2>主力档：哪国最便宜？</h2><p class="lede">四家最常用的主力档位，在 10 国中的最低价，与美国官网价对照。</p></div>
+<div class="toggle" role="group" aria-label="主价货币"><button type="button" id="curCny" class="on">¥ 人民币</button><button type="button" id="curUsd">$ 美元</button></div></div>
+<div class="podium" id="podium"></div>
+</section>
+
+<section id="matrix-sec">
+<h2>10 国主力档对照表</h2>
+<p class="lede">ChatGPT Plus、Claude Pro、Google AI Pro、Grok Premium 逐国对照，绿色为该档 10 国最低，下方百分比为相对美国官网价的差幅。点表头可按该档价格排序。</p>
+<div class="matrix" id="matrix"></div>
+</section>
+
+<section id="explorer">
+<h2>按国家看全部档位</h2>
+<p class="lede">点一个国家，看四家在当地的全部官方个人订阅档位。当地无官方价的档位明确标注，不拿别国价格冒充。</p>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="notes" id="notes">
+<h2>口径与来源</h2>
+<ul>
+<li><b>美国</b>为各家官网标价，税前、不含销售税，核对于 2026-12-19。</li>
+<li><b>其他 9 国</b>（含埃及）为当地 App Store 官方标价，通常含当地税（埃及数字服务增值税 14%）；价格源采集日见页首状态栏。</li>
+<li><b>自动更新</b>：页面打开时自动拉取最新可用的价格数据与汇率，打开期间每 30 分钟再拉取一次，也可点「立即刷新」。这是近实时拉取，不是秒级实时；官方与 App Store 源本身可能延迟，拉取失败时保留上次数据并在页首提示。</li>
+<li>人民币价按拉取到的汇率换算（快照汇率 1 美元 ≈ 6.7038 元，2026-12-18），随汇率浮动，仅作对照；实际结算以银行与卡组织汇率为准，订阅前以官方结算页金额为准。</li>
+<li>价格来源：
+<a href="https://puley.com/prices/chatgpt" target="_blank" rel="noopener">各国 App Store 标价汇总（ChatGPT）</a> ·
+<a href="https://puley.com/prices/claude" target="_blank" rel="noopener">Claude</a> ·
+<a href="https://puley.com/prices/gemini" target="_blank" rel="noopener">Gemini</a> ·
+<a href="https://puley.com/prices/grok" target="_blank" rel="noopener">Grok</a> ·
+<a href="https://puley.com/prices/in/egypt" target="_blank" rel="noopener">埃及 App Store 标价</a> ·
+<a href="https://gemini.google/subscriptions/?utm_source=ai.google&utm_medium=referral" target="_blank" rel="noopener">Gemini 美国官网</a> ·
+<a href="https://docs.grok.com/x-subscription/pricing" target="_blank" rel="noopener">Grok 美国官网</a> ·
+<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">汇率（ExchangeRate-API）</a>
+</li>
+</ul>
+</section>
+</main>
+<footer>分享 AI 价格 · 10 国官方订阅对照 · 打开自动更新，源数据日期见页首</footer>
+
+<script>
+var FX_SNAPSHOT=6.7038;
+var COUNTRIES=[["US","美国","🇺🇸"],["GB","英国","🇬🇧"],["DE","德国","🇩🇪"],["JP","日本","🇯🇵"],["IN","印度","🇮🇳"],["BR","巴西","🇧🇷"],["EG","埃及","🇪🇬"],["AU","澳大利亚","🇦🇺"],["KR","韩国","🇰🇷"],["SG","新加坡","🇸🇬"]];
+var PROVS={openai:["ChatGPT","var(--openai)"],anthropic:["Claude","var(--anthropic)"],google:["Gemini","var(--google)"],xai:["Grok","var(--xai)"]};
+var MAIN=[["openai","ChatGPT Plus"],["anthropic","Claude Pro"],["google","Google AI Pro"],["xai","Grok Premium"]];
+var EXPECTED={openai:["ChatGPT Go","ChatGPT Plus","ChatGPT Pro 100","ChatGPT Pro 200","ChatGPT Pro 500"],anthropic:["Claude Pro","Claude Max","Claude Ultra"],google:["Google AI Plus","Google AI Pro","Google AI Ultra 5x","Google AI Ultra 20x"],xai:["Grok Plus","SuperGrok Lite","Grok Premium","Grok Super","Grok Ultra","SuperGrok Heavy"]};
+var SYM={USD:"$",GBP:"£",EUR:"€",JPY:"¥",INR:"₹",BRL:"R$",EGP:"E£",AUD:"A$",KRW:"₩",SGD:"S$"};
+var DATA=[{"country": "AU", "provider": "anthropic", "name": "Claude Pro", "currency": "AUD", "local_monthly": 30.0, "monthly_usd": 19.57}, {"country": "AU", "provider": "anthropic", "name": "Claude Max", "currency": "AUD", "local_monthly": 199.99, "monthly_usd": 130.47}, {"country": "AU", "provider": "anthropic", "name": "Claude Ultra", "currency": "AUD", "local_monthly": 399.99, "monthly_usd": 260.95}, {"country": "AU", "provider": "google", "name": "Google AI Plus", "currency": "AUD", "local_monthly": 7.99, "monthly_usd": 5.21}, {"country": "AU", "provider": "google", "name": "Google AI Pro", "currency": "AUD", "local_monthly": 32.99, "monthly_usd": 21.52}, {"country": "AU", "provider": "google", "name": "Google AI Ultra 20x", "currency": "AUD", "local_monthly": 329.99, "monthly_usd": 215.28}, {"country": "AU", "provider": "openai", "name": "ChatGPT Go", "currency": "AUD", "local_monthly": 13.0, "monthly_usd": 8.48}, {"country": "AU", "provider": "openai", "name": "ChatGPT Plus", "currency": "AUD", "local_monthly": 29.99, "monthly_usd": 19.57}, {"country": "AU", "provider": "openai", "name": "ChatGPT Pro 100", "currency": "AUD", "local_monthly": 154.99, "monthly_usd": 101.11}, {"country": "AU", "provider": "openai", "name": "ChatGPT Pro 200", "currency": "AUD", "local_monthly": 300.0, "monthly_usd": 195.72}, {"country": "AU", "provider": "openai", "name": "ChatGPT Pro 500", "currency": "AUD", "local_monthly": 769.99, "monthly_usd": 502.33}, {"country": "AU", "provider": "xai", "name": "SuperGrok Lite", "currency": "AUD", "local_monthly": 15.0, "monthly_usd": 9.79}, {"country": "AU", "provider": "xai", "name": "Grok Premium", "currency": "AUD", "local_monthly": 50.0, "monthly_usd": 32.62}, {"country": "AU", "provider": "xai", "name": "Grok Super", "currency": "AUD", "local_monthly": 150.0, "monthly_usd": 97.86}, {"country": "AU", "provider": "xai", "name": "SuperGrok Heavy", "currency": "AUD", "local_monthly": 500.0, "monthly_usd": 326.19}, {"country": "BR", "provider": "anthropic", "name": "Claude Pro", "currency": "BRL", "local_monthly": 129.9, "monthly_usd": 22.62}, {"country": "BR", "provider": "anthropic", "name": "Claude Max", "currency": "BRL", "local_monthly": 799.9, "monthly_usd": 139.26}, {"country": "BR", "provider": "anthropic", "name": "Claude Ultra", "currency": "BRL", "local_monthly": 1499.9, "monthly_usd": 261.13}, {"country": "BR", "provider": "google", "name": "Google AI Plus", "currency": "BRL", "local_monthly": 24.99, "monthly_usd": 4.35}, {"country": "BR", "provider": "google", "name": "Google AI Pro", "currency": "BRL", "local_monthly": 96.9, "monthly_usd": 16.87}, {"country": "BR", "provider": "openai", "name": "ChatGPT Go", "currency": "BRL", "local_monthly": 39.9, "monthly_usd": 6.95}, {"country": "BR", "provider": "openai", "name": "ChatGPT Plus", "currency": "BRL", "local_monthly": 99.9, "monthly_usd": 17.39}, {"country": "BR", "provider": "openai", "name": "ChatGPT Pro 100", "currency": "BRL", "local_monthly": 524.9, "monthly_usd": 91.38}, {"country": "BR", "provider": "openai", "name": "ChatGPT Pro 200", "currency": "BRL", "local_monthly": 999.9, "monthly_usd": 174.08}, {"country": "BR", "provider": "openai", "name": "ChatGPT Pro 500", "currency": "BRL", "local_monthly": 2599.9, "monthly_usd": 452.64}, {"country": "BR", "provider": "xai", "name": "SuperGrok Lite", "currency": "BRL", "local_monthly": 59.9, "monthly_usd": 10.43}, {"country": "BR", "provider": "xai", "name": "Grok Premium", "currency": "BRL", "local_monthly": 149.9, "monthly_usd": 26.1}, {"country": "BR", "provider": "xai", "name": "Grok Super", "currency": "BRL", "local_monthly": 599.9, "monthly_usd": 104.44}, {"country": "BR", "provider": "xai", "name": "SuperGrok Heavy", "currency": "BRL", "local_monthly": 1999.9, "monthly_usd": 348.18}, {"country": "DE", "provider": "anthropic", "name": "Claude Pro", "currency": "EUR", "local_monthly": 22.0, "monthly_usd": 23.73}, {"country": "DE", "provider": "anthropic", "name": "Claude Max", "currency": "EUR", "local_monthly": 149.99, "monthly_usd": 161.81}, {"country": "DE", "provider": "anthropic", "name": "Claude Ultra", "currency": "EUR", "local_monthly": 299.99, "monthly_usd": 323.64}, {"country": "DE", "provider": "google", "name": "Google AI Plus", "currency": "EUR", "local_monthly": 4.99, "monthly_usd": 5.38}, {"country": "DE", "provider": "google", "name": "Google AI Pro", "currency": "EUR", "local_monthly": 21.99, "monthly_usd": 23.72}, {"country": "DE", "provider": "openai", "name": "ChatGPT Go", "currency": "EUR", "local_monthly": 7.99, "monthly_usd": 8.62}, {"country": "DE", "provider": "openai", "name": "ChatGPT Plus", "currency": "EUR", "local_monthly": 22.99, "monthly_usd": 24.8}, {"country": "DE", "provider": "openai", "name": "ChatGPT Pro 100", "currency": "EUR", "local_monthly": 102.99, "monthly_usd": 111.11}, {"country": "DE", "provider": "openai", "name": "ChatGPT Pro 200", "currency": "EUR", "local_monthly": 229.0, "monthly_usd": 247.05}, {"country": "DE", "provider": "xai", "name": "SuperGrok Lite", "currency": "EUR", "local_monthly": 10.0, "monthly_usd": 10.79}, {"country": "DE", "provider": "xai", "name": "Grok Premium", "currency": "EUR", "local_monthly": 35.0, "monthly_usd": 37.76}, {"country": "DE", "provider": "xai", "name": "Grok Super", "currency": "EUR", "local_monthly": 100.0, "monthly_usd": 107.88}, {"country": "DE", "provider": "xai", "name": "SuperGrok Heavy", "currency": "EUR", "local_monthly": 349.0, "monthly_usd": 376.51}, {"country": "GB", "provider": "anthropic", "name": "Claude Pro", "currency": "GBP", "local_monthly": 20.0, "monthly_usd": 25.84}, {"country": "GB", "provider": "anthropic", "name": "Claude Max", "currency": "GBP", "local_monthly": 119.99, "monthly_usd": 155.03}, {"country": "GB", "provider": "anthropic", "name": "Claude Ultra", "currency": "GBP", "local_monthly": 249.99, "monthly_usd": 323.0}, {"country": "GB", "provider": "google", "name": "Google AI Plus", "currency": "GBP", "local_monthly": 4.49, "monthly_usd": 5.8}, {"country": "GB", "provider": "google", "name": "Google AI Pro", "currency": "GBP", "local_monthly": 18.99, "monthly_usd": 24.54}, {"country": "GB", "provider": "google", "name": "Google AI Ultra 20x", "currency": "GBP", "local_monthly": 189.99, "monthly_usd": 245.47}, {"country": "GB", "provider": "openai", "name": "ChatGPT Go", "currency": "GBP", "local_monthly": 6.99, "monthly_usd": 9.03}, {"country": "GB", "provider": "openai", "name": "ChatGPT Plus", "currency": "GBP", "local_monthly": 19.99, "monthly_usd": 25.83}, {"country": "GB", "provider": "openai", "name": "ChatGPT Pro 100", "currency": "GBP", "local_monthly": 88.9, "monthly_usd": 114.86}, {"country": "GB", "provider": "openai", "name": "ChatGPT Pro 200", "currency": "GBP", "local_monthly": 200.0, "monthly_usd": 258.41}, {"country": "GB", "provider": "openai", "name": "ChatGPT Pro 500", "currency": "GBP", "local_monthly": 444.99, "monthly_usd": 574.94}, {"country": "GB", "provider": "xai", "name": "SuperGrok Lite", "currency": "GBP", "local_monthly": 10.0, "monthly_usd": 12.92}, {"country": "GB", "provider": "xai", "name": "Grok Premium", "currency": "GBP", "local_monthly": 30.0, "monthly_usd": 38.76}, {"country": "GB", "provider": "xai", "name": "Grok Super", "currency": "GBP", "local_monthly": 100.0, "monthly_usd": 129.2}, {"country": "GB", "provider": "xai", "name": "SuperGrok Heavy", "currency": "GBP", "local_monthly": 300.0, "monthly_usd": 387.61}, {"country": "IN", "provider": "anthropic", "name": "Claude Pro", "currency": "INR", "local_monthly": 1999.0, "monthly_usd": 21.6}, {"country": "IN", "provider": "anthropic", "name": "Claude Max", "currency": "INR", "local_monthly": 12900.0, "monthly_usd": 139.38}, {"country": "IN", "provider": "anthropic", "name": "Claude Ultra", "currency": "INR", "local_monthly": 24900.0, "monthly_usd": 269.03}, {"country": "IN", "provider": "google", "name": "Google AI Plus", "currency": "INR", "local_monthly": 479.0, "monthly_usd": 5.18}, {"country": "IN", "provider": "google", "name": "Google AI Pro", "currency": "INR", "local_monthly": 1950.0, "monthly_usd": 21.07}, {"country": "IN", "provider": "openai", "name": "ChatGPT Go", "currency": "INR", "local_monthly": 399.0, "monthly_usd": 4.31}, {"country": "IN", "provider": "openai", "name": "ChatGPT Plus", "currency": "INR", "local_monthly": 1999.0, "monthly_usd": 21.6}, {"country": "IN", "provider": "openai", "name": "ChatGPT Pro 100", "currency": "INR", "local_monthly": 10699.0, "monthly_usd": 115.6}, {"country": "IN", "provider": "openai", "name": "ChatGPT Pro 200", "currency": "INR", "local_monthly": 19900.0, "monthly_usd": 215.01}, {"country": "IN", "provider": "openai", "name": "ChatGPT Pro 500", "currency": "INR", "local_monthly": 52900.0, "monthly_usd": 571.56}, {"country": "IN", "provider": "xai", "name": "Grok Premium", "currency": "INR", "local_monthly": 2900.0, "monthly_usd": 31.33}, {"country": "IN", "provider": "xai", "name": "Grok Super", "currency": "INR", "local_monthly": 9900.0, "monthly_usd": 106.97}, {"country": "IN", "provider": "xai", "name": "SuperGrok Heavy", "currency": "INR", "local_monthly": 29900.0, "monthly_usd": 323.06}, {"country": "JP", "provider": "anthropic", "name": "Claude Pro", "currency": "JPY", "local_monthly": 3000.0, "monthly_usd": 18.59}, {"country": "JP", "provider": "anthropic", "name": "Claude Max", "currency": "JPY", "local_monthly": 20000.0, "monthly_usd": 123.92}, {"country": "JP", "provider": "anthropic", "name": "Claude Ultra", "currency": "JPY", "local_monthly": 40000.0, "monthly_usd": 247.83}, {"country": "JP", "provider": "google", "name": "Google AI Plus", "currency": "JPY", "local_monthly": 720.0, "monthly_usd": 4.46}, {"country": "JP", "provider": "google", "name": "Google AI Pro", "currency": "JPY", "local_monthly": 2900.0, "monthly_usd": 17.97}, {"country": "JP", "provider": "google", "name": "Google AI Ultra 20x", "currency": "JPY", "local_monthly": 32000.0, "monthly_usd": 198.26}, {"country": "JP", "provider": "openai", "name": "ChatGPT Go", "currency": "JPY", "local_monthly": 1400.0, "monthly_usd": 8.67}, {"country": "JP", "provider": "openai", "name": "ChatGPT Plus", "currency": "JPY", "local_monthly": 3000.0, "monthly_usd": 18.59}, {"country": "JP", "provider": "openai", "name": "ChatGPT Pro 100", "currency": "JPY", "local_monthly": 16800.0, "monthly_usd": 104.09}, {"country": "JP", "provider": "openai", "name": "ChatGPT Pro 200", "currency": "JPY", "local_monthly": 30000.0, "monthly_usd": 185.87}, {"country": "JP", "provider": "openai", "name": "ChatGPT Pro 500", "currency": "JPY", "local_monthly": 84000.0, "monthly_usd": 520.45}, {"country": "JP", "provider": "xai", "name": "SuperGrok Lite", "currency": "JPY", "local_monthly": 1500.0, "monthly_usd": 9.29}, {"country": "JP", "provider": "xai", "name": "Grok Premium", "currency": "JPY", "local_monthly": 5000.0, "monthly_usd": 30.98}, {"country": "JP", "provider": "xai", "name": "Grok Super", "currency": "JPY", "local_monthly": 15000.0, "monthly_usd": 92.94}, {"country": "JP", "provider": "xai", "name": "SuperGrok Heavy", "currency": "JPY", "local_monthly": 50000.0, "monthly_usd": 309.79}, {"country": "KR", "provider": "anthropic", "name": "Claude Pro", "currency": "KRW", "local_monthly": 33000.0, "monthly_usd": 24.9}, {"country": "KR", "provider": "anthropic", "name": "Claude Max", "currency": "KRW", "local_monthly": 199000.0, "monthly_usd": 150.15}, {"country": "KR", "provider": "anthropic", "name": "Claude Ultra", "currency": "KRW", "local_monthly": 449000.0, "monthly_usd": 338.79}, {"country": "KR", "provider": "google", "name": "Google AI Plus", "currency": "KRW", "local_monthly": 7500.0, "monthly_usd": 5.66}, {"country": "KR", "provider": "google", "name": "Google AI Pro", "currency": "KRW", "local_monthly": 29000.0, "monthly_usd": 21.88}, {"country": "KR", "provider": "google", "name": "Google AI Ultra 20x", "currency": "KRW", "local_monthly": 300000.0, "monthly_usd": 226.36}, {"country": "KR", "provider": "openai", "name": "ChatGPT Go", "currency": "KRW", "local_monthly": 13000.0, "monthly_usd": 9.81}, {"country": "KR", "provider": "openai", "name": "ChatGPT Plus", "currency": "KRW", "local_monthly": 29000.0, "monthly_usd": 21.88}, {"country": "KR", "provider": "openai", "name": "ChatGPT Pro 100", "currency": "KRW", "local_monthly": 159000.0, "monthly_usd": 119.97}, {"country": "KR", "provider": "openai", "name": "ChatGPT Pro 200", "currency": "KRW", "local_monthly": 299000.0, "monthly_usd": 225.61}, {"country": "KR", "provider": "openai", "name": "ChatGPT Pro 500", "currency": "KRW", "local_monthly": 790000.0, "monthly_usd": 596.09}, {"country": "KR", "provider": "xai", "name": "SuperGrok Lite", "currency": "KRW", "local_monthly": 14000.0, "monthly_usd": 10.56}, {"country": "KR", "provider": "xai", "name": "Grok Premium", "currency": "KRW", "local_monthly": 44000.0, "monthly_usd": 33.2}, {"country": "KR", "provider": "xai", "name": "Grok Super", "currency": "KRW", "local_monthly": 149000.0, "monthly_usd": 112.43}, {"country": "KR", "provider": "xai", "name": "SuperGrok Heavy", "currency": "KRW", "local_monthly": 449000.0, "monthly_usd": 338.79}, {"country": "SG", "provider": "anthropic", "name": "Claude Pro", "currency": "SGD", "local_monthly": 29.98, "monthly_usd": 23.12}, {"country": "SG", "provider": "anthropic", "name": "Claude Max", "currency": "SGD", "local_monthly": 179.98, "monthly_usd": 138.82}, {"country": "SG", "provider": "anthropic", "name": "Claude Ultra", "currency": "SGD", "local_monthly": 349.98, "monthly_usd": 269.93}, {"country": "SG", "provider": "google", "name": "Google AI Plus", "currency": "SGD", "local_monthly": 6.98, "monthly_usd": 5.38}, {"country": "SG", "provider": "google", "name": "Google AI Pro", "currency": "SGD", "local_monthly": 28.9, "monthly_usd": 22.29}, {"country": "SG", "provider": "google", "name": "Google AI Ultra 20x", "currency": "SGD", "local_monthly": 289.98, "monthly_usd": 223.66}, {"country": "SG", "provider": "openai", "name": "ChatGPT Go", "currency": "SGD", "local_monthly": 10.98, "monthly_usd": 8.47}, {"country": "SG", "provider": "openai", "name": "ChatGPT Plus", "currency": "SGD", "local_monthly": 29.98, "monthly_usd": 23.12}, {"country": "SG", "provider": "openai", "name": "ChatGPT Pro 100", "currency": "SGD", "local_monthly": 137.98, "monthly_usd": 106.42}, {"country": "SG", "provider": "openai", "name": "ChatGPT Pro 200", "currency": "SGD", "local_monthly": 299.98, "monthly_usd": 231.37}, {"country": "SG", "provider": "openai", "name": "ChatGPT Pro 500", "currency": "SGD", "local_monthly": 689.98, "monthly_usd": 532.17}, {"country": "SG", "provider": "xai", "name": "SuperGrok Lite", "currency": "SGD", "local_monthly": 14.98, "monthly_usd": 11.55}, {"country": "SG", "provider": "xai", "name": "Grok Premium", "currency": "SGD", "local_monthly": 39.98, "monthly_usd": 30.84}, {"country": "SG", "provider": "xai", "name": "Grok Super", "currency": "SGD", "local_monthly": 149.98, "monthly_usd": 115.68}, {"country": "SG", "provider": "xai", "name": "SuperGrok Heavy", "currency": "SGD", "local_monthly": 399.98, "monthly_usd": 308.5}, {"country": "US", "provider": "anthropic", "name": "Claude Pro", "currency": "USD", "local_monthly": 20.0, "monthly_usd": 20.0}, {"country": "US", "provider": "anthropic", "name": "Claude Max", "currency": "USD", "local_monthly": 100.0, "monthly_usd": 100.0}, {"country": "US", "provider": "anthropic", "name": "Claude Ultra", "currency": "USD", "local_monthly": 200.0, "monthly_usd": 200.0}, {"country": "US", "provider": "google", "name": "Google AI Plus", "currency": "USD", "local_monthly": 4.99, "monthly_usd": 4.99}, {"country": "US", "provider": "google", "name": "Google AI Pro", "currency": "USD", "local_monthly": 19.99, "monthly_usd": 19.99}, {"country": "US", "provider": "google", "name": "Google AI Ultra 5x", "currency": "USD", "local_monthly": 99.99, "monthly_usd": 99.99}, {"country": "US", "provider": "google", "name": "Google AI Ultra 20x", "currency": "USD", "local_monthly": 199.99, "monthly_usd": 199.99}, {"country": "US", "provider": "openai", "name": "ChatGPT Go", "currency": "USD", "local_monthly": 8.0, "monthly_usd": 8.0}, {"country": "US", "provider": "openai", "name": "ChatGPT Plus", "currency": "USD", "local_monthly": 20.0, "monthly_usd": 20.0}, {"country": "US", "provider": "openai", "name": "ChatGPT Pro 100", "currency": "USD", "local_monthly": 100.0, "monthly_usd": 100.0}, {"country": "US", "provider": "openai", "name": "ChatGPT Pro 200", "currency": "USD", "local_monthly": 200.0, "monthly_usd": 200.0}, {"country": "US", "provider": "openai", "name": "ChatGPT Pro 500", "currency": "USD", "local_monthly": 500.0, "monthly_usd": 500.0}, {"country": "US", "provider": "xai", "name": "Grok Plus", "currency": "USD", "local_monthly": 8.0, "monthly_usd": 8.0}, {"country": "US", "provider": "xai", "name": "SuperGrok Lite", "currency": "USD", "local_monthly": 10.0, "monthly_usd": 10.0}, {"country": "US", "provider": "xai", "name": "Grok Premium", "currency": "USD", "local_monthly": 30.0, "monthly_usd": 30.0}, {"country": "US", "provider": "xai", "name": "Grok Super", "currency": "USD", "local_monthly": 100.0, "monthly_usd": 100.0}, {"country": "US", "provider": "xai", "name": "Grok Ultra", "currency": "USD", "local_monthly": 200.0, "monthly_usd": 200.0}, {"country": "US", "provider": "xai", "name": "SuperGrok Heavy", "currency": "USD", "local_monthly": 300.0, "monthly_usd": 300.0}, {"country": "EG", "provider": "anthropic", "name": "Claude Pro", "currency": "EGP", "local_monthly": 999.99, "monthly_usd": 18.49}, {"country": "EG", "provider": "anthropic", "name": "Claude Max", "currency": "EGP", "local_monthly": 6999.99, "monthly_usd": 129.41}, {"country": "EG", "provider": "anthropic", "name": "Claude Ultra", "currency": "EGP", "local_monthly": 12999.99, "monthly_usd": 240.33}, {"country": "EG", "provider": "google", "name": "Google AI Plus", "currency": "EGP", "local_monthly": 279.99, "monthly_usd": 5.18}, {"country": "EG", "provider": "google", "name": "Google AI Pro", "currency": "EGP", "local_monthly": 1099.99, "monthly_usd": 20.34}, {"country": "EG", "provider": "openai", "name": "ChatGPT Go", "currency": "EGP", "local_monthly": 249.99, "monthly_usd": 4.62}, {"country": "EG", "provider": "openai", "name": "ChatGPT Plus", "currency": "EGP", "local_monthly": 999.99, "monthly_usd": 18.49}, {"country": "EG", "provider": "openai", "name": "ChatGPT Pro 100", "currency": "EGP", "local_monthly": 5399.99, "monthly_usd": 99.83}, {"country": "EG", "provider": "openai", "name": "ChatGPT Pro 200", "currency": "EGP", "local_monthly": 9999.99, "monthly_usd": 184.87}, {"country": "EG", "provider": "openai", "name": "ChatGPT Pro 500", "currency": "EGP", "local_monthly": 26999.99, "monthly_usd": 499.15}, {"country": "EG", "provider": "xai", "name": "SuperGrok Lite", "currency": "EGP", "local_monthly": 499.99, "monthly_usd": 9.24}, {"country": "EG", "provider": "xai", "name": "Grok Premium", "currency": "EGP", "local_monthly": 1499.99, "monthly_usd": 27.73}, {"country": "EG", "provider": "xai", "name": "SuperGrok Heavy", "currency": "EGP", "local_monthly": 14999.99, "monthly_usd": 277.31}];
+var RATES=null; /* per-USD rates when live FX fetched */
+var MODE="CNY";
+var cur="EG";
+var sortKey=null,sortAsc=true;
+function usdOf(r){if(RATES&&RATES[r.currency])return r.local_monthly/RATES[r.currency];return r.monthly_usd}
+function mainVal(r){var u=usdOf(r);return MODE==="CNY"?u*(RATES&&RATES.CNY?RATES.CNY:FX_SNAPSHOT):u}
+function fmtMain(v){var s=MODE==="CNY"?"¥":"$";return s+(v>=1000?Math.round(v).toLocaleString("zh-CN"):v.toFixed(MODE==="CNY"?1:2))}
+function fmtL(r){var v=r.local_monthly;var s=(v%1===0)?v.toLocaleString("en-US"):v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});return esc(SYM[r.currency]||r.currency+" ")+s+" "+esc(r.currency)}
+function find(c,p,n){for(var i=0;i<DATA.length;i++){var r=DATA[i];if(r.country===c&&r.provider===p&&r.name===n)return r}return null}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function renderPodium(){
+ var pod="";
+ MAIN.forEach(function(m){
+  var best=null;
+  COUNTRIES.forEach(function(c){var r=find(c[0],m[0],m[1]);if(r&&(!best||mainVal(r)<mainVal(best.r)))best={r:r,c:c}});
+  var us=find("US",m[0],m[1]);
+  var save=us?Math.round((1-mainVal(best.r)/mainVal(us))*100):0;
+  var pct=us?Math.max(6,Math.min(100,mainVal(best.r)/mainVal(us)*100)):100;
+  pod+='<div class="pcard" style="--c:'+PROVS[m[0]][1]+'"><div class="plan"><b>'+m[1]+'</b>'+(save>0?'<span class="save">比美国省 '+save+'%</span>':'<span>10 国最低</span>')+'</div>'
+   +'<div class="big">'+fmtMain(mainVal(best.r))+'<small> /月</small></div>'
+   +'<div class="where">'+best.c[2]+" "+best.c[1]+' 最低</div>'
+   +'<div class="local">当地原价 '+fmtL(best.r)+'/月</div>'
+   +'<div class="bar"><i style="width:'+pct.toFixed(0)+'%"></i></div>'
+   +(us?'<div class="us"><span>美国官网</span><span><b>'+fmtMain(mainVal(us))+'/月</b>（'+fmtL(us)+'）</span></div>':'')
+   +'</div>';
+ });
+ document.getElementById("podium").innerHTML=pod;
+}
+function renderMatrix(){
+ var bestOf={};
+ MAIN.forEach(function(m){var b=null;COUNTRIES.forEach(function(c){var r=find(c[0],m[0],m[1]);if(r&&(!b||mainVal(r)<mainVal(b)))b=r});bestOf[m[1]]=b});
+ var rows=COUNTRIES.slice();
+ if(sortKey){
+  var m=MAIN[sortKey];
+  rows.sort(function(a,b){var ra=find(a[0],m[0],m[1]),rb=find(b[0],m[0],m[1]);var va=ra?mainVal(ra):1e18,vb=rb?mainVal(rb):1e18;return sortAsc?va-vb:vb-va});
+ }
+ var mx='<div class="mrow head"><div><button class="sortbtn" type="button" data-sort="-1">国家</button></div>'+MAIN.map(function(m,i){
+   return '<div><button class="sortbtn" type="button" data-sort="'+i+'">'+m[1]+(sortKey===i?' <span class="arr">'+(sortAsc?"▲":"▼")+"</span>":"")+"</button></div>"}).join("")+"</div>";
+ rows.forEach(function(c){
+  mx+='<div class="mrow'+(c[0]==="EG"?" egrow":"")+'"><div class="ctry"><span class="flag">'+c[2]+'</span>'+c[1]+' <span class="code">'+c[0]+'</span></div>';
+  MAIN.forEach(function(m){
+   var r=find(c[0],m[0],m[1]);
+   if(!r){mx+='<div class="cell"><span class="planlab">'+m[1]+'</span><span class="rmb">—</span><span class="loc">未售 / 无官方价</span></div>';return}
+   var isBest=bestOf[m[1]]&&bestOf[m[1]].country===c[0];
+   var us=find("US",m[0],m[1]);
+   var pctHtml="";
+   if(us&&c[0]!=="US"){var p=Math.round((mainVal(r)/mainVal(us)-1)*100);pctHtml='<span class="pct '+(p<0?"down":p>0?"up":"")+'">相对美国 '+(p>0?"+":"")+p+'%</span>'}
+   mx+='<div class="cell'+(isBest?" best":"")+'"><span class="planlab">'+m[1]+'</span><span class="rmb">'+fmtMain(mainVal(r))+'</span>'+(isBest?'<span class="tag">最低</span>':"")+'<span class="loc">'+fmtL(r)+'/月</span>'+pctHtml+'</div>';
+  });
+  mx+="</div>";
+ });
+ document.getElementById("matrix").innerHTML=mx;
+ var btns=document.querySelectorAll(".sortbtn");
+ for(var i=0;i<btns.length;i++)btns[i].onclick=function(){
+  var k=parseInt(this.getAttribute("data-sort"),10);
+  if(k<0){sortKey=null}else if(sortKey===k){sortAsc=!sortAsc}else{sortKey=k;sortAsc=true}
+  renderMatrix();
+ };
+}
+function renderChips(){
+ document.getElementById("chips").innerHTML=COUNTRIES.map(function(c){
+  return '<button type="button" class="chip'+(c[0]===cur?" on":"")+'" data-c="'+c[0]+'">'+c[2]+" "+c[1]+"</button>"}).join("");
+ var btns=document.querySelectorAll(".chip");
+ for(var i=0;i<btns.length;i++)btns[i].onclick=function(){cur=this.getAttribute("data-c");renderChips();renderGrid()};
+}
+function isMain(p,n){for(var i=0;i<MAIN.length;i++)if(MAIN[i][0]===p&&MAIN[i][1]===n)return true;return false}
+function renderGrid(){
+ var html="";
+ Object.keys(PROVS).forEach(function(p){
+  var tiers=DATA.filter(function(r){return r.country===cur&&r.provider===p}).sort(function(a,b){return a.local_monthly-b.local_monthly});
+  var names=EXPECTED[p].slice();
+  tiers.forEach(function(r){if(names.indexOf(r.name)<0)names.push(r.name)});
+  html+='<div class="prov" style="--c:'+PROVS[p][1]+'"><h3><span class="dot"></span>'+PROVS[p][0]+'<span class="cnt">'+tiers.length+' 个档位有价</span></h3>';
+  names.forEach(function(n){
+   var r=find(cur,p,n);
+   if(!r){html+='<div class="tier missing"><span class="n">'+esc(n)+'</span><span class="p">未售 / 无官方价</span></div>';return}
+   html+='<div class="tier"><span class="n">'+esc(r.name)+(isMain(p,n)?'<span class="main-tag">主力档</span>':"")+'</span><span class="p"><b>'+fmtMain(mainVal(r))+'</b>/月<span>'+fmtL(r)+'/月 · 年约 '+fmtMain(mainVal(r)*12)+'</span></span></div>';
+  });
+  html+="</div>";
+ });
+ document.getElementById("grid").innerHTML=html;
+}
+function renderAll(){
+ document.getElementById("count").textContent=DATA.length;
+ renderPodium();renderMatrix();renderChips();renderGrid();
+}
+document.getElementById("curCny").onclick=function(){MODE="CNY";this.classList.add("on");document.getElementById("curUsd").classList.remove("on");renderAll()};
+document.getElementById("curUsd").onclick=function(){MODE="USD";this.classList.add("on");document.getElementById("curCny").classList.remove("on");renderAll()};
+renderAll();
+
+/* ---- automatic refresh: latest available prices + FX ---- */
+var EXPECTED_CURRENCY={GB:"GBP",DE:"EUR",JP:"JPY",IN:"INR",BR:"BRL",EG:"EGP",AU:"AUD",KR:"KRW",SG:"SGD"};
+var PRICE_SOURCES=[
+ {provider:"openai",url:"https://puley.com/prices/data/apps/chatgpt.json",map:{"chatgpt-go":"ChatGPT Go","chatgpt-plus":"ChatGPT Plus","chatgpt-pro-100":"ChatGPT Pro 100","chatgpt-pro-200":"ChatGPT Pro 200","chatgpt-pro-500":"ChatGPT Pro 500"}},
+ {provider:"anthropic",url:"https://puley.com/prices/data/apps/claude.json",map:{"claude-pro":"Claude Pro","claude-max":"Claude Max","claude-ultra":"Claude Ultra"}},
+ {provider:"google",url:"https://puley.com/prices/data/apps/gemini.json",map:{"google-ai-plus-400-gb":"Google AI Plus","google-ai-pro-5-tb":"Google AI Pro","google-ai-ultra-30-tb":"Google AI Ultra 20x"}},
+ {provider:"xai",url:"https://puley.com/prices/data/apps/grok.json",map:{"supergrok-lite":"SuperGrok Lite","supergrok":"Grok Premium","supergrok-plus":"Grok Super","supergrok-heavy":"SuperGrok Heavy"}}
+];
+var FX_URL="https://open.er-api.com/v6/latest/USD";
+var REFRESH_MS=30*60*1000;
+var lastAttempt=0,nextAt=Date.now()+REFRESH_MS,refreshing=false;
+function fetchJson(url){
+ var ctl=("AbortController" in window)?new AbortController():null;
+ var timer=ctl?setTimeout(function(){ctl.abort()},10000):null;
+ return fetch(url,{cache:"no-store",signal:ctl?ctl.signal:undefined}).then(function(res){
+  if(timer)clearTimeout(timer);
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  return res.json();
+ });
+}
+function setPill(text,warn){
+ document.getElementById("liveText").textContent=text;
+ document.getElementById("livePill").classList.toggle("warn",!!warn);
+}
+function fmtTime(d){
+ function p(n){return (n<10?"0":"")+n}
+ return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
+}
+function applyPrices(src,json){
+ if(!json||!json.plans)throw new Error("bad price json");
+ var ccSet={};COUNTRIES.forEach(function(c){if(c[0]!=="US")ccSet[c[0]]=1});
+ var fresh=[];
+ json.plans.forEach(function(plan){
+  var name=src.map[plan.key];
+  if(!name||plan.period!=="month")return;
+  (plan.rows||[]).forEach(function(row){
+   if(!ccSet[row.cc])return;
+   var cur=EXPECTED_CURRENCY[row.cc];
+   var price=Number(row.price),usd=Number(row.usd);
+   if(row.currency!==cur||!isFinite(price)||!isFinite(usd)||price<=0||usd<=0||price>1e9||usd>1e6)return;
+   fresh.push({country:row.cc,provider:src.provider,name:name,currency:cur,local_monthly:price,monthly_usd:usd});
+  });
+ });
+ if(fresh.length<20)throw new Error("too few rows");
+ DATA=DATA.filter(function(r){return !(r.provider===src.provider&&r.country!=="US")}).concat(fresh);
+ return json.collected||null;
+}
+function refresh(manual){
+ if(refreshing)return;
+ refreshing=true;lastAttempt=Date.now();nextAt=Date.now()+REFRESH_MS;
+ var btn=document.getElementById("refreshBtn");btn.disabled=true;btn.textContent="刷新中…";
+ setPill("正在拉取最新数据…",true);
+ var jobs=PRICE_SOURCES.map(function(src){
+  return fetchJson(src.url).then(function(json){return {ok:true,src:src,collected:applyPrices(src,json)}})
+   .catch(function(e){return {ok:false,src:src,err:String(e)}});
+ });
+ jobs.push(fetchJson(FX_URL).then(function(json){
+   if(!json||json.result!=="success"||!json.rates)throw new Error("bad fx json");
+   var clean={},codes=["USD","CNY","GBP","EUR","JPY","INR","BRL","EGP","AUD","KRW","SGD"];
+   for(var i=0;i<codes.length;i++){var v=Number(json.rates[codes[i]]);if(!isFinite(v)||v<=0)throw new Error("bad fx rate");clean[codes[i]]=v}
+   RATES=clean;
+   return {ok:true,fx:true,when:json.time_last_update_utc||null};
+  }).catch(function(e){return {ok:false,fx:true,err:String(e)}}));
+ Promise.all(jobs).then(function(results){
+  refreshing=false;btn.disabled=false;btn.textContent="立即刷新";
+  var priceOk=results.filter(function(r){return r.ok&&!r.fx});
+  var fxRes=results.filter(function(r){return r.fx})[0];
+  var collected=priceOk.map(function(r){return r.collected}).filter(Boolean).sort();
+  if(collected.length)document.getElementById("srcDate").textContent=collected[collected.length-1];
+  if(fxRes&&fxRes.ok){
+   document.getElementById("fxStat").textContent="¥"+RATES.CNY.toFixed(4);
+   document.getElementById("fxStatK").textContent="1 美元约合人民币（自动拉取的最新汇率）";
+   if(fxRes.when){var d=new Date(fxRes.when);if(!isNaN(d))document.getElementById("fxDate").textContent=fmtTime(d).slice(0,10)}
+  }
+  if(priceOk.length||(fxRes&&fxRes.ok)){
+   document.getElementById("lastOk").textContent=fmtTime(new Date());
+   renderAll();
+  }
+  if(priceOk.length===PRICE_SOURCES.length&&fxRes&&fxRes.ok){
+   setPill("已自动更新 · "+fmtTime(new Date()).slice(11),false);
+  }else if(priceOk.length||(fxRes&&fxRes.ok)){
+   setPill("部分更新成功，其余保留上次数据",true);
+  }else{
+   setPill("自动更新失败，显示上次数据",true);
+   document.getElementById("nextInfo").innerHTML='<span class="fail">本次拉取失败，已保留上次数据；30 分钟后自动重试，也可点「立即刷新」。</span>';
+  }
+  if(priceOk.length===PRICE_SOURCES.length&&fxRes&&fxRes.ok){
+   document.getElementById("nextInfo").textContent="自动更新：打开即拉取，之后每 30 分钟一次";
+  }
+ });
+}
+document.getElementById("refreshBtn").onclick=function(){refresh(true)};
+setInterval(function(){if(Date.now()>=nextAt)refresh(false)},30000);
+document.addEventListener("visibilitychange",function(){
+ if(!document.hidden&&Date.now()-lastAttempt>=REFRESH_MS)refresh(false);
+});
+refresh(false);
+</script>
+</body>
+</html>
