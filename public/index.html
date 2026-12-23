@@ -622,7 +622,7 @@
           <span class="meta-pill"><span class="risk-dot high"></span>异常 / 高危</span>
           <span class="meta-pill"><span class="risk-dot us"></span>美国官方</span>
           <span class="meta-pill"><span class="risk-dot ref"></span>官方基准</span>
-          <span class="meta-pill">原稿样本 <strong class="tabular">635</strong> 条</span><span class="meta-pill" id="source-coverage">授权数据读取中</span><span class="meta-pill" id="source-observations" title="新留存观测；不含原稿635条。AI价网为分组时间点，货名单为有限引用，非逐商家报价。">新留存：PriceAI.cc 2商家 · AI价网 分组读取中+2商家 · 货名单 3引用+2商家</span>
+          <span class="meta-pill">原稿样本 <strong class="tabular">635</strong> 条</span><span class="meta-pill" id="source-coverage">授权数据读取中</span><span class="meta-pill" title="12/24 00:47 巡检：PriceAI.cc 68商品，11个对应类目有货渠道合计3,848；货名单主页展示25,185个比价商品。可能重复，非实采。"><a href="https://priceai.cc/channels" target="_blank" rel="noopener noreferrer">P 11类覆盖3,848</a> · <a href="https://hmd.ngo/" target="_blank" rel="noopener noreferrer">H 覆盖25,185</a>（巡检）</span><span class="meta-pill" id="source-observations" title="新留存观测；不含原稿635条。AI价网为分组时间点，货名单为有限引用，非逐商家报价。">新留存：PriceAI.cc 2商家 · AI价网 分组读取中+2商家 · 货名单 3引用+2商家</span>
           <span class="meta-pill" id="meta-snapshots">本地追加 <strong class="tabular">0</strong> 期</span>
         </div>
       </div>
@@ -3292,10 +3292,16 @@
         var h=HMD_QUOTES[s.id]?1:0;
         return {obs:observations,hmd:h,offers:r&&Number.isInteger(r.in_stock_offer_count)?r.in_stock_offer_count:null,shops:m&&Number.isInteger(m.shops)?m.shops:null,method:map&&map[1],stale:!!(m&&(liveSummary.status!=='ok'||Date.now()-Date.parse(m.source_updated_at)>130*60000))};
       }
+      var priceaiCoverage={"gpt-plus-recharge":826,"gpt-pro-5x":784,"gpt-pro-20x":707,"claude-pro":96,"claude-max-5x":140,"gemini-pro":379,"gemini-ultra-5x":275,"gemini-ultra-20x":264,"grok-plus":151,"grok-premium":143,"grok-super":83};
+      var hmdCoverage={"gpt-pro-5x":2450,"gpt-pro-20x":2026,"claude-pro":369};
       function renderSampleCount(s) {
         var k=sampleStats(s), list=merchantFor(s), pc=merchantCount(list,'priceai.cc'), ac=merchantCount(list,'aiprice.club'), hc=merchantCount(list,'hmd.ngo'), text='P '+pc+' · A '+k.obs+(ac?'+'+ac+'商':'')+' · H '+k.hmd+(hc?'+'+hc+'商':'');
-        if(k.offers!==null)text+=' · 类目覆盖 '+k.offers.toLocaleString();
-        var detail='P=PriceAI.cc；A=AI价网；H=货名单。AI价网同交付分组历史观测 '+k.obs+' 次；货名单有限引用 '+k.hmd+' 次；PriceAI.cc有限商家核查 '+pc+' 条；AI价网商家核查 '+ac+' 条；货名单商家核查 '+hc+' 条。原稿未附单产品原始样本数。类目覆盖是上游该商品的有货报价数，非本站逐笔样本，可能含不同交付方式。';
+        var coverageParts=[];
+        if(Number.isInteger(priceaiCoverage[s.id]))coverageParts.push('P'+priceaiCoverage[s.id].toLocaleString());
+        if(k.offers!==null)coverageParts.push('A'+k.offers.toLocaleString());
+        if(Number.isInteger(hmdCoverage[s.id]))coverageParts.push('H'+hmdCoverage[s.id].toLocaleString());
+        if(coverageParts.length)text+=' · 覆盖 '+coverageParts.join('/');
+        var detail='P=PriceAI.cc；A=AI价网；H=货名单。AI价网同交付分组历史观测 '+k.obs+' 次；货名单有限引用 '+k.hmd+' 次；PriceAI.cc有限商家核查 '+pc+' 条；AI价网商家核查 '+ac+' 条；货名单商家核查 '+hc+' 条。原稿未附单产品原始样本数。覆盖为各来源统计：P为PriceAI.cc有货渠道（12/24 00:47查看），A为授权上游类目有货报价数（更新见页首），H为货名单类目全部报价（12/24 00:47查看）；不同口径可能交叉，非本站逐笔样本。';
         if(list.length)detail+=' 商家标价：'+list.map(function(q){return q.source+' '+q.merchant+' ¥'+q.cny+'（'+(q.source_at?localTime(q.source_at):q.source_recency+'，源页面显示')+'）';}).join('；')+'。';
         if(k.shops!==null)detail+=' 当前分组上游有货店铺 '+k.shops+' 家。';
         if(k.stale)text+=' · 旧';
@@ -3319,7 +3325,7 @@
         window.fetch('./data/market.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(function(d){
           if(!d||d.source!=='https://priceai.club/open-data/plans.json'||!Array.isArray(d.rows))throw Error('source mismatch');
           liveSummary=d;
-          var c=d.coverage||{},n=typeof c.upstream_offer_count==='number'?('上游覆盖 '+c.upstream_offer_count.toLocaleString()+' 报价 · '):'';
+          var c=d.coverage||{},n=typeof c.upstream_offer_count==='number'?('AI价网覆盖 '+c.upstream_offer_count.toLocaleString()+' 报价 · '):'';
           var badge=document.getElementById('source-coverage');
           var keys=new Set();
           function addKeys(id,method,history){(Array.isArray(history)?history:[]).forEach(function(p){if(p&&typeof p.at==='string')keys.add(JSON.stringify([id,method,p.at]));});}
