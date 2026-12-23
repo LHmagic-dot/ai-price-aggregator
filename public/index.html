@@ -3,9 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="referrer" content="no-referrer" />
-<script>if(new URLSearchParams(location.search).get("view")==="personal"||(location.hash.startsWith("#market=")&&new URLSearchParams(location.search).get("view")!=="cards")){location.replace("./personal.html"+location.search+location.hash);}</script>
-<title>AI 订阅价格对照与三站直达</title>
+  <title>AI 订阅价格趋势与三站直达</title>
   <style>
     :root {
       --bg: #F6F5F0;
@@ -292,10 +290,10 @@
 
     .sku-meta { margin: 0; font-size: 12px; color: var(--ink-secondary); line-height: 1.4; }
 
-    /* Unified 4-Anchor Readout Strip */
+    /* Unified 5-Anchor Readout Strip */
     .anchor-strip {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
       padding: 9px 10px;
       background: var(--surface-soft);
@@ -306,29 +304,47 @@
     .anchor-cell {
       display: flex;
       flex-direction: column;
-      gap: 1.5px;
+      gap: 1px;
       min-width: 0;
     }
 
-    .anchor-label {
-      font-size: 10px;
-      color: var(--ink-muted);
-      letter-spacing: 0.01em;
-      white-space: nowrap;
+    .anchor-cell.is-divider {
+      border-left: 1px solid var(--grid);
+      padding-left: 6px;
     }
 
-    .anchor-val {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 620;
-      color: var(--ink);
+    .anchor-label {
+      font-size: 9.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    .anchor-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 640;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .anchor-sub {
+      font-size: 9px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+
     .anchor-val.is-low { color: var(--emerald); }
     .anchor-val.is-high { color: var(--ink); }
+    .anchor-val.is-us { color: #3B5BDB; }
     .anchor-val.is-risk { color: var(--rose); }
     .anchor-val.is-na {
       font-family: var(--font-sans);
@@ -336,6 +352,9 @@
       font-weight: 500;
       color: var(--ink-muted);
     }
+
+    .risk-dot.us { background: #3B5BDB; }
+    .tt-us { background: #EDF2FF; color: #364FC7; border: 1px solid #BAC8FF; }
 
     /* Chart Gallery Frame */
     .chart-frame {
@@ -578,22 +597,10 @@
       .controls { flex-direction: column; align-items: stretch; }
       .search-wrap { flex: 1 1 auto; width: 100%; }
       .sku-card { padding: 16px 14px 14px; }
-      .anchor-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .anchor-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 6px; }
+      .anchor-cell.is-divider { border-left: none; padding-left: 0; }
       .site-link { font-size: 11px; padding: 7px 4px; }
     }
-    .chart-svg.plot-separated{width:100%;height:auto;aspect-ratio:420/152;overflow:hidden}
-    .plot-separated .axis-text,.plot-separated .x-axis-text{font-size:11px}
-    .flow-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:5px 10px;min-width:0;border-top:1px solid var(--grid);padding-top:6px}
-    .flow-row{display:flex;align-items:baseline;gap:1px 5px;flex-wrap:wrap;font-size:11px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
-    .flow-name{color:var(--ink-secondary);max-width:100%}.flow-name i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
-    .flow-row strong,.official-key strong{color:var(--ink);font-family:var(--font-mono);font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
-    .flow-row small,.flow-foot{font-size:10.5px;color:var(--ink-secondary);line-height:1.5}.flow-row small{flex-basis:100%}
-    .official-key{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;font-size:11px;line-height:1.5;border-top:1px dashed #d3c5d7;padding-top:5px}
-    .official-key a{color:#71467f;text-underline-offset:2px}.official-key i{border-bottom:2px dashed #875590;width:15px;display:inline-block;vertical-align:middle;margin-right:4px}
-    .official-key details{font-size:10.5px;color:var(--ink-secondary)}.official-key details[open]{flex-basis:100%}.official-key summary{cursor:pointer}
-    .chart-topbar .mode-switch{max-width:100%;flex-wrap:wrap;border-radius:12px}.chart-frame,.sku-card,.sku-grid>*{min-width:0}.sample-badge{max-width:100%;white-space:normal}
-    @media(max-width:440px){.chart-frame{padding:9px 8px}.chart-svg.plot-separated{min-height:108px}.flow-legend{grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}.flow-row{font-size:11px}.plot-separated .axis-text,.plot-separated .x-axis-text{font-size:12px}}
-.nine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--grid);gap:0 9px}.nine-item{border-bottom:1px solid var(--grid);padding:6px 0;display:grid;grid-template-columns:1.2em minmax(0,1fr);gap:1px 3px;min-width:0;align-items:baseline}.nine-no{font:600 10px var(--font-mono);color:var(--nc);grid-row:1/3}.nine-type{font-size:10.5px;line-height:1.35;color:var(--ink-secondary);overflow-wrap:anywhere}.nine-item strong,.nine-item small{grid-column:2;overflow-wrap:anywhere}.nine-item strong{font:600 12px var(--font-mono);font-variant-numeric:tabular-nums}.nine-item small,.nine-fx,.nine-count{font-size:10.5px;line-height:1.4;color:var(--ink-secondary)}.nine-item small a,.nine-fx a{color:inherit;text-decoration:underline;text-underline-offset:2px}.nine-item.absent{color:#817e74}.nine-item.absent small{color:#868277}.nine-fx summary{cursor:pointer}.nine-plot{aspect-ratio:420/149!important}.nine-item small{grid-column:1/-1}.nine-count{margin-left:auto}.nine-fx{margin:4px 0 0}@media(max-width:385px){.nine-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 7px}.chart-frame{padding:8px}.nine-item{padding:5px 0}}
   </style>
 </head>
 <body>
@@ -601,12 +608,17 @@
     <header class="header">
       <div class="header-top">
         <div class="title-block">
-          <span class="eyebrow">AI Subscription Market · Nine Fixed Price Anchors</span>
-          <h1>AI 订阅价格对照与三站直达</h1>
-          <p class="subtitle">每张卡固定九项：全球官方最低、最高；PriceAI.cc、AI 价网、货名单各自的商家最低、最高；美国官方价。横轴是价格类别，不是时间。缺少同档、同范围证据就留空，不拼接不同来源。</p>
+          <span class="eyebrow">AI Subscription Market · 2026-12-23 Round-4 Ceiling · 635 Samples</span>
+          <h1>AI 订阅价格趋势与三站直达</h1>
+          <p class="subtitle">全部 25 个独立 SKU 统一采用<strong>五锚点标准</strong>（官方最低 · 美国官方 · 官方最高 · 三站商家最低 · 三站商家最高），已完成第四轮自然上限采集共 <strong>635 条去重实采样本</strong>（priceai.cc 224 / hmd.ngo 217 / aiprice.club 194），叠加 13 个全球官方计划与三站全类目汇总区间；官方 USD 档按 priceai.cc 汇率 ≈¥6.7121/USD 折算。</p>
         </div>
         <div class="meta-strip">
-          <span class="meta-pill">①② 全球官方</span><span class="meta-pill">③④ PriceAI.cc</span><span class="meta-pill">⑤⑥ AI价网</span><span class="meta-pill">⑦⑧ 货名单</span><span class="meta-pill">⑨ 美国官方</span>
+          <span class="meta-pill"><span class="risk-dot low"></span>平台低价 / 合理</span>
+          <span class="meta-pill"><span class="risk-dot mid"></span>溢价 / 有条件</span>
+          <span class="meta-pill"><span class="risk-dot high"></span>异常 / 高危</span>
+          <span class="meta-pill"><span class="risk-dot us"></span>美国官方</span>
+          <span class="meta-pill"><span class="risk-dot ref"></span>官方基准</span>
+          <span class="meta-pill">去重样本 <strong class="tabular">635</strong> 条</span>
           <span class="meta-pill" id="meta-snapshots">本地追加 <strong class="tabular">0</strong> 期</span>
         </div>
       </div>
@@ -638,15 +650,17 @@
             <polyline points="17 8 12 3 7 8"></polyline>
             <line x1="12" y1="3" x2="12" y2="15"></line>
           </svg>
-          <span>导入 / 追加巡检快照 JSON（仅保存在本机）</span>
+          <span>导入 / 追加巡检快照 JSON（自动更新平台低/高及曲线，存至 localStorage）</span>
         </span>
         <span class="drawer-caret" aria-hidden="true">▾</span>
       </button>
 
       <div class="drawer-panel" id="drawer-panel">
-        <p class="drawer-hint">旧版单笔报价仍可导入、导出，不作全站极值。要加入分类图，请指定 <code>source</code>（priceai.cc、aiprice.club 或 hmd.ngo）、<code>metric</code>（merchant_low 或 merchant_high）、<code>scope</code>（确切套餐及报价覆盖范围）、<code>observedAt</code>（带时区的来源时间）、<code>evidence</code>（同一网站的 HTTPS 依据）及 <code>value</code>（按卡片单位）。手动值标注为用户记录。</p>
+        <p class="drawer-hint">
+          点击任意 SKU ID 芯片快速填入模板。每期快照支持 <code>value</code>（追加至该 SKU 曲线及平台极值）、<code>label</code>（点位名）、<code>platform</code>（来源站）及 <code>risk</code>（<code>low</code>/<code>mid</code>/<code>high</code>）。
+        </p>
         <div class="sku-id-box" id="sku-id-chips" aria-label="全部 SKU ID"></div>
-        <textarea id="json-input" class="json-input" spellcheck="false" placeholder="粘贴巡检快照，或先选下方模板填写真实记录。"></textarea>
+        <textarea id="json-input" class="json-input" spellcheck="false" placeholder='{\n  "date": "2026-12-29",\n  "entries": {\n    "gpt-plus-recharge": { "value": 114, "label": "巡检报价", "platform": "priceai.cc", "risk": "low" }\n  }\n}'></textarea>
         <div class="drawer-actions">
           <div class="btn-group">
             <button type="button" class="btn btn-primary" id="btn-import">追加并更新曲线</button>
@@ -659,7 +673,9 @@
       </div>
     </section>
 
-    <footer class="footer"><span>全球官方价来自原文件 2026-12-22 收录的地区与渠道，未经本站独立复核。AI 价网的公开分组最低价按小时采集，自 <a href="https://priceai.club/open-data" target="_blank" rel="noopener noreferrer">PriceAI 开放数据</a> 整理（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）；该接口不提供最高价。另两站若有本机观测则显示原始时间，不代表实时。缺项不会用单个商家价或局部样本的最大值代替。</span>
+    <footer class="footer">
+      <span>数据说明：本页为 <strong>2026-12-23 第四轮自然上限只读快照</strong>，共收录 <strong>635 条去重实采样本</strong>（priceai.cc 224 条含 /api-transit 60/60 站全量；hmd.ngo 217 条已穷尽 41/41 /p/* 全类目；aiprice.club 194 条含 /llm-gateway 前 180/2,864 Claude 站），并遵守非克隆与加载上限。此已达到三站静态只读浏览的自然覆盖上限，后续追踪需依托定时自动化快照而非人工静态翻页；无 1:1 官方订阅档的品类如实标注「无官方档」。</span>
+      <span>核实日期：2026-12-23 · USD 折算 ≈¥6.7121 / USD</span>
     </footer>
   </div>
 
@@ -682,567 +698,1887 @@
       ];
 
       var RISK_META = {
-        low: { color: '#0F6E56', label: '原文件标为低风险，未经核验', ttClass: 'tt-good' },
-        mid: { color: '#B45309', label: '原文件风险提示', ttClass: 'tt-mid' },
-        high: { color: '#BE123C', label: '原文件标为高风险', ttClass: 'tt-high' },
-        ref: { color: '#646159', label: '官方基准', ttClass: 'tt-meta' }
+        low: { color: '#0F6E56', label: '低风险', ttClass: 'tt-good' },
+        mid: { color: '#B45309', label: '中风险', ttClass: 'tt-mid' },
+        high: { color: '#BE123C', label: '高风险', ttClass: 'tt-high' },
+        ref: { color: '#646159', label: '官方基准', ttClass: 'tt-meta' },
+        us: { color: '#3B5BDB', label: '美国官方', ttClass: 'tt-us' }
       };
 
-      // Unified 4-anchor standard for all 25 SKUs (zero fabricated shops, verified benchmarks only)
+      // Unified 5-anchor standard for all 25 SKUs (zero fabricated shops, verified benchmarks only)
       var BASE_SKUS = [
-        // 01 ChatGPT (4)
         {
-          id: 'gpt-plus-recharge',
-          group: 'chatgpt',
-          name: 'Plus 月付直充',
-          meta: '30天质保直充 · 全球106区：菲区¥102.6 / 哥伦比亚¥196',
-          unitPrefix: '¥', unitSuffix: '', badge: null,
-          platLow: 106, platHigh: 131,
-          offLow: 102.6, offLowNote: '菲律宾',
-          offHigh: 196, offHighNote: '哥伦比亚',
-          links: {
-            priceai: { url: 'https://priceai.cc/products/chatgpt-plus-recharge', broad: false },
-            aiprice: { url: 'https://aiprice.club/market/category/gpt-plus', broad: false },
-            hmd: { url: 'https://hmd.ngo/p/chatgpt-plus', broad: false }
+          "id": "gpt-plus-recharge",
+          "group": "chatgpt",
+          "name": "Plus 月付直充",
+          "meta": "12-23 实时 · aiprice ≥28天 P50¥63.99/P75¥75/P90¥83(成品/代充混) · priceai ¥108.95 · hmd 高¥171.25",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 45,
+          "platHigh": 171.25,
+          "offLow": 102.6,
+          "offLowNote": "菲律宾",
+          "offHigh": 196,
+          "offHighNote": "哥伦比亚",
+          "usOff": 134.2,
+          "usOffNote": "美国 $20",
+          "platLowSite": "aiprice.club",
+          "platHighSite": "hmd.ngo",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/chatgpt-plus-recharge",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/gpt-plus",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/chatgpt-plus",
+              "broad": false
+            }
           },
-          points: [
-            { label: '官方最低价（菲律宾 · 官网）', short: '官方低', value: 102.6, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: '₱982.14 PHP 官网直购', reason: '106个地区最低（较美区-24%）', url: 'https://priceai.cc/official-prices/chatgpt__plus-monthly' },
-            { label: '平台最低价', short: '平台低', value: 106, platform: 'priceai.cc', risk: 'low', delivery: '30天质保直充', reason: '贴近菲律宾官方成本', url: 'https://priceai.cc/products/chatgpt-plus-recharge' },
-            { label: '平台最高价', short: '平台高', value: 131, platform: 'hmd.ngo', risk: 'low', delivery: '30天质保直充', reason: '低于美区 ¥134.24 与全球高区', url: 'https://hmd.ngo/p/chatgpt-plus' },
-            { label: '官方最高价（哥伦比亚 · 官网/iOS）', short: '官方高', value: 196, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'COP 99,900', reason: '106个地区最高（美区 ¥134.24）', url: 'https://priceai.cc/official-prices/chatgpt__plus-monthly' }
+          "points": [
+            {
+              "label": "商家最低价（AI批发的杂货店 · 代充30天）",
+              "short": "商家低",
+              "value": 45,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "30天代充（12-23实采）",
+              "reason": "远低于菲区成本，需核实渠道",
+              "url": "https://aiprice.club/market/category/gpt-plus"
+            },
+            {
+              "label": "官方最低价（菲律宾 · 官网）",
+              "short": "官方低",
+              "value": 102.6,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "₱982.14 PHP 官网直购",
+              "reason": "106个地区最低（较美区-24%）",
+              "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly"
+            },
+            {
+              "label": "美国官方价（官网直购）",
+              "short": "美国官方",
+              "value": 134.2,
+              "platform": "priceai.cc/official-prices",
+              "risk": "us",
+              "delivery": "$20.00 USD 官网直购",
+              "reason": "美区基准（汇率 ≈¥6.7121）",
+              "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly"
+            },
+            {
+              "label": "商家最高实采（hmd.ngo 抽样高）",
+              "short": "商家高",
+              "value": 171.25,
+              "platform": "hmd.ngo",
+              "risk": "mid",
+              "delivery": "939/2,665在售（最高抽样）",
+              "reason": "子档参考：Go ¥26 / 半月 ¥55 / 年付 ¥1,199",
+              "url": "https://hmd.ngo/p/chatgpt-plus"
+            },
+            {
+              "label": "官方最高价（哥伦比亚 · 官网/iOS）",
+              "short": "官方高",
+              "value": 196,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "COP 99,900",
+              "reason": "106个地区最高",
+              "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly"
+            }
           ],
-          history: null
+          "history": null
         },
         {
-          id: 'gpt-plus-acct',
-          group: 'chatgpt',
-          name: 'Plus 成品号',
-          meta: '仅首登 ¥30 / 28天保 ¥88 · 含 AI小店与蔚莱云实测',
-          unitPrefix: '¥', unitSuffix: '', badge: { text: '含7日走势', tone: 'emerald' },
-          platLow: 30, platHigh: 88,
-          offLow: null, offHigh: null,
-          links: {
-            priceai: { url: 'https://priceai.cc/products/chatgpt-plus?tags=warranty_long', broad: false },
-            aiprice: { url: 'https://aiprice.club/market/category/gpt-plus', broad: false },
-            hmd: { url: 'https://hmd.ngo/p/acct-chatgpt-plus', broad: false }
+          "id": "gpt-plus-acct",
+          "group": "chatgpt",
+          "name": "Plus 成品号",
+          "meta": "12-23 深度 · priceai 1,687/2,647在售(¥9.04–¥10.09) · 崽崽gpt 30天¥100起 · AI小店实测 ¥56.4",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": {
+            "text": "含7日走势",
+            "tone": "emerald"
           },
-          points: [
-            { label: '平台最低价（仅首登）', short: '平台低', value: 30, platform: 'priceai.cc', risk: 'high', delivery: '仅首登成品号', reason: '无后续质保，掉号风险高', url: 'https://priceai.cc/products/chatgpt-plus?tags=warranty_long' },
-            { label: 'AI小店 (12-22)', short: 'AI小店', value: 56.4, platform: 'hmd.ngo', risk: 'mid', delivery: '成品号', reason: '较7日前 ¥66 回落 -14.5%', url: 'https://hmd.ngo/p/acct-chatgpt-plus' },
-            { label: '平台最高价（蔚莱云）', short: '平台高', value: 88, platform: 'hmd.ngo', risk: 'low', delivery: '28天质保成品号', reason: '较7日前 ¥58 上涨 +51.7%', url: 'https://hmd.ngo/p/acct-chatgpt-plus' }
+          "platLow": 9.04,
+          "platHigh": 100,
+          "offLow": null,
+          "offHigh": null,
+          "usOff": null,
+          "usOffNote": "",
+          "platLowSite": "priceai.cc",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/chatgpt-plus",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/gpt-plus",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/chatgpt-plus",
+              "broad": false
+            }
+          },
+          "points": [
+            {
+              "label": "商家最低价（priceai 成品/试用 1,687在售）",
+              "short": "商家低",
+              "value": 9.04,
+              "platform": "priceai.cc",
+              "risk": "high",
+              "delivery": "已加载 ¥9.04–¥10.09",
+              "reason": "极低价无长期质保，谨防封号",
+              "url": "https://priceai.cc/products/chatgpt-plus"
+            },
+            {
+              "label": "商家最高价（崽崽gpt · 官方合作置顶）",
+              "short": "商家高",
+              "value": 100,
+              "platform": "aiprice.club",
+              "risk": "low",
+              "delivery": "30天质保成品号（12-23新采）",
+              "reason": "aiprice 类目中位约 ¥95",
+              "url": "https://aiprice.club/market/category/gpt-plus"
+            }
           ],
-          history: [
-            { name: '蔚莱云', color: '#B45309', risk: 'mid', points: [{ date: '7日前', value: 58 }, { date: '12-22', value: 88 }] },
-            { name: 'AI小店', color: '#0F6E56', risk: 'low', points: [{ date: '7日前', value: 66 }, { date: '12-22', value: 56.4 }] }
+          "history": [
+            {
+              "name": "蔚莱云",
+              "color": "#B45309",
+              "risk": "mid",
+              "points": [
+                {
+                  "date": "7日前",
+                  "value": 58
+                },
+                {
+                  "date": "12-22",
+                  "value": 88
+                }
+              ]
+            },
+            {
+              "name": "AI小店",
+              "color": "#0F6E56",
+              "risk": "low",
+              "points": [
+                {
+                  "date": "7日前",
+                  "value": 66
+                },
+                {
+                  "date": "12-22",
+                  "value": 56.4
+                }
+              ]
+            }
           ]
         },
         {
-          id: 'gpt-pro-5x',
-          group: 'chatgpt',
-          name: 'Pro 5x ($100)',
-          meta: '全球99区：墨西哥¥571.4 / 挪威¥802.5 · 渠道极窄',
-          unitPrefix: '¥', unitSuffix: '', badge: null,
-          platLow: 575, platHigh: 580,
-          offLow: 571.4, offLowNote: '墨西哥',
-          offHigh: 802.5, offHighNote: '挪威',
-          links: {
-            priceai: { url: 'https://priceai.cc/channels?q=Pro+200&platform=ChatGPT&scope=offers', broad: true, title: '指向最近 Pro 报价筛选页' },
-            aiprice: { url: 'https://aiprice.club/market/category/gpt-pro-200', broad: true, title: '指向最近 GPT Pro 分类页' },
-            hmd: { url: 'https://hmd.ngo/p/chatgpt-pro-5x', broad: false }
+          "id": "gpt-pro-5x",
+          "group": "chatgpt",
+          "name": "Pro 5x ($100)",
+          "meta": "12-23 实时 · ≥28天 P50¥630/P75¥653/P90¥685 · hmd成品¥350–¥1,450 · codex 250–2500点¥65–¥750",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 425,
+          "platHigh": 768.75,
+          "offLow": 571.4,
+          "offLowNote": "墨西哥",
+          "offHigh": 802.5,
+          "offHighNote": "挪威",
+          "usOff": 671.2,
+          "usOffNote": "美国 $100",
+          "platLowSite": "aiprice.club",
+          "platHighSite": "hmd.ngo",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/chatgpt-pro-5x",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/gpt-pro-100",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/chatgpt-pro-5x",
+              "broad": false
+            }
           },
-          points: [
-            { label: '官方最低价（墨西哥 · 官网）', short: '官方低', value: 571.4, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'MX$1,700 MXN 官网直购', reason: '99个地区最低（较美区-15%）', url: 'https://priceai.cc/official-prices/chatgpt__pro-5x' },
-            { label: '平台最低价', short: '平台低', value: 575, platform: 'hmd.ngo', risk: 'low', delivery: 'Pro 5x / $100', reason: '贴近墨西哥官方底价', url: 'https://hmd.ngo/p/chatgpt-pro-5x' },
-            { label: '平台最高价', short: '平台高', value: 580, platform: 'priceai.cc', risk: 'low', delivery: 'Pro 5x / $100', reason: '定价稳定，仅差 ¥5', url: 'https://priceai.cc/channels?q=Pro+200&platform=ChatGPT&scope=offers' },
-            { label: '官方最高价（挪威 · iOS）', short: '官方高', value: 802.5, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: '1,190 kr NOK iOS Store', reason: '99个地区最高（美区 ¥671.21）', url: 'https://priceai.cc/official-prices/chatgpt__pro-5x' }
+          "points": [
+            {
+              "label": "商家最低价（Ai二向箔 · 成品首登）",
+              "short": "商家低",
+              "value": 425,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "938渠道/5,920报价（≥28天 ¥466）",
+              "reason": "aiprice 中位 ~¥660；合作高 ¥638–¥693",
+              "url": "https://aiprice.club/market/category/gpt-pro-100"
+            },
+            {
+              "label": "官方最低价（墨西哥 · 官网）",
+              "short": "官方低",
+              "value": 571.4,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "MX$1,700 官网直购",
+              "reason": "99个地区最低（较美区-15%）",
+              "url": "https://priceai.cc/official-prices/chatgpt__pro-5x"
+            },
+            {
+              "label": "美国官方价（官网直购）",
+              "short": "美国官方",
+              "value": 671.2,
+              "platform": "priceai.cc/official-prices",
+              "risk": "us",
+              "delivery": "$100.00 USD 官网直购",
+              "reason": "美区基准（汇率 ≈¥6.7121）",
+              "url": "https://priceai.cc/official-prices/chatgpt__pro-5x"
+            },
+            {
+              "label": "商家最高实采（hmd llcuio 1个月）",
+              "short": "商家高",
+              "value": 768.75,
+              "platform": "hmd.ngo",
+              "risk": "mid",
+              "delivery": "1个月抽样高价",
+              "reason": "接近挪威高区价位",
+              "url": "https://hmd.ngo/p/chatgpt-pro-5x"
+            },
+            {
+              "label": "官方最高价（挪威 · iOS）",
+              "short": "官方高",
+              "value": 802.5,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "1,190 kr NOK",
+              "reason": "99个地区最高",
+              "url": "https://priceai.cc/official-prices/chatgpt__pro-5x"
+            }
           ],
-          history: null
+          "history": null
         },
         {
-          id: 'gpt-pro-20x',
-          group: 'chatgpt',
-          name: 'Pro 20x ($200)',
-          meta: '全球146区：菲律宾¥931.8 / 哥伦比亚¥1,962 · 质保跨度大',
-          unitPrefix: '¥', unitSuffix: '', badge: { text: '质保跨度大', tone: 'amber' },
-          platLow: 314, platHigh: 1111,
-          offLow: 931.8, offLowNote: '菲律宾',
-          offHigh: 1962, offHighNote: '哥伦比亚',
-          links: {
-            priceai: { url: 'https://priceai.cc/channels?q=Pro+200&platform=ChatGPT&scope=offers', broad: false },
-            aiprice: { url: 'https://aiprice.club/market/category/gpt-pro-200', broad: false },
-            hmd: { url: 'https://hmd.ngo/p/chatgpt-pro-5x', broad: true, title: '指向最近 ChatGPT Pro 页面' }
+          "id": "gpt-pro-20x",
+          "group": "chatgpt",
+          "name": "Pro 20x ($200)",
+          "meta": "12-23 实时 · ≥28天 P50¥990/P75¥1,050/P90¥1,100 · hmd ¥950 / priceai ¥989.85 / 往期¥314",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": {
+            "text": "价差极大",
+            "tone": "rose"
           },
-          points: [
-            { label: '平台最低价（1天保）', short: '平台低', value: 314, platform: 'priceai.cc', risk: 'high', delivery: 'Pro 200刀 · 1天保', reason: '远低于菲律宾官价，高危', url: 'https://priceai.cc/channels?q=Pro+200&platform=ChatGPT&scope=offers' },
-            { label: '官方最低价（菲律宾 · 官网）', short: '官方低', value: 931.8, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: '₱8,919.64 PHP 官网直购', reason: '146个地区最低（较美区-31%）', url: 'https://priceai.cc/official-prices/chatgpt__pro-20x' },
-            { label: '平台最高价（30天保）', short: '平台高', value: 1111, platform: 'aiprice.club', risk: 'mid', delivery: 'Pro 200刀 · 30天保', reason: '较美区官价低 -17.2%', url: 'https://aiprice.club/market/category/gpt-pro-200' },
-            { label: '官方最高价（哥伦比亚 · 官网/iOS）', short: '官方高', value: 1962, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'COP 999,900', reason: '146个地区最高（美区 ¥1,342）', url: 'https://priceai.cc/official-prices/chatgpt__pro-20x' }
-          ],
-          history: null
-        },
-
-        // 02 Claude (2)
-        {
-          id: 'claude-pro',
-          group: 'claude',
-          name: 'Pro 直充',
-          meta: '全球109区：巴基斯坦¥118.9 / 哥伦比亚¥196',
-          unitPrefix: '¥', unitSuffix: '', badge: null,
-          platLow: 130, platHigh: 178,
-          offLow: 118.9, offLowNote: '巴基斯坦',
-          offHigh: 196, offHighNote: '哥伦比亚',
-          links: {
-            priceai: { url: 'https://priceai.cc/products/claude-pro-month', broad: false },
-            aiprice: { url: 'https://aiprice.club/market/category/claude-pro', broad: false },
-            hmd: { url: 'https://hmd.ngo/p/claude-pro', broad: false }
+          "platLow": 314,
+          "platHigh": 1540,
+          "offLow": 931.8,
+          "offLowNote": "菲律宾",
+          "offHigh": 1962,
+          "offHighNote": "哥伦比亚",
+          "usOff": 1342.4,
+          "usOffNote": "美国 $200",
+          "platLowSite": "priceai.cc",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/chatgpt-pro-20x",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/gpt-pro-200",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/chatgpt-pro-20x",
+              "broad": false
+            }
           },
-          points: [
-            { label: '官方最低价（巴基斯坦 · iOS）', short: '官方低', value: 118.9, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'Rs 4,900.00 PKR iOS', reason: '109个地区最低（较美区-11%）', url: 'https://priceai.cc/official-prices/claude__pro-monthly' },
-            { label: '平台最低价', short: '平台低', value: 130, platform: 'priceai.cc', risk: 'low', delivery: 'Pro 月付直充', reason: '略低于美区 ¥134.24', url: 'https://priceai.cc/products/claude-pro-month' },
-            { label: '平台最高价', short: '平台高', value: 178, platform: 'hmd.ngo', risk: 'mid', delivery: 'Pro 月付直充', reason: '较美区官价溢价 +32.6%', url: 'https://hmd.ngo/p/claude-pro' },
-            { label: '官方最高价（哥伦比亚 · iOS）', short: '官方高', value: 196, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'COP 99,900 iOS Store', reason: '109个地区最高（美区 ¥134.24）', url: 'https://priceai.cc/official-prices/claude__pro-monthly' }
+          "points": [
+            {
+              "label": "商家历史低价（priceai 往期异常）",
+              "short": "商家低",
+              "value": 314,
+              "platform": "priceai.cc",
+              "risk": "high",
+              "delivery": "高危黑卡/极短质保样本",
+              "reason": "12-23 正常在售 XAI店铺 ¥500(24h) 起",
+              "url": "https://priceai.cc/products/chatgpt-pro-20x"
+            },
+            {
+              "label": "官方最低价（菲律宾 · 官网）",
+              "short": "官方低",
+              "value": 931.8,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "₱8,919.64 PHP 官网直购",
+              "reason": "146个地区最低（较美区-31%）",
+              "url": "https://priceai.cc/official-prices/chatgpt__pro-20x"
+            },
+            {
+              "label": "美国官方价（官网直购）",
+              "short": "美国官方",
+              "value": 1342.4,
+              "platform": "priceai.cc/official-prices",
+              "risk": "us",
+              "delivery": "$200.00 USD 官网直购",
+              "reason": "美区基准（汇率 ≈¥6.7121）",
+              "url": "https://priceai.cc/official-prices/chatgpt__pro-20x"
+            },
+            {
+              "label": "商家最高参考（aiprice 典型高区间）",
+              "short": "商家高",
+              "value": 1540,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "926/5,777在售 · 中位 ~¥1,099",
+              "reason": "典型高区间 ¥1,399–¥1,540；hmd顶桶¥1,500+",
+              "url": "https://aiprice.club/market/category/gpt-pro-200"
+            },
+            {
+              "label": "官方最高价（哥伦比亚 · 官网/iOS）",
+              "short": "官方高",
+              "value": 1962,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "COP 999,900",
+              "reason": "146个地区最高",
+              "url": "https://priceai.cc/official-prices/chatgpt__pro-20x"
+            }
           ],
-          history: null
-        },
-        {
-          id: 'claude-max-5x',
-          group: 'claude',
-          name: 'Max 5x ($100)',
-          meta: '全球81区：新西兰¥626.7 / 匈牙利¥1,179',
-          unitPrefix: '¥', unitSuffix: '', badge: { text: '高于官价', tone: 'amber' },
-          platLow: 740, platHigh: 792,
-          offLow: 626.7, offLowNote: '新西兰',
-          offHigh: 1179, offHighNote: '匈牙利',
-          links: {
-            priceai: { url: 'https://priceai.cc/products/claude-pro-month', broad: true, title: '指向 Claude 分类页' },
-            aiprice: { url: 'https://aiprice.club/market/category/claude-pro', broad: true, title: '指向 Claude 分类页' },
-            hmd: { url: 'https://hmd.ngo/p/claude-pro', broad: true, title: '指向 Claude 分类页' }
-          },
-          points: [
-            { label: '官方最低价（新西兰 · 官网）', short: '官方低', value: 626.7, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'NZ$173.91 NZD 官网直购', reason: '81个地区最低（较美区-7%）', url: 'https://priceai.cc/official-prices/claude__max-5x-monthly' },
-            { label: '平台最低价', short: '平台低', value: 740, platform: 'priceai.cc', risk: 'mid', delivery: 'Max 5x 代充', reason: '高于美区 ¥671.21（+10.3%）', url: 'https://priceai.cc/products/claude-pro-month' },
-            { label: '平台最高价', short: '平台高', value: 792, platform: 'hmd.ngo', risk: 'mid', delivery: 'Max 5x 代充', reason: '高于美区 ¥671.21（+18.0%）', url: 'https://hmd.ngo/p/claude-pro' },
-            { label: '官方最高价（匈牙利 · iOS）', short: '官方高', value: 1179, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'HUF 59,990.00 iOS Store', reason: '81个地区最高（美区 ¥671.21）', url: 'https://priceai.cc/official-prices/claude__max-5x-monthly' }
-          ],
-          history: null
-        },
-
-        // 03 Gemini (3)
-        {
-          id: 'gemini-pro',
-          group: 'gemini',
-          name: 'Pro 月付直充',
-          meta: '全球144区：玻利维亚¥80 / 肯尼亚¥190.5',
-          unitPrefix: '¥', unitSuffix: '', badge: null,
-          platLow: 88.9, platHigh: 150,
-          offLow: 80, offLowNote: '玻利维亚',
-          offHigh: 190.5, offHighNote: '肯尼亚',
-          links: {
-            priceai: { url: 'https://priceai.cc/products/gemini-pro-recharge?tags=warranty_long', broad: false },
-            aiprice: { url: 'https://aiprice.club/market/category/gemini-pro', broad: false },
-            hmd: { url: 'https://hmd.ngo/p/gemini-pro', broad: false }
-          },
-          points: [
-            { label: '官方最低价（玻利维亚 · 官网）', short: '官方低', value: 80, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'BOB 139.99 官网直购', reason: '144个地区最低（较美区-40%）', url: 'https://priceai.cc/official-prices/gemini__ai-pro' },
-            { label: '平台最低价', short: '平台低', value: 88.9, platform: 'priceai.cc', risk: 'low', delivery: 'Pro 30天保', reason: '贴近玻利维亚官方底价', url: 'https://priceai.cc/products/gemini-pro-recharge?tags=warranty_long' },
-            { label: '平台最高价', short: '平台高', value: 150, platform: 'hmd.ngo', risk: 'mid', delivery: 'Pro 30天保', reason: '高于美区 ¥134.17（+11.8%）', url: 'https://hmd.ngo/p/gemini-pro' },
-            { label: '官方最高价（肯尼亚 · 官网）', short: '官方高', value: 190.5, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'KES 3,700 官网直购', reason: '144个地区最高（美区 ¥134.17）', url: 'https://priceai.cc/official-prices/gemini__ai-pro' }
-          ],
-          history: null
+          "history": null
         },
         {
-          id: 'gemini-ultra-5x',
-          group: 'gemini',
-          name: 'Ultra 5x ($100)',
-          meta: '全球96区：孟加拉国¥435 / 伊拉克¥1,042 · 平台实采¥480',
-          unitPrefix: '¥', unitSuffix: '', badge: null,
-          platLow: 480, platHigh: 480,
-          offLow: 435, offLowNote: '孟加拉国',
-          offHigh: 1042, offHighNote: '伊拉克',
-          links: {
-            priceai: { url: 'https://priceai.cc/products/gemini-pro-recharge?tags=warranty_long', broad: true, title: '指向 Gemini 分类页' },
-            aiprice: { url: 'https://aiprice.club/market/category/gemini-pro', broad: true, title: '指向 Gemini 分类页' },
-            hmd: { url: 'https://hmd.ngo/p/gemini-pro', broad: true, title: '指向 Gemini 分类页' }
+          "id": "claude-pro",
+          "group": "claude",
+          "name": "Pro 直充",
+          "meta": "12-23 实时 · ≥28天 P50¥260/P75¥313/P90¥396 · hmd ¥128 / priceai ¥138.76(15件起购/封号不保)",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 128,
+          "platHigh": 348,
+          "offLow": 118.9,
+          "offLowNote": "巴基斯坦",
+          "offHigh": 196,
+          "offHighNote": "哥伦比亚",
+          "usOff": 134.2,
+          "usOffNote": "美国 $20",
+          "platLowSite": "hmd.ngo",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/claude-pro-month",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/claude-pro",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/claude-pro",
+              "broad": false
+            }
           },
-          points: [
-            { label: '官方最低价（孟加拉国 · 官网）', short: '官方低', value: 435, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'BDT 8,100 官网直购', reason: '96个地区最低（较美区-35%）', url: 'https://priceai.cc/official-prices/gemini__ai-ultra-5x' },
-            { label: '平台实采价', short: '平台实采', value: 480, platform: 'hmd.ngo', risk: 'low', delivery: 'Ultra 5x ($100)', reason: '高于孟加拉国，低于美区 ¥671', url: 'https://hmd.ngo/p/gemini-pro' },
-            { label: '官方最高价（伊拉克 · 官网）', short: '官方高', value: 1042, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'IQD 235,000 官网直购', reason: '96个地区最高（美区 ¥671.14）', url: 'https://priceai.cc/official-prices/gemini__ai-ultra-5x' }
+          "points": [
+            {
+              "label": "官方最低价（巴基斯坦 · iOS）",
+              "short": "官方低",
+              "value": 118.9,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "Rs 4,900.00 PKR",
+              "reason": "109个地区最低（较美区-11%）",
+              "url": "https://priceai.cc/official-prices/claude__pro-monthly"
+            },
+            {
+              "label": "商家最低价（hmd.ngo 实时低价）",
+              "short": "商家低",
+              "value": 128,
+              "platform": "hmd.ngo",
+              "risk": "low",
+              "delivery": "priceai ¥138.76 需 15件起购/封号不保",
+              "reason": "略高于巴基斯坦官价 ¥118.9",
+              "url": "https://hmd.ngo/p/claude-pro"
+            },
+            {
+              "label": "美国官方价（官网直购）",
+              "short": "美国官方",
+              "value": 134.2,
+              "platform": "priceai.cc/official-prices",
+              "risk": "us",
+              "delivery": "$20.00 USD 官网直购",
+              "reason": "美区基准（汇率 ≈¥6.7121）",
+              "url": "https://priceai.cc/official-prices/claude__pro-monthly"
+            },
+            {
+              "label": "官方最高价（哥伦比亚 · iOS）",
+              "short": "官方高",
+              "value": 196,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "COP 99,900",
+              "reason": "109个地区最高",
+              "url": "https://priceai.cc/official-prices/claude__pro-monthly"
+            },
+            {
+              "label": "商家最高参考（aiprice 典型高区间）",
+              "short": "商家高",
+              "value": 348,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "302/1,258在售 · 中位 ~¥179",
+              "reason": "典型高 ¥320–¥348（全区间 ¥139–¥400）",
+              "url": "https://aiprice.club/market/category/claude-pro"
+            }
           ],
-          history: null
+          "history": null
         },
         {
-          id: 'gemini-ultra-20x',
-          group: 'gemini',
-          name: 'Ultra 20x ($200)',
-          meta: '全球179区：玻利维亚¥800 / 肯尼亚¥1,905 · 平台实采¥1,390',
-          unitPrefix: '¥', unitSuffix: '', badge: null,
-          platLow: 1390, platHigh: 1390,
-          offLow: 800, offLowNote: '玻利维亚',
-          offHigh: 1905, offHighNote: '肯尼亚',
-          links: {
-            priceai: { url: 'https://priceai.cc/products/gemini-pro-recharge?tags=warranty_long', broad: true, title: '指向 Gemini 分类页' },
-            aiprice: { url: 'https://aiprice.club/market/category/gemini-pro', broad: true, title: '指向 Gemini 分类页' },
-            hmd: { url: 'https://hmd.ngo/p/gemini-pro', broad: true, title: '指向 Gemini 分类页' }
+          "id": "claude-max-5x",
+          "group": "claude",
+          "name": "Max 5x ($100)",
+          "meta": "12-23 实时 · ≥28天 P50¥930/P75¥990/P90¥1,329 · 成品¥1,090–¥2,400 · Team¥1,030–¥1,850",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 490,
+          "platHigh": 1481,
+          "offLow": 626.7,
+          "offLowNote": "新西兰",
+          "offHigh": 1179,
+          "offHighNote": "匈牙利",
+          "usOff": 671.2,
+          "usOffNote": "美国 $100",
+          "platLowSite": "aiprice.club",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/claude-max-5x",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/claude-max-5x",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/claude-max-5x",
+              "broad": false
+            }
           },
-          points: [
-            { label: '官方最低价（玻利维亚 · 官网）', short: '官方低', value: 800, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'BOB 1,399.99 官网直购', reason: '179个地区最低（较美区-40%）', url: 'https://priceai.cc/official-prices/gemini__ai-ultra' },
-            { label: '平台实采价', short: '平台实采', value: 1390, platform: 'aiprice.club', risk: 'mid', delivery: 'Ultra 20x ($200)', reason: '略高于美区 ¥1,342（+3.6%）', url: 'https://aiprice.club/market/category/gemini-pro' },
-            { label: '官方最高价（肯尼亚 · 官网）', short: '官方高', value: 1905, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'KES 37,000 官网直购', reason: '179个地区最高（美区 ¥1,342）', url: 'https://priceai.cc/official-prices/gemini__ai-ultra' }
+          "points": [
+            {
+              "label": "商家最低价（AI工具大全 · aiprice）",
+              "short": "商家低",
+              "value": 490,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "315/1,031在售（源头AI ¥721）",
+              "reason": "低于新西兰官价；成品号 priceai 低至 ¥390.64",
+              "url": "https://aiprice.club/market/category/claude-max-5x"
+            },
+            {
+              "label": "官方最低价（新西兰 · 官网）",
+              "short": "官方低",
+              "value": 626.7,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "NZ$173.91 官网直购",
+              "reason": "81个地区最低（较美区-7%）",
+              "url": "https://priceai.cc/official-prices/claude__max-5x-monthly"
+            },
+            {
+              "label": "美国官方价（官网直购）",
+              "short": "美国官方",
+              "value": 671.2,
+              "platform": "priceai.cc/official-prices",
+              "risk": "us",
+              "delivery": "$100.00 USD 官网直购",
+              "reason": "美区基准（汇率 ≈¥6.7121）",
+              "url": "https://priceai.cc/official-prices/claude__max-5x-monthly"
+            },
+            {
+              "label": "官方最高价（匈牙利 · iOS）",
+              "short": "官方高",
+              "value": 1179,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "HUF 59,990.00",
+              "reason": "81个地区最高",
+              "url": "https://priceai.cc/official-prices/claude__max-5x-monthly"
+            },
+            {
+              "label": "商家最高参考（aiprice 典型高区间）",
+              "short": "商家高",
+              "value": 1481,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "中位 ~¥897 · 全区间 ¥490–¥1,800",
+              "reason": "典型高 ¥1,287–¥1,481；hmd顶桶¥1,300+",
+              "url": "https://aiprice.club/market/category/claude-max-5x"
+            }
           ],
-          history: null
-        },
-
-        // 04 Grok (3)
-        {
-          id: 'grok-plus',
-          group: 'grok',
-          name: 'Plus ($8)',
-          meta: '全球47区：美国¥53.7 / 哥伦比亚¥97.9（iOS旧版）',
-          unitPrefix: '¥', unitSuffix: '', badge: null,
-          platLow: 50, platHigh: 77,
-          offLow: 53.7, offLowNote: '美国',
-          offHigh: 97.9, offHighNote: '哥伦比亚',
-          links: {
-            priceai: { url: 'https://priceai.cc/products/super-grok?tags=warranty_long', broad: true, title: '指向 Grok 分类页' },
-            aiprice: { url: 'https://aiprice.club/market/category/grok-super', broad: true, title: '指向 Grok 分类页' },
-            hmd: { url: 'https://hmd.ngo/p/grok-plus', broad: false }
-          },
-          points: [
-            { label: '平台最低价', short: '平台低', value: 50, platform: 'hmd.ngo', risk: 'low', delivery: 'Grok Plus ($8)', reason: '略低于美国官网价 ¥53.7', url: 'https://hmd.ngo/p/grok-plus' },
-            { label: '官方最低价（美国 · 官网）', short: '官方低', value: 53.7, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: '$8 USD 官网直购', reason: '47个地区最低（美国即最低）', url: 'https://priceai.cc/official-prices/grok__supergrok-lite' },
-            { label: '平台最高价', short: '平台高', value: 77, platform: 'priceai.cc', risk: 'mid', delivery: 'Grok Plus ($8)', reason: '较美国官网溢价 +43.4%', url: 'https://priceai.cc/products/super-grok?tags=warranty_long' },
-            { label: '官方最高价（哥伦比亚 · iOS）', short: '官方高', value: 97.9, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'COP 49,900（旧版Lite内购）', reason: '47个地区最高（含旧版内购）', url: 'https://priceai.cc/official-prices/grok__supergrok-lite' }
-          ],
-          history: null
-        },
-        {
-          id: 'grok-premium',
-          group: 'grok',
-          name: 'Premium ($30)',
-          meta: '全球49区：加拿大¥195.9 / 匈牙利¥294.6 · ¥128需半价资格',
-          unitPrefix: '¥', unitSuffix: '', badge: { text: '需半价资格', tone: 'amber' },
-          platLow: 128, platHigh: 206,
-          offLow: 195.9, offLowNote: '加拿大',
-          offHigh: 294.6, offHighNote: '匈牙利',
-          links: {
-            priceai: { url: 'https://priceai.cc/products/super-grok?tags=warranty_long', broad: false },
-            aiprice: { url: 'https://aiprice.club/market/category/grok-super', broad: true, title: '指向 Grok 分类页' },
-            hmd: { url: 'https://hmd.ngo/p/grok-plus', broad: true, title: '指向 Grok 分类页' }
-          },
-          points: [
-            { label: '平台最低价（需半价）', short: '平台低', value: 128, platform: 'priceai.cc', risk: 'mid', delivery: '需半价资格', reason: '非通用直购价', url: 'https://priceai.cc/products/super-grok?tags=warranty_long' },
-            { label: '官方最低价（加拿大 · iOS）', short: '官方低', value: 195.9, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'CAD $41.99 iOS Store', reason: '49个地区最低（较美区-3%）', url: 'https://priceai.cc/official-prices/grok__supergrok' },
-            { label: '平台最高价', short: '平台高', value: 206, platform: 'hmd.ngo', risk: 'low', delivery: 'Premium ($30)', reason: '贴近美区官价 ¥201.36', url: 'https://hmd.ngo/p/grok-plus' },
-            { label: '官方最高价（匈牙利 · iOS）', short: '官方高', value: 294.6, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'HUF 14,990.00 iOS Store', reason: '49个地区最高（美区 ¥201.36）', url: 'https://priceai.cc/official-prices/grok__supergrok' }
-          ],
-          history: null
-        },
-        {
-          id: 'grok-super',
-          group: 'grok',
-          name: 'Super',
-          meta: '全球49区：美国¥671.2 / 哥伦比亚¥980.8 · 渠道显著低于官价',
-          unitPrefix: '¥', unitSuffix: '', badge: null,
-          platLow: 404, platHigh: 473,
-          offLow: 671.2, offLowNote: '美国',
-          offHigh: 980.8, offHighNote: '哥伦比亚',
-          links: {
-            priceai: { url: 'https://priceai.cc/products/super-grok?tags=warranty_long', broad: true, title: '指向 Grok Premium（原SuperGrok）页，暂未匹配 Super $100 专页' },
-            aiprice: { url: 'https://aiprice.club/market/category/grok-super', broad: false },
-            hmd: { url: 'https://hmd.ngo/p/grok-plus', broad: true, title: '指向 Grok 分类页' }
-          },
-          points: [
-            { label: '平台最低价', short: '平台低', value: 404, platform: 'priceai.cc', risk: 'low', delivery: 'Super 长保', reason: '较美国官价 -39.8%', url: 'https://priceai.cc/products/super-grok?tags=warranty_long' },
-            { label: '平台最高价', short: '平台高', value: 473, platform: 'aiprice.club', risk: 'low', delivery: 'Super 长保', reason: '较美国官价 -29.5%', url: 'https://aiprice.club/market/category/grok-super' },
-            { label: '官方最低价（美国 · 官网）', short: '官方低', value: 671.2, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: '$100 USD 官网直购', reason: '49个地区最低（美国即最低）', url: 'https://priceai.cc/official-prices/grok__supergrok-plus' },
-            { label: '官方最高价（哥伦比亚 · iOS）', short: '官方高', value: 980.8, platform: 'priceai.cc/official-prices', risk: 'ref', delivery: 'COP 499,900 iOS Store', reason: '49个地区最高（含iOS溢价）', url: 'https://priceai.cc/official-prices/grok__supergrok-plus' }
-          ],
-          history: null
-        },
-
-        // 05 编程与创作 (3)
-        {
-          id: 'muse-acct',
-          group: 'coding',
-          name: 'Muse 成品号',
-          meta: '无官方对应成品档 · 展示平台实测高低区间',
-          unitPrefix: '¥', unitSuffix: '', badge: null,
-          platLow: 6.8, platHigh: 12,
-          offLow: null, offHigh: null,
-          links: {
-            priceai: { url: 'https://priceai.cc/channels', broad: true, title: '指向 priceai.cc 总频道' },
-            aiprice: { url: 'https://aiprice.club/market/category/cursor', broad: true, title: '指向编程类最近页' },
-            hmd: { url: 'https://hmd.ngo/p/muse-acct', broad: false }
-          },
-          points: [
-            { label: '平台最低价', short: '平台低', value: 6.8, platform: 'hmd.ngo', risk: 'mid', delivery: 'Muse 成品号', reason: '注意账号使用限制', url: 'https://hmd.ngo/p/muse-acct' },
-            { label: '平台最高价', short: '平台高', value: 12, platform: 'hmd.ngo', risk: 'low', delivery: 'Muse 成品号', reason: '常规区间上限', url: 'https://hmd.ngo/p/muse-acct' }
-          ],
-          history: null
+          "history": null
         },
         {
-          id: 'cursor-monthly',
-          group: 'coding',
-          name: 'Cursor 月卡',
-          meta: '全球统一美元定价 Plus $8≈¥54 / Prem $30≈¥201 · ¥49.9 偏低',
-          unitPrefix: '¥', unitSuffix: '', badge: { text: '异常低价', tone: 'rose' },
-          platLow: 49.9, platHigh: 49.9,
-          offLow: 54, offLowNote: '全球统一',
-          offHigh: 201, offHighNote: '全球统一',
-          links: {
-            priceai: { url: 'https://priceai.cc/channels', broad: true, title: '指向 priceai.cc 总频道' },
-            aiprice: { url: 'https://aiprice.club/market/category/cursor', broad: false },
-            hmd: { url: 'https://hmd.ngo/p/muse-acct', broad: true, title: '指向编程类最近页' }
+          "id": "gemini-pro",
+          "group": "gemini",
+          "name": "Pro 月付直充",
+          "meta": "12-23 实时 · ≥28天 P50¥138/P75¥150/P90¥168 · aiprice ¥30 / 3月档参考¥20–¥180",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 30,
+          "platHigh": 202,
+          "offLow": 80,
+          "offLowNote": "玻利维亚",
+          "offHigh": 190.5,
+          "offHighNote": "肯尼亚",
+          "usOff": 134.2,
+          "usOffNote": "美国 $19.99",
+          "platLowSite": "aiprice.club",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/gemini-pro-recharge",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/gemini-pro",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/gemini-pro",
+              "broad": false
+            }
           },
-          points: [
-            { label: '平台实采异常价', short: '平台异常', value: 49.9, platform: 'aiprice.club', risk: 'high', delivery: 'Cursor 月卡', reason: '低于官方最低 Plus $8，谨防翻车', url: 'https://aiprice.club/market/category/cursor' },
-            { label: '官方最低档（全球统一 Plus $8）', short: '官方低', value: 54, platform: '官方基准', risk: 'ref', delivery: '全球统一美元定价', reason: '按 ≈¥6.71/USD 折算', url: 'https://aiprice.club/market/category/cursor' },
-            { label: '官方高档（全球统一 Prem $30）', short: '官方高', value: 201, platform: '官方基准', risk: 'ref', delivery: '全球统一美元定价', reason: '按 ≈¥6.71/USD 折算', url: 'https://aiprice.club/market/category/cursor' }
+          "points": [
+            {
+              "label": "商家最低价（aiprice 实时低价）",
+              "short": "商家低",
+              "value": 30,
+              "platform": "aiprice.club",
+              "risk": "high",
+              "delivery": "实时核验低价 ¥30（SheerID CDK ¥35）",
+              "reason": "priceai 代充 ¥33.83；年付/成品参考仅列说明",
+              "url": "https://aiprice.club/market/category/gemini-pro"
+            },
+            {
+              "label": "官方最低价（玻利维亚 · 官网）",
+              "short": "官方低",
+              "value": 80,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "BOB 139.99 官网直购",
+              "reason": "144个地区最低（较美区-40%）",
+              "url": "https://priceai.cc/official-prices/gemini__ai-pro"
+            },
+            {
+              "label": "美国官方价（官网直购）",
+              "short": "美国官方",
+              "value": 134.2,
+              "platform": "priceai.cc/official-prices",
+              "risk": "us",
+              "delivery": "$19.99 USD 官网直购",
+              "reason": "美区基准（汇率 ≈¥6.7121）",
+              "url": "https://priceai.cc/official-prices/gemini__ai-pro"
+            },
+            {
+              "label": "官方最高价（肯尼亚 · 官网）",
+              "short": "官方高",
+              "value": 190.5,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "KES 3,700",
+              "reason": "144个地区最高",
+              "url": "https://priceai.cc/official-prices/gemini__ai-pro"
+            },
+            {
+              "label": "商家最高参考（aiprice 典型高区间）",
+              "short": "商家高",
+              "value": 202,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "中位 ~¥135 · hmd顶桶 ¥170+",
+              "reason": "典型高区间 ¥174–¥202",
+              "url": "https://aiprice.club/market/category/gemini-pro"
+            }
           ],
-          history: null
+          "history": null
         },
         {
-          id: 'github-copilot-pro',
-          group: 'coding',
-          name: 'GitHub Copilot Pro',
-          meta: '全球统一价 $10/月 ≈¥67 · 渠道略溢价 +10.4%',
-          unitPrefix: '¥', unitSuffix: '', badge: null,
-          platLow: 74, platHigh: 74,
-          offLow: 67, offLowNote: '全球统一',
-          offHigh: 67, offHighNote: '全球统一',
-          links: {
-            priceai: { url: 'https://priceai.cc/channels', broad: true, title: '指向 priceai.cc 总频道' },
-            aiprice: { url: 'https://aiprice.club/market/category/cursor', broad: true, title: '指向编程类最近页' },
-            hmd: { url: 'https://hmd.ngo/p/muse-acct', broad: true, title: '指向编程类最近页' }
+          "id": "gemini-ultra-5x",
+          "group": "gemini",
+          "name": "Ultra 5x ($100)",
+          "meta": "12-23 实时 · ≥28天 P50¥680/P75¥705/P90¥743 · aiprice ¥460 / hmd ¥480 / priceai ¥493.44",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 460,
+          "platHigh": 1230,
+          "offLow": 435,
+          "offLowNote": "孟加拉国",
+          "offHigh": 1042,
+          "offHighNote": "伊拉克",
+          "usOff": 671.1,
+          "usOffNote": "美国 $99.99",
+          "platLowSite": "aiprice.club",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/gemini-ultra-5x",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/gemini-ultra-5x",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/gemini-ultra-5x",
+              "broad": false
+            }
           },
-          points: [
-            { label: '官方全球统一价 ($10)', short: '全球统一', value: 67, platform: '官方基准', risk: 'ref', delivery: 'Copilot Pro 月付', reason: 'github.com 全球统一美元定价', url: 'https://github.com/features/copilot/plans' },
-            { label: '平台实采价', short: '平台实采', value: 74, platform: 'priceai.cc', risk: 'low', delivery: 'Copilot Pro', reason: '较全球统一价 +10.4%', url: 'https://priceai.cc/channels' }
+          "points": [
+            {
+              "label": "官方最低价（孟加拉国 · 官网）",
+              "short": "官方低",
+              "value": 435,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "BDT 8,100 官网直购",
+              "reason": "96个地区最低（较美区-35%）",
+              "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x"
+            },
+            {
+              "label": "商家最低价（aiprice 实时低价）",
+              "short": "商家低",
+              "value": 460,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "hmd 实时 ¥480 · priceai 涨至 ¥493.44",
+              "reason": "高于孟加拉官价 ¥435，跨站实核最低",
+              "url": "https://aiprice.club/market/category/gemini-ultra-5x"
+            },
+            {
+              "label": "美国官方价（官网直购）",
+              "short": "美国官方",
+              "value": 671.1,
+              "platform": "priceai.cc/official-prices",
+              "risk": "us",
+              "delivery": "$99.99 USD 官网直购",
+              "reason": "美区基准（汇率 ≈¥6.7121）",
+              "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x"
+            },
+            {
+              "label": "官方最高价（伊拉克 · 官网）",
+              "short": "官方高",
+              "value": 1042,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "IQD 235,000",
+              "reason": "96个地区最高",
+              "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x"
+            },
+            {
+              "label": "商家最高价（aiprice 215行最大）",
+              "short": "商家高",
+              "value": 1230,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "428渠道/1,564报价（P95 ¥756）",
+              "reason": "常规 P75 ¥699 / P90 ¥735",
+              "url": "https://aiprice.club/market/category/gemini-ultra-5x"
+            }
           ],
-          history: null
-        },
-
-        // 06 邮箱与 ID (3)
-        {
-          id: 'gmail-2fa',
-          group: 'email',
-          name: 'Gmail (2FA/普号)',
-          meta: '无官方对应售卖档 · 展示平台实测区间',
-          unitPrefix: '¥', unitSuffix: '', badge: null,
-          platLow: 1.6, platHigh: 9.1,
-          offLow: null, offHigh: null,
-          links: {
-            priceai: { url: 'https://priceai.cc/channels?platform=%E9%82%AE%E7%AE%B1&scope=offers', broad: false },
-            aiprice: { url: 'https://aiprice.club/market/category/gmail', broad: false },
-            hmd: { url: 'https://hmd.ngo/p/gmail', broad: false }
-          },
-          points: [
-            { label: '平台最低价（普号）', short: '平台低', value: 1.6, platform: 'hmd.ngo', risk: 'mid', delivery: 'Gmail 普号', reason: '建议改密并开启 2FA', url: 'https://hmd.ngo/p/gmail' },
-            { label: '平台最高价（2FA）', short: '平台高', value: 9.1, platform: 'aiprice.club', risk: 'low', delivery: 'Gmail 2FA', reason: '稳定性相对更好', url: 'https://aiprice.club/market/category/gmail' }
-          ],
-          history: null
-        },
-        {
-          id: 'email-clearance',
-          group: 'email',
-          name: '二手/停用清仓邮箱',
-          meta: '极高风控与找回风险 · 无官方对应档',
-          unitPrefix: '¥', unitSuffix: '', badge: { text: '高危', tone: 'rose' },
-          platLow: 0.03, platHigh: 0.30,
-          offLow: null, offHigh: null,
-          links: {
-            priceai: { url: 'https://priceai.cc/channels?platform=%E9%82%AE%E7%AE%B1&scope=offers', broad: false },
-            aiprice: { url: 'https://aiprice.club/market/category/gmail', broad: true, title: '指向邮箱分类页' },
-            hmd: { url: 'https://hmd.ngo/p/gmail', broad: true, title: '指向邮箱分类页' }
-          },
-          points: [
-            { label: '平台最低价（停用）', short: '平台低', value: 0.03, platform: 'priceai.cc', risk: 'high', delivery: '二手/停用清仓', reason: '极易失效或被找回', url: 'https://priceai.cc/channels?platform=%E9%82%AE%E7%AE%B1&scope=offers' },
-            { label: '平台最高价（二手）', short: '平台高', value: 0.30, platform: 'priceai.cc', risk: 'high', delivery: '二手邮箱', reason: '切勿绑定主力订阅', url: 'https://priceai.cc/channels?platform=%E9%82%AE%E7%AE%B1&scope=offers' }
-          ],
-          history: null
-        },
-        {
-          id: 'apple-id-us',
-          group: 'email',
-          name: '美区 Apple ID',
-          meta: '无官方对应售卖档 · 原文件单一报价',
-          unitPrefix: '¥', unitSuffix: '', badge: null,
-          platLow: 4.9, platHigh: 4.9,
-          offLow: null, offHigh: null,
-          singleMarkerOnly: true,
-          links: {
-            priceai: { url: 'https://priceai.cc/channels?platform=%E9%82%AE%E7%AE%B1&scope=offers', broad: true, title: '指向账号/邮箱筛选页' },
-            aiprice: { url: 'https://aiprice.club/market/category/gmail', broad: true, title: '指向账号类最近页' },
-            hmd: { url: 'https://hmd.ngo/p/gmail', broad: true, title: '指向账号类最近页' }
-          },
-          points: [
-            { label: '原文件单一报价', short: '唯一值', value: 4.9, platform: 'hmd.ngo', risk: 'low', delivery: '美区 Apple ID', reason: '建议改密并开启双重认证', url: 'https://hmd.ngo/p/gmail' }
-          ],
-          history: null
-        },
-
-        // 07 接码验证 (2)
-        {
-          id: 'sms-short-otp',
-          group: 'sms',
-          name: '短效验证码 / 一次码',
-          meta: '无官方对应档 · 展示平台实测高低区间',
-          unitPrefix: '¥', unitSuffix: '', badge: null,
-          platLow: 0.29, platHigh: 0.41,
-          offLow: null, offHigh: null,
-          links: {
-            priceai: { url: 'https://priceai.cc/channels?platform=%E6%8E%A5%E7%A0%81&scope=offers', broad: false },
-            aiprice: { url: 'https://aiprice.club/market/category/phone-verification', broad: false },
-            hmd: { url: 'https://hmd.ngo/p/sms', broad: false }
-          },
-          points: [
-            { label: '平台最低价', short: '平台低', value: 0.29, platform: 'priceai.cc', risk: 'mid', delivery: '一次码验证', reason: '仅支持单次收码', url: 'https://priceai.cc/channels?platform=%E6%8E%A5%E7%A0%81&scope=offers' },
-            { label: '平台最高价', short: '平台高', value: 0.41, platform: 'aiprice.club', risk: 'mid', delivery: '短效邮箱/码', reason: '常规一次码上限', url: 'https://aiprice.club/market/category/phone-verification' }
-          ],
-          history: null
+          "history": null
         },
         {
-          id: 'sms-us-real',
-          group: 'sms',
-          name: 'OTP / 美区实卡接码',
-          meta: '无官方对应档 · hmd.ngo 7日观测 ¥2.56→¥2.57',
-          unitPrefix: '¥', unitSuffix: '', badge: { text: '含7日走势', tone: 'emerald' },
-          platLow: 2.57, platHigh: 6,
-          offLow: null, offHigh: null,
-          links: {
-            priceai: { url: 'https://priceai.cc/channels?platform=%E6%8E%A5%E7%A0%81&scope=offers', broad: false },
-            aiprice: { url: 'https://aiprice.club/market/category/phone-verification', broad: false },
-            hmd: { url: 'https://hmd.ngo/p/sms', broad: false }
+          "id": "gemini-ultra-20x",
+          "group": "gemini",
+          "name": "Ultra 20x ($200)",
+          "meta": "12-23 实时 · ≥28天 P50¥1,379/P75¥1,449/P90¥1,494 · priceai ¥128.75(5件起批/反重力封禁) / hmd ¥1,100",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 128.75,
+          "platHigh": 2079,
+          "offLow": 800,
+          "offLowNote": "玻利维亚",
+          "offHigh": 1905,
+          "offHighNote": "肯尼亚",
+          "usOff": 1342.4,
+          "usOffNote": "美国 $199.99",
+          "platLowSite": "priceai.cc",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/gemini-ultra",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/gemini-ultra-20x",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/gemini-ultra-20x",
+              "broad": false
+            }
           },
-          points: [
-            { label: '平台最低价（OTP）', short: '平台低', value: 2.57, platform: 'hmd.ngo', risk: 'low', delivery: 'OTP 接码', reason: '7日仅微涨 +¥0.01', url: 'https://hmd.ngo/p/sms' },
-            { label: '平台最高价（US实卡）', short: '平台高', value: 6, platform: 'aiprice.club', risk: 'low', delivery: '美区实卡', reason: '通过率与稳定性更高', url: 'https://aiprice.club/market/category/phone-verification' }
+          "points": [
+            {
+              "label": "商家最低价（priceai gemini-ultra 231在售）",
+              "short": "商家低",
+              "value": 128.75,
+              "platform": "priceai.cc",
+              "risk": "high",
+              "delivery": "5件起批/反重力封禁 · 质保 ¥463.50",
+              "reason": "极低价批量/功能受限样本；hmd 实时低 ¥1,100",
+              "url": "https://priceai.cc/products/gemini-ultra"
+            },
+            {
+              "label": "官方最低价（玻利维亚 · 官网）",
+              "short": "官方低",
+              "value": 800,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "BOB 1,399.99 官网直购",
+              "reason": "179个地区最低（较美区-40%）",
+              "url": "https://priceai.cc/official-prices/gemini__ai-ultra"
+            },
+            {
+              "label": "美国官方价（官网直购）",
+              "short": "美国官方",
+              "value": 1342.4,
+              "platform": "priceai.cc/official-prices",
+              "risk": "us",
+              "delivery": "$199.99 USD 官网直购",
+              "reason": "美区基准（aiprice 中位 ~¥1,390）",
+              "url": "https://priceai.cc/official-prices/gemini__ai-ultra"
+            },
+            {
+              "label": "官方最高价（肯尼亚 · 官网）",
+              "short": "官方高",
+              "value": 1905,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "KES 37,000",
+              "reason": "179个地区最高",
+              "url": "https://priceai.cc/official-prices/gemini__ai-ultra"
+            },
+            {
+              "label": "商家最高参考（aiprice 典型高区间）",
+              "short": "商家高",
+              "value": 2079,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "典型高 ¥1,656–¥2,079",
+              "reason": "hmd 顶桶 ¥1,700+",
+              "url": "https://aiprice.club/market/category/gemini-ultra-20x"
+            }
           ],
-          history: [
-            { name: 'OTP 接码', color: '#0F6E56', risk: 'low', points: [{ date: '7日前', value: 2.56 }, { date: '12-22', value: 2.57 }] }
+          "history": null
+        },
+        {
+          "id": "grok-plus",
+          "group": "grok",
+          "name": "Plus ($8)",
+          "meta": "12-23 实采 · priceai ¥35.93 / OpenGate ¥36.80(7天) / hmd ¥40 · 美国即最低",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 35.9,
+          "platHigh": 124,
+          "offLow": 53.7,
+          "offLowNote": "美国",
+          "offHigh": 97.9,
+          "offHighNote": "哥伦比亚",
+          "usOff": 53.7,
+          "usOffNote": "美国即最低",
+          "platLowSite": "priceai.cc",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/super-grok-lite",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/grok-plus",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/grok-plus",
+              "broad": false
+            }
+          },
+          "points": [
+            {
+              "label": "商家最低价（priceai 153/183在售）",
+              "short": "商家低",
+              "value": 35.9,
+              "platform": "priceai.cc",
+              "risk": "mid",
+              "delivery": "质保 ¥52.43 · 区间 ¥35.93–¥57.57",
+              "reason": "aiprice OpenGate 7天 ¥36.80",
+              "url": "https://priceai.cc/products/super-grok-lite"
+            },
+            {
+              "label": "美国官方 / 全球最低（官网）",
+              "short": "美国/官低",
+              "value": 53.7,
+              "platform": "priceai.cc/official-prices",
+              "risk": "us",
+              "delivery": "$8.00 USD 官网直购",
+              "reason": "47个地区最低，美国即全球低",
+              "url": "https://priceai.cc/official-prices/grok__supergrok-lite"
+            },
+            {
+              "label": "官方最高价（哥伦比亚 · iOS旧版）",
+              "short": "官方高",
+              "value": 97.9,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "COP 49,900（旧版 Lite 内购）",
+              "reason": "47个地区最高",
+              "url": "https://priceai.cc/official-prices/grok__supergrok-lite"
+            },
+            {
+              "label": "商家最高参考（aiprice 典型高区间）",
+              "short": "商家高",
+              "value": 124,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "331/834在售 · 中位 ~¥61.20",
+              "reason": "典型高区间 ¥86–¥124；hmd顶桶¥80+",
+              "url": "https://aiprice.club/market/category/grok-plus"
+            }
+          ],
+          "history": null
+        },
+        {
+          "id": "grok-premium",
+          "group": "grok",
+          "name": "Premium ($30)",
+          "meta": "12-23 实时 · priceai 14天短期号¥65.80(波动大) / aiprice ¥128–¥306(中位~¥229)",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": {
+            "text": "需半价资格",
+            "tone": "amber"
+          },
+          "platLow": 65.8,
+          "platHigh": 306,
+          "offLow": 195.9,
+          "offLowNote": "加拿大",
+          "offHigh": 294.6,
+          "offHighNote": "匈牙利",
+          "usOff": 201.4,
+          "usOffNote": "美国 $30",
+          "platLowSite": "priceai.cc",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/super-grok",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/grok-premium",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/grok-premium",
+              "broad": false
+            }
+          },
+          "points": [
+            {
+              "label": "商家最低价（priceai 14天短期号）",
+              "short": "商家低",
+              "value": 65.8,
+              "platform": "priceai.cc",
+              "risk": "high",
+              "delivery": "14天短期号/波动大（原 ¥118.45）",
+              "reason": "低价为短期号且价格波动大，常规需半价资格",
+              "url": "https://priceai.cc/products/super-grok"
+            },
+            {
+              "label": "官方最低价（加拿大 · iOS）",
+              "short": "官方低",
+              "value": 195.9,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "CAD 41.99",
+              "reason": "49个地区最低",
+              "url": "https://priceai.cc/official-prices/grok__supergrok"
+            },
+            {
+              "label": "美国官方价（官网直购）",
+              "short": "美国官方",
+              "value": 201.4,
+              "platform": "priceai.cc/official-prices",
+              "risk": "us",
+              "delivery": "$30.00 USD 官网直购",
+              "reason": "美区基准（汇率 ≈¥6.7121）",
+              "url": "https://priceai.cc/official-prices/grok__supergrok"
+            },
+            {
+              "label": "官方最高价（匈牙利 · iOS）",
+              "short": "官方高",
+              "value": 294.6,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "HUF 14,990.00",
+              "reason": "49个地区最高",
+              "url": "https://priceai.cc/official-prices/grok__supergrok"
+            },
+            {
+              "label": "商家最高价（aiprice 694报价最大值）",
+              "short": "商家高",
+              "value": 306,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "283渠道 · P75 ¥242 / P90 ¥253",
+              "reason": "中位 ~¥229（P95 ¥259）",
+              "url": "https://aiprice.club/market/category/grok-premium"
+            }
+          ],
+          "history": null
+        },
+        {
+          "id": "grok-super",
+          "group": "grok",
+          "name": "Super ($100)",
+          "meta": "12-23 深度 · Super ¥379–¥1,080(中位~¥726) · 另 Heavy/Ultra: aiprice ¥396–¥1,960 / priceai ¥632–¥1,327",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 379,
+          "platHigh": 1080,
+          "offLow": 671.2,
+          "offLowNote": "美国",
+          "offHigh": 980.8,
+          "offHighNote": "哥伦比亚",
+          "usOff": 671.2,
+          "usOffNote": "美国即最低",
+          "platLowSite": "priceai.cc",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/grok-super",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/grok-super",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/supergrok",
+              "broad": false
+            }
+          },
+          "points": [
+            {
+              "label": "商家最低价（priceai 83/119在售）",
+              "short": "商家低",
+              "value": 379,
+              "platform": "priceai.cc",
+              "risk": "low",
+              "delivery": "质保 ¥678.48 · 区间 ¥379–¥746.33",
+              "reason": "aiprice 爱搜AISO 30天 ¥428",
+              "url": "https://priceai.cc/products/grok-super"
+            },
+            {
+              "label": "美国官方 / 全球最低（官网）",
+              "short": "美国/官低",
+              "value": 671.2,
+              "platform": "priceai.cc/official-prices",
+              "risk": "us",
+              "delivery": "$100.00 USD 官网直购",
+              "reason": "49个地区最低，美国即全球低",
+              "url": "https://priceai.cc/official-prices/grok__supergrok-plus"
+            },
+            {
+              "label": "官方最高价（哥伦比亚 · iOS）",
+              "short": "官方高",
+              "value": 980.8,
+              "platform": "priceai.cc/official-prices",
+              "risk": "ref",
+              "delivery": "COP 499,900",
+              "reason": "49个地区最高",
+              "url": "https://priceai.cc/official-prices/grok__supergrok-plus"
+            },
+            {
+              "label": "商家最高参考（aiprice Super 典型高区间）",
+              "short": "商家高",
+              "value": 1080,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "245/550在售 · 中位 ~¥726",
+              "reason": "典型高 ¥910–¥1,080；hmd 顶桶 ¥900+（不含 Heavy/Ultra）",
+              "url": "https://aiprice.club/market/category/grok-super"
+            }
+          ],
+          "history": null
+        },
+        {
+          "id": "muse-acct",
+          "group": "coding",
+          "name": "Muse 成品号",
+          "meta": "12-23 实时 · priceai ¥0.01(邀请码/非成品号) / 质保¥184.79 · aiprice 中位¥5",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 0.01,
+          "platHigh": 184.8,
+          "offLow": null,
+          "offHigh": null,
+          "usOff": null,
+          "usOffNote": "",
+          "platLowSite": "priceai.cc",
+          "platHighSite": "priceai.cc",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/muse-ai-account",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/muse",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/muse-acct",
+              "broad": false
+            }
+          },
+          "points": [
+            {
+              "label": "商家最低价（邀请码 · 非成品号）",
+              "short": "商家低",
+              "value": 0.01,
+              "platform": "priceai.cc",
+              "risk": "high",
+              "delivery": "邀请码（非成品号）· 常规 ¥0.01–¥0.25",
+              "reason": "注意并非可用成品号；muse-boost 低 ¥1",
+              "url": "https://priceai.cc/products/muse-ai-account"
+            },
+            {
+              "label": "商家最高价（priceai 质保档）",
+              "short": "商家高",
+              "value": 184.8,
+              "platform": "priceai.cc",
+              "risk": "low",
+              "delivery": "质保 ¥184.79（hmd ≥28天 ¥168）",
+              "reason": "muse-boost hmd 高 ¥188",
+              "url": "https://priceai.cc/products/muse-ai-account"
+            }
+          ],
+          "history": null
+        },
+        {
+          "id": "cursor-monthly",
+          "group": "coding",
+          "name": "Cursor 月卡",
+          "meta": "12-23 实时 · priceai ¥0.80(Free 空白账号) / aiprice 月卡¥49.9–¥1,318(中位¥131) · 含账号/年付尾档",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": {
+            "text": "异常低价",
+            "tone": "rose"
+          },
+          "platLow": 0.8,
+          "platHigh": 1318,
+          "offLow": 54,
+          "offLowNote": "全球统一",
+          "offHigh": 201,
+          "offHighNote": "全球统一",
+          "usOff": null,
+          "usOffNote": "$8/$30",
+          "platLowSite": "priceai.cc",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc",
+              "broad": true,
+              "title": "前往 priceai.cc 搜索"
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/cursor",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo",
+              "broad": true,
+              "title": "前往 hmd.ngo 搜索"
+            }
+          },
+          "points": [
+            {
+              "label": "商家最低价（priceai cursor-account）",
+              "short": "商家低",
+              "value": 0.8,
+              "platform": "priceai.cc",
+              "risk": "high",
+              "delivery": "Free 空白账号（非 Pro 月卡）",
+              "reason": "仅 Free 空白账号；常规月卡 CDK ¥66.9 起",
+              "url": "https://priceai.cc/products/cursor-account"
+            },
+            {
+              "label": "官方最低档（全球统一）",
+              "short": "官方低",
+              "value": 54,
+              "platform": "官方基准",
+              "risk": "ref",
+              "delivery": "入门档 $8/月",
+              "reason": "全球统一美元定价",
+              "url": "https://aiprice.club/market/category/cursor"
+            },
+            {
+              "label": "官方最高档（全球统一）",
+              "short": "官方高",
+              "value": 201,
+              "platform": "官方基准",
+              "risk": "ref",
+              "delivery": "常规高档 $30/月",
+              "reason": "全球统一美元定价",
+              "url": "https://aiprice.club/market/category/cursor"
+            },
+            {
+              "label": "商家最高价（aiprice 实时尾档）",
+              "short": "商家高",
+              "value": 1318,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "含高阶席位/年付商品（实时上移至 ¥1,318）",
+              "reason": "显著高于单月 Pro 价",
+              "url": "https://aiprice.club/market/category/cursor"
+            }
+          ],
+          "history": null
+        },
+        {
+          "id": "github-copilot-pro",
+          "group": "coding",
+          "name": "GitHub Copilot Pro",
+          "meta": "12-23 实采 · aiprice ¥1异常 / 代充¥74 / 壹号铺¥86 / 中位¥551 · 常规代充 ¥74 · 含账号/年付尾档",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 1,
+          "platHigh": 635,
+          "offLow": 67,
+          "offLowNote": "全球统一",
+          "offHigh": 67,
+          "offHighNote": "全球统一",
+          "usOff": 67,
+          "usOffNote": "美国 $10",
+          "platLowSite": "aiprice.club",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc",
+              "broad": true,
+              "title": "前往 priceai.cc 搜索"
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/copilot",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo",
+              "broad": true,
+              "title": "前往 hmd.ngo 搜索"
+            }
+          },
+          "points": [
+            {
+              "label": "商家最低价（aiprice 极低引流）",
+              "short": "商家低",
+              "value": 1,
+              "platform": "aiprice.club",
+              "risk": "high",
+              "delivery": "14/19在售（非正常月付价）",
+              "reason": "常规代充 ¥74 / 成品 ¥79 / 壹号铺 ¥86",
+              "url": "https://aiprice.club/market/category/copilot"
+            },
+            {
+              "label": "全球统一官价（美国 $10/月）",
+              "short": "美国官方",
+              "value": 67,
+              "platform": "官方基准",
+              "risk": "us",
+              "delivery": "$10.00 USD/月 官网直购",
+              "reason": "全球统一定价（汇率 ≈¥6.7121）",
+              "url": "https://github.com/features/copilot/plans"
+            },
+            {
+              "label": "商家最高价（年付/高阶尾档）",
+              "short": "商家高",
+              "value": 635,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "中位 ¥551（土豆的AI小铺 ¥551）",
+              "reason": "多为年付或企业/团队高阶档",
+              "url": "https://aiprice.club/market/category/copilot"
+            }
+          ],
+          "history": null
+        },
+        {
+          "id": "gmail-2fa",
+          "group": "email",
+          "name": "Gmail (2FA/普号)",
+          "meta": "12-23 实采 · 小猫¥2.16 / 光年¥2.17 / priceai ¥2.97起 / 中位¥8.80 / 质保¥49 · aiprice 中位 ¥8.8",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 1.6,
+          "platHigh": 49,
+          "offLow": null,
+          "offHigh": null,
+          "usOff": null,
+          "usOffNote": "",
+          "platLowSite": "hmd.ngo",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/gmail-account",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/gmail",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/gmail",
+              "broad": false
+            }
+          },
+          "points": [
+            {
+              "label": "商家最低价（常规普号/2FA）",
+              "short": "商家低",
+              "value": 1.6,
+              "platform": "hmd.ngo",
+              "risk": "mid",
+              "delivery": "小猫AI ¥2.16 · 光年AI ¥2.17",
+              "reason": "priceai 原始 ¥2.97（清仓极低 ¥0.03 另列）",
+              "url": "https://hmd.ngo/p/gmail"
+            },
+            {
+              "label": "商家最高价（≥28天质保档）",
+              "short": "商家高",
+              "value": 49,
+              "platform": "aiprice.club",
+              "risk": "low",
+              "delivery": "代充/高权重 ¥40 · 质保 ¥49",
+              "reason": "高权重老号或长期售后账号",
+              "url": "https://aiprice.club/market/category/gmail"
+            }
+          ],
+          "history": null
+        },
+        {
+          "id": "email-clearance",
+          "group": "email",
+          "name": "二手/停用清仓邮箱",
+          "meta": "12-23 实采 · aiprice 类目底价¥0.03 / priceai ¥0.30 · 高危清仓",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": {
+            "text": "极高危",
+            "tone": "rose"
+          },
+          "platLow": 0.03,
+          "platHigh": 0.3,
+          "offLow": null,
+          "offHigh": null,
+          "usOff": null,
+          "usOffNote": "",
+          "platLowSite": "aiprice.club",
+          "platHighSite": "priceai.cc",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/gmail-account",
+              "broad": true,
+              "title": "指向 Gmail 分类页"
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/gmail",
+              "broad": true,
+              "title": "指向 Gmail 分类页"
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/gmail",
+              "broad": true,
+              "title": "指向 Gmail 分类页"
+            }
+          },
+          "points": [
+            {
+              "label": "商家最低价（aiprice 类目极低）",
+              "short": "商家低",
+              "value": 0.03,
+              "platform": "aiprice.club",
+              "risk": "high",
+              "delivery": "停用/清仓/批量废号",
+              "reason": "极高风控，不建议绑定重要账号",
+              "url": "https://aiprice.club/market/category/gmail"
+            },
+            {
+              "label": "商家最高价（priceai 清仓上限）",
+              "short": "商家高",
+              "value": 0.3,
+              "platform": "priceai.cc",
+              "risk": "high",
+              "delivery": "二手批量邮箱",
+              "reason": "回收与封禁率极高",
+              "url": "https://priceai.cc/products/gmail-account"
+            }
+          ],
+          "history": null
+        },
+        {
+          "id": "apple-id-us",
+          "group": "email",
+          "name": "美区 Apple ID",
+          "meta": "12-23 实时 · aiprice ¥2–¥49.8(中位¥10) · hmd ¥4.9 · PriceAI 0/7 缺货",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 2,
+          "platHigh": 49.8,
+          "offLow": null,
+          "offHigh": null,
+          "usOff": null,
+          "usOffNote": "",
+          "platLowSite": "aiprice.club",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc",
+              "broad": true,
+              "title": "前往 priceai.cc 搜索"
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/apple-id",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo",
+              "broad": true,
+              "title": "前往 hmd.ngo 搜索"
+            }
+          },
+          "points": [
+            {
+              "label": "商家最低价（云梦商城 · aiprice）",
+              "short": "商家低",
+              "value": 2,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "18/145在售（hmd ¥4.9）",
+              "reason": "普通新注册号，建议改密开双重认证",
+              "url": "https://aiprice.club/market/category/apple-id"
+            },
+            {
+              "label": "商家最高价（aiprice 高阶/带余额尾档）",
+              "short": "商家高",
+              "value": 49.8,
+              "platform": "aiprice.club",
+              "risk": "low",
+              "delivery": "高权重/老号或成品套装",
+              "reason": "已补全曲线，不再是孤立单点",
+              "url": "https://aiprice.club/market/category/apple-id"
+            }
+          ],
+          "history": null
+        },
+        {
+          "id": "sms-short-otp",
+          "group": "sms",
+          "name": "短效验证码 / 一次码",
+          "meta": "12-23 实时 · 老冯¥0.10起 / priceai ¥0.72(20件起购)–¥1.29 / 解忧¥0.80",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 0.1,
+          "platHigh": 1.29,
+          "offLow": null,
+          "offHigh": null,
+          "usOff": null,
+          "usOffNote": "",
+          "platLowSite": "aiprice.club",
+          "platHighSite": "priceai.cc",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/openai-phone-verification",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/phone-verification",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/sms",
+              "broad": false
+            }
+          },
+          "points": [
+            {
+              "label": "商家最低价（老冯Ai小店 · 真实OTP）",
+              "short": "商家低",
+              "value": 0.1,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "解忧杂货铺 ¥0.80起",
+              "reason": "已剔除 ¥0.02 误分类 GPT Free 样本",
+              "url": "https://aiprice.club/market/category/phone-verification"
+            },
+            {
+              "label": "商家最高价（priceai 已加载上限）",
+              "short": "商家高",
+              "value": 1.29,
+              "platform": "priceai.cc",
+              "risk": "low",
+              "delivery": "已加载区间 ¥0.72–¥1.29",
+              "reason": "参考：priceai OpenAI 接码 ¥0.72 需 20件起购",
+              "url": "https://priceai.cc/products/openai-phone-verification"
+            }
+          ],
+          "history": null
+        },
+        {
+          "id": "sms-us-real",
+          "group": "sms",
+          "name": "OTP / 美区实卡接码",
+          "meta": "12-23 实时 · aiprice中位¥2.30 / hmd ¥2.58 / ≥28天尾档¥36.90",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": {
+            "text": "含7日走势",
+            "tone": "emerald"
+          },
+          "platLow": 2.3,
+          "platHigh": 36.9,
+          "offLow": null,
+          "offHigh": null,
+          "usOff": null,
+          "usOffNote": "",
+          "platLowSite": "aiprice.club",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/openai-phone-verification",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/phone-verification",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/sms",
+              "broad": false
+            }
+          },
+          "points": [
+            {
+              "label": "商家最低价（aiprice 类目中位）",
+              "short": "商家低",
+              "value": 2.3,
+              "platform": "aiprice.club",
+              "risk": "low",
+              "delivery": "792/8,468在售 · hmd ¥2.58",
+              "reason": "实卡/稳定接码入门档",
+              "url": "https://aiprice.club/market/category/phone-verification"
+            },
+            {
+              "label": "商家最高价（aiprice ≥28天实时尾档）",
+              "short": "商家高",
+              "value": 36.9,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "≥28天长期卡/尾档（由 ¥29.23 上移）",
+              "reason": "适用于多平台长效验证",
+              "url": "https://aiprice.club/market/category/phone-verification"
+            }
+          ],
+          "history": [
+            {
+              "name": "OTP 接码",
+              "color": "#0F6E56",
+              "risk": "low",
+              "points": [
+                {
+                  "date": "7日前",
+                  "value": 2.56
+                },
+                {
+                  "date": "12-22",
+                  "value": 2.57
+                }
+              ]
+            }
           ]
         },
-
-        // 08 拼车 · 日抛 · 镜像 (3)
         {
-          id: 'team-seat',
-          group: 'pool',
-          name: 'Team 席位 / 拼车',
-          meta: '无官方对应个人档 · 7日走势 ¥60→¥85',
-          unitPrefix: '¥', unitSuffix: '', badge: { text: '含7日走势', tone: 'emerald' },
-          platLow: 6, platHigh: 85,
-          offLow: null, offHigh: null,
-          links: {
-            priceai: { url: 'https://priceai.cc/channels?q=%E5%B8%AD%E4%BD%8D&platform=ChatGPT&scope=offers', broad: false },
-            aiprice: { url: 'https://aiprice.club/market', broad: true, title: '指向 aiprice.club 市场总览' },
-            hmd: { url: 'https://hmd.ngo/p/pool', broad: false }
+          "id": "team-seat",
+          "group": "pool",
+          "name": "Team 席位 / 拼车",
+          "meta": "12-23 实时 · priceai ¥8.65(仅反代/商品风险) / 质保¥36.05 / hmd 拼车¥80.34–¥120",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": {
+            "text": "含7日走势",
+            "tone": "emerald"
           },
-          points: [
-            { label: '平台最低价（超低席位）', short: '平台低', value: 6, platform: 'priceai.cc', risk: 'high', delivery: '低价拼车', reason: '远低于常规成本，谨防翻车', url: 'https://priceai.cc/channels?q=%E5%B8%AD%E4%BD%8D&platform=ChatGPT&scope=offers' },
-            { label: 'hmd 7日前', short: '7日前', value: 60, platform: 'hmd.ngo', risk: 'low', delivery: 'Team 席位', reason: '历史常见价', url: 'https://hmd.ngo/p/pool' },
-            { label: '平台最高价（12-22）', short: '平台高', value: 85, platform: 'hmd.ngo', risk: 'mid', delivery: 'Team 席位', reason: '7日上涨 +41.7%', url: 'https://hmd.ngo/p/pool' }
+          "platLow": 8.65,
+          "platHigh": 120,
+          "offLow": null,
+          "offHigh": null,
+          "usOff": null,
+          "usOffNote": "",
+          "platLowSite": "priceai.cc",
+          "platHighSite": "hmd.ngo",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/chatgpt-team-business",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/gpt-plus",
+              "broad": true,
+              "title": "指向 GPT 分类页"
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/pool",
+              "broad": false
+            }
+          },
+          "points": [
+            {
+              "label": "商家最低价（priceai 仅反代/商品风险）",
+              "short": "商家低",
+              "value": 8.65,
+              "platform": "priceai.cc",
+              "risk": "high",
+              "delivery": "仅反代/商品风险（无长期质保）",
+              "reason": "极低价拼车/反代易翻车，慎选",
+              "url": "https://priceai.cc/products/chatgpt-team-business"
+            },
+            {
+              "label": "商家最高参考（hmd 拼车≥28天）",
+              "short": "商家高",
+              "value": 120,
+              "platform": "hmd.ngo",
+              "risk": "low",
+              "delivery": "136/380在售（低 ¥80.34 · 顶桶 ¥1,200+）",
+              "reason": "28天质保独享车位",
+              "url": "https://hmd.ngo/p/pool"
+            }
           ],
-          history: [
-            { name: 'Team 席位', color: '#B45309', risk: 'mid', points: [{ date: '7日前', value: 60 }, { date: '12-22', value: 85 }] }
+          "history": [
+            {
+              "name": "Team 席位",
+              "color": "#B45309",
+              "risk": "mid",
+              "points": [
+                {
+                  "date": "7日前",
+                  "value": 60
+                },
+                {
+                  "date": "12-22",
+                  "value": 85
+                }
+              ]
+            }
           ]
         },
         {
-          id: 'gpt-plus-daily',
-          group: 'pool',
-          name: 'GPT Plus 日抛号',
-          meta: '无官方对应档 · 7日 ¥10.45→¥11→¥10.45→¥10.34',
-          unitPrefix: '¥', unitSuffix: '', badge: { text: '含7日走势', tone: 'emerald' },
-          platLow: 10.3, platHigh: 10.4,
-          offLow: null, offHigh: null,
-          links: {
-            priceai: { url: 'https://priceai.cc/channels?q=%E5%B8%AD%E4%BD%8D&platform=ChatGPT&scope=offers', broad: true, title: '指向拼车/席位筛选页' },
-            aiprice: { url: 'https://aiprice.club/market', broad: true, title: '指向 aiprice.club 市场总览' },
-            hmd: { url: 'https://hmd.ngo/p/pool', broad: false }
+          "id": "gpt-plus-daily",
+          "group": "pool",
+          "name": "GPT Plus 日抛号",
+          "meta": "12-23 实采 · hmd 54/225在售 · 低价¥9 / 顶桶¥20+",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": {
+            "text": "含7日走势",
+            "tone": "emerald"
           },
-          points: [
-            { label: '平台最低价', short: '平台低', value: 10.3, platform: 'hmd.ngo', risk: 'low', delivery: '日抛号', reason: '当前区间下限', url: 'https://hmd.ngo/p/pool' },
-            { label: '平台最高价', short: '平台高', value: 10.4, platform: 'hmd.ngo', risk: 'low', delivery: '日抛号', reason: '较本周峰值 ¥11 回落', url: 'https://hmd.ngo/p/pool' }
+          "platLow": 9,
+          "platHigh": 20,
+          "offLow": null,
+          "offHigh": null,
+          "usOff": null,
+          "usOffNote": "",
+          "platLowSite": "hmd.ngo",
+          "platHighSite": "hmd.ngo",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/chatgpt-plus",
+              "broad": true,
+              "title": "指向 GPT Plus 成品页"
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/gpt-plus",
+              "broad": true,
+              "title": "指向 GPT Plus 分类页"
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/daily",
+              "broad": false
+            }
+          },
+          "points": [
+            {
+              "label": "商家最低价（hmd.ngo 54/225在售）",
+              "short": "商家低",
+              "value": 9,
+              "platform": "hmd.ngo",
+              "risk": "low",
+              "delivery": "单日体验日抛号",
+              "reason": "较前期 ¥10.3 小幅下探",
+              "url": "https://hmd.ngo/p/daily"
+            },
+            {
+              "label": "商家最高参考（hmd 顶桶 ¥20+）",
+              "short": "商家高",
+              "value": 20,
+              "platform": "hmd.ngo",
+              "risk": "mid",
+              "delivery": "高价/包赔或短周期日抛",
+              "reason": "多日/高额保障日抛档",
+              "url": "https://hmd.ngo/p/daily"
+            }
           ],
-          history: [
-            { name: '日抛号', color: '#0F6E56', risk: 'low', points: [{ date: 'D-3', value: 10.45 }, { date: 'D-2', value: 11 }, { date: 'D-1', value: 10.45 }, { date: '12-22', value: 10.34 }] }
+          "history": [
+            {
+              "name": "日抛号",
+              "color": "#0F6E56",
+              "risk": "low",
+              "points": [
+                {
+                  "date": "D-3",
+                  "value": 10.45
+                },
+                {
+                  "date": "D-2",
+                  "value": 11
+                },
+                {
+                  "date": "D-1",
+                  "value": 10.45
+                },
+                {
+                  "date": "12-22",
+                  "value": 10.34
+                }
+              ]
+            }
           ]
         },
         {
-          id: 'gpt-plus-mirror',
-          group: 'pool',
-          name: 'GPT Plus 网页镜像站',
-          meta: '无官方对应档 · 展示平台实测高低区间',
-          unitPrefix: '¥', unitSuffix: '', badge: null,
-          platLow: 29, platHigh: 44,
-          offLow: null, offHigh: null,
-          links: {
-            priceai: { url: 'https://priceai.cc/channels?q=%E5%B8%AD%E4%BD%8D&platform=ChatGPT&scope=offers', broad: true, title: '指向拼车/席位筛选页' },
-            aiprice: { url: 'https://aiprice.club/market', broad: true, title: '指向 aiprice.club 市场总览' },
-            hmd: { url: 'https://hmd.ngo/p/pool', broad: false }
+          "id": "gpt-plus-mirror",
+          "group": "pool",
+          "name": "GPT Plus 网页镜像站",
+          "meta": "12-23 实时 · hmd 低¥27.99(少量，下档有货¥29) / ≥28天¥41.2 / 顶桶¥200+",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 27.99,
+          "platHigh": 200,
+          "offLow": null,
+          "offHigh": null,
+          "usOff": null,
+          "usOffNote": "",
+          "platLowSite": "hmd.ngo",
+          "platHighSite": "hmd.ngo",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/products/chatgpt-plus",
+              "broad": true,
+              "title": "指向 GPT Plus 分类页"
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/market/category/gpt-plus",
+              "broad": true,
+              "title": "指向 GPT Plus 分类页"
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/mirror",
+              "broad": false
+            }
           },
-          points: [
-            { label: '平台最低价', short: '平台低', value: 29, platform: 'hmd.ngo', risk: 'mid', delivery: '共享镜像站', reason: '关注隐私与并发', url: 'https://hmd.ngo/p/pool' },
-            { label: '平台最高价', short: '平台高', value: 44, platform: 'hmd.ngo', risk: 'mid', delivery: '共享镜像站', reason: '常规月费上限', url: 'https://hmd.ngo/p/pool' }
+          "points": [
+            {
+              "label": "商家最低价（hmd.ngo 少量）",
+              "short": "商家低",
+              "value": 27.99,
+              "platform": "hmd.ngo",
+              "risk": "mid",
+              "delivery": "第三方网页镜像（少量；下一档有货 ¥29）",
+              "reason": "注意对话隐私与并发限制",
+              "url": "https://hmd.ngo/p/mirror"
+            },
+            {
+              "label": "商家最高参考（hmd 顶桶 ¥200+）",
+              "short": "商家高",
+              "value": 200,
+              "platform": "hmd.ngo",
+              "risk": "mid",
+              "delivery": "高配/年付或团队镜像",
+              "reason": "顶桶参考线",
+              "url": "https://hmd.ngo/p/mirror"
+            }
           ],
-          history: null
+          "history": null
         },
-
-        // 09 API 与中转 (2)
         {
-          id: 'api-coding-plan',
-          group: 'api',
-          name: '官方 Coding Plan',
-          meta: '按月阶梯订阅 · 官网美元区间',
-          unitPrefix: '$', unitSuffix: '', badge: null,
-          platLow: 10, platHigh: 200,
-          offLow: 10, offLowNote: '入门',
-          offHigh: 200, offHighNote: '高阶',
-          links: {
-            priceai: { url: 'https://priceai.cc/api-transit', broad: false },
-            aiprice: { url: 'https://aiprice.club/llm-gateway', broad: false },
-            hmd: { url: 'https://hmd.ngo/p/api', broad: false }
+          "id": "api-coding-plan",
+          "group": "api",
+          "name": "官方 Coding Plan",
+          "meta": "官方档位 ¥10–¥200 · 另 hmd /p/api 152在售(低¥30 / ≥28天¥79.81 / 顶桶¥600+)",
+          "unitPrefix": "¥",
+          "unitSuffix": "",
+          "badge": null,
+          "platLow": 10,
+          "platHigh": 200,
+          "offLow": 10,
+          "offLowNote": "入门",
+          "offHigh": 200,
+          "offHighNote": "高阶",
+          "usOff": null,
+          "usOffNote": "无单一档",
+          "platLowSite": "官方定价",
+          "platHighSite": "官方定价",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/api-transit",
+              "broad": true,
+              "title": "指向 API 中转页"
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/llm-gateway",
+              "broad": true,
+              "title": "指向 LLM Gateway 页"
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/api",
+              "broad": false
+            }
           },
-          points: [
-            { label: '官方入门档', short: '最低档', value: 10, platform: '官方定价', risk: 'ref', delivery: 'Coding Plan', reason: '轻度开发者入门', url: 'https://priceai.cc/api-transit' },
-            { label: '官方高阶档', short: '最高档', value: 200, platform: '官方定价', risk: 'ref', delivery: 'Coding Plan', reason: '高频重度调用', url: 'https://aiprice.club/llm-gateway' }
+          "points": [
+            {
+              "label": "官方最低档（入门 Coding Plan）",
+              "short": "官方低",
+              "value": 10,
+              "platform": "官方定价",
+              "risk": "ref",
+              "delivery": "低额度入门月包",
+              "reason": "无单一美区对照；hmd /p/api 常规低 ¥30",
+              "url": "https://hmd.ngo/p/api"
+            },
+            {
+              "label": "官方最高档（高阶 Coding Plan）",
+              "short": "官方高",
+              "value": 200,
+              "platform": "官方定价",
+              "risk": "ref",
+              "delivery": "高额度开发月包",
+              "reason": "hmd /p/api ≥28天 ¥79.81 · 顶桶 ¥600+",
+              "url": "https://hmd.ngo/p/api"
+            }
           ],
-          history: null
+          "history": null
         },
         {
-          id: 'api-transit-ratio',
-          group: 'api',
-          name: '第三方中转站 (倍率)',
-          meta: '按 Token 倍率计费 · 官方直连基准为 1.0x',
-          unitPrefix: '', unitSuffix: 'x', badge: null,
-          platLow: 0.082, platHigh: 0.32,
-          offLow: 1.0, offLowNote: '官价',
-          offHigh: 1.0, offHighNote: '官价',
-          links: {
-            priceai: { url: 'https://priceai.cc/api-transit', broad: false },
-            aiprice: { url: 'https://aiprice.club/llm-gateway', broad: false },
-            hmd: { url: 'https://hmd.ngo/p/api', broad: false }
+          "id": "api-transit-ratio",
+          "group": "api",
+          "name": "第三方中转站 (倍率)",
+          "meta": "12-23 实时 · priceai.cc 60/60站全量收录 · aiprice 4,387站(0.02x–7x，另6.6x)",
+          "unitPrefix": "",
+          "unitSuffix": "x",
+          "badge": {
+            "text": "防掺水/降智",
+            "tone": "rose"
           },
-          points: [
-            { label: '平台最低倍率', short: '平台低', value: 0.082, platform: 'priceai.cc', risk: 'high', delivery: '中转站倍率', reason: '超低倍率谨防掺水跑路', url: 'https://priceai.cc/api-transit' },
-            { label: '平台最高倍率', short: '平台高', value: 0.32, platform: 'aiprice.club', risk: 'mid', delivery: '中转站倍率', reason: '约为官方 3.2 折', url: 'https://aiprice.club/llm-gateway' },
-            { label: '官方直连基准', short: '官方基准', value: 1.0, platform: '官方基准', risk: 'ref', delivery: '官方 API', reason: '无中转风险基准', url: 'https://hmd.ngo/p/api' }
+          "platLow": 0.02,
+          "platHigh": 7,
+          "offLow": 1,
+          "offLowNote": "官价基准",
+          "offHigh": 1,
+          "offHighNote": "官价基准",
+          "usOff": 1,
+          "usOffNote": "统一倍率",
+          "platLowSite": "aiprice.club",
+          "platHighSite": "aiprice.club",
+          "links": {
+            "priceai": {
+              "url": "https://priceai.cc/api-transit",
+              "broad": false
+            },
+            "aiprice": {
+              "url": "https://aiprice.club/llm-gateway",
+              "broad": false
+            },
+            "hmd": {
+              "url": "https://hmd.ngo/p/api",
+              "broad": false
+            }
+          },
+          "points": [
+            {
+              "label": "商家最低价（aiprice GPT 最低倍率）",
+              "short": "商家低",
+              "value": 0.02,
+              "platform": "aiprice.club",
+              "risk": "high",
+              "delivery": "4,378站（Claude 0.05x / Gemini 0.1x）",
+              "reason": "priceai Claude 低 0.045x / Gemini 低 0.022x",
+              "url": "https://aiprice.club/llm-gateway"
+            },
+            {
+              "label": "官方 API 统一基准",
+              "short": "美国官方",
+              "value": 1,
+              "platform": "官方基准",
+              "risk": "us",
+              "delivery": "直连官方 1.0x 倍率",
+              "reason": "无逆向/掺水参考线",
+              "url": "https://priceai.cc/api-transit"
+            },
+            {
+              "label": "商家最高倍率（aiprice 非异常顶档）",
+              "short": "商家高",
+              "value": 7,
+              "platform": "aiprice.club",
+              "risk": "mid",
+              "delivery": "实时最高 7x（另见 6.6x / VibeLearning 5.8x）",
+              "reason": "官方直连/企业高保障池参考上限",
+              "url": "https://aiprice.club/llm-gateway"
+            }
           ],
-          history: null
+          "history": null
         }
       ];
 
       var state = {
         group: 'all',
         query: '',
-        chartMode: rememberedTabs(),
+        chartMode: {},
         appended: loadSnapshots(),
         resetArmed: false
       };
 
       var resetTimer = null;
 
-      function rememberedTabs(){try{var v=JSON.parse(localStorage.getItem('ai_pricing_modes')||'{}'), tabs=Object.create(null);BASE_SKUS.forEach(s=>{if(v&&['auto','history','dist','private'].includes(v[s.id]))tabs[s.id]=v[s.id]});return tabs;}catch(_){return Object.create(null);}}
       function loadSnapshots() {
         try {
           var raw = window.localStorage.getItem(STORAGE_KEY);
@@ -1339,9 +2675,211 @@
         return path;
       }
 
-      function manualTime(v){var val=String(v||'');return /^\d{4}-\d\d-\d\d$/.test(val)?Date.parse(val+'T00:00:00+08:00'):/^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/.test(val)?Date.parse(val):NaN;}
-      function refTime(v){if(v==='7日前')return manualTime('2026-12-15');if(/^D-[1-3]$/.test(v))return manualTime('2026-12-22')-Number(v.slice(2))*86400000;if(v==='12-22')return manualTime('2026-12-22');return manualTime(v);}
-      function historyDateText(t){return new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit'}).format(t);}
+      function mergeSku(base) {
+        var pts = base.points.map(function (p) { return Object.assign({}, p); });
+        var hist = base.history ? base.history.map(function (s) {
+          return { name: s.name, color: s.color, risk: s.risk, points: s.points.map(function (pt) { return { date: pt.date, value: pt.value }; }) };
+        }) : null;
+        var pLow = base.platLow, pHigh = base.platHigh;
+        var singleMarker = Boolean(base.singleMarkerOnly);
+        var added = 0;
+
+        state.appended.forEach(function (snap) {
+          if (!snap || !snap.entries || !snap.entries[base.id]) return;
+          var e = snap.entries[base.id];
+          if (typeof e.value !== 'number' || !isFinite(e.value)) return;
+          var shortDate = String(snap.date || '').replace(/^\d{4}-/, '');
+          pts.push({
+            label: e.label || ('巡检 ' + shortDate),
+            short: (e.label || shortDate || '巡检').slice(0, 5),
+            value: e.value,
+            platform: e.platform || '追加巡检',
+            risk: (e.risk && RISK_META[e.risk]) ? e.risk : 'low',
+            delivery: '用户追加快照',
+            reason: '日期 ' + String(snap.date || ''),
+            url: base.links.hmd.url
+          });
+          if (e.value < pLow) pLow = e.value;
+          if (e.value > pHigh) pHigh = e.value;
+          if (hist) hist[0].points.push({ date: shortDate || '新', value: e.value });
+          singleMarker = false;
+          added += 1;
+        });
+
+        pts.sort(function (a, b) { return a.value - b.value; });
+
+        return Object.assign({}, base, {
+          platLow: pLow,
+          platHigh: pHigh,
+          points: pts,
+          history: hist,
+          singleMarkerOnly: singleMarker,
+          badge: added > 0 ? { text: '已追加 +' + added, tone: 'emerald' } : base.badge
+        });
+      }
+
+      function renderChartSVG(sku, mode) {
+        var W = 420, H = 146;
+        var padL = 52, padR = 20, padT = 22, padB = 26;
+        var plotW = W - padL - padR, plotH = H - padT - padB;
+        var baseY = H - padB;
+        var isHistory = (mode === 'history' && sku.history && sku.history.length > 0);
+        var gradId = 'grad-' + sku.id + '-' + (isHistory ? 'h' : 'd');
+
+        // Special clean horizontal range-marker bar for genuine unique single-point non-official SKU (美区 Apple ID)
+        if (!isHistory && sku.singleMarkerOnly && sku.points.length === 1) {
+          var p0 = sku.points[0];
+          var valLabel = fmtVal(p0.value, sku);
+          return '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(sku.name) + ' 当前实采唯一值">' +
+            '<line x1="' + padL + '" y1="74" x2="' + (W - padR) + '" y2="74" stroke="#E5E2D9" stroke-width="2" stroke-linecap="round" />' +
+            '<line x1="' + (padL + 40) + '" y1="74" x2="' + (W - padR - 40) + '" y2="74" stroke="#0F6E56" stroke-width="3" stroke-linecap="round" stroke-opacity="0.18" />' +
+            '<rect x="' + (W / 2 - 74) + '" y="30" width="148" height="22" rx="11" fill="#ECF7F3" stroke="#C4E2D6" stroke-width="0.9" />' +
+            '<text x="' + (W / 2) + '" y="44.5" text-anchor="middle" font-size="10.2" font-weight="600" fill="#0F6E56">当前实采唯一值 ' + esc(valLabel) + '</text>' +
+            '<g class="node-group" data-label="' + esc(p0.label) + '" data-price="' + esc(valLabel) + '" data-platform="' + esc(p0.platform) + '" data-risk="low" data-delivery="' + esc(p0.delivery) + '" data-reason="' + esc(p0.reason) + '" data-url="' + esc(p0.url) + '">' +
+              '<circle class="node-halo" cx="' + (W / 2) + '" cy="74" r="12" fill="#0F6E56" />' +
+              '<circle class="node-core" cx="' + (W / 2) + '" cy="74" r="5.5" fill="#0F6E56" stroke="#FFFFFF" stroke-width="2.5" />' +
+            '</g>' +
+            '<text x="' + (W / 2) + '" y="106" text-anchor="middle" font-size="10" fill="#8A867D">无官方对应档 · 随后续巡检自动切换为曲线</text>' +
+            '<text class="axis-text" x="' + padL + '" y="94" text-anchor="start">低端待采集</text>' +
+            '<text class="axis-text" x="' + (W - padR) + '" y="94" text-anchor="end">高端待采集</text>' +
+          '</svg>';
+        }
+
+        // Gather all numeric values
+        var vals = [];
+        if (isHistory) {
+          sku.history.forEach(function (s) { s.points.forEach(function (pt) { vals.push(pt.value); }); });
+        } else {
+          sku.points.forEach(function (pt) { vals.push(pt.value); });
+        }
+        if (typeof sku.offLow === 'number') vals.push(sku.offLow);
+        if (typeof sku.usOff === 'number') vals.push(sku.usOff);
+        if (typeof sku.offHigh === 'number') vals.push(sku.offHigh);
+
+        var rawMin = Math.min.apply(null, vals);
+        var rawMax = Math.max.apply(null, vals);
+        var span = rawMax - rawMin || (rawMin === 0 ? 1 : rawMin * 0.25);
+        var minVal = Math.max(0, rawMin - span * 0.16);
+        var maxVal = rawMax + span * 0.2;
+        var range = maxVal - minVal || 1;
+        var midVal = minVal + range / 2;
+
+        function yOf(v) { return padT + (1 - (v - minVal) / range) * plotH; }
+        function xOf(i, len) {
+          if (len <= 1) return padL + plotW * 0.5;
+          var inset = len === 2 ? plotW * 0.15 : (len === 3 ? plotW * 0.08 : plotW * 0.04);
+          return padL + inset + (i / (len - 1)) * (plotW - inset * 2);
+        }
+
+        var curveColor = '#0F6E56';
+        if (!isHistory && sku.points.every(function (p) { return p.risk === 'high' || p.risk === 'ref'; }) && sku.points.some(function (p) { return p.risk === 'high'; })) {
+          curveColor = '#BE123C';
+        }
+
+        var svg = '<defs><linearGradient id="' + gradId + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + curveColor + '" stop-opacity="0.17" />' +
+          '<stop offset="100%" stop-color="' + curveColor + '" stop-opacity="0.01" />' +
+        '</linearGradient></defs>';
+
+        // Y gridlines
+        [maxVal, midVal, minVal].forEach(function (tv) {
+          var yy = yOf(tv);
+          svg += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yy.toFixed(1) + '" stroke="#EBE8E0" stroke-width="1" />';
+          svg += '<text class="axis-text" x="' + (padL - 8) + '" y="' + (yy + 3.2).toFixed(1) + '" text-anchor="end">' + esc(fmtTick(tv, sku, range)) + '</text>';
+        });
+
+        // Subtle official range band (offLow..offHigh) + US official dashed line
+        if (typeof sku.offLow === 'number' && typeof sku.offHigh === 'number') {
+          var yOH = yOf(sku.offHigh);
+          var yOL = yOf(sku.offLow);
+          if (sku.offHigh !== sku.offLow) {
+            svg += '<rect x="' + padL + '" y="' + yOH.toFixed(1) + '" width="' + plotW + '" height="' + Math.max(2, yOL - yOH).toFixed(1) + '" fill="#646159" fill-opacity="0.05" />';
+            svg += '<line x1="' + padL + '" y1="' + yOH.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yOH.toFixed(1) + '" stroke="#78746B" stroke-width="0.85" stroke-dasharray="3.5 3.5" stroke-opacity="0.55" />';
+            svg += '<line x1="' + padL + '" y1="' + yOL.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yOL.toFixed(1) + '" stroke="#78746B" stroke-width="0.85" stroke-dasharray="3.5 3.5" stroke-opacity="0.5" />';
+          } else {
+            svg += '<line x1="' + padL + '" y1="' + yOH.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yOH.toFixed(1) + '" stroke="#78746B" stroke-width="1.0" stroke-dasharray="4 3.5" stroke-opacity="0.65" />';
+          }
+        }
+        if (typeof sku.usOff === 'number') {
+          var yUS = yOf(sku.usOff);
+          svg += '<line x1="' + padL + '" y1="' + yUS.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yUS.toFixed(1) + '" stroke="#3B5BDB" stroke-width="1.0" stroke-dasharray="3 3" stroke-opacity="0.58" />';
+        }
+
+        if (isHistory) {
+          var maxS = sku.history[0];
+          sku.history.forEach(function (s) { if (s.points.length > maxS.points.length) maxS = s; });
+          maxS.points.forEach(function (p, i) {
+            svg += '<text class="x-axis-text" x="' + xOf(i, maxS.points.length).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + esc(p.date) + '</text>';
+          });
+          sku.history.forEach(function (s) {
+            var ptsH = s.points.map(function (p, i) { return { x: xOf(i, s.points.length), y: yOf(p.value), date: p.date, value: p.value }; });
+            var lD = buildMonotonePath(ptsH);
+            if (sku.history.length === 1 && ptsH.length >= 2) {
+              svg += '<path d="' + lD + ' L ' + ptsH[ptsH.length - 1].x.toFixed(2) + ' ' + baseY + ' L ' + ptsH[0].x.toFixed(2) + ' ' + baseY + ' Z" fill="url(#' + gradId + ')" />';
+            }
+            svg += '<path d="' + lD + '" fill="none" stroke="' + s.color + '" stroke-width="2.2" stroke-linecap="round" />';
+            ptsH.forEach(function (pt) {
+              svg += '<g class="node-group" data-label="' + esc(s.name + ' · ' + pt.date) + '" data-price="' + esc(fmtVal(pt.value, sku)) + '" data-platform="hmd.ngo" data-risk="' + esc(s.risk) + '" data-delivery="7日实测走势" data-reason="点击查看详情" data-url="' + esc(sku.links.hmd.url) + '">' +
+                '<circle class="node-halo" cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="8" fill="' + s.color + '" />' +
+                '<circle class="node-core" cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="4.1" fill="' + s.color + '" stroke="#FFFFFF" stroke-width="2" />' +
+                '<circle cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="14" fill="transparent" />' +
+              '</g>';
+            });
+          });
+        } else {
+          var sortedPts = sku.points.slice().sort(function (a, b) { return a.value - b.value; });
+          var ptsD = sortedPts.map(function (p, i) { return { x: xOf(i, sortedPts.length), y: yOf(p.value), q: p }; });
+          var curveD = buildMonotonePath(ptsD);
+          if (ptsD.length >= 2) {
+            svg += '<path d="' + curveD + ' L ' + ptsD[ptsD.length - 1].x.toFixed(2) + ' ' + baseY + ' L ' + ptsD[0].x.toFixed(2) + ' ' + baseY + ' Z" fill="url(#' + gradId + ')" />';
+            svg += '<path d="' + curveD + '" fill="none" stroke="' + curveColor + '" stroke-width="2.2" stroke-linecap="round" />';
+          }
+          ptsD.forEach(function (pt) {
+            var rm = RISK_META[pt.q.risk] || RISK_META.low;
+            var diff = pctDiff(pt.q.value, sku.offHigh);
+            var reasonTxt = pt.q.reason + (diff && pt.q.risk !== 'ref' ? ' · 较官高 ' + diff : '');
+            var vy = pt.y - 9 < padT ? pt.y + 15.5 : pt.y - 9;
+
+            svg += '<text class="x-axis-text" font-size="9.2" x="' + pt.x.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + esc(pt.q.short) + '</text>';
+            if (ptsD.length <= 5) {
+              svg += '<text x="' + pt.x.toFixed(1) + '" y="' + vy.toFixed(1) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="600" fill="' + rm.color + '">' + esc(fmtVal(pt.q.value, sku)) + '</text>';
+            }
+            svg += '<g class="node-group" data-label="' + esc(pt.q.label) + '" data-price="' + esc(fmtVal(pt.q.value, sku)) + '" data-platform="' + esc(pt.q.platform) + '" data-risk="' + esc(pt.q.risk) + '" data-delivery="' + esc(pt.q.delivery) + '" data-reason="' + esc(reasonTxt) + '" data-url="' + esc(pt.q.url) + '">' +
+              '<circle class="node-halo" cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="8.5" fill="' + rm.color + '" />' +
+              '<circle class="node-core" cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="4.3" fill="' + rm.color + '" stroke="#FFFFFF" stroke-width="2" />' +
+              '<circle cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="15" fill="transparent" />' +
+            '</g>';
+          });
+        }
+
+        return '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(sku.name) + ' 五锚点价格曲线">' + svg + '</svg>';
+      }
+
+      function renderAnchorStrip(sku) {
+        var hasOffLow = typeof sku.offLow === 'number';
+        var hasUsOff = typeof sku.usOff === 'number';
+        var hasOffHigh = typeof sku.offHigh === 'number';
+        var lowRiskHigh = sku.points.some(function (p) { return p.value === sku.platLow && p.risk === 'high'; });
+        var lowClass = lowRiskHigh ? 'is-risk' : 'is-low';
+
+        var offLowVal = hasOffLow ? fmtVal(sku.offLow, sku) : '—';
+        var offLowSub = hasOffLow ? (sku.offLowNote || '全球低') : '无官方档';
+        var usVal = hasUsOff ? fmtVal(sku.usOff, sku) : '—';
+        var usSub = sku.usOffNote || (hasUsOff ? '美国官网' : '无官方档');
+        var offHighVal = hasOffHigh ? fmtVal(sku.offHigh, sku) : '—';
+        var offHighSub = hasOffHigh ? (sku.offHighNote || '全球高') : '无官方档';
+        var platLowSub = sku.platLowSite || '三站最低';
+        var platHighSub = sku.platHighSite || '三站最高';
+
+        return '<div class="anchor-strip">' +
+          '<div class="anchor-cell"><span class="anchor-label">官方最低</span><span class="anchor-val tabular ' + (hasOffLow ? '' : 'is-na') + '">' + esc(offLowVal) + '</span><span class="anchor-sub">' + esc(offLowSub) + '</span></div>' +
+          '<div class="anchor-cell"><span class="anchor-label">美国官方</span><span class="anchor-val tabular ' + (hasUsOff ? 'is-us' : 'is-na') + '">' + esc(usVal) + '</span><span class="anchor-sub">' + esc(usSub) + '</span></div>' +
+          '<div class="anchor-cell"><span class="anchor-label">官方最高</span><span class="anchor-val tabular ' + (hasOffHigh ? '' : 'is-na') + '">' + esc(offHighVal) + '</span><span class="anchor-sub">' + esc(offHighSub) + '</span></div>' +
+          '<div class="anchor-cell is-divider"><span class="anchor-label">商家最低</span><span class="anchor-val tabular ' + lowClass + '">' + esc(fmtVal(sku.platLow, sku)) + '</span><span class="anchor-sub">' + esc(platLowSub) + '</span></div>' +
+          '<div class="anchor-cell"><span class="anchor-label">商家最高</span><span class="anchor-val tabular is-high">' + esc(fmtVal(sku.platHigh, sku)) + '</span><span class="anchor-sub">' + esc(platHighSub) + '</span></div>' +
+        '</div>';
+      }
+
       function renderTabs(skus) {
         var counts = { all: skus.length };
         GROUPS.forEach(function (g) { counts[g.key] = 0; });
@@ -1354,15 +2892,14 @@
         document.getElementById('group-tabs').innerHTML = html;
       }
 
-      function safeLink(v){try{var u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch(_){return '';}}
       function renderSiteLink(label, obj) {
         var cls = 'site-link' + (obj.broad ? ' is-broad' : '');
         var t = obj.title ? ' title="' + esc(obj.title) + '"' : '';
-        return '<a class="' + cls + '" href="' + esc(safeLink(obj.url)) + '" target="_blank" rel="noopener noreferrer"' + t + '><span>' + esc(label) + '</span><span class="arrow">↗</span></a>';
+        return '<a class="' + cls + '" href="' + esc(obj.url) + '" target="_blank" rel="noopener noreferrer"' + t + '><span>' + esc(label) + '</span><span class="arrow">↗</span></a>';
       }
 
       function render() {
-        var merged = BASE_SKUS;
+        var merged = BASE_SKUS.map(mergeSku);
         renderTabs(merged);
         document.getElementById('meta-snapshots').innerHTML = '本地追加 <strong class="tabular">' + state.appended.length + '</strong> 期';
 
@@ -1393,7 +2930,18 @@
           html += '<section class="group-section"><div class="section-head"><div class="section-title-wrap"><span class="section-num">' + esc(g.num) + '</span><h2 class="section-title">' + esc(g.label) + '</h2></div><span class="section-meta">' + esc(g.desc) + ' · ' + items.length + ' 项</span></div><div class="sku-grid">';
 
           items.forEach(function (sku) {
-            html += '<article class="sku-card" data-id="'+esc(sku.id)+'"><div class="card-head"><div class="card-identity"><div class="sku-title-row"><h3 class="sku-name">'+esc(sku.name)+'</h3></div></div></div>'+renderNine(sku)+
+            var mode = state.chartMode[sku.id] || 'dist';
+            var hasHistory = Boolean(sku.history && sku.history.length > 0);
+            var badgeHtml = sku.badge ? '<span class="tag-pill tag-' + sku.badge.tone + '">' + esc(sku.badge.text) + '</span>' : '';
+            var switchHtml = hasHistory ? '<div class="mode-switch"><button type="button" class="mode-btn' + (mode === 'dist' ? ' active' : '') + '" data-mode-sku="' + esc(sku.id) + '" data-mode-val="dist">五锚点 / 分布</button><button type="button" class="mode-btn' + (mode === 'history' ? ' active' : '') + '" data-mode-sku="' + esc(sku.id) + '" data-mode-val="history">7日走势</button></div>' : '';
+            var sampleLabel = (mode === 'history' && hasHistory)
+              ? 'hmd.ngo 实测 7 日走势'
+              : (sku.singleMarkerOnly ? '无官方对应档 · 唯一实采值' : '五锚点价格分布曲线');
+
+            html += '<article class="sku-card" data-id="' + esc(sku.id) + '">' +
+              '<div class="card-head"><div class="card-identity"><div class="sku-title-row"><h3 class="sku-name">' + esc(sku.name) + '</h3>' + badgeHtml + '</div><p class="sku-meta">' + esc(sku.meta) + '</p></div></div>' +
+              renderAnchorStrip(sku) +
+              '<div class="chart-frame"><div class="chart-topbar"><div class="chart-caption-left"><span class="sample-badge">' + esc(sampleLabel) + '</span></div>' + switchHtml + '</div>' + renderChartSVG(sku, mode) + '<div class="chart-tooltip" role="tooltip"></div></div>' +
               '<div class="card-links">' + renderSiteLink('priceai.cc', sku.links.priceai) + renderSiteLink('aiprice.club', sku.links.aiprice) + renderSiteLink('hmd.ngo', sku.links.hmd) + '</div>' +
             '</article>';
           });
@@ -1425,6 +2973,42 @@
         searchInput.value = ''; state.query = ''; searchClear.classList.remove('visible'); searchInput.focus(); render();
       });
 
+      var sectionsEl = document.getElementById('sections-container');
+      sectionsEl.addEventListener('click', function (e) {
+        var mb = e.target.closest('.mode-btn');
+        if (mb) { state.chartMode[mb.getAttribute('data-mode-sku')] = mb.getAttribute('data-mode-val'); render(); return; }
+        var node = e.target.closest('.node-group');
+        if (node) { var url = node.getAttribute('data-url'); if (url) window.open(url, '_blank', 'noopener,noreferrer'); }
+      });
+
+      sectionsEl.addEventListener('mouseover', function (e) {
+        var node = e.target.closest('.node-group');
+        if (!node) return;
+        var frame = node.closest('.chart-frame');
+        var tt = frame && frame.querySelector('.chart-tooltip');
+        if (!tt) return;
+        var rk = node.getAttribute('data-risk') || 'low';
+        var rm = RISK_META[rk] || RISK_META.low;
+        tt.innerHTML =
+          '<div class="tt-head"><span class="tt-title"><span class="risk-dot ' + rk + '"></span>' + esc(node.getAttribute('data-label')) + '</span><span class="tt-price">' + esc(node.getAttribute('data-price')) + '</span></div>' +
+          '<div class="tt-meta">' + esc(node.getAttribute('data-platform')) + ' · ' + esc(node.getAttribute('data-delivery')) + '</div>' +
+          '<div class="' + rm.ttClass + '">' + esc(rm.label + ' · ' + node.getAttribute('data-reason')) + '</div>' +
+          '<div class="tt-cta">点击节点直达对应站点 ↗</div>';
+        var fR = frame.getBoundingClientRect(), nR = node.getBoundingClientRect();
+        var left = Math.max(106, Math.min(fR.width - 106, nR.left + nR.width / 2 - fR.left));
+        tt.style.left = left.toFixed(1) + 'px';
+        tt.style.top = Math.max(76, nR.top + nR.height / 2 - fR.top - 12).toFixed(1) + 'px';
+        tt.classList.add('visible');
+      });
+
+      sectionsEl.addEventListener('mouseout', function (e) {
+        var node = e.target.closest('.node-group');
+        if (!node) return;
+        var frame = node.closest('.chart-frame');
+        var tt = frame && frame.querySelector('.chart-tooltip');
+        if (tt) tt.classList.remove('visible');
+      });
+
       // JSON Drawer
       var drawerToggle = document.getElementById('drawer-toggle');
       var drawerPanel = document.getElementById('drawer-panel');
@@ -1442,45 +3026,50 @@
         if (!chip) return;
         var id = chip.getAttribute('data-insert-id');
         var sku = BASE_SKUS.find(function (s) { return s.id === id; });
-        jsonInput.value = JSON.stringify(rangeForm(id), null, 2);
+        var obj = { date: '2026-12-29', entries: {} };
+        obj.entries[id] = { value: sku ? sku.platLow : 10, label: '新巡检报价', platform: 'hmd.ngo', risk: 'low' };
+        jsonInput.value = JSON.stringify(obj, null, 2);
         jsonInput.focus();
         setFb('已填入 ' + id + ' 模板。', '');
       });
 
-      function rangeForm(id){return {date:new Date().toISOString().slice(0,10),entries:{[id]:{source:'priceai.cc',metric:'merchant_low',value:null,scope:'',observedAt:'',evidence:''}}};}
-      document.getElementById('btn-template').addEventListener('click',function(){jsonInput.value=JSON.stringify(rangeForm('gpt-plus-recharge'),null,2);setFb('请填写真实金额、范围、时间和来源依据。','');});
+      document.getElementById('btn-template').addEventListener('click', function () {
+        jsonInput.value = JSON.stringify({
+          date: '2026-12-29',
+          entries: {
+            'gpt-plus-recharge': { value: 114, label: '巡检均价', platform: 'priceai.cc', risk: 'low' },
+            'apple-id-us': { value: 6.5, label: '高端报价', platform: 'aiprice.club', risk: 'low' }
+          }
+        }, null, 2);
+        setFb('已填充示例模板，修改后点击追加。', '');
+      });
+
       document.getElementById('btn-import').addEventListener('click', function () {
         var raw = jsonInput.value.trim();
-        if (raw.length>500000) return setFb('快照过大，请分批导入。','err');
         if (!raw) return setFb('请先粘贴 JSON 快照。', 'err');
         var parsed;
         try { parsed = JSON.parse(raw); } catch (err) { return setFb('JSON 解析失败：' + err.message, 'err'); }
         var items = Array.isArray(parsed) ? parsed : [parsed];
         var validIds = BASE_SKUS.map(function (s) { return s.id; });
-        var staged = [];
         var added = 0;
         for (var i = 0; i < items.length; i++) {
           var item = items[i];
-          if (!item || typeof item !== 'object' || !Number.isFinite(manualTime(item.date)) || !item.entries || typeof item.entries !== 'object') {
-            return setFb('需包含日期 YYYY-MM-DD（或带时区的 ISO 时间）及 entries。', 'err');
+          if (!item || typeof item !== 'object' || !item.date || !item.entries || typeof item.entries !== 'object') {
+            return setFb('格式错误：需包含 date 与 entries。', 'err');
           }
-          var clean = {};var invalidRange=false;
+          var clean = {};
           Object.keys(item.entries).forEach(function (k) {
             if (validIds.indexOf(k) === -1) return;
             var e = item.entries[k];
-            if (!e || typeof e !== 'object' || typeof e.value !== 'number' || !isFinite(e.value) || e.value<=0) return;
-            clean[k] = { value: e.value, label: typeof e.label === 'string' ? e.label.trim() : '', platform: typeof e.platform === 'string' ? e.platform.trim() : '', risk: (['low','mid','high','ref'].includes(e.risk)) ? e.risk : 'mid' };
-            if(Object.hasOwn(e,'metric')||Object.hasOwn(e,'scope')||Object.hasOwn(e,'evidence')||Object.hasOwn(e,'observedAt')){
-              let m=importedRange(e);if(!m){invalidRange=true;return;}Object.assign(clean[k],m);
-            }
+            if (!e || typeof e !== 'object' || typeof e.value !== 'number' || !isFinite(e.value)) return;
+            clean[k] = { value: e.value, label: typeof e.label === 'string' ? e.label.trim() : '', platform: typeof e.platform === 'string' ? e.platform.trim() : '', risk: (e.risk && RISK_META[e.risk]) ? e.risk : 'low' };
           });
-          if(invalidRange)return setFb('站内极值需要正确的来源、低/高类型、范围、真实时间和同站依据；本次未导入。','err');
-          if (Object.keys(clean).length > 0) { staged.push({ date: String(item.date), entries: clean }); added += 1; }
+          if (Object.keys(clean).length > 0) { state.appended.push({ date: String(item.date), entries: clean }); added += 1; }
         }
         if (added === 0) return setFb('未识别到有效 SKU ID 或 value。', 'err');
-        state.appended.push(...staged);var ok = saveSnapshots(state.appended);
+        var ok = saveSnapshots(state.appended);
         render();
-        setFb('已追加 ' + added + ' 期本机记录；仅明确标注的站内极值进入对应图位' + (ok ? '（已存至本地）' : '（本次生效）'), 'ok');
+        setFb('已追加 ' + added + ' 期快照并更新五锚点曲线' + (ok ? '（已存至本地）' : '（本次生效）'), 'ok');
       });
 
       document.getElementById('btn-export').addEventListener('click', function () {
@@ -1511,74 +3100,11 @@
         state.appended = [];
         try { window.localStorage.removeItem(STORAGE_KEY); } catch (err) {}
         render();
-        setFb('已重置为原文件报价基准。', 'ok');
+        setFb('已重置为首期核实基准。', 'ok');
       });
 
-      var liveMap={'gpt-plus-recharge':'gpt-plus','gpt-plus-acct':'gpt-plus','gpt-pro-5x':'gpt-pro-100','gpt-pro-20x':'gpt-pro-200','claude-pro':'claude-pro','claude-max-5x':'claude-max-5x','gemini-pro':'gemini-pro','gemini-ultra-5x':'gemini-ultra-5x','gemini-ultra-20x':'gemini-ultra-20x','grok-plus':'grok-plus','grok-premium':'grok-premium','grok-super':'grok-super','github-copilot-pro':'github-copilot-pro'};
-      var liveRows=new Map(),liveState='loading',seenSource=0,busy=false,polled=0;
-      var stamp=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(v)&&/(Z|[+-]\d{2}:\d{2})$/.test(v)?Date.parse(v):NaN;
-      var ok=n=>typeof n==='number'&&Number.isFinite(n)&&n>0;
-      var money=n=>'¥'+n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
-      var bjt=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-      var info=[['mixed','综合','#485A75'],['topup','直充','#0F6E56'],['warranty','质保','#B45309']];
-      function liveTitle(r){var t=stamp(r.source_updated_at);return (liveState!=='ok'||r.status==='stale'||r.available===false||Date.now()-t>130*60000?'上次已知':'AI价网')+' · '+bjt.format(t);}
-      function cleanSeries(r){return info.flatMap(function([key,name,color]){var b=key==='mixed'?r:r.methods&&r.methods[key];if(!b||!ok(b.low_cny)||!Number.isFinite(stamp(b.source_updated_at)))return [];
-        var at=stamp(b.source_updated_at),m=new Map();(Array.isArray(b.history)?b.history:[]).forEach(p=>{if(p&&ok(p.low_cny)&&Number.isFinite(stamp(p.at))&&stamp(p.at)<=at)m.set(stamp(p.at),p.low_cny);});m.set(at,b.low_cny);
-        return [{key,name,color,at,price:b.low_cny,old:b.status==='stale'||b.available===false||Date.now()-at>130*60000,points:Array.from(m,([t,v])=>({t,v})).sort((a,b)=>a.t-b.t).slice(-168)}];});}
-      const US_REFERENCE={"schema":1,"checked_date":"2026-12-23","region":"US","billing":"individual-web-monthly","currency":"USD","type":"verified-reference","fx_reference":{"cny_per_usd":6.7,"as_of":"2026-12-22","note":"原稿估算，非实时汇率或成交价"},"prices":{"gpt-plus-recharge":{"product":"ChatGPT Plus","usd_monthly":20,"source_url":"https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"},"gpt-pro-5x":{"product":"ChatGPT Pro 100","usd_monthly":100,"source_url":"https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"},"gpt-pro-20x":{"product":"ChatGPT Pro 200","usd_monthly":200,"source_url":"https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"},"claude-pro":{"product":"Claude Pro","usd_monthly":20,"source_url":"https://support.claude.com/en/articles/8325606-what-is-the-pro-plan"},"claude-max-5x":{"product":"Claude Max","usd_monthly":100,"source_url":"https://support.claude.com/en/articles/11049741-what-is-the-max-plan"},"gemini-pro":{"product":"Google AI Pro","usd_monthly":19.99,"source_url":"https://gemini.google/us/subscriptions/?hl=en"},"gemini-ultra-5x":{"product":"Google AI Ultra 5x","usd_monthly":99.99,"source_url":"https://gemini.google/us/subscriptions/?hl=en"},"gemini-ultra-20x":{"product":"Google AI Ultra 20x","usd_monthly":199.99,"source_url":"https://gemini.google/us/subscriptions/?hl=en"},"grok-plus":{"product":"Grok Plus","usd_monthly":8,"source_url":"https://grok.com/pricing"},"grok-premium":{"product":"Grok Premium","usd_monthly":30,"source_url":"https://grok.com/pricing"},"grok-super":{"product":"Grok Super","usd_monthly":100,"source_url":"https://grok.com/pricing"},"github-copilot-pro":{"product":"GitHub Copilot Pro","usd_monthly":10,"source_url":"https://docs.github.com/en/copilot/get-started/plans"}},"no_equivalent":{"gpt-plus-acct":"成品账号，不等于在本人账号订阅 Plus","cursor-monthly":"月卡未注明当前官方套餐档位","muse-acct":"成品账号，不是官方个人订阅","gmail-2fa":"账号/2FA 服务，无对应官方订阅","email-clearance":"二手或停用账号，无对应官方订阅","apple-id-us":"账号转售，不是月订阅","sms-short-otp":"验证码服务，非同一厂商月订阅","sms-us-real":"实卡或接码，不是对应的月订阅","team-seat":"未指明正式团队许可或订阅档，拼车席位不等价","gpt-plus-daily":"日抛账号并非月订阅","gpt-plus-mirror":"镜像服务非官方订阅","api-coding-plan":"未指定供应商及套餐档位","api-transit-ratio":"倍率不是美元月价"}};
-      // Chart geometry reserves disjoint bands: y ticks left, data inside frame,
-      // time ticks below; all amounts / legends use document flow, never SVG overlays.
-      const PERSONAL_KEY='hao-price-trends-v1', PMAP={'gpt-plus-recharge':'ChatGPT Plus','gpt-pro-5x':'ChatGPT Pro 100','gpt-pro-20x':'ChatGPT Pro 200','claude-pro':'Claude Pro','claude-max-5x':'Claude Max 5x','gemini-pro':'Gemini Pro','grok-premium':'Grok Premium'};
-      const PSOURCES=[['PriceAI.cc','≥15 天质保最低价','#465DA0'],['AI价网','代充最低价','#0F6E56'],['货名单','该月付档最低价','#B45309']];
-      let privateStore={v:1,p:[],r:[]},privateFocus=false;
-      function validPrivate(d){if(!d||d.v!==1||!Array.isArray(d.p)||!Array.isArray(d.r)||d.p.length>200||d.r.length>6000||!d.p.every(n=>typeof n==='string'&&n.length>0&&n.length<=100)||!d.r.every(r=>Array.isArray(r)&&r.length===5&&Number.isInteger(r[0])&&r[0]>=0&&r[0]<3&&Number.isInteger(r[1])&&r[1]>=0&&r[1]<d.p.length&&Number.isInteger(r[2])&&r[2]>1600000000&&r[2]<4102444800&&Number.isInteger(r[3])&&r[3]>=r[2]&&r[3]<4102444800&&typeof r[4]==='number'&&Number.isFinite(r[4])&&r[4]>0&&r[4]<1e8))throw Error('快照无效');return {v:1,p:d.p.slice(),r:d.r.map(r=>r.slice())};}
-      function readPersonal(){try{let raw=localStorage.getItem(PERSONAL_KEY);if(raw)privateStore=validPrivate(JSON.parse(raw));}catch{}}
-      function importCards(){if(new URLSearchParams(location.search).get('view')!=='cards'||!location.hash.startsWith('#market='))return false;try{let h=location.hash.slice(8);if(!h||h.length>800000||!/^[a-zA-Z0-9_-]+$/.test(h))throw Error();let s=atob(h.replace(/-/g,'+').replace(/_/g,'/')),d=validPrivate(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(s,c=>c.charCodeAt(0)))));let p=[...new Set([...privateStore.p,...d.p])];if(p.length>200)throw Error();let m=new Map();for(let src of [privateStore,d])for(let r of src.r){let z=[r[0],p.indexOf(src.p[r[1]]),r[2],r[3],r[4]],k=z.slice(0,3).join(':');if(!m.has(k)||m.get(k)[3]<=r[3])m.set(k,z);}privateStore={v:1,p,r:[...m.values()].sort((a,b)=>a[2]-b[2]).slice(-6000)};privateFocus=true;try{localStorage.setItem(PERSONAL_KEY,JSON.stringify(privateStore));}catch{}return true;}catch{return false;}finally{try{history.replaceState(null,'',location.pathname+location.search);}catch{}}}
-      function usPrice(sku){let ref=US_REFERENCE.prices[sku.id];if(!ref||sku.unitPrefix!=='¥'||sku.unitSuffix||!Number.isFinite(ref.usd_monthly))return null;return {v:Math.round(ref.usd_monthly*US_REFERENCE.fx_reference.cny_per_usd*100)/100,usd:ref.usd_monthly,url:ref.source_url};}
-      function axisValue(v,sku,range){if(v>=100000)return (sku.unitPrefix||'')+Number((v/10000).toFixed(1))+'万'+(sku.unitSuffix||'');return fmtTick(v,sku,range);}
-      // The horizontal axis is categorical, never a time axis / a sorted list of observed offers.
-      const NINE_LABELS=['全球官方最低','全球官方最高','PriceAI.cc 商家最低','PriceAI.cc 商家最高','AI价网商家最低','AI价网商家最高','货名单商家最低','货名单商家最高','美国官方价'];
-      const SLOT_COL=['#706C63','#706C63','#485FA1','#485FA1','#0F6E56','#0F6E56','#A4590B','#A4590B','#875590'];
-      const MARK_SOURCE=['priceai.cc','aiprice.club','hmd.ngo'];
-      // Only quote a matching upstream subgroup. Do not pass an unsegmented, mixed-market or account resale price as a direct topup.
-      const METH={'gpt-plus-recharge':'topup','gpt-pro-5x':'topup','gpt-pro-20x':'topup','claude-pro':'topup','claude-max-5x':'topup','gemini-pro':'topup','gemini-ultra-5x':'topup','gemini-ultra-20x':'topup','grok-plus':'topup','grok-premium':'topup','grok-super':'warranty','github-copilot-pro':'topup'};
-      function stableDate(t){return new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(t);}
-      function importedRange(e){if(!e||!ok(e.value)||!MARK_SOURCE.includes(e.source)||!['merchant_low','merchant_high'].includes(e.metric)||typeof e.scope!=='string'||!e.scope.trim()||e.scope.length>120||typeof e.evidence!=='string'||!e.evidence.trim()||e.evidence.length>2000)return null;
-        let t=stamp(e.observedAt);if(!Number.isFinite(t)||t<=1577836800000||t>Date.now()+60000)return null;let u;try{u=new URL(e.evidence);}catch{return null;}let host=u.hostname.toLowerCase(),allowed=e.source==='aiprice.club'?['aiprice.club','priceai.club']:[e.source];if(u.protocol!=='https:'||u.username||u.password||!allowed.some(h=>host===h||host==='www.'+h))return null;
-        return {source:e.source,metric:e.metric,scope:e.scope.trim(),evidence:u.href,observedAt:e.observedAt};}
-      function buildNine(sku){let nn=Array(9).fill(null),res={slots:nn,us:null};function put(i,v,t,scope,origin,detail,source,priority=0){if(!ok(v)||!Number.isFinite(t))return;let ex=nn[i];if(!ex||ex.t<t||(ex.t===t&&priority>ex.priority))nn[i]={v,t,scope,origin,detail,source:safeLink(source||''),priority};}
-        const ref=US_REFERENCE.prices[sku.id],originalDate=manualTime('2026-12-22');
-        // A range across different plans, or a USD ladder/multiplier, is not a regional min/max for this product.
-        if(ref&&sku.unitPrefix==='¥'&&!sku.unitSuffix){[sku.offLow,sku.offHigh].forEach((v,i)=>{let n=i?sku.offHighNote:sku.offLowNote,p=sku.points.find(q=>q.risk==='ref'&&q.value===v);put(i,v,originalDate,'原文件地区/渠道','原稿基准 · 2026-12-22',[(n||''),(p&&p.delivery||'')].filter(Boolean).join(' · '),p&&p.url);});}
-        // User-supplied "平台最高/最低" rows are normally extrema of the selected comparison examples.
-        // Without an explicit *named site* / source-wide scope never promote them to that site's min/max.
-        sku.points.forEach(p=>{let idx=MARK_SOURCE.indexOf(p.platform),label=String(p.label||'');if(idx<0||!p.url)return;let hasScope=label.includes(p.platform)&&/(全站|全量|全部在售)/.test(label);if(!hasScope)return;let k=/商家最低/.test(label)?0:/商家最高/.test(label)?1:null;if(k===null)return;put(2+idx*2+k,p.value,originalDate,p.delivery||'原文件命名范围','原稿明示范围 · 2026-12-22',p.delivery||'',p.url);});
-        // Personal snapshot source codes are exact products and named minima, not a time period's min or max.
-        if(sku.unitPrefix==='¥'&&!sku.unitSuffix&&PMAP[sku.id]){let pi=privateStore.p.indexOf(PMAP[sku.id]);if(pi>=0)privateStore.r.filter(z=>z[1]===pi).forEach(z=>{let method=['≥15 天质保最低','代充最低','对应月付档最低'][z[0]];put(2+2*z[0],z[4],z[2]*1000,method,'个人观测（非实时）',method+' · '+stableDate(z[2]*1000),['https://priceai.cc/','https://priceai.club/open-data','https://hmd.ngo/'][z[0]]);});}
-        let r=liveRows.get(liveMap[sku.id]),k=METH[sku.id],m=r&&k&&r.methods&&r.methods[k];if(m&&sku.unitPrefix==='¥'&&!sku.unitSuffix&&ok(m.low_cny)&&Number.isFinite(stamp(m.source_updated_at))){let t=stamp(m.source_updated_at),method=k==='topup'?'代充最低':'质保最低',stale=liveState!=='ok'||r.available===false||m.available===false||r.status==='stale'||m.status==='stale'||Date.now()-t>130*60000;
-          put(4,m.low_cny,t,method,stale?'上次公开汇总':'按小时采集',method+' · '+stableDate(t),'https://priceai.club/open-data',2);}
-        state.appended.forEach(s=>{let e=s&&s.entries&&s.entries[sku.id],v=importedRange(e);if(!v)return;let i=MARK_SOURCE.indexOf(v.source),k=v.metric==='merchant_low'?0:1;let t=stamp(v.observedAt);put(2+2*i+k,e.value,t,v.scope,'用户标注（非独立核验）',v.scope+' · '+stableDate(t),v.evidence,1);});
-        let u=usPrice(sku);if(u){res.us=u;put(8,u.v,manualTime(US_REFERENCE.checked_date),'美国个人网页月付','美国官方价','$'+u.usd+'/月 · 核对 '+US_REFERENCE.checked_date,u.url);}
-        return res;}
-      function renderNine(sku){let {slots,us}=buildNine(sku),valid=slots.filter(Boolean),count=valid.length;const W=420,H=149,L=63,R=400,T=13,B=108, x=i=>L+8+i*(R-L-16)/8;
-        const f=v=>sku.unitPrefix==='¥'&&!sku.unitSuffix?money(v):fmtVal(v,sku);let lo,hi,y;if(count){let values=valid.map(q=>q.v),min=Math.min(...values),max=Math.max(...values),pad=Math.max((max-min)*.13,min===max?Math.abs(min)*.04:0,sku.unitSuffix==='x'?.001:.01);lo=Math.max(0,min-pad);hi=max+pad;y=v=>B-(v-lo)/(hi-lo)*(B-T);}
-        let svg='<svg class="chart-svg plot-separated nine-plot" viewBox="0 0 420 149" role="img" aria-label="'+esc(sku.name)+' 九项报价分类对比，固定位置，不是时间序列">';[1,3,5,7].forEach(i=>{let xx=(x(i)+x(i+1))/2;svg+='<path class="group-boundary" d="M'+xx+' '+T+'V'+(B+4)+'" stroke="#ede9df" fill="none"/>';});
-        if(count)[lo,(lo+hi)/2,hi].forEach(v=>{let yy=y(v);svg+='<path d="M'+(L-2)+' '+yy+'H'+(R+2)+'" fill="none" stroke="#e9e5dc"/><text class="axis-text" x="'+(L-8)+'" y="'+(yy+3)+'" text-anchor="end">'+esc(axisValue(v,sku,hi-lo))+'</text>';});
-        // Draw only a source's own low/high, when both values are explicitly from the exact same scope, time and provider. No gaps are interpolated.
-        for(let i=0;i<8;i+=2){let a=slots[i],b=slots[i+1];if(a&&b&&a.t===b.t&&a.scope===b.scope&&a.origin===b.origin&&a.v<=b.v)svg+='<path class="range-pair" data-start="'+(i+1)+'" data-end="'+(i+2)+'" d="M'+x(i)+' '+y(a.v)+' L'+x(i+1)+' '+y(b.v)+'" stroke="'+SLOT_COL[i]+'" stroke-width="2.4" fill="none"/>';}
-        slots.forEach((q,i)=>{if(q){let yy=y(q.v),cx=x(i);svg+='<circle class="anchor-present" data-slot="'+(i+1)+'" cx="'+cx.toFixed(2)+'" cy="'+yy.toFixed(2)+'" r="4.4" stroke="#fff" stroke-width="1.4" fill="'+SLOT_COL[i]+'"><title>'+esc(NINE_LABELS[i]+' · '+f(q.v)+' · '+q.origin+' · '+q.detail)+'</title></circle>';}svg+='<text x="'+x(i)+'" y="131" text-anchor="middle" class="x-axis-text" fill="'+(q?SLOT_COL[i]:'#a9a69d')+'">'+(i+1)+'</text>';});svg+='</svg>';
-        let list=slots.map((q,i)=>{let missing=!q&&(i===0||i===1||i===8)&&!us?'无同档官方参照':'暂无核验';let val=q?f(q.v):'—',why=q?[q.origin,q.detail].filter(Boolean).join(' · '):missing;
-          return '<div class="nine-item'+(q?'':' absent')+'" data-nine-slot="'+(i+1)+'"><span class="nine-no" style="--nc:'+(q?SLOT_COL[i]:'#b9b6ae')+'">'+(i+1)+'</span><span class="nine-type">'+esc(NINE_LABELS[i])+'</span><strong>'+esc(val)+'</strong><small>'+(q&&q.source?'<a href="'+esc(q.source)+'" target="_blank" rel="noopener noreferrer">'+esc(why)+'</a>':esc(why))+'</small></div>';}).join('');
-        let note=us?'<details class="nine-fx"><summary>美国官方价折算依据</summary>美国个人网页月付标价 $'+esc(us.usd)+'（不含税/促销）；核对 '+esc(US_REFERENCE.checked_date)+'。原文件汇率 '+esc(US_REFERENCE.fx_reference.as_of)+'：1 美元 ≈ '+Number(US_REFERENCE.fx_reference.cny_per_usd).toFixed(2)+' 元人民币，非实时报价。</details>':'';
-        return '<div class="chart-frame nine-chart" data-nine-count="'+count+'"><div class="chart-topbar"><span class="sample-badge">九项报价对照</span><span class="nine-count">'+count+'/9 有记录 · 非时间走势</span></div>'+svg+'<div class="nine-grid">'+list+'</div>'+note+'</div>';}
-
-      async function pull(force){if(busy||!force&&Date.now()-polled<4000)return;polled=Date.now();busy=true;var ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);try{var res=await fetch('./data/market.json',{cache:'no-store',signal:ctrl.signal});if(!res.ok)throw Error('http');var d=await res.json(),at=stamp(d.source_updated_at);if(d.schema!==1||!Number.isFinite(at)||at<seenSource||!Array.isArray(d.rows))throw Error('invalid');
-        var rr=new Map();d.rows.forEach(r=>{if(r&&typeof r.id==='string'&&typeof r.name==='string'&&ok(r.low_cny)&&Number.isFinite(stamp(r.source_updated_at)))rr.set(r.id,r);});if(!rr.size)throw Error('empty');liveRows.forEach((prev,id)=>{var cur=rr.get(id);if(!cur||stamp(cur.source_updated_at)<stamp(prev.source_updated_at)){rr.set(id,Object.assign({},prev,{status:'stale',available:false}));return;}var methods=Object.assign({},cur.methods||{});Object.entries(prev.methods||{}).forEach(([k,v])=>{if(!methods[k]||stamp(methods[k].source_updated_at)<stamp(v.source_updated_at))methods[k]=Object.assign({},v,{status:'stale',available:false});});rr.set(id,Object.assign({},cur,{methods}));});liveRows=rr;liveState=d.status==='ok'?'ok':'stale';seenSource=at;
-      }catch(e){liveState='stale';}finally{clearTimeout(timer);busy=false;render();}}
-      window.setInterval(()=>{if(!document.hidden)pull(false)},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull(false)});window.addEventListener('focus',()=>pull(false));
-      readPersonal();importCards();window.addEventListener('hashchange',()=>{if(importCards())render()});window.addEventListener('storage',e=>{if(e.key===PERSONAL_KEY){privateStore={v:1,p:[],r:[]};readPersonal();render();}});
       renderSkuChips();
-      render();pull(true);
+      render();
     })();
   </script>
 </body>
