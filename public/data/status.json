@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T21:59:40.097290+00:00",
+  "generated_at_utc": "2026-12-23T02:24:42.399195+00:00",
   "providers": {
     "chatgpt": {
       "source": "https://puley.com/prices/data/apps/chatgpt.json",
@@ -37,8 +37,8 @@
   "fx": {
     "source": "https://open.er-api.com/v6/latest/USD",
     "base": "USD",
-    "cny": 6.71205,
-    "time_last_update_utc": "Tue, 22 Dec 2026 00:02:31 +0000"
+    "cny": 6.712404,
+    "time_last_update_utc": "Wed, 23 Dec 2026 00:02:31 +0000"
   },
   "scope": "Official personal subscription prices only; no resale, recharge, shared-account, or SMS-code prices."
 }
