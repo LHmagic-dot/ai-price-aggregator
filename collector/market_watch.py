@@ -23,6 +23,8 @@ RULES = [
     ("Grok", r"^(grok|supergrok|x-premium)(?:[-_](pro|plus|premium|heavy|super|ultra))?$"),
     ("编程与创作", r"^(cursor|copilot|github-copilot|midjourney|windsurf|suno|canva|sora|replit)(?:[-_](pro|plus|basic|standard|premium|ultra|team|business))?$"),
 ]
+DELIVERY_METHODS = ("topup", "warranty", "cdk", "seat", "account", "invite")
+
 def now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 def ts(value):
@@ -52,13 +54,13 @@ def normalize(feed, old):
     for pid, archived in old.get("history_archive", {}).items():
         if isinstance(archived, dict):
             archive[pid] = {"history": list(archived.get("history", [])),
-                            "methods": {k: list(v) for k, v in archived.get("methods", {}).items() if k in ("topup", "warranty") and isinstance(v, list)}}
+                            "methods": {k: list(v) for k, v in archived.get("methods", {}).items() if k in DELIVERY_METHODS and isinstance(v, list)}}
     for row in old.get("rows", []):
         if not isinstance(row, dict) or not isinstance(row.get("id"), str): continue
         histstore = archive.setdefault(row["id"], {"history": [], "methods": {}})
         if row.get("history"): histstore["history"] = list(row["history"])
         for key, obs in row.get("methods", {}).items():
-            if key in ("topup", "warranty") and isinstance(obs, dict) and obs.get("history"):
+            if key in DELIVERY_METHODS and isinstance(obs, dict) and obs.get("history"):
                 histstore["methods"][key] = list(obs["history"])
     rows=[]
     for r in feed.get("plans",[]):
@@ -93,7 +95,7 @@ def normalize(feed, old):
         delivery = r.get("byDelivery") or {}
         previous = histstore["methods"]
         if isinstance(delivery,dict):
-            for key in ("topup","warranty"):
+            for key in DELIVERY_METHODS:
                 value = delivery.get(key)
                 if not isinstance(value,dict): continue
                 price=value.get("lowest")
@@ -115,7 +117,9 @@ def normalize(feed, old):
     if not rows:
         raise ValueError("no eligible standard products in feed")
     rows.sort(key=lambda r:(CATEGORIES.index(r["category"]),r["name"],r["low_cny"]))
-    coverage = {"upstream_plan_count": len(feed.get("plans", [])), "normalized_plan_count": len(rows)}
+    coverage = {"upstream_plan_count": len(feed.get("plans", [])), "normalized_plan_count": len(rows),
+                "current_delivery_group_count": sum(len(r["methods"]) for r in rows),
+                "retained_group_observations": sum(len(m["history"]) for r in rows for m in r["methods"].values())}
     for src, dst in (("shops","upstream_shop_count"),("offers","upstream_offer_count")):
         n = feed.get(src)
         if isinstance(n,int) and not isinstance(n,bool) and n>=0: coverage[dst] = n

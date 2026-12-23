@@ -17,6 +17,15 @@ class TestHistory(unittest.TestCase):
     def test_initial_exact(self):
         r=m.normalize(feed(10),{})["rows"][0]
         self.assertEqual(r["history"],[{"at":at(10),"low_cny":22}]);self.assertEqual(r["methods"]["warranty"]["history"][0]["low_cny"],24);self.assertEqual(r["methods"]["topup"]["low_cny"],23)
+    def test_multiple_delivery_methods_not_combined(self):
+        f=feed(10);f["plans"][0]["byDelivery"].update({"cdk":{"lowest":20,"shops":4},"seat":{"lowest":12,"shops":2},"account":{"lowest":16,"shops":1},"invite":{"lowest":3,"shops":1}})
+        a=m.normalize(f,{})
+        self.assertEqual(set(a["rows"][0]["methods"]),set(m.DELIVERY_METHODS))
+        self.assertEqual(a["coverage"]["current_delivery_group_count"],6)
+        self.assertEqual(a["coverage"]["retained_group_observations"],6)
+        self.assertEqual(a["rows"][0]["low_cny"],22)
+        b=m.normalize(f,a)
+        self.assertEqual(b["coverage"]["retained_group_observations"],6)
     def test_distinct_or_equal(self):
         old=m.normalize(feed(10),{}); a=m.normalize(feed(11,20),old); b=m.normalize(feed(11,20),a); self.assertEqual(a["rows"],b["rows"])
         self.assertEqual([x["low_cny"] for x in b["rows"][0]["history"]],[22,20])
