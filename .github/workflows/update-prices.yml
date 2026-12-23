@@ -2,7 +2,9 @@ name: Update AI Price Snapshot
 
 on:
   schedule:
-    - cron: '17 * * * *'
+    # Check readiness every 20 minutes; the serialized 60-minute gate
+    # strictly limits actual upstream requests to once per hour.
+    - cron: '17,37,57 * * * *'
   push:
     branches: [main]
     paths:
