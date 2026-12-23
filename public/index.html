@@ -622,7 +622,7 @@
           <span class="meta-pill"><span class="risk-dot high"></span>异常 / 高危</span>
           <span class="meta-pill"><span class="risk-dot us"></span>美国官方</span>
           <span class="meta-pill"><span class="risk-dot ref"></span>官方基准</span>
-          <span class="meta-pill">原稿样本 <strong class="tabular">635</strong> 条</span><span class="meta-pill" id="source-coverage">授权数据读取中</span>
+          <span class="meta-pill">原稿样本 <strong class="tabular">635</strong> 条</span><span class="meta-pill" id="source-coverage">授权数据读取中</span><span class="meta-pill" id="source-observations" title="新留存观测；不含原稿635条。AI价网为分组时间点，货名单为有限引用，非逐商家报价。">新留存：PriceAI.cc 0 · AI价网 读取中 · 货名单 3</span>
           <span class="meta-pill" id="meta-snapshots">本地追加 <strong class="tabular">0</strong> 期</span>
         </div>
       </div>
@@ -3226,14 +3226,18 @@
         if(s.id==='team-seat')map=['gpt-team','seat'];
         var r=map&&liveSummary&&Array.isArray(liveSummary.rows)?liveSummary.rows.find(function(r){return r.id===map[0];}):null;
         var m=r&&r.methods&&r.methods[map[1]];
-        var observations=m&&Array.isArray(m.history)?m.history.length:0;
+        var archived=map&&liveSummary&&liveSummary.history_archive&&liveSummary.history_archive[map[0]];
+        var past=archived&&archived.methods&&archived.methods[map[1]];
+        var observations=new Set((m&&Array.isArray(m.history)?m.history:[]).concat(Array.isArray(past)?past:[]).map(function(o){return o.at;})).size;
+        var broad={'muse-acct':'muse','cursor-monthly':'cursor','github-copilot-pro':'copilot'}[s.id];
+        if(!r&&broad&&liveSummary&&Array.isArray(liveSummary.rows))r=liveSummary.rows.find(function(row){return row.id===broad;});
         var h=HMD_QUOTES[s.id]?1:0;
         return {obs:observations,hmd:h,offers:r&&Number.isInteger(r.in_stock_offer_count)?r.in_stock_offer_count:null,shops:m&&Number.isInteger(m.shops)?m.shops:null,method:map&&map[1],stale:!!(m&&(liveSummary.status!=='ok'||Date.now()-Date.parse(m.source_updated_at)>130*60000))};
       }
       function renderSampleCount(s) {
-        var k=sampleStats(s), text='观测 '+k.obs+(k.hmd?' + 货名单 '+k.hmd:'');
+        var k=sampleStats(s), text='P 0 · A '+k.obs+' · H '+k.hmd;
         if(k.offers!==null)text+=' · 类目覆盖 '+k.offers.toLocaleString();
-        var detail='AI价网同交付分组历史观测 '+k.obs+' 次；货名单有限引用 '+k.hmd+' 次；PriceAI.cc本轮未采集逐笔报价。原稿未附单产品原始样本数。类目覆盖是上游该商品的有货报价数，非本站逐笔样本，可能含不同交付方式。';
+        var detail='P=PriceAI.cc；A=AI价网；H=货名单。AI价网同交付分组历史观测 '+k.obs+' 次；货名单有限引用 '+k.hmd+' 次；PriceAI.cc本轮未采集逐笔报价。原稿未附单产品原始样本数。类目覆盖是上游该商品的有货报价数，非本站逐笔样本，可能含不同交付方式。';
         if(k.shops!==null)detail+=' 当前分组上游有货店铺 '+k.shops+' 家。';
         if(k.stale)text+=' · 旧';
         return '<span class="sample-count" title="'+esc(detail)+'">'+esc(text)+'</span>';
@@ -3258,8 +3262,14 @@
           liveSummary=d;
           var c=d.coverage||{},n=typeof c.upstream_offer_count==='number'?('上游覆盖 '+c.upstream_offer_count.toLocaleString()+' 报价 · '):'';
           var badge=document.getElementById('source-coverage');
-          var groups=d.rows.reduce(function(a,r){return a+Object.keys(r.methods||{}).length;},0), obs=d.rows.reduce(function(a,r){return a+Object.values(r.methods||{}).reduce(function(b,m){return b+(Array.isArray(m.history)?m.history.length:0);},0);},0);
-          if(badge)badge.textContent=n+d.rows.length+'品 · 本轮'+groups+'分组 · 累计'+obs+'观测'+(d.status==='ok'?'':'（陈旧）')+' · '+localTime(d.source_updated_at);
+          var keys=new Set();
+          function addKeys(id,method,history){(Array.isArray(history)?history:[]).forEach(function(p){if(p&&typeof p.at==='string')keys.add(JSON.stringify([id,method,p.at]));});}
+          var groups=d.rows.reduce(function(a,r){Object.entries(r.methods||{}).forEach(function(pair){addKeys(r.id,pair[0],pair[1].history);});return a+Object.keys(r.methods||{}).length;},0);
+          Object.entries(d.history_archive||{}).forEach(function(pair){Object.entries(pair[1].methods||{}).forEach(function(m){addKeys(pair[0],m[0],m[1]);});});
+          var obs=keys.size, hmdCount=Object.keys(HMD_QUOTES).length;
+          if(badge)badge.textContent=n+d.rows.length+'品 · 本轮'+groups+'分组 · 真实分组观测 '+obs.toLocaleString()+'/2,001'+(d.status==='ok'?'':'（陈旧）')+' · '+localTime(d.source_updated_at);
+          var sourceCounts=document.getElementById('source-observations');
+          if(sourceCounts)sourceCounts.textContent='新留存：PriceAI.cc 0 · AI价网 '+obs.toLocaleString()+' · 货名单 '+hmdCount;
           render();
         }).catch(function(){var badge=document.getElementById('source-coverage');if(badge)badge.textContent='授权汇总暂不可用；保留原稿报价';});
       }

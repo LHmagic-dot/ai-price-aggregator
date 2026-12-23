@@ -21,7 +21,7 @@ RULES = [
     ("Claude", r"^claude[-_](pro|max|team)(?:[-_]?(?:5x|20x))?$"),
     ("Gemini", r"^(gemini|google-ai)[-_](pro|ultra|plus|advanced)(?:[-_](?:5x|20x))?$"),
     ("Grok", r"^(grok|supergrok|x-premium)(?:[-_](pro|plus|premium|heavy|super|ultra))?$"),
-    ("编程与创作", r"^(cursor|copilot|github-copilot|midjourney|windsurf|suno|canva|sora|replit)(?:[-_](pro|plus|basic|standard|premium|ultra|team|business))?$"),
+    ("编程与创作", r"^(cursor|copilot|github-copilot|midjourney|windsurf|suno|canva|sora|replit|deepseek|minimax|muse|notion|perplexity|runway|seedance)(?:[-_](pro|plus|basic|standard|premium|ultra|team|business))?$"),
 ]
 DELIVERY_METHODS = ("topup", "warranty", "cdk", "seat", "account", "invite")
 
@@ -38,7 +38,7 @@ def append_source_point(history, observed, price):
     # at the same instant replaces the point rather than inventing a new one.
     points = {p["at"]: p["low_cny"] for p in history if isinstance(p, dict) and "at" in p and "low_cny" in p}
     points[observed] = round(price, 2)
-    return [{"at": t, "low_cny": points[t]} for t in sorted(points)[-168:]]
+    return [{"at": t, "low_cny": points[t]} for t in sorted(points)[-336:]]
 
 def normalize(feed, old):
     if not isinstance(feed,dict) or feed.get("currency")!="CNY" or "CC BY 4.0" not in str(feed.get("license","")):
@@ -117,9 +117,14 @@ def normalize(feed, old):
     if not rows:
         raise ValueError("no eligible standard products in feed")
     rows.sort(key=lambda r:(CATEGORIES.index(r["category"]),r["name"],r["low_cny"]))
-    coverage = {"upstream_plan_count": len(feed.get("plans", [])), "normalized_plan_count": len(rows),
+    # Count retained unique product/method/source-time keys, including inactive
+    # groups in the archive. No overall-plan histories, offer-count multipliers,
+    # polling timestamps, or duplicate keys contribute to this target.
+    retained = {(r["id"], k, p["at"]) for r in rows for k, m in r["methods"].items() for p in m["history"]}
+    retained.update((pid, k, p["at"]) for pid, h in archive.items() for k, points in h["methods"].items() for p in points)
+    coverage = {"group_observation_target": 2001, "upstream_plan_count": len(feed.get("plans", [])), "normalized_plan_count": len(rows),
                 "current_delivery_group_count": sum(len(r["methods"]) for r in rows),
-                "retained_group_observations": sum(len(m["history"]) for r in rows for m in r["methods"].values())}
+                "retained_group_observations": len(retained)}
     for src, dst in (("shops","upstream_shop_count"),("offers","upstream_offer_count")):
         n = feed.get(src)
         if isinstance(n,int) and not isinstance(n,bool) and n>=0: coverage[dst] = n

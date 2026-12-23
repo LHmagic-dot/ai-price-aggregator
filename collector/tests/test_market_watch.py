@@ -26,6 +26,17 @@ class TestHistory(unittest.TestCase):
         self.assertEqual(a["rows"][0]["low_cny"],22)
         b=m.normalize(f,a)
         self.assertEqual(b["coverage"]["retained_group_observations"],6)
+    def test_archive_counted_once_and_expanded_catalog(self):
+        f=feed(10); f["plans"].append({"id":"runway","name":"Runway","lowest":55,"inStockShops":4,"updatedAt":at(10),"byDelivery":{"cdk":{"lowest":55,"shops":4}}})
+        a=m.normalize(f,{})
+        self.assertEqual(a["coverage"]["retained_group_observations"],3)
+        self.assertEqual(a["coverage"]["group_observation_target"],2001)
+        b=m.normalize(feed(11,methods=False),a)
+        self.assertEqual(b["coverage"]["current_delivery_group_count"],0)
+        self.assertEqual(b["coverage"]["retained_group_observations"],3)
+        c=m.normalize(feed(12),b)
+        self.assertEqual(c["coverage"]["retained_group_observations"],5)
+        self.assertEqual(m.normalize(feed(12),c)["coverage"]["retained_group_observations"],5)
     def test_distinct_or_equal(self):
         old=m.normalize(feed(10),{}); a=m.normalize(feed(11,20),old); b=m.normalize(feed(11,20),a); self.assertEqual(a["rows"],b["rows"])
         self.assertEqual([x["low_cny"] for x in b["rows"][0]["history"]],[22,20])
