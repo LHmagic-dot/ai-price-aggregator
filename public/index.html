@@ -428,13 +428,14 @@
     .chart-svg {
       width: 100%;
       height: auto;
-      aspect-ratio: 420 / 146;
+      aspect-ratio: auto;
       display: block;
       overflow: visible;
     }
 
     .axis-text { font-family: var(--font-mono); font-size: 9.4px; fill: #8A867D; }
     .x-axis-text { font-family: var(--font-sans); font-size: 9.1px; fill: #706C63; }
+    .chart-price-label { font-family: var(--font-mono); font-size: 10.5px; font-weight: 650; font-variant-numeric: tabular-nums; }
 
     .node-group { cursor: pointer; }
     .node-core { transition: r 0.16s ease, stroke-width 0.16s ease; }
@@ -2719,11 +2720,13 @@
       }
 
       function renderChartSVG(sku, mode) {
-        var W = 420, H = 146;
-        var padL = 52, padR = 20, padT = 22, padB = 26;
+        var isHistory = (mode === 'history' && sku.history && sku.history.length > 0);
+        // Reserve a separate row below the plotting region for distribution numeric labels.
+        // Keep the original plot's geometry and the history plot unchanged.
+        var W = 420, H = isHistory ? 146 : 160;
+        var padL = 52, padR = 20, padT = 22, padB = isHistory ? 26 : 40;
         var plotW = W - padL - padR, plotH = H - padT - padB;
         var baseY = H - padB;
-        var isHistory = (mode === 'history' && sku.history && sku.history.length > 0);
         var gradId = 'grad-' + sku.id + '-' + (isHistory ? 'h' : 'd');
 
         // Special clean horizontal range-marker bar for genuine unique single-point non-official SKU (美区 Apple ID)
@@ -2838,11 +2841,11 @@
             var rm = RISK_META[pt.q.risk] || RISK_META.low;
             var diff = pctDiff(pt.q.value, sku.offHigh);
             var reasonTxt = pt.q.reason + (diff && pt.q.risk !== 'ref' ? ' · 较官高 ' + diff : '');
-            var vy = pt.y - 9 < padT ? pt.y + 15.5 : pt.y - 9;
+            var vy = baseY + 16;
 
             svg += '<text class="x-axis-text" font-size="9.2" x="' + pt.x.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + esc(pt.q.short) + '</text>';
             if (ptsD.length <= 5) {
-              svg += '<text x="' + pt.x.toFixed(1) + '" y="' + vy.toFixed(1) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="600" fill="' + rm.color + '">' + esc(fmtVal(pt.q.value, sku)) + '</text>';
+              svg += '<text class="chart-price-label" x="' + pt.x.toFixed(1) + '" y="' + vy.toFixed(1) + '" text-anchor="middle" fill="' + rm.color + '">' + esc(fmtVal(pt.q.value, sku)) + '</text>';
             }
             svg += '<g class="node-group" data-label="' + esc(pt.q.label) + '" data-price="' + esc(fmtVal(pt.q.value, sku)) + '" data-platform="' + esc(pt.q.platform) + '" data-risk="' + esc(pt.q.risk) + '" data-delivery="' + esc(pt.q.delivery) + '" data-reason="' + esc(reasonTxt) + '" data-url="' + esc(pt.q.url) + '">' +
               '<circle class="node-halo" cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="8.5" fill="' + rm.color + '" />' +
