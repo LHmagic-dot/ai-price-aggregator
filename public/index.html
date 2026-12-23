@@ -506,9 +506,6 @@
     .site-link.is-broad { border-style: dashed; color: var(--ink-secondary); }
     .site-link.is-broad:hover { border-style: solid; color: #FFFFFF; }
     .site-link .arrow { font-size: 10.5px; opacity: 0.7; }
-    .site-link {flex-direction:column;gap:2px;min-width:0;white-space:normal;text-align:center;}
-    .site-link small {font: 600 10px ui-monospace,monospace;line-height:1.35;overflow-wrap:anywhere;}
-    .site-link.is-unavailable {display:flex;}
 
     /* Empty State */
     .empty-state {
@@ -617,12 +614,15 @@
         <div class="title-block">
           <span class="eyebrow" id="header-eyebrow">AI Subscription Market</span>
           <h1>AI 订阅价格趋势与三站直达</h1>
-          <p class="subtitle">25 款 · 五项价格 · 三站低 / 高</p>
+          <p class="subtitle">25 个产品 · 五项价格对照 · 三站直达。</p>
         </div>
         <div class="meta-strip">
-          <span class="meta-pill" id="source-coverage">读取网页巡检数据</span>
-          <span class="meta-pill"><span class="risk-dot high"></span>异常挂牌</span>
+          <span class="meta-pill"><span class="risk-dot low"></span>平台低价 / 合理</span>
+          <span class="meta-pill"><span class="risk-dot mid"></span>溢价 / 有条件</span>
+          <span class="meta-pill"><span class="risk-dot high"></span>异常 / 高危</span>
           <span class="meta-pill"><span class="risk-dot us"></span>美国官方</span>
+          <span class="meta-pill"><span class="risk-dot ref"></span>官方基准</span>
+          <span class="meta-pill" id="source-coverage">读取网页巡检数据</span>
           <span id="meta-snapshots" hidden></span>
         </div>
       </div>
@@ -2994,11 +2994,12 @@
       }
 
       function renderSiteLink(label,obj,sku){
-        if(!obj||!obj.url)return '<span class="site-link is-unavailable"> '+esc(label)+'<small>— / —</small></span>';
-        var o=sku.extremaSites&&sku.extremaSites[label], low=o&&priceNum(o.low)?fmtVal(o.low,sku):'—',high=o&&priceNum(o.high)?fmtVal(o.high,sku)+(o.high_risk?'*':''):(o&&priceNum(o.high_sample)?fmtVal(o.high_sample,sku)+'样':'—');
-        var tip='低 / 高；'+(o?(o.scope||'')+'；'+(o.source_at?localTime(o.source_at):(o.source_recency||'源时间未显示'))+(o.high_note?'；最高：'+o.high_note:'')+(o.high_source_at?'；最高报价时间 '+localTime(o.high_source_at):''):'暂未核实同产品低/高');
+        if(!obj||!obj.url)return '<span class="site-link is-unavailable" title="暂无核实的对应商品页">'+esc(label)+' · 暂无</span>';
+        var o=sku.extremaSites&&sku.extremaSites[label],low=o&&priceNum(o.low)?fmtVal(o.low,sku):'—',high=o&&priceNum(o.high)?fmtVal(o.high,sku)+(o.high_risk?'*':''):(o&&priceNum(o.high_sample)?fmtVal(o.high_sample,sku)+'样':'—');
+        var detail='低 / 高：'+low+' / '+high+'；'+(o?(o.scope||'')+'；'+(o.source_at?localTime(o.source_at):(o.source_recency||'源时间未显示'))+(o.high_note?'；最高：'+o.high_note:'')+(o.high_source_at?'；最高报价时间 '+localTime(o.high_source_at):''):'暂未核实同产品低/高');
         var href=o&&safeUrl(o.url,label)?o.url:obj.url;
-        return '<a class="site-link'+(obj.broad||o&&o.comparable===false?' is-broad':'')+'" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" title="'+esc(tip)+'"><span>'+esc(label)+' ↗</span><small>'+esc(low+' / '+high)+(o&&o.comparable===false?' · 类':'')+'</small></a>';
+        var cls='site-link'+(obj.broad?' is-broad':'');
+        return '<a class="'+cls+'" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" title="'+esc(detail)+'" aria-label="'+esc(label+' '+detail)+'"><span>'+esc(label+(obj.broad?' · 分类':''))+'</span><span class="arrow">↗</span></a>';
       }
 
       function render() {
