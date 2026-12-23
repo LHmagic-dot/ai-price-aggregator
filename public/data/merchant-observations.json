@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-24T00:44:41+08:00",
+  "note": "有限人工引用；商家标价非实付或品质证明。不含联系信息；源页面显示相对更新时间时不推算绝对时间。不得与分组观测或上游覆盖量合并。",
+  "quotes": [
+    {
+      "source": "priceai.cc",
+      "sku": "gpt-plus-recharge",
+      "merchant": "龙卷卡网",
+      "cny": 109.24,
+      "source_recency": "2分钟前",
+      "url": "https://priceai.cc/products/chatgpt-plus-recharge?tags=warranty_long",
+      "scope": "Plus 月付直充，商家标称30天质保"
+    },
+    {
+      "source": "priceai.cc",
+      "sku": "gpt-plus-recharge",
+      "merchant": "小鸟 AI",
+      "cny": 109.38,
+      "source_recency": "3分钟前",
+      "url": "https://priceai.cc/products/chatgpt-plus-recharge?tags=warranty_long",
+      "scope": "Plus 月卡正价代充，商家标称30天质保"
+    },
+    {
+      "source": "aiprice.club",
+      "sku": "gpt-plus-recharge",
+      "merchant": "杰哥Ai铺",
+      "cny": 134,
+      "source_recency": "53分钟前",
+      "url": "https://aiprice.club/market/category/gpt-plus",
+      "scope": "Plus 菲区月付直充，商家标称30天质保"
+    },
+    {
+      "source": "aiprice.club",
+      "sku": "gpt-plus-recharge",
+      "merchant": "G小铺",
+      "cny": 129,
+      "source_recency": "4小时前",
+      "url": "https://aiprice.club/market/category/gpt-plus",
+      "scope": "Plus 卡冲，商家标称30天质保"
+    },
+    {
+      "source": "hmd.ngo",
+      "sku": "gpt-pro-5x",
+      "merchant": "BaicaiShop",
+      "cny": 580,
+      "source_at": "2026-12-23T23:42:00+08:00",
+      "url": "https://hmd.ngo/p/chatgpt-pro-5x",
+      "scope": "Pro 100 智利"
+    },
+    {
+      "source": "hmd.ngo",
+      "sku": "claude-pro",
+      "merchant": "Aisou智充",
+      "cny": 128,
+      "source_at": "2026-12-24T00:06:00+08:00",
+      "url": "https://hmd.ngo/p/claude-pro",
+      "scope": "Claude Pro 直充月卡（iOS）"
+    }
+  ]
+}
