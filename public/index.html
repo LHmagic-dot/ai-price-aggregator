@@ -433,6 +433,7 @@
     .market-panel a {color:#075985;text-decoration:underline}
     .trend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.trend-card{border:1px solid #d4d4d8;border-radius:9px;padding:12px;min-width:0}.trend-card h3{font-size:1rem;margin:0 0 6px}.trend-card svg{width:100%;height:auto;display:block}.trend-price{font-weight:700;font-size:1.25rem}.trend-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0}.trend-meta{font-size:.82rem;color:#52525b}.trend-controls button,.trend-controls select{font:inherit;padding:6px 10px;border:1px solid #a1a1aa;border-radius:6px;background:white}.trend-card p{overflow-wrap:anywhere}
     [hidden]{display:none!important}.toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,220px)}.market-section-title{font-size:1.05rem;margin:18px 0 10px}.trend-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.trend-controls input{max-width:100%}.trend-controls label{min-width:0;max-width:100%}.trend-controls select{max-width:100%}details.market-panel summary{font-weight:700;cursor:pointer;line-height:1.6}@media(max-width:560px){.toolbar{grid-template-columns:minmax(0,1fr)}.trend-controls{align-items:flex-start}.trend-controls label{display:flex;flex-wrap:wrap;gap:6px}.trend-card{width:100%;box-sizing:border-box}.status-bar{flex-wrap:wrap}.market-panel{padding:12px}.trend-card svg{max-height:230px}}
+    .large-chart{border:1px solid #d4d4d8;border-radius:10px;background:#fcfcfd;margin:10px 0 16px;padding:12px;min-width:0}.large-chart h3{margin:0 0 6px;font-size:1rem}.large-chart svg{display:block;width:100%;height:auto;max-height:420px}.line-legend{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}.line-legend span{display:inline-flex;align-items:center;gap:5px;font-size:.85rem}.line-key{width:16px;height:4px;display:inline-block;border-radius:4px}@media(max-width:560px){.large-chart{padding:8px}.line-legend{gap:6px;flex-direction:column}.large-chart svg{min-height:200px}}
   </style>
 </head>
 <body>
@@ -453,7 +454,7 @@
       <strong>数据说明：</strong>三站市场价格分别观察。公开报价汇总由 AI价网同源开放数据每小时计划刷新；三站个人价格快照每 6 小时复查，打开更新链接自动合并。不同充值方式、质保和订阅时长不可混作同一价格口径。第三方价格不是成交保证。
     </div>
 
-    <section class="market-panel" id="private-trends" aria-label="三站个人价格曲线"><h2>三站价格曲线 · 个人观察</h2><p>三个来源的价格口径不同，分别记录；同一产品使用相同人民币纵轴。专享快照仅存本浏览器，不写入公开仓库。打开新观察链接即可合并更新，也可导入价格快照 JSON。</p><div class="trend-controls"><label>产品 <select id="trend-product" aria-label="价格曲线产品"></select></label><label>导入 <input id="trend-import" type="file" accept=".json,application/json"></label><button id="trend-export" type="button">导出本机记录</button></div><p id="trend-status" aria-live="polite">正在读取本机快照…</p><div class="trend-grid" id="trend-cards"></div></section>
+    <section class="market-panel" id="private-trends" aria-label="三站个人价格曲线"><h2>三站价格曲线 · 个人观察</h2><p>三个来源的价格口径不同，分别记录；同一产品使用相同人民币纵轴。专享快照仅存本浏览器，不写入公开仓库。打开新观察链接即可合并更新，也可导入价格快照 JSON。</p><div class="trend-controls"><label>产品 <select id="trend-product" aria-label="价格曲线产品"></select></label><label>导入 <input id="trend-import" type="file" accept=".json,application/json"></label><button id="trend-export" type="button">导出本机记录</button></div><p id="trend-status" aria-live="polite">正在读取本机快照…</p><div id="personal-overlay" class="large-chart" aria-label="三站价格折线对照图"></div><div class="trend-grid" id="trend-cards"></div></section>
     <h2 class="market-section-title">AI价网开放市场行情</h2><nav class="tabs" id="category-tabs" aria-label="公开套餐分类"></nav>
 
     <section class="toolbar" aria-label="公开市场行情筛选与排序">
@@ -492,7 +493,7 @@
     </div>
 
     <section class="market-panel" aria-label="真实市场观察">
-      <h2>授权公开市场价格走势 · AI价网同源数据</h2>
+      <h2>授权公开市场价格走势 · AI价网同源数据</h2><div class="trend-controls"><label>选择公开行情套餐 <select id="public-chart-product" aria-label="公开价格曲线产品"></select></label></div><div class="large-chart" id="public-overlay" aria-label="公开行情价格趋势折线图"></div>
       <div class="sources-grid">
         <div class="source-card"><strong><a href="https://priceai.cc/" target="_blank" rel="noopener noreferrer">PriceAI · priceai.cc</a></strong><br/>仅来源入口；逐条报价及批量数据需获得书面授权。<a href="https://github.com/dimthink/PriceAI/blob/main/DATA_LICENSE.md" target="_blank" rel="noopener noreferrer">数据政策</a></div>
         <div class="source-card"><strong><a href="https://aiprice.club/" target="_blank" rel="noopener noreferrer">AI价网 · aiprice.club</a></strong><br/>同团队 <a href="https://priceai.club/open-data" target="_blank" rel="noopener noreferrer">PriceAI.club 开放汇总</a>，CC BY 4.0，按小时取样；不提供逐商家联系方式。</div>
@@ -692,6 +693,7 @@
       function renderOffers() {
         renderSourceIndex();
         renderMarket();
+        renderPublicOverlay();
         const list=getFilteredOffers(), visible=list.slice(0,state.visibleCount);
         const count=(state.market?.rows||[]).filter(o=>(state.activeCategory==='ALL'||o.category===state.activeCategory)&&(!state.search.trim()||(o.name+' '+o.category).toLowerCase().includes(state.search.trim().toLowerCase()))).length;
         el.resultSummary.textContent='当前 '+count+' 个公开价格套餐 · 不是商家数量';
@@ -820,6 +822,37 @@
         const circles=rows.map(r=>'<circle cx="'+x(r[2]).toFixed(2)+'" cy="'+y(r[4]).toFixed(2)+'" r="3" fill="'+color+'"><title>'+esc(bj(r[2])+" ¥"+r[4].toFixed(2))+'</title></circle>').join("");
         return '<svg viewBox="0 0 300 145" role="img" aria-label="真实价格观测曲线，人民币，时间为北京时间"><path d="M47 12V107H288" fill="none" stroke="#a1a1aa"/><text x="3" y="16" font-size="10" fill="#52525b">'+hi.toFixed(1)+'</text><text x="3" y="108" font-size="10" fill="#52525b">'+lo.toFixed(1)+'</text><text x="47" y="125" font-size="9" fill="#52525b">'+esc(bj(t0))+'</text><text x="288" y="139" text-anchor="end" font-size="9" fill="#52525b">'+esc(bj(t1))+'</text>'+(rows.length>1?'<polyline points="'+points+'" stroke="'+color+'" stroke-width="2" fill="none"/>':'')+circles+'</svg>';
       }
+      function largeTrend(series,title){
+        const unit="人民币元";const valid=series.map(s=>({...s,points:(s.points||[]).filter(p=>Number.isFinite(p.t)&&Number.isFinite(p.v)&&p.v>0).sort((a,b)=>a.t-b.t)}));
+        const points=valid.flatMap(s=>s.points);
+        if(!points.length)return '<h3>'+esc(title)+'</h3><p>暂无真实观测。等待源数据更新或导入观察快照。</p>';
+        const times=points.map(p=>p.t), values=points.map(p=>p.v);
+        let t0=Math.min(...times),t1=Math.max(...times);
+        if(t0===t1){t0-=1800;t1+=1800;}
+        let lo=Math.min(...values),hi=Math.max(...values);let pad=Math.max((hi-lo)*.1,hi*.025,.01);lo=Math.max(0,lo-pad);hi+=pad;
+        const w=680,h=306,L=64,R=30,T=28,B=54,iw=w-L-R,ih=h-T-B;
+        const x=t=>L+(t-t0)/(t1-t0)*iw, y=v=>T+(hi-v)/(hi-lo)*ih;
+        let grid='';
+        for(let i=0;i<=4;i++){const yy=T+i*ih/4,v=hi-i*(hi-lo)/4;grid+='<line x1="'+L+'" x2="'+(w-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e4e4e7"/><text x="'+(L-7)+'" y="'+(yy+4)+'" text-anchor="end" font-size="12" fill="#52525b">'+Number(v.toPrecision(5))+'</text>'}
+        const xlabels=[0,.25,.5,.75,1].map(i=>{const t=t0+i*(t1-t0);return '<text x="'+x(t).toFixed(1)+'" y="'+(h-B+22)+'" font-size="11" text-anchor="'+(i===0?'start':i===1?'end':'middle')+'" fill="#52525b">'+esc(bj(Math.round(t)))+'</text>'}).join('');
+        let lines=valid.map(s=>{
+          const pts=s.points, path=pts.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(2)+' '+y(p.v).toFixed(2)).join(' ');
+          return (pts.length>=2?'<path d="'+path+'" stroke="'+s.color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>':'')+pts.map(p=>'<circle cx="'+x(p.t).toFixed(2)+'" cy="'+y(p.v).toFixed(2)+'" r="4" fill="'+s.color+'" stroke="#fff" stroke-width="1.2"><title>'+esc(s.name+' · '+bj(p.t)+' · ¥'+p.v.toFixed(2))+'</title></circle>').join('');
+        }).join('');
+        const legend=valid.map(s=>'<span><i class="line-key" style="background:'+s.color+'"></i>'+esc(s.name)+' · '+s.points.length+' 点'+(s.points.length?' · ¥'+s.points[s.points.length-1].v.toFixed(2):'')+'</span>').join('');
+        return '<h3>'+esc(title)+'</h3><div class="line-legend">'+legend+'</div><svg viewBox="0 0 680 306" role="img" aria-label="真实价格折线图，纵轴人民币，横轴北京时间"><text x="8" y="16" font-size="12" fill="#52525b">'+unit+'</text>'+grid+'<path d="M'+L+' '+T+'V'+(h-B)+'H'+(w-R)+'" stroke="#a1a1aa" fill="none"/>'+xlabels+lines+'<text x="650" y="298" font-size="11" text-anchor="end" fill="#52525b">北京时间</text></svg><p class="trend-meta">实测点按原始来源时间连接；各颜色口径不同，仅比较自身趋势，不连接不同来源。单点不画线，不补造缺失数据。</p>';
+      }
+      function renderPublicOverlay(){
+        const box=document.getElementById("public-overlay"), select=document.getElementById("public-chart-product"), rows=state.market?.rows||[];
+        if(!rows.length){box.textContent="等待公开行情快照。";return;}
+        const last=select.value;const options=rows.filter(r=>Array.isArray(r.history));
+        select.innerHTML=options.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>').join("");
+        select.value=options.some(r=>r.id===last)?last:options.some(r=>r.id==='gpt-plus')?'gpt-plus':options[0]?.id||'';
+        const row=options.find(r=>r.id===select.value);if(!row){box.textContent="暂无所选套餐行情。";return}
+        const make=(s)=>Array.isArray(s)?s.map(p=>({t:Date.parse(p.at)/1000,v:Number(p.low_cny)})):[];
+        box.innerHTML=largeTrend([{name:"混合最低参考价",color:"#64748b",points:make(row.history)},{name:"代充最低参考价",color:"#059669",points:make(row.methods?.topup?.history)},{name:"长质保最低参考价",color:"#b45309",points:make(row.methods?.warranty?.history)}],row.name+" · AI价网同源公开曲线");
+      }
+
       function renderPersonal(){
         const prev=trendUI.select.value;
         trendUI.select.innerHTML=personal.p.map((p,i)=>'<option value="'+i+'">'+esc(p)+'</option>').join("");
@@ -829,6 +862,7 @@
         const allTimes=chosen.map(r=>r[2]), allPrices=chosen.map(r=>r[4]);
         let t0=chosen.length?Math.min(...allTimes):0,t1=chosen.length?Math.max(...allTimes):0;if(t1===t0){t0-=3600;t1+=3600}
         let lo=chosen.length?Math.min(...allPrices):0,hi=chosen.length?Math.max(...allPrices):1;const pad=Math.max((hi-lo)*.12,hi*.05,.01);lo=Math.max(0,lo-pad);hi+=pad;
+        document.getElementById('personal-overlay').innerHTML=largeTrend(TREND_SOURCES.map((s,i)=>({name:s.name,color:s.color,points:chosen.filter(row=>row[0]===i).map(row=>({t:row[2],v:row[4]}))})),(personal.p[pid]||'所选套餐')+' · 三站价格折线对照');
         trendUI.cards.innerHTML=TREND_SOURCES.map((s,i)=>{
           const rows=chosen.filter(r=>r[0]===i).sort((a,b)=>a[2]-b[2]),last=rows[rows.length-1];
           const change=rows.length>1?100*(last[4]/rows[0][4]-1):null;
@@ -865,6 +899,7 @@
       importFromHash();
       window.addEventListener('hashchange',importFromHash);
 
+      document.getElementById('public-chart-product').addEventListener('change',renderPublicOverlay);
       // 事件绑定
       el.refreshBtn.addEventListener('click', () => loadSnapshot(true));
       el.search.addEventListener('input', e => {
