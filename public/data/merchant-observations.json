@@ -57,5 +57,11 @@
       "url": "https://hmd.ngo/p/claude-pro",
       "scope": "Claude Pro 直充月卡（iOS）"
     }
-  ]
+  ],
+  "targets": {
+    "priceai.cc": 667,
+    "aiprice.club": 667,
+    "hmd.ngo": 667
+  },
+  "target_definition": "各来源独立商家报价（按来源、SKU、商家及商品交付条件去重）；源站间可能重合，不表示全球独立商家数。分组历史和上游覆盖独立展示，不计入目标。未获授权的源站只能保留有限样本，目标不承诺完成时间。"
 }

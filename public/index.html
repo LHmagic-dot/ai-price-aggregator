@@ -622,7 +622,7 @@
           <span class="meta-pill"><span class="risk-dot high"></span>异常 / 高危</span>
           <span class="meta-pill"><span class="risk-dot us"></span>美国官方</span>
           <span class="meta-pill"><span class="risk-dot ref"></span>官方基准</span>
-          <span class="meta-pill">原稿样本 <strong class="tabular">635</strong> 条</span><span class="meta-pill" id="source-coverage">授权数据读取中</span><span class="meta-pill" title="12/24 00:47 巡检：PriceAI.cc 68商品，11个对应类目有货渠道合计3,848；货名单主页展示25,185个比价商品。可能重复，非实采。"><a href="https://priceai.cc/channels" target="_blank" rel="noopener noreferrer">P 11类覆盖3,848</a> · <a href="https://hmd.ngo/" target="_blank" rel="noopener noreferrer">H 覆盖25,185</a>（巡检）</span><span class="meta-pill" id="source-observations" title="新留存观测；不含原稿635条。AI价网为分组时间点，货名单为有限引用，非逐商家报价。">新留存：PriceAI.cc 2商家 · AI价网 分组读取中+2商家 · 货名单 3引用+2商家</span>
+          <span class="meta-pill">原稿样本 <strong class="tabular">635</strong> 条</span><span class="meta-pill" id="source-coverage">授权数据读取中</span><span class="meta-pill" title="12/24 00:47 巡检：PriceAI.cc 68商品，11个对应类目有货渠道合计3,848；货名单主页展示25,185个比价商品。可能重复，非实采。"><a href="https://priceai.cc/channels" target="_blank" rel="noopener noreferrer">P 11类覆盖3,848</a> · <a href="https://hmd.ngo/" target="_blank" rel="noopener noreferrer">H 覆盖25,185</a>（巡检）</span><span class="meta-pill" id="source-observations" title="三站均衡目标：PriceAI.cc、AI价网、货名单，每站667独立商家报价。原稿635、分组历史、源站覆盖均不纳入。未经授权的源站仅有限引用；不承诺达标时间。">商家样本 6/2,001 · P 2/667 · A 2/667 · H 2/667</span>
           <span class="meta-pill" id="meta-snapshots">本地追加 <strong class="tabular">0</strong> 期</span>
         </div>
       </div>
@@ -3266,6 +3266,9 @@
   }
 ];
       function merchantFor(s){return merchantQuotes.filter(function(q){return q.sku===s.id;});}
+      var merchantTarget=667;
+      function updateMerchantTarget(){var p=merchantCount(merchantQuotes,'priceai.cc'),a=merchantCount(merchantQuotes,'aiprice.club'),hm=merchantCount(merchantQuotes,'hmd.ngo');var e=document.getElementById('source-observations');if(e)e.textContent='商家样本 '+(p+a+hm).toLocaleString()+'/2,001 · P '+p+'/'+merchantTarget+' · A '+a+'/'+merchantTarget+' · H '+hm+'/'+merchantTarget;}
+      function loadMerchantQuotes(){if(!window.location||!/^https?:/.test(window.location.protocol)||typeof window.fetch!=='function')return;window.fetch('./data/merchant-observations.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(function(d){if(!d||!Array.isArray(d.quotes))throw Error('invalid merchant data');var keys=new Set();merchantQuotes=d.quotes.filter(function(q){if(!q||!['priceai.cc','aiprice.club','hmd.ngo'].includes(q.source)||typeof q.sku!=='string'||typeof q.merchant!=='string'||typeof q.scope!=='string'||typeof q.cny!=='number'||!Number.isFinite(q.cny)||q.cny<=0)return false;var key=JSON.stringify([q.source,q.sku,q.merchant.trim().toLowerCase(),q.scope.trim()]);if(keys.has(key))return false;keys.add(key);return true;});updateMerchantTarget();render();}).catch(function(){updateMerchantTarget();});}
       function merchantCount(list,site){return list.filter(function(q){return q.source===site;}).length;}
       var STANDARD_MAP = {
         'gpt-plus-recharge':['gpt-plus','topup'],'gpt-pro-5x':['gpt-pro-100','topup'],'gpt-pro-20x':['gpt-pro-200','topup'],
@@ -3332,14 +3335,16 @@
           var groups=d.rows.reduce(function(a,r){Object.entries(r.methods||{}).forEach(function(pair){addKeys(r.id,pair[0],pair[1].history);});return a+Object.keys(r.methods||{}).length;},0);
           Object.entries(d.history_archive||{}).forEach(function(pair){Object.entries(pair[1].methods||{}).forEach(function(m){addKeys(pair[0],m[0],m[1]);});});
           var obs=keys.size, hmdCount=Object.keys(HMD_QUOTES).length;
-          if(badge)badge.textContent=n+d.rows.length+'品 · 本轮'+groups+'分组 · 真实分组观测 '+obs.toLocaleString()+'/2,001'+(d.status==='ok'?'':'（陈旧）')+' · '+localTime(d.source_updated_at);
+          if(badge)badge.textContent=n+d.rows.length+'品 · 本轮'+groups+'分组 · 真实分组观测 '+obs.toLocaleString()+' · HMD分类引用 '+hmdCount+(d.status==='ok'?'':'（陈旧）')+' · '+localTime(d.source_updated_at);
           var sourceCounts=document.getElementById('source-observations');
-          if(sourceCounts)sourceCounts.textContent='新留存：PriceAI.cc '+merchantCount(merchantQuotes,'priceai.cc')+'商家 · AI价网 '+obs.toLocaleString()+'分组+'+merchantCount(merchantQuotes,'aiprice.club')+'商家 · 货名单 '+hmdCount+'引用+'+merchantCount(merchantQuotes,'hmd.ngo')+'商家';
+          if(sourceCounts)updateMerchantTarget();
           render();
         }).catch(function(){var badge=document.getElementById('source-coverage');if(badge)badge.textContent='授权汇总暂不可用；保留原稿报价';});
       }
       renderSkuChips();
       render();
+      updateMerchantTarget();
+      loadMerchantQuotes();
       loadOpenSummary();
     })();
   </script>
