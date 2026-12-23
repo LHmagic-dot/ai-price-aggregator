@@ -438,7 +438,7 @@
     <header class="masthead">
       <div class="brand">
         <h1>AI 订阅与商户比价看板</h1>
-        <p>GitHub Actions 每小时更新 · 授权汇总与官方基准分开 · 无示例报价</p>
+        <p>GitHub Actions 每小时计划采集 · 打开页面每分钟检查已发布快照 · 无示例报价</p>
       </div>
       <div class="status-bar">
         <span class="stat-pill" id="fx-pill">汇率 USD/CNY: --</span>
@@ -514,6 +514,9 @@
       const state = {
         snapshot: null,
         market: null,
+        feed: { prices: 'waiting', market: 'waiting' },
+        lastCheck: null,
+        loading: false,
         activeCategory: 'ALL',
         search: '',
         platform: 'ALL',
@@ -618,7 +621,8 @@
         const prev = state.platform;
         el.platform.innerHTML = `<option value="ALL">全部来源平台</option>` +
           platforms.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
-        el.platform.value = platforms.includes(prev) ? prev : 'ALL';
+        state.platform = platforms.includes(prev) ? prev : 'ALL';
+        el.platform.value = state.platform;
       }
 
       function getFilteredOffers() {
@@ -655,8 +659,14 @@
       function renderMarket() {
         const box=document.getElementById('market-rows'), status=document.getElementById('market-status');
         const market=state.market;
-        if(!market) { status.textContent='授权汇总暂不可用'; box.textContent='等待有效采集。'; return; }
-        status.textContent=(market.status==='ok'?'已取得的数据':'采集未刷新；显示上次有效数据')+' · 来源时间 '+formatTime(market.source_updated_at)+' · 检查时间 '+formatTime(market.checked_at);
+        if(!market) { status.textContent=state.feed.market==='failed'?'授权汇总读取失败 · 页面检查 '+formatTime(state.lastCheck):'授权汇总暂不可用'; box.textContent='等待有效采集。'; return; }
+        const flags = [];
+        if(state.feed.market==='failed') flags.push('页面读取失败（保留旧数据）');
+        else if(state.feed.market==='unchanged') flags.push('来源时间未变');
+        else flags.push('已读取发布快照');
+        if(market.status!=='ok') flags.push('上游采集失败或未刷新');
+        if(isOld(market.source_updated_at)) flags.push('来源超过 130 分钟或时间未知');
+        status.textContent=flags.join(' · ')+' · 来源时间 '+formatTime(market.source_updated_at)+' · 采集检查 '+formatTime(market.checked_at)+' · 页面检查 '+formatTime(state.lastCheck);
         const search=state.search.trim().toLowerCase();
         const rows=(market.rows||[]).filter(r=>(state.activeCategory==='ALL'||r.category===state.activeCategory)&&(!search||(r.name+' '+r.category).toLowerCase().includes(search)));
         if(state.sort==='price_asc') rows.sort((a,b)=>a.low_cny-b.low_cny);
@@ -773,33 +783,70 @@
         }
       }
 
+      const STALE_MS = 130 * 60 * 1000;
+      function isOld(iso) {
+        const time = Date.parse(iso);
+        return !Number.isFinite(time) || Date.now() - time > STALE_MS;
+      }
+
+      async function readFeed(file, stamp, arrayKey) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+        try {
+          const response = await fetch('./data/' + file + '?t=' + stamp, {cache:'no-store', signal:controller.signal});
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          const data = await response.json();
+          if (!data || !Array.isArray(data[arrayKey])) throw new Error('Invalid snapshot');
+          return data;
+        } finally { clearTimeout(timer); }
+      }
+
       async function loadSnapshot(isManual = false) {
+        if(state.loading) return;
+        state.loading = true;
         el.refreshBtn.disabled = true;
         try {
-          const bust = `?t=${Date.now()}`;
-          const resp = await fetch(`./data/prices.json${bust}`, { cache: 'no-store' });
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          const data = await resp.json();
-          state.snapshot = data;
-          try {
-            const marketResp=await fetch(`./data/market.json${bust}`,{cache:'no-store'});
-            if(!marketResp.ok) throw new Error('market load failed');
-            state.market=await marketResp.json();
-          } catch { /* retain last valid market data; report unavailable on first load */ }
+          const stamp = Date.now();
+          const results = await Promise.allSettled([
+            readFeed('prices.json', stamp, 'offers'),
+            readFeed('market.json', stamp, 'rows')
+          ]);
+          state.lastCheck = new Date().toISOString();
+          const [prices, market] = results;
+          if (prices.status === 'fulfilled') {
+            const next = prices.value, prev = state.snapshot;
+            state.feed.prices = prev && prev.generated_at === next.generated_at ? 'unchanged' : 'updated';
+            state.snapshot = next;
+          } else state.feed.prices = 'failed';
+          if (market.status === 'fulfilled') {
+            const next = market.value, prev = state.market;
+            state.feed.market = prev && prev.source_updated_at === next.source_updated_at ? 'unchanged' : 'updated';
+            state.market = next;
+          } else state.feed.market = 'failed';
 
-          const fx = data.exchange_rate;
-          el.fxPill.textContent = fx ? `汇率 USD/CNY: ${fx.rate} (${fx.source})` : '汇率: --';
-          el.updatedPill.textContent = `上次更新: ${formatTime(data.generated_at)}`;
-
+          const data = state.snapshot, fx = data?.exchange_rate;
+          el.fxPill.textContent = fx ? '汇率 USD/CNY: '+fx.rate+' ('+fx.source+')' : '汇率: --';
+          const flags = [];
+          if(state.feed.prices==='failed') flags.push('基准读取失败'+(data?'（保留旧数据）':''));
+          else if(state.feed.prices==='unchanged') flags.push('基准快照未变');
+          else flags.push('基准快照已读取');
+          if(data && isOld(data.generated_at)) flags.push('快照超过 130 分钟或时间未知');
+          el.updatedPill.textContent = flags.join(' · ')+' · '+formatTime(data?.generated_at);
           buildTabs();
           populatePlatforms();
           renderOffers();
-          if (isManual) showToast('已重新加载最新价格快照');
-        } catch (err) {
-          el.container.innerHTML = `<div class="empty-state">加载 <code>./data/prices.json</code> 失败：${esc(err.message)}<br/>请通过本地 HTTP 服务或 Cloudflare Pages / GitHub Pages 访问。</div>`;
-          el.resultSummary.textContent = '加载失败';
+          if(!data) {
+            el.container.textContent = '官方基准暂不可用；市场汇总独立显示。';
+            el.resultSummary.textContent = '基准加载失败';
+          }
+          if(isManual) {
+            const failed = state.feed.prices==='failed'||state.feed.market==='failed';
+            const stale = !data||isOld(data.generated_at)||!state.market||isOld(state.market.source_updated_at)||state.market.status!=='ok';
+            showToast(failed?'部分或全部读取失败；保留有效旧数据':stale?'已检查快照，部分数据未刷新或已过期':'已检查发布快照'+(state.feed.prices==='unchanged'&&state.feed.market==='unchanged'?'（未变）':''));
+          }
         } finally {
           el.refreshBtn.disabled = false;
+          state.loading = false;
         }
       }
 
@@ -829,7 +876,11 @@
         renderOffers();
       });
 
-      // 启动加载
+      // 前台仅重新读取本站已发布 JSON，不额外请求第三方数据源。
+      const refreshVisible = () => { if (!document.hidden) loadSnapshot(false); };
+      document.addEventListener('visibilitychange', refreshVisible);
+      window.addEventListener('focus', refreshVisible);
+      setInterval(refreshVisible, 60000);
       loadSnapshot(false);
     })();
   </script>
