@@ -52,7 +52,12 @@ def normalize(feed, old):
         hist=prior.get(pid,{}).get("history",[])
         if not hist or hist[-1].get("at")!=observed:
             hist=[*hist,{"at":observed,"low_cny":round(p,2)}][-168:]
-        rows.append({"id":pid,"category":cat,"name":str(r.get("name") or pid)[:100],"low_cny":round(p,2),"shop_count":n,"source_updated_at":observed,"history":hist,"risk":"渠道未核验","contact":"汇总接口不公开商家明细"})
+        page = r.get("page")
+        expected_page = "https://priceai.club/subscriptions/" + pid
+        row = {"id":pid,"category":cat,"name":str(r.get("name") or pid)[:100],"low_cny":round(p,2),"shop_count":n,"source_updated_at":observed,"history":hist,"risk":"渠道未核验","contact":"汇总接口不公开商家明细"}
+        if page == expected_page:
+            row["source_page"] = page
+        rows.append(row)
     if not rows:
         raise ValueError("no eligible standard products in feed")
     rows.sort(key=lambda r:(CATEGORIES.index(r["category"]),r["name"],r["low_cny"]))
