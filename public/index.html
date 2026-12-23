@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <script>if(new URLSearchParams(location.search).get("view")==="personal"||location.hash.startsWith("#market=")){location.replace("./personal.html"+location.search+location.hash);}</script>
-  <title>AI 订阅价格趋势与三站直达</title>
+<script>if(new URLSearchParams(location.search).get("view")==="personal"||location.hash.startsWith("#market=")){location.replace("./personal.html"+location.search+location.hash);}</script>
+<title>AI 订阅价格趋势与三站直达</title>
   <style>
     :root {
       --bg: #F6F5F0;
@@ -581,7 +581,6 @@
       .anchor-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .site-link { font-size: 11px; padding: 7px 4px; }
     }
-.live-panel{margin-top:24px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--surface);padding:clamp(16px,3vw,28px);box-shadow:var(--shadow-card);scroll-margin-top:10px}.live-kicker{font:600 10px var(--font-mono);color:var(--emerald);letter-spacing:.12em;display:flex;align-items:center;gap:9px}.live-kicker i{width:5px;height:5px;border-radius:50%;background:var(--emerald)}.live-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 16px}.live-head h2,.reference-intro h2{margin:0;font-size:clamp(20px,3vw,25px);letter-spacing:-.035em}.live-head p,.reference-intro p,.live-foot,#live-status,.live-note{color:var(--ink-secondary);font-size:12px;margin:5px 0}.live-head .btn{flex:none}.live-pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px}.live-pick select{max-width:100%;padding:7px 26px 7px 10px;border-radius:8px;color:var(--ink);background:var(--surface-soft);border:1px solid var(--border-strong);font:inherit}.live-panel a,.live-jump{color:var(--emerald);text-underline-offset:2px}.live-pick a{margin-left:auto}.live-foot{display:grid;gap:3px;border-top:1px solid var(--grid);padding-top:10px}.live-series{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.live-series span{font-size:12px;border:1px solid var(--border);border-radius:8px;padding:5px 10px;background:var(--surface-soft)}.live-series i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}.live-chart{display:block;width:100%;height:auto;max-height:290px;overflow:hidden}.live-chart text{font:11px var(--font-sans);fill:var(--ink-secondary)}.live-methods{font:11px var(--font-mono);color:var(--ink-secondary)}.live-series small{color:var(--ink-secondary)}.reference-intro{margin:30px 0 0}.live-jump{font:inherit;border:0;background:none;text-decoration:underline;padding:0;cursor:pointer}.snapshot-note{font-size:11px;color:var(--ink-secondary);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}.live-feed-state{font-weight:600;color:var(--emerald)}#live-status[data-alert="yes"]{color:var(--amber)}.live-rowdata{font-size:12px;margin:8px 0 12px}.live-rowdata summary{cursor:pointer;color:var(--ink-secondary)}.live-tablewrap{max-height:195px;overflow:auto}.live-rowdata table{width:100%;border-collapse:collapse}.live-rowdata th,.live-rowdata td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--grid)}@media(max-width:600px){.live-pick a{margin-left:0}.live-chart text{font-size:11px}.live-head{align-items:flex-start}.live-head .btn{white-space:nowrap}.live-series{gap:4px}.live-series span{padding:4px 6px}.live-pick{gap:6px}}
   </style>
 </head>
 <body>
@@ -589,29 +588,20 @@
     <header class="header">
       <div class="header-top">
         <div class="title-block">
-          <span class="eyebrow">AI Subscription Market · Market Pulse &amp; Price Guide</span>
+          <span class="eyebrow">AI Subscription Market · Unified 4-Anchor Standard</span>
           <h1>AI 订阅价格趋势与三站直达</h1>
-          <p class="subtitle">上方查看公开市场的自动更新行情，下方按 9 大类、25 种产品比较原文件报价。价格均注明来源；自动市场价不等于某家商店的保证成交价。</p>
+          <p class="subtitle">全部 25 个独立 SKU 统一采用<strong>「平台最低价 · 平台最高价 · 官方最低价 · 官方最高价」</strong>四锚点对比标准，四锚点按价位比较，不代表随时间涨跌；官方 USD 档按本轮一致汇率 ≈¥6.70/USD 折算参考。</p>
         </div>
         <div class="meta-strip">
-          <span class="meta-pill"><span class="risk-dot low"></span>原文件低价标记</span>
+          <span class="meta-pill"><span class="risk-dot low"></span>平台低价参考</span>
           <span class="meta-pill"><span class="risk-dot mid"></span>溢价 / 有条件</span>
-          <span class="meta-pill"><span class="risk-dot high"></span>原文件风险提示</span>
+          <span class="meta-pill"><span class="risk-dot high"></span>异常 / 高危</span>
           <span class="meta-pill"><span class="risk-dot ref"></span>官方基准</span>
           <span class="meta-pill" id="meta-snapshots">本地追加 <strong class="tabular">0</strong> 期</span>
         </div>
       </div>
     </header>
 
-<section id="live-market" aria-labelledby="live-title" class="live-panel">
-  <div class="live-kicker">MARKET PULSE <i aria-hidden="true"></i> 自动行情</div>
-  <div class="live-head"><div><h2 id="live-title">价格随时间怎么变？</h2><p>切换产品看同一种报价的历史。价格差异不代表价格涨跌，也不能证明商家可靠。</p></div><button type="button" id="live-refresh" class="btn">刷新行情</button></div>
-  <div class="live-pick"><label for="live-product">公开行情产品</label><select id="live-product" disabled><option>读取中…</option></select><a href="./personal.html?view=personal" rel="noreferrer">个人三站走势 ↗</a></div>
-  <p id="live-status" role="status" aria-live="polite">正在读取公开行情…</p>
-  <div id="live-content"></div>
-  <div class="live-foot"><span>来源：<a href="https://priceai.club/open-data" target="_blank" rel="noopener noreferrer">PriceAI 开放数据（与 AI价网同源）</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>。本站按来源时间整理、绘图；不提供商家级明细。</span><span>后台按小时采集，打开页面后每分钟检查新结果。PriceAI.cc 和货名单不在此自动数据源内。</span></div>
-</section>
-<div class="reference-intro"><span class="eyebrow">PRICE GUIDE · 2026.12.22</span><h2>九类产品报价对照</h2><p>下方 25 张卡片保留原文件的价格、说明和三站入口。低到高的线是<strong>报价对比，不是涨跌趋势</strong>。原始报价、官方参考和风险标签未经本站独立核验；手动导入只保存在本机。</p></div>
     <section class="controls" aria-label="分组筛选与搜索">
       <div class="tabs" id="group-tabs" role="tablist"></div>
       <div class="search-wrap">
@@ -662,7 +652,7 @@
     </section>
 
     <footer class="footer">
-      <span>说明：无 1:1 官方订阅档的品类明确标注「无官方对应档」，虚线直达按钮指向最近真实分类页；原文件标注基准日为 2026-12-22，并非自动行情时间。</span>
+      <span>说明：无 1:1 官方订阅档的品类明确标注「无官方对应档」，虚线直达按钮指向最近真实分类页；原文件基准日 2026-12-22。自动行情来自 <a href="https://priceai.club/open-data" target="_blank" rel="noopener noreferrer">PriceAI（priceai.club，与 AI 价网同源）</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>。公开产品汇总按小时采集，标签不代表本站核验过商家。</span>
       <span>USD 折算参考：≈¥6.70 / USD</span>
     </footer>
   </div>
@@ -1239,13 +1229,14 @@
       var state = {
         group: 'all',
         query: '',
-        chartMode: {},
+        chartMode: rememberedTabs(),
         appended: loadSnapshots(),
         resetArmed: false
       };
 
       var resetTimer = null;
 
+      function rememberedTabs(){try{var v=JSON.parse(localStorage.getItem('ai_pricing_modes')||'{}'), tabs=Object.create(null);BASE_SKUS.forEach(s=>{if(v&&['auto','history','dist'].includes(v[s.id]))tabs[s.id]=v[s.id]});return tabs;}catch(_){return Object.create(null);}}
       function loadSnapshots() {
         try {
           var raw = window.localStorage.getItem(STORAGE_KEY);
@@ -1591,16 +1582,20 @@
             var mode = state.chartMode[sku.id] || 'dist';
             var hasHistory = Boolean(sku.history && sku.history.length > 0);
             var badgeHtml = sku.badge ? '<span class="tag-pill tag-' + sku.badge.tone + '">' + esc(sku.badge.text) + '</span>' : '';
-            var switchHtml = hasHistory ? '<div class="mode-switch"><button type="button" class="mode-btn' + (mode === 'dist' ? ' active' : '') + '" data-mode-sku="' + esc(sku.id) + '" data-mode-val="dist">报价对比</button><button type="button" class="mode-btn' + (mode === 'history' ? ' active' : '') + '" data-mode-sku="' + esc(sku.id) + '" data-mode-val="history">历史走势</button></div>' : '';
-            var sampleLabel = (mode === 'history' && hasHistory)
-              ? '历史观测 · 非实时' 
-              : (sku.singleMarkerOnly ? '无官方对应档 · 唯一实采值' : '由低到高 · 非时间走势');
+            var autoR=liveRows.get(liveMap[sku.id]);
+            var isAuto=mode==='auto'&&Boolean(autoR); if(!isAuto&&mode==='auto')mode='dist';
+            var nav=[];
+            function tab(v,txt){return '<button type="button" class="mode-btn'+(mode===v?' active':'')+'" aria-pressed="'+(mode===v)+'" data-mode-sku="'+esc(sku.id)+'" data-mode-val="'+v+'">'+txt+'</button>';}
+            if(hasHistory||autoR)nav.push(tab('dist','四锚点对比'));
+            if(hasHistory)nav.push(tab('history','历史走势'));
+            if(autoR)nav.push(tab('auto','自动行情'));
+            var switchHtml=nav.length?'<div class="mode-switch">'+nav.join('')+'</div>':'';
+            var sampleLabel=isAuto?liveTitle(autoR):(mode==='history'&&hasHistory?'原文件／本机历史':(sku.singleMarkerOnly?'无官方对应档 · 唯一报价':'低 → 高标准锚点对比'));
 
             html += '<article class="sku-card" data-id="' + esc(sku.id) + '">' +
               '<div class="card-head"><div class="card-identity"><div class="sku-title-row"><h3 class="sku-name">' + esc(sku.name) + '</h3>' + badgeHtml + '</div><p class="sku-meta">' + esc(sku.meta) + '</p></div></div>' +
               renderAnchorStrip(sku) +
-              '<div class="chart-frame"><div class="chart-topbar"><div class="chart-caption-left"><span class="sample-badge">' + esc(sampleLabel) + '</span></div>' + switchHtml + '</div>' + renderChartSVG(sku, mode) + '<div class="chart-tooltip" role="tooltip"></div></div>' +
-              '<div class="snapshot-note"><span>原文件报价 · 2026-12-22；本地追加另标日期</span></div><div class="snapshot-note auto-card-summary" data-auto-sku="' + esc(sku.id) + '">正在核对自动行情覆盖…</div>' +
+              '<div class="chart-frame"><div class="chart-topbar"><div class="chart-caption-left"><span class="sample-badge">' + esc(sampleLabel) + '</span></div>' + switchHtml + '</div>' + (isAuto?liveChart(autoR):renderChartSVG(sku, mode)) + '<div class="chart-tooltip" role="tooltip"></div></div>' +
               '<div class="card-links">' + renderSiteLink('priceai.cc', sku.links.priceai) + renderSiteLink('aiprice.club', sku.links.aiprice) + renderSiteLink('hmd.ngo', sku.links.hmd) + '</div>' +
             '</article>';
           });
@@ -1635,7 +1630,7 @@
       var sectionsEl = document.getElementById('sections-container');
       sectionsEl.addEventListener('click', function (e) {
         var mb = e.target.closest('.mode-btn');
-        if (mb) { state.chartMode[mb.getAttribute('data-mode-sku')] = mb.getAttribute('data-mode-val'); render(); return; }
+        if (mb) { state.chartMode[mb.getAttribute('data-mode-sku')] = mb.getAttribute('data-mode-val'); try{localStorage.setItem('ai_pricing_modes',JSON.stringify(state.chartMode))}catch(_){} render(); return; }
         var node = e.target.closest('.node-group');
         if (node) { var url = node.getAttribute('data-url'); if (safeLink(url)) window.open(safeLink(url), '_blank', 'noopener,noreferrer'); }
       });
@@ -1763,33 +1758,34 @@
         setFb('已重置为原文件报价基准。', 'ok');
       });
 
+      var liveMap={'gpt-plus-recharge':'gpt-plus','gpt-plus-acct':'gpt-plus','gpt-pro-5x':'gpt-pro-100','gpt-pro-20x':'gpt-pro-200','claude-pro':'claude-pro','claude-max-5x':'claude-max-5x','gemini-pro':'gemini-pro','gemini-ultra-5x':'gemini-ultra-5x','gemini-ultra-20x':'gemini-ultra-20x','grok-plus':'grok-plus','grok-premium':'grok-premium','grok-super':'grok-super','github-copilot-pro':'github-copilot-pro'};
+      var liveRows=new Map(),liveState='loading',seenSource=0,busy=false,polled=0;
+      var stamp=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(v)&&/(Z|[+-]\d{2}:\d{2})$/.test(v)?Date.parse(v):NaN;
+      var ok=n=>typeof n==='number'&&Number.isFinite(n)&&n>0;
+      var money=n=>'¥'+n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+      var bjt=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+      var info=[['mixed','综合','#485A75'],['topup','直充','#0F6E56'],['warranty','质保','#B45309']];
+      function liveTitle(r){var t=stamp(r.source_updated_at);return (liveState!=='ok'||r.status==='stale'||r.available===false||Date.now()-t>130*60000?'上次已知':'AI价网')+' · '+bjt.format(t);}
+      function cleanSeries(r){return info.flatMap(function([key,name,color]){var b=key==='mixed'?r:r.methods&&r.methods[key];if(!b||!ok(b.low_cny)||!Number.isFinite(stamp(b.source_updated_at)))return [];
+        var at=stamp(b.source_updated_at),m=new Map();(Array.isArray(b.history)?b.history:[]).forEach(p=>{if(p&&ok(p.low_cny)&&Number.isFinite(stamp(p.at))&&stamp(p.at)<=at)m.set(stamp(p.at),p.low_cny);});m.set(at,b.low_cny);
+        return [{key,name,color,at,price:b.low_cny,old:b.status==='stale'||b.available===false||Date.now()-at>130*60000,points:Array.from(m,([t,v])=>({t,v})).sort((a,b)=>a.t-b.t).slice(-168)}];});}
+      function liveChart(r){var series=cleanSeries(r),all=series.flatMap(s=>s.points);if(!all.length)return '<small>暂无同口径观测。</small>';
+        var a=Math.min(...all.map(p=>p.t)),b=Math.max(...all.map(p=>p.t)),low=Math.min(...all.map(p=>p.v)),hi=Math.max(...all.map(p=>p.v));var pad=Math.max((hi-low)*.1,hi===low?Math.max(.01,hi*.025):.01),lo=Math.max(0,low-pad),top=hi+pad;
+        var X=t=>a===b?228:58+(t-a)/(b-a)*337,Y=v=>105-(v-lo)/(top-lo)*81;
+        var svg='<svg class="chart-svg" viewBox="0 0 420 146" role="img" aria-label="'+esc(r.name)+' 自动行情，横轴北京时间，纵轴人民币。归属于同一产品的公开最低价，不代表指定商家或卡片交付条件。">';
+        series.forEach((s,i)=>{var xx=13+i*133;svg+='<circle cx="'+xx+'" cy="8" r="3" fill="'+s.color+'"/><text class="x-axis-text" x="'+(xx+7)+'" y="11">'+s.name+(s.old?'上次':'最低')+' '+money(s.price)+'</text>';});
+        [lo,(lo+top)/2,top].forEach(v=>{var y=Y(v);svg+='<path d="M55 '+y+'H402" stroke="#E9E5DA" fill="none"/><text class="axis-text" x="51" y="'+(y+3)+'" text-anchor="end">'+money(v)+'</text>';});
+        (a===b?[a]:[a,b]).forEach((t,i)=>{var pos=a===b?'middle':i?'end':'start';svg+='<text class="x-axis-text" x="'+X(t)+'" y="122" text-anchor="'+pos+'">'+bjt.format(t)+'</text>';});
+        series.forEach(s=>{if(s.points.length>1)svg+='<path data-live-line="'+s.key+'" d="'+s.points.map((p,i)=>(i?'L':'M')+X(p.t).toFixed(2)+','+Y(p.v).toFixed(2)).join(' ')+'" stroke="'+s.color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+          s.points.forEach(p=>{svg+='<circle class="live-observation" cx="'+X(p.t).toFixed(2)+'" cy="'+Y(p.v).toFixed(2)+'" r="'+(s.points.length===1?3.7:2.5)+'" fill="'+s.color+'" stroke="white" stroke-width=".8"><title>'+esc(r.name)+' · '+s.name+'最低 · '+bjt.format(p.t)+'（北京时间） · '+money(p.v)+'</title></circle>';});});
+        return svg+'<text x="210" y="140" text-anchor="middle" class="x-axis-text">同产品市场最低价 · 非指定商家报价 · 北京时间'+(a===b?' · 单次观测':'')+'</text></svg>';}
+      async function pull(force){if(busy||!force&&Date.now()-polled<4000)return;polled=Date.now();busy=true;var ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);try{var res=await fetch('./data/market.json',{cache:'no-store',signal:ctrl.signal});if(!res.ok)throw Error('http');var d=await res.json(),at=stamp(d.source_updated_at);if(d.schema!==1||!Number.isFinite(at)||at<seenSource||!Array.isArray(d.rows))throw Error('invalid');
+        var rr=new Map();d.rows.forEach(r=>{if(r&&typeof r.id==='string'&&typeof r.name==='string'&&ok(r.low_cny)&&Number.isFinite(stamp(r.source_updated_at)))rr.set(r.id,r);});if(!rr.size)throw Error('empty');liveRows.forEach((prev,id)=>{var cur=rr.get(id);if(!cur||stamp(cur.source_updated_at)<stamp(prev.source_updated_at)){rr.set(id,Object.assign({},prev,{status:'stale',available:false}));return;}var methods=Object.assign({},cur.methods||{});Object.entries(prev.methods||{}).forEach(([k,v])=>{if(!methods[k]||stamp(methods[k].source_updated_at)<stamp(v.source_updated_at))methods[k]=Object.assign({},v,{status:'stale',available:false});});rr.set(id,Object.assign({},cur,{methods}));});liveRows=rr;liveState=d.status==='ok'?'ok':'stale';seenSource=at;
+      }catch(e){liveState='stale';}finally{clearTimeout(timer);busy=false;render();}}
+      window.setInterval(()=>{if(!document.hidden)pull(false)},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull(false)});window.addEventListener('focus',()=>pull(false));
       renderSkuChips();
-      render();
+      render();pull(true);
     })();
   </script>
-<script>
-(function(){'use strict';
-const $=id=>document.getElementById(id), pick=$('live-product'), status=$('live-status'), out=$('live-content'), refreshBtn=$('live-refresh');
-const Z='Asia/Shanghai', cn=(dt,short=false)=>new Intl.DateTimeFormat('zh-CN',short?{timeZone:Z,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{timeZone:Z,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(dt);
-const money=v=>'¥'+v.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
-const E=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const palette=[['mixed','综合最低','#404B6B'],['topup','直充最低','#0F6E56'],['warranty','质保最低','#B45309']];
-let data=null,lastSeen=0,busy=false,failed=false,chosen='gpt-plus';
-const okPrice=n=>typeof n==='number'&&Number.isFinite(n)&&n>0, stamp=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\dT/.test(v)&&/(Z|[+-]\d\d:\d\d)$/.test(v)?Date.parse(v):NaN;
-function formatTime(t){return Number.isFinite(t)?cn(t):'未提供'}
-
-const equivalents={'gpt-plus-recharge':['gpt-plus','topup'],'gpt-plus-acct':['gpt-plus','mixed'],'gpt-pro-5x':['gpt-pro-100','mixed'],'gpt-pro-20x':['gpt-pro-200','mixed'],'claude-pro':['claude-pro','topup'],'claude-max-5x':['claude-max-5x','mixed'],'gemini-pro':['gemini-pro','topup'],'gemini-ultra-5x':['gemini-ultra-5x','mixed'],'gemini-ultra-20x':['gemini-ultra-20x','mixed'],'grok-plus':['grok-plus','mixed'],'grok-premium':['grok-premium','mixed'],'grok-super':['grok-super','mixed'],'cursor-monthly':['cursor-pro','mixed'],'github-copilot-pro':['github-copilot-pro','mixed']};
-function decorate(){document.querySelectorAll('[data-auto-sku]').forEach(el=>{const eq=equivalents[el.dataset.autoSku],r=eq&&data?.rows.find(v=>v.id===eq[0]);if(!r){el.textContent=data?'此档位暂无对应的授权自动行情':'自动行情尚未取得';return;}const method=r.methods?.[eq[1]],rec=method&&okPrice(method.low_cny)?method:r,kind=rec===r?'综合最低':eq[1]==='topup'?'直充最低':'质保最低';const age=(Date.now()-stamp(rec.source_updated_at))/60000,old=failed||data.status!=='ok'||!Number.isFinite(age)||age>130||r.status==='stale'||rec.status==='stale'||r.available===false||rec.available===false;el.innerHTML=`<span>${old?'上次已知 · ':''}同产品行情（非本卡同条件报价） · ${E(r.name)} ${kind} <b>${money(rec.low_cny)}</b> · 来源 ${formatTime(stamp(rec.source_updated_at))}${Number.isFinite(age)?' · '+Math.max(0,Math.floor(age))+' 分钟前':''}</span><button type="button" class="live-jump" data-live-jump="${E(r.id)}">查看自动走势 ↑</button>`;});}
-new MutationObserver(decorate).observe($('sections-container'),{childList:true});
-
-function normalize(v){if(!v||v.schema!==1||!Array.isArray(v.rows)||!['ok','stale','unavailable'].includes(v.status))throw Error('unexpected schema'); let rows=v.rows.filter(r=>r&&typeof r.id==='string'&&/^[a-z0-9_-]+$/.test(r.id)&&typeof r.name==='string'&&okPrice(r.low_cny)&&Number.isFinite(stamp(r.source_updated_at)));if(v.status==='ok'&&(!rows.length||!Number.isFinite(stamp(v.source_updated_at))))throw Error('no valid observations');return {...v,rows};}
-function seriesFor(r){return palette.flatMap(([id,name,col])=>{const b=id==='mixed'?r:r.methods?.[id];if(!b||!okPrice(b.low_cny))return [];const m=new Map();const at=stamp(b.source_updated_at);if(!Number.isFinite(at))return [];for(const p of Array.isArray(b.history)?b.history:[]){if(!p||!okPrice(p.low_cny))continue;const t=stamp(p.at);if(Number.isFinite(t)&&t<=at)m.set(t,p.low_cny)}m.set(at,b.low_cny);const pp=Array.from(m,([t,v])=>({t,v})).sort((a,b)=>a.t-b.t).slice(-168);return [{id,name,col,pp,price:b.low_cny,at}];});}
-function chart(series){let all=series.flatMap(s=>s.pp);if(!all.length)return '';let t0=Math.min(...all.map(p=>p.t)),t1=Math.max(...all.map(p=>p.t)),v0=Math.min(...all.map(p=>p.v)),v1=Math.max(...all.map(p=>p.v));const compact=window.matchMedia('(max-width:600px)').matches,W=compact?390:790,H=compact?188:205,L=compact?62:77,R=W-12,T=17,B=H-36;let pad=Math.max((v1-v0)*.12, v1===v0?Math.max(.01,v1*.025):.01);let lo=Math.max(0,v0-pad),hi=v1+pad;const x=t=>t===t0&&t0===t1?(L+R)/2:L+(t-t0)/(t1-t0)*(R-L),y=v=>B-(v-lo)/(hi-lo)*(B-T);let els='';[lo,(lo+hi)/2,hi].forEach(v=>{const yp=y(v);els+=`<path d="M${L},${yp}H${R}" stroke="#E9E5DA" fill="none"/><text x="${L-5}" y="${yp+4}" text-anchor="end">${money(v)}</text>`;});(t1===t0?[t0]:[t0,t1]).forEach(t=>{els+=`<text x="${x(t)}" y="${B+21}" text-anchor="${t1===t0?'middle':t===t0?'start':'end'}">${cn(t,true)}</text>`});for(const s of series){if(s.pp.length>1){els+=`<path data-live-line="${s.id}" d="${s.pp.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(2)+','+y(p.v).toFixed(2)).join(' ')}" stroke="${s.col}" stroke-width="2.25" fill="none" stroke-linejoin="round"/>`;}for(const p of s.pp){els+=`<circle class="live-observation" cx="${x(p.t).toFixed(2)}" cy="${y(p.v).toFixed(2)}" r="${s.pp.length===1?4:2.8}" fill="${s.col}" stroke="white" stroke-width=".9"><title>${s.name} · ${cn(p.t)} · ${money(p.v)}</title></circle>`;}}return `<svg viewBox="0 0 ${W} ${H}" class="live-chart" role="img" aria-label="按实际来源时间绘制的人民币报价；北京时间">${els}</svg>`;}
-function render(){if(!data)return;const {rows}=data;let r=rows.find(r=>r.id===chosen)||rows.find(r=>r.id==='gpt-plus')||rows[0];const t=stamp(data.source_updated_at),age=(Date.now()-t)/60000;const late=!Number.isFinite(age)||age>130;const stale=failed||data.status!=='ok'||late;let label=failed?'读取未成功，显示上一次结果':data.status!=='ok'?'数据源暂未刷新，保留上次结果':late?'来源数据更新延迟':'已取得最近一次行情';status.dataset.alert=stale?'yes':'no';status.textContent=`${label} · ${rows.length} 个公开行情产品 · 来源 ${formatTime(t)} · 采集检查 ${formatTime(stamp(data.checked_at))}（北京时间）`;if(!r){pick.disabled=true;out.textContent='暂无可用公开行情。';return;}chosen=r.id;pick.disabled=false;pick.replaceChildren(...rows.map(row=>new Option(row.name+' · '+row.category,row.id,row.id===chosen,row.id===chosen)));pick.value=chosen;let series=seriesFor(r);let points=series.flatMap(s=>s.pp.map(p=>({...p,name:s.name}))).sort((a,b)=>b.t-a.t);let badge=series.map(s=>`<span><i style="background:${s.col}"></i>${s.name} <strong>${money(s.price)}</strong> <small>· ${s.pp.length} 个点</small></span>`).join('');let tb=points.map(p=>`<tr><td>${cn(p.t)}</td><td>${p.name}</td><td>${money(p.v)}</td></tr>`).join('');out.innerHTML=`<div class="live-series">${badge}</div>${chart(series)}<p class="live-note">${series.every(s=>s.pp.length===1)?'每种报价目前只有一个时间点，暂不连线。':'仅连接同一种报价的观测点，间隔按实际时间绘制。'} 综合、直充和质保分别统计，商家范围可能重叠。产品来源时间 ${formatTime(stamp(r.source_updated_at))}（北京时间）。</p><details class="live-rowdata"><summary>展开价格记录（${points.length} 条）</summary><div class="live-tablewrap"><table><thead><tr><th>北京时间</th><th>报价口径</th><th>人民币</th></tr></thead><tbody>${tb}</tbody></table></div></details>`;decorate();}
-async function refresh(force){if(busy||!force&&Date.now()-lastSeen<4000)return;lastSeen=Date.now();busy=true;refreshBtn.disabled=true;let controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);try{let res=await fetch('./data/market.json',{cache:'no-store',signal:controller.signal});if(!res.ok)throw Error('HTTP '+res.status);let n=normalize(await res.json());if(data&&data.rows.length&&(!n.rows.length||stamp(n.source_updated_at)<stamp(data.source_updated_at)))throw Error('older result');data=n;failed=false;render();}catch(e){failed=true;if(data)render();else{status.textContent='未能读取自动行情。可以稍后刷新，下方原文件报价仍可查看。';status.dataset.alert='yes';pick.disabled=true;pick.replaceChildren(new Option('暂无行情',''));decorate();}}finally{clearTimeout(timer);busy=false;refreshBtn.disabled=false;}}
-pick.addEventListener('change',()=>{chosen=pick.value;render()});refreshBtn.addEventListener('click',()=>refresh(true));document.addEventListener('click',e=>{const b=e.target.closest('[data-live-jump]');if(!b)return;chosen=b.dataset.liveJump;render();document.getElementById('live-market').scrollIntoView({behavior:'smooth'});pick.focus({preventScroll:true});});document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(false)});window.addEventListener('focus',()=>refresh(false));window.matchMedia('(max-width:600px)').addEventListener('change',render);window.setInterval(()=>{if(!document.hidden)refresh(false)},60000);refresh(true);
-})();
-
-</script>
 </body>
 </html>
