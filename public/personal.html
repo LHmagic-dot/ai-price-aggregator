@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 市场价格趋势看板</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --ink: #111111;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --line: #e4e4e7;
+      --line-strong: #18181b;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --risk-low-bg: #ecfdf5;
+      --risk-low-fg: #047857;
+      --risk-med-bg: #fffbeb;
+      --risk-med-fg: #b45309;
+      --risk-high-bg: #fef2f2;
+      --risk-high-fg: #b91c1c;
+      --radius: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    header.masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid var(--line-strong);
+      margin-bottom: 20px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+    }
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .btn-refresh:hover { opacity: 0.86; }
+    .btn-refresh:disabled { opacity: 0.5; cursor: wait; }
+
+    /* Compliance Banner */
+    .compliance-note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    /* Category Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-radius: var(--radius);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { border-color: #a1a1aa; color: var(--ink); }
+    .tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+      font-weight: 500;
+    }
+    .tab-count {
+      font-size: 11px;
+      opacity: 0.72;
+      font-family: var(--font-mono);
+    }
+
+    /* Controls Toolbar */
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 10px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+    .search-input, .select-ctrl {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 13px;
+      background: var(--bg);
+      color: var(--ink);
+      outline: none;
+    }
+    .search-input:focus, .select-ctrl:focus { border-color: var(--ink); background: #fff; }
+    .risk-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      padding: 0 6px;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    /* Summary Row */
+    .result-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    /* Sub-group Section */
+    .subgroup {
+      margin-bottom: 24px;
+    }
+    .subgroup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 2px;
+      border-bottom: 1px solid var(--line-strong);
+      margin-bottom: 10px;
+    }
+    .subgroup-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .subgroup-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Offer Grid / Rows */
+    .offer-list {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .offer-row {
+      display: grid;
+      grid-template-columns: minmax(240px, 2.2fr) 115px 96px 130px 150px 110px;
+      gap: 12px;
+      align-items: center;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.12s ease;
+    }
+    .offer-row:last-child { border-bottom: none; }
+    .offer-row:hover { background: #f8fafc; }
+
+    .offer-title-main {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .offer-sub {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      background: var(--bg);
+    }
+
+    .price-cell {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .price-now {
+      font-size: 16px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--ink);
+    }
+    .price-ref {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .delta-up { color: #b91c1c; font-size: 11px; font-family: var(--font-mono); }
+    .delta-down { color: #047857; font-size: 11px; font-family: var(--font-mono); }
+    .delta-flat { color: var(--ink-muted); font-size: 11px; font-family: var(--font-mono); }
+
+    .spark-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .risk-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .risk-low { background: var(--risk-low-bg); color: var(--risk-low-fg); }
+    .risk-medium { background: var(--risk-med-bg); color: var(--risk-med-fg); }
+    .risk-high { background: var(--risk-high-bg); color: var(--risk-high-fg); }
+    .risk-reason {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .merchant-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 999px;
+      background: #fff;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      max-width: 145px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .contact-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    .actions-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-end;
+    }
+    .link-btn {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      text-decoration: none;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      background: #fff;
+      white-space: nowrap;
+    }
+    .link-btn:hover { background: var(--ink); color: #fff; }
+    .source-link {
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+    .source-link:hover { text-decoration: underline; }
+
+    /* Pagination */
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 24px;
+    }
+    .btn-load-more {
+      padding: 9px 22px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn-load-more:hover { background: var(--ink); color: #fff; }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      font-size: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--ink);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .offer-row {
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+      }
+      .spark-cell { display: none; }
+      .actions-cell { align-items: flex-start; flex-direction: row; gap: 10px; }
+    }
+    @media (max-width: 560px) {
+      .toolbar { grid-template-columns: 1fr; }
+      header.masthead { align-items: flex-start; }
+    }
+    .market-panel { border:1px solid #cbd5e1; border-radius:10px; background:#fff; padding:16px; margin:14px 0; color:#18181b; }
+    .market-panel h2 {font-size:1.05rem; margin:0 0 8px}
+    .market-panel p {font-size:.86rem; line-height:1.5; margin:8px 0}
+    .sources-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:8px}
+    .source-card {border:1px solid #e4e4e7; border-radius:8px; padding:10px; font-size:.83rem}
+    .market-scroll {overflow-x:auto}
+    .market-table {width:100%; border-collapse:collapse; font-size:.83rem; white-space:nowrap}
+    .market-table td,.market-table th {padding:8px; text-align:left; border-bottom:1px solid #e4e4e7}
+    .market-table td:nth-child(3) {font-weight:700}
+    .market-panel a {color:#075985;text-decoration:underline}
+    .trend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.trend-card{border:1px solid #d4d4d8;border-radius:9px;padding:12px;min-width:0}.trend-card h3{font-size:1rem;margin:0 0 6px}.trend-card svg{width:100%;height:auto;display:block}.trend-price{font-weight:700;font-size:1.25rem}.trend-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0}.trend-meta{font-size:.82rem;color:#52525b}.trend-controls button,.trend-controls select{font:inherit;padding:6px 10px;border:1px solid #a1a1aa;border-radius:6px;background:white}.trend-card p{overflow-wrap:anywhere}
+    [hidden]{display:none!important}.toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,220px)}.market-section-title{font-size:1.05rem;margin:18px 0 10px}.trend-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.trend-controls input{max-width:100%}.trend-controls label{min-width:0;max-width:100%}.trend-controls select{max-width:100%}details.market-panel summary{font-weight:700;cursor:pointer;line-height:1.6}@media(max-width:560px){.toolbar{grid-template-columns:minmax(0,1fr)}.trend-controls{align-items:flex-start}.trend-controls label{display:flex;flex-wrap:wrap;gap:6px}.trend-card{width:100%;box-sizing:border-box}.status-bar{flex-wrap:wrap}.market-panel{padding:12px}.trend-card svg{max-height:230px}}
+    .large-chart{border:1px solid #d4d4d8;border-radius:10px;background:#fcfcfd;margin:10px 0 16px;padding:12px;min-width:0}.large-chart h3{margin:0 0 6px;font-size:1rem}.large-chart svg{display:block;width:100%;height:auto;max-height:420px}.line-legend{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}.line-legend span{display:inline-flex;align-items:center;gap:5px;font-size:.85rem}.line-key{width:16px;height:4px;display:inline-block;border-radius:4px}@media(max-width:560px){.large-chart{padding:8px}.line-legend{gap:6px;flex-direction:column}.large-chart svg{min-height:200px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div class="brand">
+        <h1>AI 市场价格趋势看板</h1>
+        <p>三站价格观察 · 同口径真实走势图 · 授权公开汇总每小时计划更新</p>
+      </div>
+      <div class="status-bar">
+        <span class="stat-pill" id="fx-pill">市场套餐：--</span>
+        <span class="stat-pill" id="updated-pill">市场源时间：--</span>
+        <button class="btn-refresh" id="refresh-btn" type="button">↻ 刷新页面数据</button>
+      </div>
+    </header>
+
+    <div class="compliance-note">
+      <strong>数据说明：</strong>三站市场价格分别观察。公开报价汇总由 AI价网同源开放数据每小时计划刷新；三站个人价格快照每 6 小时复查，打开更新链接自动合并。不同充值方式、质保和订阅时长不可混作同一价格口径。第三方价格不是成交保证。
+    </div>
+
+    <section class="market-panel" id="private-trends" aria-label="三站个人价格曲线"><h2>三站价格曲线 · 个人观察</h2><p>三个来源的价格口径不同，分别记录；同一产品使用相同人民币纵轴。专享快照仅存本浏览器，不写入公开仓库。打开新观察链接即可合并更新，也可导入价格快照 JSON。</p><div class="trend-controls"><label>产品 <select id="trend-product" aria-label="价格曲线产品"></select></label><label>导入 <input id="trend-import" type="file" accept=".json,application/json"></label><button id="trend-export" type="button">导出本机记录</button></div><p id="trend-status" aria-live="polite">正在读取本机快照…</p><div id="personal-overlay" class="large-chart" aria-label="三站价格折线对照图"></div><div class="trend-grid" id="trend-cards"></div></section>
+    <h2 class="market-section-title">AI价网开放市场行情</h2><nav class="tabs" id="category-tabs" aria-label="公开套餐分类"></nav>
+
+    <section class="toolbar" aria-label="公开市场行情筛选与排序">
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="搜索公开行情套餐（如 Plus、Pro、Claude）"
+      />
+      <select id="platform-filter" hidden aria-hidden="true" aria-label="已停用的商家筛选">
+        <option value="ALL">全部商家</option>
+      </select>
+      <select id="sort-select" class="select-ctrl" aria-label="排序方式">
+        <option value="recommended">按产品默认排序</option>
+        <option value="price_asc">混合参考价从低到高</option>
+        <option value="price_desc">混合参考价从高到低</option>
+        
+      </select>
+      <label class="risk-toggle" hidden aria-hidden="true">
+        <input id="hide-high-risk" type="checkbox" />
+        隐藏高风险报价
+      </label>
+    </section>
+
+    <div class="result-meta">
+      <span id="result-summary">正在加载最新快照…</span>
+      <span id="risk-summary"></span>
+    </div>
+
+
+
+    <main id="offers-container" hidden></main>
+
+    <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+      <button class="btn-load-more" id="load-more-btn" type="button">加载更多报价</button>
+    </div>
+
+    <section class="market-panel" aria-label="真实市场观察">
+      <h2>授权公开市场价格走势 · AI价网同源数据</h2><div class="trend-controls"><label>选择公开行情套餐 <select id="public-chart-product" aria-label="公开价格曲线产品"></select></label></div><div class="large-chart" id="public-overlay" aria-label="公开行情价格趋势折线图"></div>
+      <div class="sources-grid">
+        <div class="source-card"><strong><a href="https://priceai.cc/" target="_blank" rel="noopener noreferrer">PriceAI · priceai.cc</a></strong><br/>仅来源入口；逐条报价及批量数据需获得书面授权。<a href="https://github.com/dimthink/PriceAI/blob/main/DATA_LICENSE.md" target="_blank" rel="noopener noreferrer">数据政策</a></div>
+        <div class="source-card"><strong><a href="https://aiprice.club/" target="_blank" rel="noopener noreferrer">AI价网 · aiprice.club</a></strong><br/>同团队 <a href="https://priceai.club/open-data" target="_blank" rel="noopener noreferrer">PriceAI.club 开放汇总</a>，CC BY 4.0，按小时取样；不提供逐商家联系方式。</div>
+        <div class="source-card"><strong><a href="https://hmd.ngo/" target="_blank" rel="noopener noreferrer">货名单 · hmd.ngo</a></strong><br/>仅来源入口；风险报告供独立核查，整站转载受限，联系方式号码不公开。<a href="https://hmd.ngo/about" target="_blank" rel="noopener noreferrer">说明</a></div>
+      </div>
+      <p id="market-status">正在读取授权公开汇总…</p>
+      <p>数据来源：PriceAI（priceai.club），<a href="https://priceai.club/open-data" target="_blank" rel="noopener noreferrer">CC BY 4.0 开放数据</a>；与 aiprice.club 同源，非 priceai.cc。仅统计标准套餐公开报价，不代表实际商家信誉或可购买资格。走势仅来自成功取得的历史采样。代充和长质保是两个不同且可能重叠的指标，分别追踪；不足两个观测点不画曲线。</p>
+      <div class="market-scroll" id="market-rows"></div>
+    </section>
+    <details class="market-panel" aria-label="指定三站产品导航"><summary>三站原始产品目录与风险查询 ↗</summary><p>可在原站查最新店铺、库存及价格；这里不冒充已复制完整商家名单。三站范围可能重合，数量不可相加。</p><div class="market-scroll" id="source-index"></div><p><a href="https://priceai.cc/channels" target="_blank" rel="noopener noreferrer">PriceAI.cc 全部分类</a> · <a href="https://aiprice.club/market" target="_blank" rel="noopener noreferrer">AI价网全部报价</a> · <a href="https://hmd.ngo/shops" target="_blank" rel="noopener noreferrer">货名单全部商家</a> · <a href="https://hmd.ngo/check" target="_blank" rel="noopener noreferrer">货名单风险核查</a></p><p>风险：第三方收录、低价或没有举报均不代表安全；商家主体、付款来源、授权、退款和售后需独立确认。未核实不标为低风险。</p></details>
+    <footer>
+      <span>公开行情快照：<code>./data/market.json</code> · 三站个人历史仅本机保存</span>
+      <span>开源参考架构 · 请遵守数据源 robots.txt 与服务条款</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    (() => {
+      const PAGE_SIZE = 24;
+      const RISK_LABEL = { lower: '授权证据较强', medium: '中风险', high: '高风险', unknown: '待核验' };
+      const RISK_RANK = { lower: 0, medium: 1, unknown: 2, high: 3 };
+
+      const state = {
+        snapshot: null,
+        market: null,
+        feed: { prices: 'waiting', market: 'waiting' },
+        lastCheck: null,
+        loading: false,
+        activeCategory: 'ALL',
+        search: '',
+        platform: 'ALL',
+        sort: 'recommended',
+        hideHighRisk: false,
+        visibleCount: PAGE_SIZE,
+      };
+
+      const el = {
+        fxPill: document.getElementById('fx-pill'),
+        updatedPill: document.getElementById('updated-pill'),
+        refreshBtn: document.getElementById('refresh-btn'),
+        tabs: document.getElementById('category-tabs'),
+        search: document.getElementById('search-input'),
+        platform: document.getElementById('platform-filter'),
+        sort: document.getElementById('sort-select'),
+        hideHighRisk: document.getElementById('hide-high-risk'),
+        resultSummary: document.getElementById('result-summary'),
+        riskSummary: document.getElementById('risk-summary'),
+        container: document.getElementById('offers-container'),
+        loadMoreWrap: document.getElementById('load-more-wrap'),
+        loadMoreBtn: document.getElementById('load-more-btn'),
+        toast: document.getElementById('toast'),
+      };
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function safeUrl(value) {
+        try {
+          const url = new URL(String(value ?? ''));
+          return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+        } catch { return ''; }
+      }
+
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.toast.classList.remove('show'), 1800);
+      }
+
+      function formatTime(iso) {
+        if (!iso) return '--';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return iso;
+        return d.toLocaleString('zh-CN', {
+          timeZone:'Asia/Shanghai', year:'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12:false,
+        });
+      }
+
+      function renderSparkline(points) {
+        if (!Array.isArray(points) || points.length < 2) return '';
+        const w = 78, h = 24, pad = 2;
+        const min = Math.min(...points);
+        const max = Math.max(...points);
+        const range = max - min || 1;
+        const coords = points.map((v, i) => {
+          const x = pad + (i / (points.length - 1)) * (w - pad * 2);
+          const y = h - pad - ((v - min) / range) * (h - pad * 2);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        const trendUp = points[points.length - 1] > points[0];
+        const trendDown = points[points.length - 1] < points[0];
+        const color = trendUp ? '#b91c1c' : trendDown ? '#047857' : '#71717a';
+        return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-label="实际采样价格走势">
+          <polyline fill="none" stroke="${color}" stroke-width="1.6" points="${coords}" />
+        </svg>`;
+      }
+
+      function buildTabs() {
+        const cats = state.snapshot?.categories || [];
+        const offers = state.market?.rows || [];
+        const counts = {};
+        offers.forEach(o => { counts[o.category] = (counts[o.category] || 0) + 1; });
+
+        const allBtn = `<button class="tab-btn ${state.activeCategory === 'ALL' ? 'active' : ''}" data-cat="ALL">全部 <span class="tab-count">${offers.length}</span></button>`;
+        const catBtns = cats.map(c => {
+          const cnt = counts[c.name] || 0;
+          const active = state.activeCategory === c.name ? 'active' : '';
+          return `<button class="tab-btn ${active}" data-cat="${esc(c.name)}">${esc(c.name)} <span class="tab-count">${cnt}</span></button>`;
+        }).join('');
+        el.tabs.innerHTML = allBtn + catBtns;
+
+        el.tabs.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeCategory = btn.dataset.cat;
+            state.visibleCount = PAGE_SIZE;
+            buildTabs();
+            renderOffers();
+          });
+        });
+      }
+
+      function populatePlatforms() {
+        const platforms = [...new Set((state.snapshot?.offers||[]).map(o=>o.merchant))].sort();
+        const prev = state.platform;
+        el.platform.innerHTML = `<option value="ALL">全部商家</option>` +
+          platforms.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+        state.platform = platforms.includes(prev) ? prev : 'ALL';
+        el.platform.value = state.platform;
+      }
+
+      function getFilteredOffers() {
+        const kw = state.search.trim().toLowerCase();
+        return (state.snapshot?.offers||[]).filter(o =>
+          (state.activeCategory==='ALL'||o.category===state.activeCategory) &&
+          (state.platform==='ALL'||o.merchant===state.platform) &&
+          (!state.hideHighRisk||o.risk!=='high') &&
+          (!kw||[o.merchant,o.category,o.product,o.region,o.terms,o.riskReason].join(' ').toLowerCase().includes(kw))
+        ).sort((a,b)=>{
+          const group=(a.category+' '+a.product).localeCompare(b.category+' '+b.product);
+          if(group) return group;
+          if(state.sort==='platform') return a.merchant.localeCompare(b.merchant);
+          if(state.sort==='price_asc'||state.sort==='price_desc'){
+            const unit=(a.currency+' '+a.unit).localeCompare(b.currency+' '+b.unit);
+            if(unit) return unit;
+            if(a.price==null||b.price==null) return Number(a.price==null)-Number(b.price==null);
+            return state.sort==='price_asc'?a.price-b.price:b.price-a.price;
+          }
+          return (RISK_RANK[a.risk]??3)-(RISK_RANK[b.risk]??3)||a.merchant.localeCompare(b.merchant);
+        });
+      }
+
+      function renderMarket() {
+        const box=document.getElementById('market-rows'), status=document.getElementById('market-status');
+        const market=state.market;
+        if(!market) { status.textContent=state.feed.market==='failed'?'授权汇总读取失败 · 页面检查 '+formatTime(state.lastCheck):'授权汇总暂不可用'; box.textContent='等待有效采集。'; return; }
+        const flags = [];
+        if(state.feed.market==='failed') flags.push('页面读取失败（保留旧数据）');
+        else if(state.feed.market==='unchanged') flags.push('来源时间未变');
+        else flags.push('已读取发布快照');
+        if(market.status!=='ok') flags.push('上游采集失败或未刷新');
+        if(isOld(market.source_updated_at)) flags.push('来源超过 130 分钟或时间未知');
+        status.textContent=flags.join(' · ')+' · 来源时间 '+formatTime(market.source_updated_at)+' · 采集检查 '+formatTime(market.checked_at)+' · 页面检查 '+formatTime(state.lastCheck);
+        const search=state.search.trim().toLowerCase();
+        const rows=(market.rows||[]).filter(r=>(state.activeCategory==='ALL'||r.category===state.activeCategory)&&(!search||(r.name+' '+r.category).toLowerCase().includes(search)));
+        if(state.sort==='price_asc') rows.sort((a,b)=>a.low_cny-b.low_cny);
+        else if(state.sort==='price_desc') rows.sort((a,b)=>b.low_cny-a.low_cny);
+        if(!rows.length) { box.textContent='此分类暂无可授权接入的有效市场汇总；不使用演示报价或虚构联系人。'; return; }
+        box.innerHTML='<table class="market-table"><thead><tr><th>分类</th><th>标准产品</th><th>代充最低 / 实测走势</th><th>长质保最低 / 实测走势</th><th>混合公开参考价（不同比较口径）</th><th>数据来源</th></tr></thead><tbody>'+rows.map(r=>{
+          function seriesCell(method){
+            if(!method) return '等待同口径采样';
+            const points=(method.history||[]).map(x=>Number(x.low_cny)).filter(Number.isFinite);
+            const move=points.length>1&&points[0]>0?(100*(points[points.length-1]-points[0])/points[0]).toFixed(1)+'%':'待积累';
+            return '¥'+Number(method.low_cny).toFixed(2)+'<br>'+esc(method.shops)+' 家有货 · '+(points.length>=2?renderSparkline(points)+' '+move+' · '+points.length+' 点':'首次采样');
+          }
+          const history=(r.history||[]).map(x=>Number(x.low_cny)).filter(Number.isFinite);
+          const trend=history.length>=2?renderSparkline(history)+' ('+history.length+' 点)':'待积累';
+          return '<tr><td>'+esc(r.category)+'</td><td>'+esc(r.name)+'</td><td>'+seriesCell(r.methods?.topup)+'</td><td>'+seriesCell(r.methods?.warranty)+'</td><td>¥'+Number(r.low_cny).toFixed(2)+' · '+esc(r.shop_count)+' 家<br>'+trend+'</td><td>仅市场汇总'+(safeUrl(r.source_page)?'<br><a href="'+esc(safeUrl(r.source_page))+'" target="_blank" rel="noopener noreferrer">同源产品目录 ↗</a>':'')+'</td></tr>'
+        }).join('')+'</tbody></table>';
+      }
+
+      const SOURCE_GROUPS = [["ChatGPT","ChatGPT Plus","https://priceai.cc/products/chatgpt-plus-recharge","https://aiprice.club/market/category/gpt-plus","https://hmd.ngo/p/chatgpt-plus"],["ChatGPT","ChatGPT Pro 100","https://priceai.cc/products/chatgpt-pro-5x","https://aiprice.club/market/category/gpt-pro-100","https://hmd.ngo/p/chatgpt-pro-5x"],["ChatGPT","ChatGPT Pro 200","https://priceai.cc/products/chatgpt-pro-20x","https://aiprice.club/market/category/gpt-pro-200","https://hmd.ngo/p/chatgpt-pro-20x"],["Claude","Claude Pro","https://priceai.cc/products/claude-pro-month","https://aiprice.club/market/category/claude-pro","https://hmd.ngo/p/claude-pro"],["Claude","Claude Max 5x","https://priceai.cc/products/claude-max-5x","https://aiprice.club/market/category/claude-max-5x","https://hmd.ngo/p/claude-max-5x"],["Claude","Claude Max 20x","https://priceai.cc/products/claude-max-20x","https://aiprice.club/market/category/claude-max-20x","https://hmd.ngo/p/claude-max-20x"],["Gemini","Gemini Pro","https://priceai.cc/products/gemini-pro-recharge","https://aiprice.club/market/category/gemini-pro","https://hmd.ngo/p/gemini-pro"],["Gemini","Gemini Ultra 5x",null,"https://aiprice.club/market/category/gemini-ultra-5x",null],["Gemini","Gemini Ultra 20x",null,"https://aiprice.club/market/category/gemini-ultra-20x",null],["Grok","Grok Plus",null,"https://aiprice.club/market/category/grok-plus","https://hmd.ngo/p/grok-plus"],["Grok","Grok Premium","https://priceai.cc/products/super-grok","https://aiprice.club/market/category/grok-premium","https://hmd.ngo/p/grok-premium"],["编程与创作","Suno",null,"https://aiprice.club/market/category/suno",null],["编程与创作","Canva",null,"https://aiprice.club/market/category/canva",null],["API 与中转","API 市场信息","https://priceai.cc/api-transit","https://aiprice.club/llm-gateway",null]];
+      function renderSourceIndex() {
+        const kw=state.search.trim().toLowerCase();
+        const rows=SOURCE_GROUPS.filter(row=>(state.activeCategory==='ALL'||row[0]===state.activeCategory)&&(!kw||(row[0]+' '+row[1]).toLowerCase().includes(kw)));
+        const box=document.getElementById('source-index');
+        if(!rows.length){box.textContent='此分类暂无已核实的对应产品页；不展示未经核验的账户、验证类商家或联系方式。可参考来源首页与风险说明。';return}
+        box.innerHTML='<table class="market-table"><thead><tr><th>类目</th><th>产品</th><th>PriceAI.cc</th><th>AI价网</th><th>货名单</th></tr></thead><tbody>'+rows.map(row=>'<tr><td>'+esc(row[0])+'</td><td>'+esc(row[1])+'</td>'+row.slice(2).map(url=>{const safe=safeUrl(url);return '<td>'+(safe?'<a href="'+esc(safe)+'" target="_blank" rel="noopener noreferrer">原站目录 ↗</a>':'未核实对应页')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>';
+      }
+      function renderOffers() {
+        renderSourceIndex();
+        renderMarket();
+        renderPublicOverlay();
+        const list=getFilteredOffers(), visible=list.slice(0,state.visibleCount);
+        const count=(state.market?.rows||[]).filter(o=>(state.activeCategory==='ALL'||o.category===state.activeCategory)&&(!state.search.trim()||(o.name+' '+o.category).toLowerCase().includes(state.search.trim().toLowerCase()))).length;
+        el.resultSummary.textContent='当前 '+count+' 个公开价格套餐 · 不是商家数量';
+        el.riskSummary.textContent='北京时间 · 同源行情；不保证成交价';
+        if(!visible.length){
+          el.container.textContent='按用户要求停止逐店爬虫。请查看下方公开市场价格走势。';
+        } else {
+          const groups=new Map();
+          visible.forEach(o=>{const key=o.category+' · '+o.product;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(o)});
+          el.container.innerHTML=[...groups].map(([group,items])=>
+            '<section class="subgroup"><div class="subgroup-header"><span class="subgroup-title">'+esc(group)+'</span><span class="subgroup-meta">'+items.length+' 条</span></div><div class="offer-list">'+items.map(o=>{
+              const source=safeUrl(o.source), contact=safeUrl(o.contactUrl), proof=safeUrl(o.proof);
+              const price=o.price==null?'询价':(o.currency==='%'?Number(o.price).toFixed(1)+'%':esc(o.currency)+' '+Number(o.price).toFixed(2));
+              const isLink=o.contact.includes('表')||o.contact.includes('页面')||o.contact.includes('联系销售');
+              return '<div class="offer-row"><div><div class="offer-title-main">'+esc(o.product)+'</div><div class="offer-sub"><span class="tag">'+esc(o.region)+'</span><span>'+(o.status==='stale'?'读取失败/保留旧数据':'原站采样')+'</span></div><div class="risk-reason">'+esc(o.terms)+'</div></div>'
+                +'<div class="price-cell"><div class="price-now">'+price+'</div><div class="price-ref">'+esc(o.unit)+'</div></div>'
+                +'<div class="spark-cell">'+((o.history||[]).length>=2?renderSparkline(o.history.map(p=>Number(p.price)))+' '+o.history.length+' 点':'首次采样')+'<br>'+esc(formatTime(o.observed_at))+'</div>'
+                +'<div><span class="risk-badge risk-'+(o.risk==='lower'?'low':o.risk==='high'?'high':'medium')+'">'+esc(RISK_LABEL[o.risk]||'待核验')+'</span><div class="risk-reason">'+esc(o.riskReason)+'</div>'+(proof?'<a class="source-link" href="'+esc(proof)+'" target="_blank" rel="noopener noreferrer">证据 ↗</a>':'')+'</div>'
+                +'<div><div class="merchant-name">'+esc(o.merchant)+'</div>'+((contact&&o.risk!=='high')?'<button class="contact-pill" type="button" data-copy="'+esc(isLink?contact:o.contact)+'">📋 '+esc(o.contact)+'</button><br><a class="source-link" href="'+esc(contact)+'" target="_blank" rel="noopener noreferrer">商务联系 ↗</a>':'<div class="risk-reason">'+esc(o.contact)+'</div>')+'</div>'
+                +'<div class="actions-cell">'+(source?'<a class="link-btn" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">原站数据（非购买） ↗</a>':'')+'</div></div>';
+            }).join('')+'</div></section>').join('');
+          el.container.querySelectorAll('.contact-pill').forEach(btn=>btn.addEventListener('click',async()=>{
+            const value=btn.dataset.copy;
+            try {await navigator.clipboard.writeText(value);showToast('已复制：'+value)}
+            catch{showToast('请手动复制：'+value)}
+          }));
+        }
+        el.loadMoreWrap.style.display=list.length>state.visibleCount?'block':'none';
+        el.loadMoreBtn.textContent='加载更多商家（剩余 '+Math.max(0,list.length-state.visibleCount)+' 条）';
+      }
+
+      const STALE_MS = 130 * 60 * 1000;
+      function isOld(iso) {
+        const time = Date.parse(iso);
+        return !Number.isFinite(time) || Date.now() - time > STALE_MS;
+      }
+
+      async function readFeed(file, stamp, arrayKey) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+        try {
+          const response = await fetch('./data/' + file + '?t=' + stamp, {cache:'no-store', signal:controller.signal});
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          const data = await response.json();
+          if (!data || !Array.isArray(data[arrayKey])) throw new Error('Invalid snapshot');
+          return data;
+        } finally { clearTimeout(timer); }
+      }
+
+      async function loadSnapshot(isManual = false) {
+        if(state.loading) return;
+        state.loading = true;
+        el.refreshBtn.disabled = true;
+        try {
+          const stamp = Date.now();
+          const results = await Promise.allSettled([
+            readFeed('prices.json', stamp, 'offers'),
+            readFeed('market.json', stamp, 'rows')
+          ]);
+          state.lastCheck = new Date().toISOString();
+          const [prices, market] = results;
+          if (prices.status === 'fulfilled') {
+            const next = prices.value, prev = state.snapshot;
+            state.feed.prices = prev && prev.generated_at === next.generated_at ? 'unchanged' : 'updated';
+            state.snapshot = next;
+          } else state.feed.prices = 'failed';
+          if (market.status === 'fulfilled') {
+            const next = market.value, prev = state.market;
+            state.feed.market = prev && prev.source_updated_at === next.source_updated_at ? 'unchanged' : 'updated';
+            state.market = next;
+          } else state.feed.market = 'failed';
+
+          const data = state.snapshot;
+          el.fxPill.textContent = '公开市场套餐：'+(state.market?.rows?.length||0)+' 个';
+          const flags = [];
+          if(state.feed.prices==='failed') flags.push('商家目录读取失败'+(data?'（保留旧数据）':''));
+          else if(state.feed.prices==='unchanged') flags.push('商家目录未变');
+          else flags.push('商家目录已读取');
+          if(data) flags.push('原站最近检查（不等于成交价）');
+          el.updatedPill.textContent = (state.feed.market==='failed'?'市场读取失败 · ':'市场源时间：')+formatTime(state.market?.source_updated_at)+' 北京时间';
+          buildTabs();
+          populatePlatforms();
+          renderOffers();
+          if(!state.market) el.resultSummary.textContent='市场汇总暂不可用';
+          if(isManual) {
+            const failed = state.feed.prices==='failed'||state.feed.market==='failed';
+            const stale = !data||Object.values(data.direct_reports||{}).some(r=>r.status!=='ok')||!state.market||isOld(state.market.source_updated_at)||state.market.status!=='ok';
+            showToast(failed?'部分或全部读取失败；保留有效旧数据':stale?'已检查快照，部分数据未刷新或已过期':'已检查发布快照'+(state.feed.prices==='unchanged'&&state.feed.market==='unchanged'?'（未变）':''));
+          }
+        } finally {
+          el.refreshBtn.disabled = false;
+          state.loading = false;
+        }
+      }
+
+      // Local-only observation history. No fetch, analytics or server upload.
+      const TREND_SOURCES=[
+        {name:"PriceAI.cc",metric:"有货质保至少 15 天参考价",color:"#2563eb",url:"https://priceai.cc/"},
+        {name:"AI价网",metric:"同源开放数据：代充最低参考价",color:"#059669",url:"https://priceai.club/open-data"},
+        {name:"货名单",metric:"本产品月付/订阅有货最低参考价",color:"#b45309",url:"https://hmd.ngo/"}
+      ];
+      const TREND_KEY="hao-price-trends-v1";
+      const trendUI={select:document.getElementById("trend-product"),file:document.getElementById("trend-import"),out:document.getElementById("trend-export"),status:document.getElementById("trend-status"),cards:document.getElementById("trend-cards")};
+      let personal={v:1,p:[],r:[]};
+      function validatedTrend(d){
+        if(!d||d.v!==1||!Array.isArray(d.p)||!Array.isArray(d.r)||d.p.length>200||d.r.length>6000)throw Error("快照格式无效");
+        if(!d.p.every(p=>typeof p==="string"&&p.length>0&&p.length<=100))throw Error("产品名称无效");
+        const rows=d.r.filter(r=>Array.isArray(r)&&r.length===5&&Number.isInteger(r[0])&&r[0]>=0&&r[0]<3&&Number.isInteger(r[1])&&r[1]>=0&&r[1]<d.p.length&&Number.isInteger(r[2])&&r[2]>1600000000&&r[2]<4102444800&&Number.isInteger(r[3])&&r[3]>=r[2]&&r[3]<4102444800&&typeof r[4]==="number"&&Number.isFinite(r[4])&&r[4]>0&&r[4]<1e8);
+        if(rows.length!==d.r.length)throw Error("含无效价格记录");
+        return {v:1,p:d.p,r:rows};
+      }
+      function mergeTrend(incoming){
+        const d=validatedTrend(incoming), p=[...new Set([...personal.p,...d.p])];
+        const rows=new Map();
+        for(const src of [personal,d])for(const row of src.r){const rr=[row[0],p.indexOf(src.p[row[1]]),row[2],row[3],row[4]],key=rr.slice(0,3).join(":");const prev=rows.get(key);if(!prev||rr[3]>=prev[3])rows.set(key,rr)}
+        personal={v:1,p,r:[...rows.values()].sort((a,b)=>a[2]-b[2]).slice(-6000)};
+        try{localStorage.setItem(TREND_KEY,JSON.stringify(personal));return true}catch{return false}
+      }
+      function bj(sec){return new Date(sec*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false})}
+      function chartTrend(rows,t0,t1,lo,hi,color){
+        if(!rows.length)return '<p class="trend-meta">等待该站实际观测。</p>';
+        const w=300,h=145,L=47,R=12,T=12,B=38;
+        const x=t=>L+(t-t0)/(t1-t0||1)*(w-L-R);
+        const y=v=>T+(hi-v)/(hi-lo||1)*(h-T-B);
+        const points=rows.map(r=>x(r[2]).toFixed(2)+","+y(r[4]).toFixed(2)).join(" ");
+        const circles=rows.map(r=>'<circle cx="'+x(r[2]).toFixed(2)+'" cy="'+y(r[4]).toFixed(2)+'" r="3" fill="'+color+'"><title>'+esc(bj(r[2])+" ¥"+r[4].toFixed(2))+'</title></circle>').join("");
+        return '<svg viewBox="0 0 300 145" role="img" aria-label="真实价格观测曲线，人民币，时间为北京时间"><path d="M47 12V107H288" fill="none" stroke="#a1a1aa"/><text x="3" y="16" font-size="10" fill="#52525b">'+hi.toFixed(1)+'</text><text x="3" y="108" font-size="10" fill="#52525b">'+lo.toFixed(1)+'</text><text x="47" y="125" font-size="9" fill="#52525b">'+esc(bj(t0))+'</text><text x="288" y="139" text-anchor="end" font-size="9" fill="#52525b">'+esc(bj(t1))+'</text>'+(rows.length>1?'<polyline points="'+points+'" stroke="'+color+'" stroke-width="2" fill="none"/>':'')+circles+'</svg>';
+      }
+      function largeTrend(series,title){
+        const unit="人民币元";const valid=series.map(s=>({...s,points:(s.points||[]).filter(p=>Number.isFinite(p.t)&&Number.isFinite(p.v)&&p.v>0).sort((a,b)=>a.t-b.t)}));
+        const points=valid.flatMap(s=>s.points);
+        if(!points.length)return '<h3>'+esc(title)+'</h3><p>暂无真实观测。等待源数据更新或导入观察快照。</p>';
+        const times=points.map(p=>p.t), values=points.map(p=>p.v);
+        let t0=Math.min(...times),t1=Math.max(...times);
+        if(t0===t1){t0-=1800;t1+=1800;}
+        let lo=Math.min(...values),hi=Math.max(...values);let pad=Math.max((hi-lo)*.1,hi*.025,.01);lo=Math.max(0,lo-pad);hi+=pad;
+        const w=680,h=306,L=64,R=30,T=28,B=54,iw=w-L-R,ih=h-T-B;
+        const x=t=>L+(t-t0)/(t1-t0)*iw, y=v=>T+(hi-v)/(hi-lo)*ih;
+        let grid='';
+        for(let i=0;i<=4;i++){const yy=T+i*ih/4,v=hi-i*(hi-lo)/4;grid+='<line x1="'+L+'" x2="'+(w-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e4e4e7"/><text x="'+(L-7)+'" y="'+(yy+4)+'" text-anchor="end" font-size="12" fill="#52525b">'+Number(v.toPrecision(5))+'</text>'}
+        const xlabels=[0,.25,.5,.75,1].map(i=>{const t=t0+i*(t1-t0);return '<text x="'+x(t).toFixed(1)+'" y="'+(h-B+22)+'" font-size="11" text-anchor="'+(i===0?'start':i===1?'end':'middle')+'" fill="#52525b">'+esc(bj(Math.round(t)))+'</text>'}).join('');
+        let lines=valid.map(s=>{
+          const pts=s.points, path=pts.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(2)+' '+y(p.v).toFixed(2)).join(' ');
+          return (pts.length>=2?'<path d="'+path+'" stroke="'+s.color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>':'')+pts.map(p=>'<circle cx="'+x(p.t).toFixed(2)+'" cy="'+y(p.v).toFixed(2)+'" r="4" fill="'+s.color+'" stroke="#fff" stroke-width="1.2"><title>'+esc(s.name+' · '+bj(p.t)+' · ¥'+p.v.toFixed(2))+'</title></circle>').join('');
+        }).join('');
+        const legend=valid.map(s=>'<span><i class="line-key" style="background:'+s.color+'"></i>'+esc(s.name)+' · '+s.points.length+' 点'+(s.points.length?' · ¥'+s.points[s.points.length-1].v.toFixed(2):'')+'</span>').join('');
+        return '<h3>'+esc(title)+'</h3><div class="line-legend">'+legend+'</div><svg viewBox="0 0 680 306" role="img" aria-label="真实价格折线图，纵轴人民币，横轴北京时间"><text x="8" y="16" font-size="12" fill="#52525b">'+unit+'</text>'+grid+'<path d="M'+L+' '+T+'V'+(h-B)+'H'+(w-R)+'" stroke="#a1a1aa" fill="none"/>'+xlabels+lines+'<text x="650" y="298" font-size="11" text-anchor="end" fill="#52525b">北京时间</text></svg><p class="trend-meta">实测点按原始来源时间连接；各颜色口径不同，仅比较自身趋势，不连接不同来源。单点不画线，不补造缺失数据。</p>';
+      }
+      function renderPublicOverlay(){
+        const box=document.getElementById("public-overlay"), select=document.getElementById("public-chart-product"), rows=state.market?.rows||[];
+        if(!rows.length){box.textContent="等待公开行情快照。";return;}
+        const last=select.value;const options=rows.filter(r=>Array.isArray(r.history));
+        select.innerHTML=options.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>').join("");
+        select.value=options.some(r=>r.id===last)?last:options.some(r=>r.id==='gpt-plus')?'gpt-plus':options[0]?.id||'';
+        const row=options.find(r=>r.id===select.value);if(!row){box.textContent="暂无所选套餐行情。";return}
+        const make=(s)=>Array.isArray(s)?s.map(p=>({t:Date.parse(p.at)/1000,v:Number(p.low_cny)})):[];
+        box.innerHTML=largeTrend([{name:"混合最低参考价",color:"#64748b",points:make(row.history)},{name:"代充最低参考价",color:"#059669",points:make(row.methods?.topup?.history)},{name:"长质保最低参考价",color:"#b45309",points:make(row.methods?.warranty?.history)}],row.name+" · AI价网同源公开曲线");
+      }
+
+      function renderPersonal(){
+        const prev=trendUI.select.value;
+        trendUI.select.innerHTML=personal.p.map((p,i)=>'<option value="'+i+'">'+esc(p)+'</option>').join("");
+        if(personal.p.length&&Number(prev)<personal.p.length)trendUI.select.value=prev||"0";
+        const pid=Number(trendUI.select.value||0), chosen=personal.r.filter(r=>r[1]===pid);
+        trendUI.status.textContent=personal.r.length?"本机已载入 "+personal.r.length+" 条真实观测 · "+personal.p.length+" 个产品 · 北京时间":"本浏览器尚未载入三站个人快照。请打开聊天中发给你的【三站价格曲线】专享链接；下方公开行情无需导入。";
+        const allTimes=chosen.map(r=>r[2]), allPrices=chosen.map(r=>r[4]);
+        let t0=chosen.length?Math.min(...allTimes):0,t1=chosen.length?Math.max(...allTimes):0;if(t1===t0){t0-=3600;t1+=3600}
+        let lo=chosen.length?Math.min(...allPrices):0,hi=chosen.length?Math.max(...allPrices):1;const pad=Math.max((hi-lo)*.12,hi*.05,.01);lo=Math.max(0,lo-pad);hi+=pad;
+        document.getElementById('personal-overlay').innerHTML=largeTrend(TREND_SOURCES.map((s,i)=>({name:s.name,color:s.color,points:chosen.filter(row=>row[0]===i).map(row=>({t:row[2],v:row[4]}))})),(personal.p[pid]||'所选套餐')+' · 三站价格折线对照');
+        trendUI.cards.innerHTML=TREND_SOURCES.map((s,i)=>{
+          const rows=chosen.filter(r=>r[0]===i).sort((a,b)=>a[2]-b[2]),last=rows[rows.length-1];
+          const change=rows.length>1?100*(last[4]/rows[0][4]-1):null;
+          const stats=rows.length>1?'最低 ¥'+Math.min(...rows.map(r=>r[4])).toFixed(2)+' · 最高 ¥'+Math.max(...rows.map(r=>r[4])).toFixed(2)+' · 相对首点 '+change.toFixed(1)+'%':'样本不足两点，不推断趋势';
+          return '<article class="trend-card"><h3>'+esc(s.name)+'</h3><p class="trend-meta">'+esc(s.metric)+'</p><div class="trend-price">'+(last?'¥'+last[4].toFixed(2):'暂无')+'</div><p class="trend-meta">'+(last?'源时间 '+esc(bj(last[2]))+' · 观察 '+esc(bj(last[3]))+' · '+rows.length+' 点':'未观测')+'</p>'+chartTrend(rows,t0,t1,lo,hi,s.color)+'<p class="trend-meta">'+esc(stats)+'</p><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">来源 ↗</a></article>';
+        }).join("");
+      }
+      trendUI.select.addEventListener("change",()=>{renderPersonal()});
+      trendUI.file.addEventListener("change",async e=>{
+        const file=e.target.files?.[0];if(!file)return;
+        try{if(file.size>1000000)throw Error("文件过大");const saved=mergeTrend(JSON.parse(await file.text()));renderPersonal();if(!saved)trendUI.status.textContent+=" · 无法长期保存，仅本次显示"}catch(err){trendUI.status.textContent="导入失败："+err.message}finally{e.target.value=""}
+      });
+      trendUI.out.addEventListener("click",()=>{
+        const blob=new Blob([JSON.stringify(personal,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="three-site-prices.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      });
+      try{const old=localStorage.getItem(TREND_KEY);if(old)personal=validatedTrend(JSON.parse(old))}catch{}
+      let importError="";
+      function importFromHash(){
+      importError='';
+      try{
+        const tag=window.location.hash;
+        if(tag.startsWith("#market=")){
+          const raw=tag.slice(8);if(raw.length>950000||!/^[A-Za-z0-9_-]+$/.test(raw))throw Error("链接格式错误");
+          const normal=raw.replace(/-/g,"+").replace(/_/g,"/");
+          const decoded=atob(normal+"=".repeat((4-normal.length%4)%4));
+          const saved=mergeTrend(JSON.parse(new TextDecoder().decode(Uint8Array.from(decoded,c=>c.charCodeAt(0)))));
+          if(saved)history.replaceState(null,"",window.location.pathname+window.location.search);
+          else importError=" · 本机存储不可用，仅本次显示";
+        }
+      }catch(err){importError=" · 快照导入失败："+err.message}
+      renderPersonal();
+      if(importError)trendUI.status.textContent+=importError;
+      }
+      importFromHash();
+      window.addEventListener('hashchange',importFromHash);
+
+      document.getElementById('public-chart-product').addEventListener('change',renderPublicOverlay);
+      // 事件绑定
+      el.refreshBtn.addEventListener('click', () => loadSnapshot(true));
+      el.search.addEventListener('input', e => {
+        state.search = e.target.value;
+        state.visibleCount = PAGE_SIZE;
+        renderOffers();
+      });
+      el.platform.addEventListener('change', e => {
+        state.platform = e.target.value;
+        state.visibleCount = PAGE_SIZE;
+        renderOffers();
+      });
+      el.sort.addEventListener('change', e => {
+        state.sort = e.target.value;
+        renderOffers();
+      });
+      el.hideHighRisk.addEventListener('change', e => {
+        state.hideHighRisk = e.target.checked;
+        state.visibleCount = PAGE_SIZE;
+        renderOffers();
+      });
+      el.loadMoreBtn.addEventListener('click', () => {
+        state.visibleCount += PAGE_SIZE;
+        renderOffers();
+      });
+
+      // 前台仅重新读取本站已发布 JSON，不额外请求第三方数据源。
+      const refreshVisible = () => { if (!document.hidden) loadSnapshot(false); };
+      document.addEventListener('visibilitychange', refreshVisible);
+      window.addEventListener('focus', refreshVisible);
+      setInterval(refreshVisible, 60000);
+      loadSnapshot(false);
+    })();
+  </script>
+</body>
+</html>

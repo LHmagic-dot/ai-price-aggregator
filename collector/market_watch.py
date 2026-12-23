@@ -31,13 +31,35 @@ def ts(value):
     dt=datetime.fromisoformat(value.replace("Z","+00:00"))
     if dt.tzinfo is None: raise ValueError("timestamp not timezone-aware")
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+def append_source_point(history, observed, price):
+    # Use the source timestamp, never the local poll time. An upstream correction
+    # at the same instant replaces the point rather than inventing a new one.
+    points = {p["at"]: p["low_cny"] for p in history if isinstance(p, dict) and "at" in p and "low_cny" in p}
+    points[observed] = round(price, 2)
+    return [{"at": t, "low_cny": points[t]} for t in sorted(points)[-168:]]
+
 def normalize(feed, old):
     if not isinstance(feed,dict) or feed.get("currency")!="CNY" or "CC BY 4.0" not in str(feed.get("license","")):
         raise ValueError("unexpected source schema or license")
     at=ts(feed.get("updatedAt"))
     if old.get("source_updated_at") and at < old["source_updated_at"]:
         raise ValueError("source snapshot is older than stored snapshot")
-    prior={r["id"]:r for r in old.get("rows",[]) if isinstance(r,dict) and "id" in r}
+    # Keep only missing observations in a separate archive. It never supplies a
+    # live quote when a product, delivery method, timestamp or stock is absent.
+    # It restores the real historical series on reappearance, without new points
+    # for the outage or any interpolation.
+    archive = {}
+    for pid, archived in old.get("history_archive", {}).items():
+        if isinstance(archived, dict):
+            archive[pid] = {"history": list(archived.get("history", [])),
+                            "methods": {k: list(v) for k, v in archived.get("methods", {}).items() if k in ("topup", "warranty") and isinstance(v, list)}}
+    for row in old.get("rows", []):
+        if not isinstance(row, dict) or not isinstance(row.get("id"), str): continue
+        histstore = archive.setdefault(row["id"], {"history": [], "methods": {}})
+        if row.get("history"): histstore["history"] = list(row["history"])
+        for key, obs in row.get("methods", {}).items():
+            if key in ("topup", "warranty") and isinstance(obs, dict) and obs.get("history"):
+                histstore["methods"][key] = list(obs["history"])
     rows=[]
     for r in feed.get("plans",[]):
         if not isinstance(r,dict): continue
@@ -48,10 +70,15 @@ def normalize(feed, old):
         p=r.get("lowest")
         if not isinstance(n,int) or isinstance(n,bool) or n<1 or not isinstance(p,(int,float)) or isinstance(p,bool) or not math.isfinite(p) or p<=0:
             continue
-        observed=ts(r.get("updatedAt") or at)
-        hist=prior.get(pid,{}).get("history",[])
-        if not hist or hist[-1].get("at")!=observed:
-            hist=[*hist,{"at":observed,"low_cny":round(p,2)}][-168:]
+        histstore = archive.get(pid, {"history": [], "methods": {}})
+        # A newer overall feed does not prove a plan was measured again.
+        # Never substitute a batch timestamp or local polling time.
+        try: observed=ts(r.get("updatedAt"))
+        except (ValueError,TypeError): continue
+        prev_hist=histstore["history"]
+        if prev_hist and observed < max(o["at"] for o in prev_hist):
+            continue
+        hist=append_source_point(prev_hist, observed, p)
         page = r.get("page")
         expected_page = "https://priceai.club/subscriptions/" + pid
         row = {"id":pid,"category":cat,"name":str(r.get("name") or pid)[:100],"low_cny":round(p,2),"shop_count":n,"source_updated_at":observed,"history":hist,"risk":"渠道未核验","contact":"汇总接口不公开商家明细"}
@@ -61,7 +88,7 @@ def normalize(feed, old):
         # and neither is a guarantee of merchant authorization or actual purchase price.
         methods = {}
         delivery = r.get("byDelivery") or {}
-        previous = prior.get(pid,{}).get("methods",{})
+        previous = histstore["methods"]
         if isinstance(delivery,dict):
             for key in ("topup","warranty"):
                 value = delivery.get(key)
@@ -72,16 +99,20 @@ def normalize(feed, old):
                     continue
                 if not isinstance(shops,int) or isinstance(shops,bool) or shops<1:
                     continue
-                past=previous.get(key,{}).get("history",[])
-                if not past or past[-1].get("at")!=observed:
-                    past=[*past,{"at":observed,"low_cny":round(price,2)}][-168:]
+                past=previous.get(key,[])
+                if past and observed < max(o["at"] for o in past): continue
+                past=append_source_point(past, observed, price)
                 methods[key]={"low_cny":round(price,2),"shops":shops,"source_updated_at":observed,"history":past}
         row["methods"]=methods
         rows.append(row)
+        if pid in archive:
+            still_missing={k:v for k,v in previous.items() if k not in methods and v}
+            if still_missing: archive[pid]={"history":[], "methods":still_missing}
+            else: archive.pop(pid)
     if not rows:
         raise ValueError("no eligible standard products in feed")
     rows.sort(key=lambda r:(CATEGORIES.index(r["category"]),r["name"],r["low_cny"]))
-    return {"schema":1,"source":SOURCE,"attribution":ATTRIBUTION,"license_url":LICENSE,"status":"ok","checked_at":now(),"source_updated_at":at,"rows":rows}
+    return {"schema":1,"source":SOURCE,"attribution":ATTRIBUTION,"license_url":LICENSE,"status":"ok","checked_at":now(),"source_updated_at":at,"rows":rows,"history_archive":archive}
 def refresh(output, offline=False, fixture=None):
     try: old=json.loads(output.read_text())
     except (OSError,ValueError): old={}
