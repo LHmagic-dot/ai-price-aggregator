@@ -428,14 +428,14 @@
     .chart-svg {
       width: 100%;
       height: auto;
-      aspect-ratio: auto;
+      aspect-ratio: 420 / 146;
       display: block;
       overflow: visible;
     }
 
     .axis-text { font-family: var(--font-mono); font-size: 9.4px; fill: #8A867D; }
     .x-axis-text { font-family: var(--font-sans); font-size: 9.1px; fill: #706C63; }
-    .chart-price-label { font-family: var(--font-mono); font-size: 10.5px; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .chart-price-label { paint-order: stroke fill; stroke: #FCFBF8; stroke-width: 2.8px; stroke-linejoin: round; pointer-events: none; }
 
     .node-group { cursor: pointer; }
     .node-core { transition: r 0.16s ease, stroke-width 0.16s ease; }
@@ -2720,13 +2720,11 @@
       }
 
       function renderChartSVG(sku, mode) {
-        var isHistory = (mode === 'history' && sku.history && sku.history.length > 0);
-        // Reserve a separate row below the plotting region for distribution numeric labels.
-        // Keep the original plot's geometry and the history plot unchanged.
-        var W = 420, H = isHistory ? 146 : 160;
-        var padL = 52, padR = 20, padT = 22, padB = isHistory ? 26 : 40;
+        var W = 420, H = 146;
+        var padL = 52, padR = 20, padT = 22, padB = 26;
         var plotW = W - padL - padR, plotH = H - padT - padB;
         var baseY = H - padB;
+        var isHistory = (mode === 'history' && sku.history && sku.history.length > 0);
         var gradId = 'grad-' + sku.id + '-' + (isHistory ? 'h' : 'd');
 
         // Special clean horizontal range-marker bar for genuine unique single-point non-official SKU (美区 Apple ID)
@@ -2837,15 +2835,54 @@
             svg += '<path d="' + curveD + ' L ' + ptsD[ptsD.length - 1].x.toFixed(2) + ' ' + baseY + ' L ' + ptsD[0].x.toFixed(2) + ' ' + baseY + ' Z" fill="url(#' + gradId + ')" />';
             svg += '<path d="' + curveD + '" fill="none" stroke="' + curveColor + '" stroke-width="2.2" stroke-linecap="round" />';
           }
+          // Keep original near-node labels; nudge only if the price text intersects nearby lines.
+          var labelMarkup = '', labelBoxes = [];
+          var refYs = [yOf(minVal), yOf(midVal), yOf(maxVal)];
+          [sku.offLow, sku.offHigh, sku.usOff].forEach(function (v) { if (typeof v === 'number') refYs.push(yOf(v)); });
+          var curveSamples = [];
+          var nums = curveD.match(/-?\d+(?:\.\d+)?/g) || [];
+          if (nums.length >= 2) {
+            var px = +nums[0], py = +nums[1];
+            curveSamples.push([px, py]);
+            for (var j = 2; j + 5 < nums.length; j += 6) {
+              for (var k = 1; k <= 36; k++) {
+                var t = k / 36, u = 1 - t;
+                curveSamples.push([u*u*u*px + 3*u*u*t*(+nums[j]) + 3*u*t*t*(+nums[j+2]) + t*t*t*(+nums[j+4]),
+                  u*u*u*py + 3*u*u*t*(+nums[j+1]) + 3*u*t*t*(+nums[j+3]) + t*t*t*(+nums[j+5])]);
+              }
+              px = +nums[j+4]; py = +nums[j+5];
+            }
+          }
+          function placePrice(pt, text) {
+            var initialY = pt.y - 9 < padT ? pt.y + 15.5 : pt.y - 9;
+            var hw = Math.max(10, text.length * 3 + 2), best = null;
+            var offsets = [0, -4, 4, -8, 8, -12, 12];
+            var ys = [initialY, initialY - 4, initialY + 4, initialY - 8, initialY + 8, pt.y - 13, pt.y + 17, pt.y - 19, pt.y + 23];
+            ys.forEach(function (y) { offsets.forEach(function (dx) {
+              var x = pt.x + dx, r = {left:x-hw, right:x+hw, top:y-8.5, bottom:y+2};
+              if (r.left < padL-4 || r.right > W-3 || r.top < 2 || r.bottom > H-18) return;
+              function inside(a,b) { return a >= r.left-1 && a <= r.right+1 && b >= r.top-1 && b <= r.bottom+1; }
+              var hits = 0;
+              refYs.forEach(function (v) { if (v >= r.top-1 && v <= r.bottom+1) hits += 1; });
+              if (curveSamples.some(function(p) { return inside(p[0],p[1]); })) hits += 4;
+              ptsD.forEach(function(p) { if (p.x+5 >= r.left && p.x-5 <= r.right && p.y+5 >= r.top && p.y-5 <= r.bottom) hits += 4; });
+              labelBoxes.forEach(function(b) { if(r.left < b.right+2 && r.right > b.left-2 && r.top < b.bottom+2 && r.bottom > b.top-2) hits += 5; });
+              var score = hits*100 + Math.abs(dx)*1.2 + Math.abs(y-initialY);
+              if (!best || score < best.score) best = {x:x, y:y, score:score, rect:r};
+            }); });
+            if (!best) best = {x:pt.x, y:initialY, rect:{left:pt.x-hw,right:pt.x+hw,top:initialY-8.5,bottom:initialY+2}};
+            labelBoxes.push(best.rect); return best;
+          }
           ptsD.forEach(function (pt) {
             var rm = RISK_META[pt.q.risk] || RISK_META.low;
             var diff = pctDiff(pt.q.value, sku.offHigh);
             var reasonTxt = pt.q.reason + (diff && pt.q.risk !== 'ref' ? ' · 较官高 ' + diff : '');
-            var vy = baseY + 16;
+
 
             svg += '<text class="x-axis-text" font-size="9.2" x="' + pt.x.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + esc(pt.q.short) + '</text>';
             if (ptsD.length <= 5) {
-              svg += '<text class="chart-price-label" x="' + pt.x.toFixed(1) + '" y="' + vy.toFixed(1) + '" text-anchor="middle" fill="' + rm.color + '">' + esc(fmtVal(pt.q.value, sku)) + '</text>';
+              var priceText = fmtVal(pt.q.value, sku), pos = placePrice(pt, priceText);
+              labelMarkup += '<text class="chart-price-label" x="' + pos.x.toFixed(1) + '" y="' + pos.y.toFixed(1) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="600" fill="' + rm.color + '">' + esc(priceText) + '</text>';
             }
             svg += '<g class="node-group" data-label="' + esc(pt.q.label) + '" data-price="' + esc(fmtVal(pt.q.value, sku)) + '" data-platform="' + esc(pt.q.platform) + '" data-risk="' + esc(pt.q.risk) + '" data-delivery="' + esc(pt.q.delivery) + '" data-reason="' + esc(reasonTxt) + '" data-url="' + esc(pt.q.url) + '">' +
               '<circle class="node-halo" cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="8.5" fill="' + rm.color + '" />' +
@@ -2853,6 +2890,7 @@
               '<circle cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="15" fill="transparent" />' +
             '</g>';
           });
+          svg += labelMarkup;
         }
 
         return '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(sku.name) + ' 五锚点价格曲线">' + svg + '</svg>';
