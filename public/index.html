@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-<script>if(new URLSearchParams(location.search).get("view")==="personal"||location.hash.startsWith("#market=")){location.replace("./personal.html"+location.search+location.hash);}</script>
+<script>if(new URLSearchParams(location.search).get("view")==="personal"||(location.hash.startsWith("#market=")&&new URLSearchParams(location.search).get("view")!=="cards")){location.replace("./personal.html"+location.search+location.hash);}</script>
 <title>AI 订阅价格趋势与三站直达</title>
   <style>
     :root {
@@ -581,6 +581,18 @@
       .anchor-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .site-link { font-size: 11px; padding: 7px 4px; }
     }
+    .chart-svg.plot-separated{width:100%;height:auto;aspect-ratio:420/152;overflow:hidden}
+    .plot-separated .axis-text,.plot-separated .x-axis-text{font-size:11px}
+    .flow-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:5px 10px;min-width:0;border-top:1px solid var(--grid);padding-top:6px}
+    .flow-row{display:flex;align-items:baseline;gap:1px 5px;flex-wrap:wrap;font-size:11px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+    .flow-name{color:var(--ink-secondary);max-width:100%}.flow-name i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+    .flow-row strong,.official-key strong{color:var(--ink);font-family:var(--font-mono);font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
+    .flow-row small,.flow-foot{font-size:10.5px;color:var(--ink-secondary);line-height:1.5}.flow-row small{flex-basis:100%}
+    .official-key{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;font-size:11px;line-height:1.5;border-top:1px dashed #d3c5d7;padding-top:5px}
+    .official-key a{color:#71467f;text-underline-offset:2px}.official-key i{border-bottom:2px dashed #875590;width:15px;display:inline-block;vertical-align:middle;margin-right:4px}
+    .official-key details{font-size:10.5px;color:var(--ink-secondary)}.official-key details[open]{flex-basis:100%}.official-key summary{cursor:pointer}
+    .chart-topbar .mode-switch{max-width:100%;flex-wrap:wrap;border-radius:12px}.chart-frame,.sku-card,.sku-grid>*{min-width:0}.sample-badge{max-width:100%;white-space:normal}
+    @media(max-width:440px){.chart-frame{padding:9px 8px}.chart-svg.plot-separated{min-height:108px}.flow-legend{grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}.flow-row{font-size:11px}.plot-separated .axis-text,.plot-separated .x-axis-text{font-size:12px}}
   </style>
 </head>
 <body>
@@ -1236,7 +1248,7 @@
 
       var resetTimer = null;
 
-      function rememberedTabs(){try{var v=JSON.parse(localStorage.getItem('ai_pricing_modes')||'{}'), tabs=Object.create(null);BASE_SKUS.forEach(s=>{if(v&&['auto','history','dist'].includes(v[s.id]))tabs[s.id]=v[s.id]});return tabs;}catch(_){return Object.create(null);}}
+      function rememberedTabs(){try{var v=JSON.parse(localStorage.getItem('ai_pricing_modes')||'{}'), tabs=Object.create(null);BASE_SKUS.forEach(s=>{if(v&&['auto','history','dist','private'].includes(v[s.id]))tabs[s.id]=v[s.id]});return tabs;}catch(_){return Object.create(null);}}
       function loadSnapshots() {
         try {
           var raw = window.localStorage.getItem(STORAGE_KEY);
@@ -1386,31 +1398,12 @@
       }
 
       function renderChartSVG(sku, mode) {
-        var W = 420, H = 146;
-        var padL = 52, padR = 20, padT = 22, padB = 26;
+        var W = 420, H = 152;
+        var padL = 74, padR = 19, padT = 12, padB = 37;
         var plotW = W - padL - padR, plotH = H - padT - padB;
         var baseY = H - padB;
         var isHistory = (mode === 'history' && sku.history && sku.history.length > 0);
         var gradId = 'grad-' + sku.id + '-' + (isHistory ? 'h' : 'd');
-
-        // Special clean horizontal range-marker bar for genuine unique single-point non-official SKU (美区 Apple ID)
-        if (!isHistory && sku.singleMarkerOnly && sku.points.length === 1) {
-          var p0 = sku.points[0];
-          var valLabel = fmtVal(p0.value, sku);
-          return '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(sku.name) + ' 原文件单一报价">' +
-            '<line x1="' + padL + '" y1="74" x2="' + (W - padR) + '" y2="74" stroke="#E5E2D9" stroke-width="2" stroke-linecap="round" />' +
-            '<line x1="' + (padL + 40) + '" y1="74" x2="' + (W - padR - 40) + '" y2="74" stroke="#0F6E56" stroke-width="3" stroke-linecap="round" stroke-opacity="0.18" />' +
-            '<rect x="' + (W / 2 - 74) + '" y="30" width="148" height="22" rx="11" fill="#ECF7F3" stroke="#C4E2D6" stroke-width="0.9" />' +
-            '<text x="' + (W / 2) + '" y="44.5" text-anchor="middle" font-size="10.2" font-weight="600" fill="#0F6E56">原文件单一报价 ' + esc(valLabel) + '</text>' +
-            '<g class="node-group" data-label="' + esc(p0.label) + '" data-price="' + esc(valLabel) + '" data-platform="' + esc(p0.platform) + '" data-risk="low" data-delivery="' + esc(p0.delivery) + '" data-reason="' + esc(p0.reason) + '" data-url="' + esc(p0.url) + '">' +
-              '<circle class="node-halo" cx="' + (W / 2) + '" cy="74" r="12" fill="#0F6E56" />' +
-              '<circle class="node-core" cx="' + (W / 2) + '" cy="74" r="5.5" fill="#0F6E56" stroke="#FFFFFF" stroke-width="2.5" />' +
-            '</g>' +
-            '<text x="' + (W / 2) + '" y="106" text-anchor="middle" font-size="10" fill="#8A867D">无官方对应档 · 可通过本机导入追加新观测</text>' +
-            '<text class="axis-text" x="' + padL + '" y="94" text-anchor="start">低端待采集</text>' +
-            '<text class="axis-text" x="' + (W - padR) + '" y="94" text-anchor="end">高端待采集</text>' +
-          '</svg>';
-        }
 
         // Gather all numeric values
         var vals = [];
@@ -1422,6 +1415,7 @@
         if (typeof sku.offLow === 'number') vals.push(sku.offLow);
         if (typeof sku.offHigh === 'number') vals.push(sku.offHigh);
 
+        var us=usPrice(sku);if(us)vals.push(us.v);
         var rawMin = Math.min.apply(null, vals);
         var rawMax = Math.max.apply(null, vals);
         var span = rawMax - rawMin || (rawMin === 0 ? 1 : rawMin * 0.25);
@@ -1451,7 +1445,7 @@
         [maxVal, midVal, minVal].forEach(function (tv) {
           var yy = yOf(tv);
           svg += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yy.toFixed(1) + '" stroke="#EBE8E0" stroke-width="1" />';
-          svg += '<text class="axis-text" x="' + (padL - 8) + '" y="' + (yy + 3.2).toFixed(1) + '" text-anchor="end">' + esc(fmtTick(tv, sku, range)) + '</text>';
+          svg += '<text class="axis-text" x="' + (padL - 8) + '" y="' + (yy + 3.2).toFixed(1) + '" text-anchor="end">' + esc(axisValue(tv, sku, range)) + '</text>';
         });
 
         // Subtle official range band (when offLow !== offHigh) or dashed official line (when offLow === offHigh)
@@ -1497,12 +1491,8 @@
             var rm = RISK_META[pt.q.risk] || RISK_META.low;
             var diff = pctDiff(pt.q.value, sku.offHigh);
             var reasonTxt = pt.q.reason + (diff && pt.q.risk !== 'ref' ? ' · 较官高 ' + diff : '');
-            var vy = pt.y - 9 < padT ? pt.y + 15.5 : pt.y - 9;
-
-            svg += '<text class="x-axis-text" x="' + pt.x.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + esc(pt.q.short) + '</text>';
-            if (ptsD.length <= 5) {
-              svg += '<text x="' + pt.x.toFixed(1) + '" y="' + vy.toFixed(1) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="600" fill="' + rm.color + '">' + esc(fmtVal(pt.q.value, sku)) + '</text>';
-            }
+            var ix=ptsD.indexOf(pt);
+            if(ptsD.length<=12||(ix===0||ix===ptsD.length-1))svg += '<text class="x-axis-text" x="'+pt.x.toFixed(1)+'" y="139" text-anchor="middle">'+(ix+1)+'</text>';
             svg += '<g class="node-group" data-label="' + esc(pt.q.label) + '" data-price="' + esc(fmtVal(pt.q.value, sku)) + '" data-platform="' + esc(pt.q.platform) + '" data-risk="' + esc(pt.q.risk) + '" data-delivery="' + esc(pt.q.delivery) + '" data-reason="' + esc(reasonTxt) + '" data-url="' + esc(pt.q.url) + '">' +
               '<circle class="node-halo" cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="8.5" fill="' + rm.color + '" />' +
               '<circle class="node-core" cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="4.3" fill="' + rm.color + '" stroke="#FFFFFF" stroke-width="2" />' +
@@ -1511,7 +1501,7 @@
           });
         }
 
-        return '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(sku.name) + ' 四锚点价格曲线">' + svg + '</svg>';
+        return '<svg class="chart-svg plot-separated" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(sku.name)+(isHistory?' 历史观测':' 按价位对比，不是时间走势')+'">'+svg+usLine(us,padL,W-padR,yOf)+'</svg>'+staticLegend(sku,sku.points,isHistory)+usLegend(us);
       }
 
       function renderAnchorStrip(sku) {
@@ -1579,23 +1569,24 @@
           html += '<section class="group-section"><div class="section-head"><div class="section-title-wrap"><span class="section-num">' + esc(g.num) + '</span><h2 class="section-title">' + esc(g.label) + '</h2></div><span class="section-meta">' + esc(g.desc) + ' · ' + items.length + ' 项</span></div><div class="sku-grid">';
 
           items.forEach(function (sku) {
-            var mode = state.chartMode[sku.id] || 'dist';
+            var mode = state.chartMode[sku.id] || (privateFocus&&hasPrivate(sku.id)?'private':'dist');
             var hasHistory = Boolean(sku.history && sku.history.length > 0);
             var badgeHtml = sku.badge ? '<span class="tag-pill tag-' + sku.badge.tone + '">' + esc(sku.badge.text) + '</span>' : '';
             var autoR=liveRows.get(liveMap[sku.id]);
             var isAuto=mode==='auto'&&Boolean(autoR); if(!isAuto&&mode==='auto')mode='dist';
+            var hasP=hasPrivate(sku.id),isPrivate=mode==='private'&&hasP;if(mode==='private'&&!hasP)mode='dist';
             var nav=[];
             function tab(v,txt){return '<button type="button" class="mode-btn'+(mode===v?' active':'')+'" aria-pressed="'+(mode===v)+'" data-mode-sku="'+esc(sku.id)+'" data-mode-val="'+v+'">'+txt+'</button>';}
-            if(hasHistory||autoR)nav.push(tab('dist','四锚点对比'));
+            if(hasHistory||autoR||hasP)nav.push(tab('dist','四锚点对比'));
             if(hasHistory)nav.push(tab('history','历史走势'));
-            if(autoR)nav.push(tab('auto','自动行情'));
+            if(autoR)nav.push(tab('auto','自动行情'));if(hasP)nav.push(tab('private','三站观察'));
             var switchHtml=nav.length?'<div class="mode-switch">'+nav.join('')+'</div>':'';
-            var sampleLabel=isAuto?liveTitle(autoR):(mode==='history'&&hasHistory?'原文件／本机历史':(sku.singleMarkerOnly?'无官方对应档 · 唯一报价':'低 → 高标准锚点对比'));
+            var sampleLabel=isPrivate?'来源时间 · 不同报价口径':isAuto?liveTitle(autoR):(mode==='history'&&hasHistory?'原文件／本机历史':(sku.singleMarkerOnly?'无官方对应档 · 唯一报价':'低 → 高标准锚点对比'));
 
             html += '<article class="sku-card" data-id="' + esc(sku.id) + '">' +
               '<div class="card-head"><div class="card-identity"><div class="sku-title-row"><h3 class="sku-name">' + esc(sku.name) + '</h3>' + badgeHtml + '</div><p class="sku-meta">' + esc(sku.meta) + '</p></div></div>' +
               renderAnchorStrip(sku) +
-              '<div class="chart-frame"><div class="chart-topbar"><div class="chart-caption-left"><span class="sample-badge">' + esc(sampleLabel) + '</span></div>' + switchHtml + '</div>' + (isAuto?liveChart(autoR):renderChartSVG(sku, mode)) + '<div class="chart-tooltip" role="tooltip"></div></div>' +
+              '<div class="chart-frame"><div class="chart-topbar"><div class="chart-caption-left"><span class="sample-badge">' + esc(sampleLabel) + '</span></div>' + switchHtml + '</div>' + (isPrivate?timeChart(sku,privateSeries(sku.id,autoR),'private'):isAuto?liveChart(autoR,sku):renderChartSVG(sku, mode)) + '<div class="chart-tooltip" role="tooltip"></div></div>' +
               '<div class="card-links">' + renderSiteLink('priceai.cc', sku.links.priceai) + renderSiteLink('aiprice.club', sku.links.aiprice) + renderSiteLink('hmd.ngo', sku.links.hmd) + '</div>' +
             '</article>';
           });
@@ -1769,20 +1760,34 @@
       function cleanSeries(r){return info.flatMap(function([key,name,color]){var b=key==='mixed'?r:r.methods&&r.methods[key];if(!b||!ok(b.low_cny)||!Number.isFinite(stamp(b.source_updated_at)))return [];
         var at=stamp(b.source_updated_at),m=new Map();(Array.isArray(b.history)?b.history:[]).forEach(p=>{if(p&&ok(p.low_cny)&&Number.isFinite(stamp(p.at))&&stamp(p.at)<=at)m.set(stamp(p.at),p.low_cny);});m.set(at,b.low_cny);
         return [{key,name,color,at,price:b.low_cny,old:b.status==='stale'||b.available===false||Date.now()-at>130*60000,points:Array.from(m,([t,v])=>({t,v})).sort((a,b)=>a.t-b.t).slice(-168)}];});}
-      function liveChart(r){var series=cleanSeries(r),all=series.flatMap(s=>s.points);if(!all.length)return '<small>暂无同口径观测。</small>';
-        var a=Math.min(...all.map(p=>p.t)),b=Math.max(...all.map(p=>p.t)),low=Math.min(...all.map(p=>p.v)),hi=Math.max(...all.map(p=>p.v));var pad=Math.max((hi-low)*.1,hi===low?Math.max(.01,hi*.025):.01),lo=Math.max(0,low-pad),top=hi+pad;
-        var X=t=>a===b?228:58+(t-a)/(b-a)*337,Y=v=>105-(v-lo)/(top-lo)*81;
-        var svg='<svg class="chart-svg" viewBox="0 0 420 146" role="img" aria-label="'+esc(r.name)+' 自动行情，横轴北京时间，纵轴人民币。归属于同一产品的公开最低价，不代表指定商家或卡片交付条件。">';
-        series.forEach((s,i)=>{var xx=13+i*133;svg+='<circle cx="'+xx+'" cy="8" r="3" fill="'+s.color+'"/><text class="x-axis-text" x="'+(xx+7)+'" y="11">'+s.name+(s.old?'上次':'最低')+' '+money(s.price)+'</text>';});
-        [lo,(lo+top)/2,top].forEach(v=>{var y=Y(v);svg+='<path d="M55 '+y+'H402" stroke="#E9E5DA" fill="none"/><text class="axis-text" x="51" y="'+(y+3)+'" text-anchor="end">'+money(v)+'</text>';});
-        (a===b?[a]:[a,b]).forEach((t,i)=>{var pos=a===b?'middle':i?'end':'start';svg+='<text class="x-axis-text" x="'+X(t)+'" y="122" text-anchor="'+pos+'">'+bjt.format(t)+'</text>';});
-        series.forEach(s=>{if(s.points.length>1)svg+='<path data-live-line="'+s.key+'" d="'+s.points.map((p,i)=>(i?'L':'M')+X(p.t).toFixed(2)+','+Y(p.v).toFixed(2)).join(' ')+'" stroke="'+s.color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
-          s.points.forEach(p=>{svg+='<circle class="live-observation" cx="'+X(p.t).toFixed(2)+'" cy="'+Y(p.v).toFixed(2)+'" r="'+(s.points.length===1?3.7:2.5)+'" fill="'+s.color+'" stroke="white" stroke-width=".8"><title>'+esc(r.name)+' · '+s.name+'最低 · '+bjt.format(p.t)+'（北京时间） · '+money(p.v)+'</title></circle>';});});
-        return svg+'<text x="210" y="140" text-anchor="middle" class="x-axis-text">同产品市场最低价 · 非指定商家报价 · 北京时间'+(a===b?' · 单次观测':'')+'</text></svg>';}
+      const US_REFERENCE={"schema":1,"checked_date":"2026-12-23","region":"US","billing":"individual-web-monthly","currency":"USD","type":"verified-reference","fx_reference":{"cny_per_usd":6.7,"as_of":"2026-12-22","note":"原稿估算，非实时汇率或成交价"},"prices":{"gpt-plus-recharge":{"product":"ChatGPT Plus","usd_monthly":20,"source_url":"https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"},"gpt-pro-5x":{"product":"ChatGPT Pro 100","usd_monthly":100,"source_url":"https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"},"gpt-pro-20x":{"product":"ChatGPT Pro 200","usd_monthly":200,"source_url":"https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"},"claude-pro":{"product":"Claude Pro","usd_monthly":20,"source_url":"https://support.claude.com/en/articles/8325606-what-is-the-pro-plan"},"claude-max-5x":{"product":"Claude Max","usd_monthly":100,"source_url":"https://support.claude.com/en/articles/11049741-what-is-the-max-plan"},"gemini-pro":{"product":"Google AI Pro","usd_monthly":19.99,"source_url":"https://gemini.google/us/subscriptions/?hl=en"},"gemini-ultra-5x":{"product":"Google AI Ultra 5x","usd_monthly":99.99,"source_url":"https://gemini.google/us/subscriptions/?hl=en"},"gemini-ultra-20x":{"product":"Google AI Ultra 20x","usd_monthly":199.99,"source_url":"https://gemini.google/us/subscriptions/?hl=en"},"grok-plus":{"product":"Grok Plus","usd_monthly":8,"source_url":"https://grok.com/pricing"},"grok-premium":{"product":"Grok Premium","usd_monthly":30,"source_url":"https://grok.com/pricing"},"grok-super":{"product":"Grok Super","usd_monthly":100,"source_url":"https://grok.com/pricing"},"github-copilot-pro":{"product":"GitHub Copilot Pro","usd_monthly":10,"source_url":"https://docs.github.com/en/copilot/get-started/plans"}},"no_equivalent":{"gpt-plus-acct":"成品账号，不等于在本人账号订阅 Plus","cursor-monthly":"月卡未注明当前官方套餐档位","muse-acct":"成品账号，不是官方个人订阅","gmail-2fa":"账号/2FA 服务，无对应官方订阅","email-clearance":"二手或停用账号，无对应官方订阅","apple-id-us":"账号转售，不是月订阅","sms-short-otp":"验证码服务，非同一厂商月订阅","sms-us-real":"实卡或接码，不是对应的月订阅","team-seat":"未指明正式团队许可或订阅档，拼车席位不等价","gpt-plus-daily":"日抛账号并非月订阅","gpt-plus-mirror":"镜像服务非官方订阅","api-coding-plan":"未指定供应商及套餐档位","api-transit-ratio":"倍率不是美元月价"}};
+      // Chart geometry reserves disjoint bands: y ticks left, data inside frame,
+      // time ticks below; all amounts / legends use document flow, never SVG overlays.
+      const PERSONAL_KEY='hao-price-trends-v1', PMAP={'gpt-plus-recharge':'ChatGPT Plus','gpt-pro-5x':'ChatGPT Pro 100','gpt-pro-20x':'ChatGPT Pro 200','claude-pro':'Claude Pro','claude-max-5x':'Claude Max 5x','gemini-pro':'Gemini Pro','grok-premium':'Grok Premium'};
+      const PSOURCES=[['PriceAI.cc','≥15 天质保最低价','#465DA0'],['AI价网','代充最低价','#0F6E56'],['货名单','该月付档最低价','#B45309']];
+      let privateStore={v:1,p:[],r:[]},privateFocus=false;
+      function validPrivate(d){if(!d||d.v!==1||!Array.isArray(d.p)||!Array.isArray(d.r)||d.p.length>200||d.r.length>6000||!d.p.every(n=>typeof n==='string'&&n.length>0&&n.length<=100)||!d.r.every(r=>Array.isArray(r)&&r.length===5&&Number.isInteger(r[0])&&r[0]>=0&&r[0]<3&&Number.isInteger(r[1])&&r[1]>=0&&r[1]<d.p.length&&Number.isInteger(r[2])&&r[2]>1600000000&&r[2]<4102444800&&Number.isInteger(r[3])&&r[3]>=r[2]&&r[3]<4102444800&&typeof r[4]==='number'&&Number.isFinite(r[4])&&r[4]>0&&r[4]<1e8))throw Error('快照无效');return {v:1,p:d.p.slice(),r:d.r.map(r=>r.slice())};}
+      function readPersonal(){try{let raw=localStorage.getItem(PERSONAL_KEY);if(raw)privateStore=validPrivate(JSON.parse(raw));}catch{}}
+      function importCards(){if(new URLSearchParams(location.search).get('view')!=='cards'||!location.hash.startsWith('#market='))return false;try{let h=location.hash.slice(8);if(!h||h.length>800000||!/^[a-zA-Z0-9_-]+$/.test(h))throw Error();let s=atob(h.replace(/-/g,'+').replace(/_/g,'/')),d=validPrivate(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(s,c=>c.charCodeAt(0)))));let p=[...new Set([...privateStore.p,...d.p])];if(p.length>200)throw Error();let m=new Map();for(let src of [privateStore,d])for(let r of src.r){let z=[r[0],p.indexOf(src.p[r[1]]),r[2],r[3],r[4]],k=z.slice(0,3).join(':');if(!m.has(k)||m.get(k)[3]<=r[3])m.set(k,z);}privateStore={v:1,p,r:[...m.values()].sort((a,b)=>a[2]-b[2]).slice(-6000)};privateFocus=true;try{localStorage.setItem(PERSONAL_KEY,JSON.stringify(privateStore));}catch{}return true;}catch{return false;}finally{try{history.replaceState(null,'',location.pathname+location.search);}catch{}}}
+      function hasPrivate(id){let p=privateStore.p.indexOf(PMAP[id]);return p>=0&&privateStore.r.some(r=>r[1]===p);}
+      function privateSeries(id,r){let p=privateStore.p.indexOf(PMAP[id]);if(p<0)return [];return PSOURCES.map(([name,method,color],idx)=>{let points=new Map();privateStore.r.filter(z=>z[0]===idx&&z[1]===p).forEach(z=>points.set(z[2]*1000,z[4]));let supplement=idx===1&&r?cleanSeries(r).find(x=>x.key==='topup'):null;if(supplement)supplement.points.forEach(z=>points.set(z.t,z.v));let pp=[...points].sort((a,b)=>a[0]-b[0]).map(([t,v])=>({t,v}));return {key:'private'+idx,name,color,desc:method+' · '+(supplement?'公开汇总＋本机历史':'本机历史，非实时'),points:pp};});}
+      function usPrice(sku){let ref=US_REFERENCE.prices[sku.id];if(!ref||sku.unitPrefix!=='¥'||sku.unitSuffix||!Number.isFinite(ref.usd_monthly))return null;return {v:Math.round(ref.usd_monthly*US_REFERENCE.fx_reference.cny_per_usd*100)/100,usd:ref.usd_monthly,url:ref.source_url};}
+      function usLine(u,L,R,y){return !u?'':'<line class="us-guide" aria-label="美国官方价（参考线）" x1="'+L+'" x2="'+R+'" y1="'+y(u.v).toFixed(2)+'" y2="'+y(u.v).toFixed(2)+'" stroke="#875590" stroke-width="1.8" stroke-dasharray="6 4" stroke-opacity=".95"><title>美国官方价 $'+u.usd+'/月 ≈ ¥'+u.v.toFixed(2)+'</title></line>';}
+      function usLegend(u){if(!u)return '';return '<div class="official-key"><a href="'+esc(safeLink(u.url))+'" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i>美国官方价</a><strong>$'+esc(u.usd)+'/月 ≈ ¥'+u.v.toFixed(2)+'</strong><details><summary>折算说明</summary>当前参考，不是历史官价。美国个人网页月付标价，不含税和促销。核对 '+esc(US_REFERENCE.checked_date)+'；原附件折算 '+esc(US_REFERENCE.fx_reference.as_of)+'：1 美元 ≈ '+Number(US_REFERENCE.fx_reference.cny_per_usd).toFixed(2)+' 元人民币，非实时汇率。</details></div>';}
+      function rowLabel(name,value,meta,color,idx){return '<div class="flow-row"><span class="flow-name"><i style="background:'+color+'"></i>'+esc(name)+'</span><strong>'+esc(value)+'</strong>'+(meta?'<small>'+esc(meta)+'</small>':'')+'</div>';}
+      function staticLegend(sku,pts,historyMode){if(historyMode){return '<div class="flow-legend">'+sku.history.filter(s=>s.points.length).map(s=>{let z=s.points[s.points.length-1];return rowLabel(s.name,fmtVal(z.value,sku),z.date+' · '+(s.manual?'本机追加':'原文件历史'),s.color);}).join('')+'</div>';}return '<div class="flow-legend">'+pts.slice(0,12).map((pt,i)=>rowLabel((i+1)+' · '+pt.short,fmtVal(pt.value,sku),'',(RISK_META[pt.risk]||RISK_META.mid).color)).join('')+'</div>'+(pts.length>12?'<small>其余报价见图中观测点。</small>':'');}
+      function timeChart(sku,series,scope){var all=series.flatMap(s=>s.points);if(!all.length)return '<small>暂无同口径数据。</small>';var u=usPrice(sku),L=74,R=401,T=12,B=115,H=152;var a=Math.min(...all.map(p=>p.t)),b=Math.max(...all.map(p=>p.t)),raw=all.map(p=>p.v);if(u)raw.push(u.v);var low=Math.min(...raw),hi=Math.max(...raw),pad=Math.max((hi-low)*.09,low===hi?Math.max(.01,hi*.025):.01),lo=Math.max(0,low-pad),top=hi+pad;var x=t=>Math.abs(b-a)<1?(L+R)/2:L+(t-a)/(b-a)*(R-L),y=v=>B-(v-lo)/(top-lo)*(B-T);var svg='<svg class="chart-svg plot-separated" viewBox="0 0 420 '+H+'" aria-label="'+esc(sku.name+' 时间序列，横轴北京时间，纵轴人民币')+'" role="img">';
+        [lo,(lo+top)/2,top].forEach(v=>{var yy=y(v);svg+='<path d="M'+L+' '+yy+'H'+R+'" stroke="#e4e2d9" fill="none"/><text class="axis-text" x="'+(L-9)+'" y="'+(yy+3)+'" text-anchor="end">'+esc(axisValue(v,sku,top-lo))+'</text>';});(a===b?[a]:[a,b]).forEach((t,i)=>{var pos=a===b?'middle':i?'end':'start';svg+='<text class="x-axis-text" x="'+x(t)+'" y="139" text-anchor="'+pos+'">'+esc(bjt.format(t))+'</text>';});
+        series.forEach(s=>{if(s.points.length>1)svg+='<path data-live-line="'+s.key+'" d="'+s.points.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(2)+','+y(p.v).toFixed(2)).join(' ')+'" stroke="'+s.color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';s.points.forEach(p=>{svg+='<circle class="live-observation" cx="'+x(p.t).toFixed(2)+'" cy="'+y(p.v).toFixed(2)+'" r="'+(s.points.length===1?3.7:2.5)+'" fill="'+s.color+'" stroke="white" stroke-width=".8"><title>'+esc(s.name+' · '+bjt.format(p.t)+' · '+money(p.v))+'</title></circle>';});});svg+=usLine(u,L,R,y)+'</svg>';
+        let legend=series.map(s=>{let z=s.points[s.points.length-1];return rowLabel(s.name+(scope==='auto'?(s.old?'上次':'最低'):''),z?money(z.v):'暂无',s.desc+(z?' · '+bjt.format(z.t):''),s.color);}).join('');return svg+'<div class="flow-legend">'+legend+'</div>'+usLegend(u)+'<small class="flow-foot">'+(scope==='private'?'三站口径不同，各自单独连线；个人历史不等于实时商家报价。':'同产品市场最低价，非指定商家报价。')+' 时间为北京时间；单点不连线。</small>';}
+      function axisValue(v,sku,range){if(v>=100000)return (sku.unitPrefix||'')+Number((v/10000).toFixed(1))+'万'+(sku.unitSuffix||'');return fmtTick(v,sku,range);}
+      function liveChart(r,sku){return timeChart(sku,cleanSeries(r).map(s=>({...s,desc:'AI价网 · 市场汇总'})),'auto');}
+
       async function pull(force){if(busy||!force&&Date.now()-polled<4000)return;polled=Date.now();busy=true;var ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);try{var res=await fetch('./data/market.json',{cache:'no-store',signal:ctrl.signal});if(!res.ok)throw Error('http');var d=await res.json(),at=stamp(d.source_updated_at);if(d.schema!==1||!Number.isFinite(at)||at<seenSource||!Array.isArray(d.rows))throw Error('invalid');
         var rr=new Map();d.rows.forEach(r=>{if(r&&typeof r.id==='string'&&typeof r.name==='string'&&ok(r.low_cny)&&Number.isFinite(stamp(r.source_updated_at)))rr.set(r.id,r);});if(!rr.size)throw Error('empty');liveRows.forEach((prev,id)=>{var cur=rr.get(id);if(!cur||stamp(cur.source_updated_at)<stamp(prev.source_updated_at)){rr.set(id,Object.assign({},prev,{status:'stale',available:false}));return;}var methods=Object.assign({},cur.methods||{});Object.entries(prev.methods||{}).forEach(([k,v])=>{if(!methods[k]||stamp(methods[k].source_updated_at)<stamp(v.source_updated_at))methods[k]=Object.assign({},v,{status:'stale',available:false});});rr.set(id,Object.assign({},cur,{methods}));});liveRows=rr;liveState=d.status==='ok'?'ok':'stale';seenSource=at;
       }catch(e){liveState='stale';}finally{clearTimeout(timer);busy=false;render();}}
       window.setInterval(()=>{if(!document.hidden)pull(false)},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull(false)});window.addEventListener('focus',()=>pull(false));
+      readPersonal();importCards();window.addEventListener('hashchange',()=>{if(importCards())render()});window.addEventListener('storage',e=>{if(e.key===PERSONAL_KEY){privateStore={v:1,p:[],r:[]};readPersonal();render();}});
       renderSkuChips();
       render();pull(true);
     })();
