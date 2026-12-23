@@ -1,0 +1,523 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-24T01:14:16+08:00",
+  "status": "partial",
+  "note": "有限直接网页核查。分类低价与同规格低价区分；未见全量同口径最高则为 null，不以首屏或历史样本冒充。官方值为收录地区的12月22日数据及12月23日汇率。不是实时逐笔报价镜像。",
+  "rows": {
+    "gpt-plus-recharge": {
+      "official": {
+        "low": 102.57,
+        "high": 194.59,
+        "us": 134.25,
+        "low_region": "菲律宾网页",
+        "high_region": "哥伦比亚",
+        "us_dollars": 20,
+        "high_age_days": null,
+        "price_date": "2026-12-22",
+        "fx_date": "2026-12-23",
+        "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
+        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+      },
+      "sites": {
+        "priceai.cc": {
+          "low": 108.95,
+          "high": null,
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "comparable": false,
+          "source_recency": "1–3分钟前（页面显示）",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://priceai.cc/products/chatgpt-plus-recharge"
+        },
+        "aiprice.club": {
+          "low": 21.37,
+          "high": null,
+          "scope": "网站代充分组最低，期限/条件未完全核实",
+          "comparable": false,
+          "source_at": "2026-12-24T00:41:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://aiprice.club/market/category/gpt-plus"
+        },
+        "hmd.ngo": {
+          "low": 78,
+          "high": null,
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "comparable": true,
+          "source_at": "2026-12-23T11:29:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://hmd.ngo/p/chatgpt-plus"
+        }
+      }
+    },
+    "gpt-pro-5x": {
+      "official": {
+        "low": 571.57,
+        "high": 804.83,
+        "us": 671.24,
+        "low_region": "墨西哥网页",
+        "high_region": "挪威 iOS",
+        "us_dollars": 100,
+        "high_age_days": null,
+        "price_date": "2026-12-22",
+        "fx_date": "2026-12-23",
+        "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
+        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+      },
+      "sites": {
+        "priceai.cc": {
+          "low": 601.25,
+          "high": null,
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "comparable": false,
+          "source_recency": "1–3分钟前（页面显示）",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://priceai.cc/products/chatgpt-pro-5x"
+        },
+        "aiprice.club": {
+          "low": 580,
+          "high": null,
+          "scope": "网站代充分组最低，期限/条件未完全核实",
+          "comparable": false,
+          "source_at": "2026-12-24T00:41:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://aiprice.club/market/category/gpt-pro-100"
+        },
+        "hmd.ngo": {
+          "low": 575,
+          "high": 9000,
+          "scope": "同套餐商品页有货最低与常规有货组降序最高挂牌",
+          "comparable": true,
+          "source_at": "2026-12-24T00:30:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://hmd.ngo/p/chatgpt-pro-5x",
+          "high_comparable": false,
+          "high_risk": true,
+          "high_note": "公开网页价格从高到低、只看有货、全部展开后的常规组最高挂牌；少量，转引AI价网，异常高，非成交价；次高为1116.50，不当最高。 不纳入同口径常规曲线。",
+          "high_source_at": "2026-12-23T15:21:00+08:00"
+        }
+      }
+    },
+    "gpt-pro-20x": {
+      "official": {
+        "low": 931.53,
+        "high": 1947.64,
+        "us": 1342.48,
+        "low_region": "菲律宾网页",
+        "high_region": "哥伦比亚",
+        "us_dollars": 200,
+        "high_age_days": null,
+        "price_date": "2026-12-22",
+        "fx_date": "2026-12-23",
+        "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
+        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+      },
+      "sites": {
+        "priceai.cc": {
+          "low": 992.01,
+          "high": null,
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "comparable": false,
+          "source_recency": "1–3分钟前（页面显示）",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://priceai.cc/products/chatgpt-pro-20x"
+        },
+        "aiprice.club": {
+          "low": 590,
+          "high": null,
+          "scope": "网站代充分组最低，期限/条件未完全核实",
+          "comparable": false,
+          "source_at": "2026-12-24T00:41:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://aiprice.club/market/category/gpt-pro-200"
+        },
+        "hmd.ngo": {
+          "low": 950,
+          "high": 2260,
+          "scope": "同套餐有货最低与普通有货组最高挂牌",
+          "comparable": true,
+          "source_at": "2026-12-24T00:30:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://hmd.ngo/p/chatgpt-pro-20x",
+          "high_comparable": true,
+          "high_risk": false,
+          "high_note": "普通有货组降序全部展开，标题明确Pro20x CDK、30天订阅质保",
+          "high_source_at": "2026-12-24T00:03:00+08:00"
+        }
+      }
+    },
+    "claude-pro": {
+      "official": {
+        "low": 118.94,
+        "high": 194.59,
+        "us": 134.25,
+        "low_region": "巴基斯坦 iOS",
+        "high_region": "哥伦比亚 iOS",
+        "us_dollars": 20,
+        "high_age_days": null,
+        "price_date": "2026-12-22",
+        "fx_date": "2026-12-23",
+        "url": "https://priceai.cc/official-prices/claude__pro-monthly",
+        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+      },
+      "sites": {
+        "priceai.cc": {
+          "low": 138.76,
+          "high": null,
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "comparable": false,
+          "source_recency": "1–3分钟前（页面显示）",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://priceai.cc/products/claude-pro-month"
+        },
+        "aiprice.club": {
+          "low": 139,
+          "high": null,
+          "scope": "网站代充最低且核对到同价月卡",
+          "comparable": true,
+          "source_at": "2026-12-24T00:41:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://aiprice.club/market/category/claude-pro"
+        },
+        "hmd.ngo": {
+          "low": 128,
+          "high": null,
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "comparable": true,
+          "source_at": "2026-12-24T00:14:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://hmd.ngo/p/claude-pro",
+          "high_note": "降序首条为Mac mini搭配其他套餐，不合规格；292.10是已见明示月付的高价候选，不代表真正最高。",
+          "high_sample": 292.1,
+          "high_source_at": "2026-12-24T00:22:00+08:00"
+        }
+      }
+    },
+    "claude-max-5x": {
+      "official": {
+        "low": 628.72,
+        "high": 1174.4,
+        "us": 671.24,
+        "low_region": "新西兰网页",
+        "high_region": "匈牙利 iOS",
+        "us_dollars": 100,
+        "high_age_days": null,
+        "price_date": "2026-12-22",
+        "fx_date": "2026-12-23",
+        "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
+        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+      },
+      "sites": {
+        "priceai.cc": {
+          "low": 740.16,
+          "high": null,
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "comparable": false,
+          "source_recency": "1–3分钟前（页面显示）",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://priceai.cc/products/claude-max-5x"
+        },
+        "aiprice.club": {
+          "low": 720,
+          "high": null,
+          "scope": "网站代充最低且核对到同价月卡",
+          "comparable": true,
+          "source_at": "2026-12-24T00:41:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://aiprice.club/market/category/claude-max-5x"
+        },
+        "hmd.ngo": {
+          "low": 720,
+          "high": null,
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "comparable": true,
+          "source_at": "2026-12-24T00:28:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://hmd.ngo/p/claude-max-5x",
+          "high_sample": 1500,
+          "high_note": "¥2625为Mac服务组合，排除；1500为已见明示月付高价，非全市场最高",
+          "high_source_at": "2026-12-24T00:43:00+08:00"
+        }
+      }
+    },
+    "gemini-pro": {
+      "official": {
+        "low": 79.87,
+        "high": 190.65,
+        "us": 134.18,
+        "low_region": "玻利维亚网页",
+        "high_region": "肯尼亚网页",
+        "us_dollars": 19.99,
+        "high_age_days": null,
+        "price_date": "2026-12-22",
+        "fx_date": "2026-12-23",
+        "url": "https://priceai.cc/official-prices/gemini__ai-pro",
+        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+      },
+      "sites": {
+        "priceai.cc": {
+          "low": 60,
+          "high": null,
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "comparable": false,
+          "source_recency": "1–3分钟前（页面显示）",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://priceai.cc/products/gemini-pro-recharge"
+        },
+        "aiprice.club": {
+          "low": 38,
+          "high": null,
+          "scope": "网站代充分组最低，期限/条件未完全核实",
+          "comparable": false,
+          "source_at": "2026-12-24T00:41:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://aiprice.club/market/category/gemini-pro"
+        },
+        "hmd.ngo": {
+          "low": 88.5,
+          "high": null,
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "comparable": true,
+          "source_at": "2026-12-24T01:00:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://hmd.ngo/p/gemini-pro",
+          "high_sample": 193.75,
+          "high_note": "¥1420/720均为Ultra档不匹配；193.75为已见明示Pro月卡30天高价，非全市场最高",
+          "high_source_at": "2026-12-24T00:00:00+08:00"
+        }
+      }
+    },
+    "gemini-ultra-5x": {
+      "official": {
+        "low": 434.47,
+        "high": 784.54,
+        "us": 671.17,
+        "low_region": "孟加拉国网页",
+        "high_region": "以色列 iOS",
+        "us_dollars": 99.99,
+        "high_age_days": 22,
+        "price_date": "2026-12-22",
+        "fx_date": "2026-12-23",
+        "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
+        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+      },
+      "sites": {
+        "priceai.cc": {
+          "low": 493.44,
+          "high": null,
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "comparable": false,
+          "source_recency": "1–3分钟前（页面显示）",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://priceai.cc/products/gemini-ultra-5x"
+        },
+        "aiprice.club": {
+          "low": 480,
+          "high": null,
+          "scope": "网站代充分组最低，期限/条件未完全核实",
+          "comparable": false,
+          "source_at": "2026-12-24T00:14:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://aiprice.club/market/category/gemini-ultra-5x"
+        },
+        "hmd.ngo": {
+          "low": 480,
+          "high": null,
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "comparable": true,
+          "source_at": "2026-12-23T23:58:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://hmd.ngo/p/gemini-ultra-5x"
+        }
+      }
+    },
+    "gemini-ultra-20x": {
+      "official": {
+        "low": 798.79,
+        "high": 1586.17,
+        "us": 1342.41,
+        "low_region": "玻利维亚网页",
+        "high_region": "波兰 iOS",
+        "us_dollars": 199.99,
+        "high_age_days": 22,
+        "price_date": "2026-12-22",
+        "fx_date": "2026-12-23",
+        "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+      },
+      "sites": {
+        "priceai.cc": {
+          "low": 142.14,
+          "high": null,
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "comparable": false,
+          "source_recency": "1–3分钟前（页面显示）",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://priceai.cc/products/gemini-ultra"
+        },
+        "aiprice.club": {
+          "low": 770,
+          "high": null,
+          "scope": "网站代充分组最低，期限/条件未完全核实",
+          "comparable": false,
+          "source_at": "2026-12-24T00:13:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://aiprice.club/market/category/gemini-ultra-20x"
+        },
+        "hmd.ngo": {
+          "low": 1100,
+          "high": null,
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "comparable": true,
+          "source_at": "2026-12-23T23:58:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://hmd.ngo/p/gemini-ultra-20x"
+        }
+      }
+    },
+    "grok-plus": {
+      "official": {
+        "low": 53.7,
+        "high": 97.2,
+        "us": 53.7,
+        "low_region": "美国网页",
+        "high_region": "哥伦比亚 iOS",
+        "us_dollars": 8,
+        "high_age_days": null,
+        "price_date": "2026-12-22",
+        "fx_date": "2026-12-23",
+        "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
+        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+      },
+      "sites": {
+        "priceai.cc": {
+          "low": 35.93,
+          "high": null,
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "comparable": false,
+          "source_recency": "1–3分钟前（页面显示）",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://priceai.cc/products/super-grok-lite"
+        },
+        "aiprice.club": {
+          "low": 51,
+          "high": null,
+          "scope": "网站代充分组最低，期限/条件未完全核实",
+          "comparable": false,
+          "source_at": "2026-12-24T00:13:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://aiprice.club/market/category/grok-plus"
+        },
+        "hmd.ngo": {
+          "low": 48,
+          "high": null,
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "comparable": true,
+          "source_at": "2026-12-24T00:14:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://hmd.ngo/p/grok-plus"
+        }
+      }
+    },
+    "grok-premium": {
+      "official": {
+        "low": 196.45,
+        "high": 268.5,
+        "us": 201.37,
+        "low_region": "加拿大 iOS",
+        "high_region": "乌克兰 iOS",
+        "us_dollars": 30,
+        "high_age_days": 8,
+        "price_date": "2026-12-22",
+        "fx_date": "2026-12-23",
+        "url": "https://priceai.cc/official-prices/grok__supergrok",
+        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+      },
+      "sites": {
+        "priceai.cc": {
+          "low": 40.09,
+          "high": null,
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "comparable": false,
+          "source_recency": "1–3分钟前（页面显示）",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://priceai.cc/products/super-grok"
+        },
+        "aiprice.club": {
+          "low": 128,
+          "high": null,
+          "scope": "网站代充最低且核对到同价月卡",
+          "comparable": true,
+          "source_at": "2026-12-24T00:12:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://aiprice.club/market/category/grok-premium"
+        },
+        "hmd.ngo": {
+          "low": 139,
+          "high": null,
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "comparable": true,
+          "source_at": "2026-12-24T00:22:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://hmd.ngo/p/grok-premium"
+        }
+      }
+    },
+    "grok-super": {
+      "official": {
+        "low": 671.24,
+        "high": 973.72,
+        "us": 671.24,
+        "low_region": "美国网页",
+        "high_region": "哥伦比亚 iOS",
+        "us_dollars": 100,
+        "high_age_days": 8,
+        "price_date": "2026-12-22",
+        "fx_date": "2026-12-23",
+        "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+      },
+      "sites": {
+        "priceai.cc": {
+          "low": 678.48,
+          "high": null,
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "comparable": false,
+          "source_recency": "1–3分钟前（页面显示）",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://priceai.cc/products/grok-super"
+        },
+        "aiprice.club": {
+          "low": 404,
+          "high": null,
+          "scope": "网站代充分组最低，期限/条件未完全核实",
+          "comparable": false,
+          "source_at": "2026-12-24T00:13:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://aiprice.club/market/category/grok-super"
+        },
+        "hmd.ngo": {
+          "low": 486.25,
+          "high": null,
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "comparable": true,
+          "source_at": "2026-12-24T00:00:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://hmd.ngo/p/supergrok"
+        }
+      }
+    },
+    "gpt-plus-acct": {
+      "official": null,
+      "sites": {
+        "hmd.ngo": {
+          "low": 29.8,
+          "high": null,
+          "scope": "成品号分类的在售最低，时长各异",
+          "comparable": true,
+          "source_at": "2026-12-23T17:15:00+08:00",
+          "checked_at": "2026-12-24T01:12:04+08:00",
+          "url": "https://hmd.ngo/p/acct-chatgpt-plus"
+        }
+      }
+    }
+  }
+}
