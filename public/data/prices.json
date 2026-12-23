@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-22T16:24:51Z",
+  "generated_at": "2026-12-23T03:59:20Z",
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": 7.25,
-    "source": "fallback"
+    "rate": 6.7124,
+    "source": "open.er-api.com"
   },
   "stats": {
     "total_offers": 23,
@@ -113,12 +113,12 @@
         68.0,
         68.0
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "c005aa3670d33a93a285"
     },
     {
       "title": "ChatGPT Pro 官方月付（$200/月基准）",
-      "price_cny": 1450.0,
+      "price_cny": 1342.48,
       "source_platform": "官方定价",
       "product_url": "https://chatgpt.com/pricing",
       "merchant_name": "OpenAI 官方",
@@ -132,7 +132,7 @@
       "sub_group": "Pro 高阶",
       "original_price": 200.0,
       "original_curr": "USD",
-      "official_ref_cny": 1450.0,
+      "official_ref_cny": 1342.48,
       "billing_cycle": "monthly",
       "warranty_days": 30,
       "delivery_type": "官方直订",
@@ -142,20 +142,20 @@
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": -0.79,
       "sparkline": [
-        1461.6,
-        1484.8,
-        1450.0,
-        1484.8,
-        1426.8,
-        1415.2,
-        1450.0
+        1353.22,
+        1374.7,
+        1342.48,
+        1374.7,
+        1321.0,
+        1310.26,
+        1342.48
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "3d195bbcac722c1accc1"
     },
     {
       "title": "ChatGPT Plus 官方月付（$20/月基准）",
-      "price_cny": 145.0,
+      "price_cny": 134.25,
       "source_platform": "官方定价",
       "product_url": "https://chatgpt.com/pricing",
       "merchant_name": "OpenAI 官方",
@@ -169,7 +169,7 @@
       "sub_group": "官方直订",
       "original_price": 20.0,
       "original_curr": "USD",
-      "official_ref_cny": 145.0,
+      "official_ref_cny": 134.25,
       "billing_cycle": "monthly",
       "warranty_days": 30,
       "delivery_type": "官方直订",
@@ -179,15 +179,15 @@
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": -0.79,
       "sparkline": [
-        146.16,
-        143.84,
-        141.52,
-        147.32,
-        148.48,
-        142.68,
-        145.0
+        135.32,
+        133.18,
+        131.03,
+        136.4,
+        137.47,
+        132.1,
+        134.25
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "38163fa45793b17c0698"
     },
     {
@@ -206,7 +206,7 @@
       "sub_group": "成品号",
       "original_price": null,
       "original_curr": "CNY",
-      "official_ref_cny": 145.0,
+      "official_ref_cny": 134.25,
       "billing_cycle": "monthly",
       "warranty_days": 30,
       "delivery_type": "自动发货",
@@ -224,7 +224,7 @@
         134.69,
         138.0
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "51fa891c6a7091887fb3"
     },
     {
@@ -243,7 +243,7 @@
       "sub_group": "直充/代充",
       "original_price": null,
       "original_curr": "CNY",
-      "official_ref_cny": 145.0,
+      "official_ref_cny": 134.25,
       "billing_cycle": "monthly",
       "warranty_days": 30,
       "delivery_type": "人工代充",
@@ -261,12 +261,12 @@
         152.58,
         149.0
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "97984d65c451b727783a"
     },
     {
       "title": "Claude Max 5x 官方月付（$100/月基准）",
-      "price_cny": 725.0,
+      "price_cny": 671.24,
       "source_platform": "官方定价",
       "product_url": "https://www.anthropic.com/pricing",
       "merchant_name": "Anthropic 官方",
@@ -280,7 +280,7 @@
       "sub_group": "Pro 高阶",
       "original_price": 100.0,
       "original_curr": "USD",
-      "official_ref_cny": 725.0,
+      "official_ref_cny": 671.24,
       "billing_cycle": "monthly",
       "warranty_days": 30,
       "delivery_type": "官方直订",
@@ -290,20 +290,20 @@
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": 2.46,
       "sparkline": [
-        707.6,
-        707.6,
-        725.0,
-        707.6,
-        725.0,
-        730.8,
-        725.0
+        655.13,
+        655.13,
+        671.24,
+        655.13,
+        671.24,
+        676.61,
+        671.24
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "974290fcc375414f8262"
     },
     {
       "title": "Claude Pro 官方月付（$20/月基准）",
-      "price_cny": 145.0,
+      "price_cny": 134.25,
       "source_platform": "官方定价",
       "product_url": "https://www.anthropic.com/pricing",
       "merchant_name": "Anthropic 官方",
@@ -317,7 +317,7 @@
       "sub_group": "官方直订",
       "original_price": 20.0,
       "original_curr": "USD",
-      "official_ref_cny": 145.0,
+      "official_ref_cny": 134.25,
       "billing_cycle": "monthly",
       "warranty_days": 30,
       "delivery_type": "官方直订",
@@ -327,15 +327,15 @@
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": 0.0,
       "sparkline": [
-        145.0,
-        146.16,
-        142.68,
-        145.0,
-        141.52,
-        147.32,
-        145.0
+        134.25,
+        135.32,
+        132.1,
+        134.25,
+        131.03,
+        136.4,
+        134.25
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "b35cf54ada91cb1f2473"
     },
     {
@@ -354,7 +354,7 @@
       "sub_group": "直充/代充",
       "original_price": null,
       "original_curr": "CNY",
-      "official_ref_cny": 145.0,
+      "official_ref_cny": 134.25,
       "billing_cycle": "monthly",
       "warranty_days": 30,
       "delivery_type": "人工代充",
@@ -372,12 +372,12 @@
         154.21,
         158.0
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "38da123aaa3364fdb6b0"
     },
     {
       "title": "Google AI Ultra 官方月付（$249.99/月基准）",
-      "price_cny": 1812.43,
+      "price_cny": 1678.03,
       "source_platform": "官方定价",
       "product_url": "https://one.google.com/about/ai-plans/",
       "merchant_name": "Google 官方",
@@ -391,7 +391,7 @@
       "sub_group": "Pro 高阶",
       "original_price": 249.99,
       "original_curr": "USD",
-      "official_ref_cny": 1812.43,
+      "official_ref_cny": 1678.03,
       "billing_cycle": "monthly",
       "warranty_days": 30,
       "delivery_type": "官方直订",
@@ -401,20 +401,20 @@
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": 1.63,
       "sparkline": [
-        1783.43,
-        1841.43,
-        1855.93,
-        1783.43,
-        1768.93,
-        1812.43,
-        1812.43
+        1651.18,
+        1704.88,
+        1718.3,
+        1651.18,
+        1637.76,
+        1678.03,
+        1678.03
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "7ecc2cebf6ffc1db802f"
     },
     {
       "title": "Google AI Pro 官方月付（$19.99/月基准）",
-      "price_cny": 144.93,
+      "price_cny": 134.18,
       "source_platform": "官方定价",
       "product_url": "https://one.google.com/about/ai-plans/",
       "merchant_name": "Google 官方",
@@ -428,7 +428,7 @@
       "sub_group": "官方直订",
       "original_price": 19.99,
       "original_curr": "USD",
-      "official_ref_cny": 144.93,
+      "official_ref_cny": 134.18,
       "billing_cycle": "monthly",
       "warranty_days": 30,
       "delivery_type": "官方直订",
@@ -438,15 +438,15 @@
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": -1.58,
       "sparkline": [
-        147.25,
-        144.93,
-        143.77,
-        143.77,
-        147.25,
-        148.41,
-        144.93
+        136.33,
+        134.18,
+        133.11,
+        133.11,
+        136.33,
+        137.4,
+        134.18
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "1107a54a4e7eb737d145"
     },
     {
@@ -483,12 +483,12 @@
         118.05,
         119.0
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "c7e7765ae37947d09e2e"
     },
     {
       "title": "SuperGrok 官方月付（$30/月基准）",
-      "price_cny": 217.5,
+      "price_cny": 201.37,
       "source_platform": "官方定价",
       "product_url": "https://grok.com",
       "merchant_name": "xAI 官方",
@@ -502,7 +502,7 @@
       "sub_group": "官方直订",
       "original_price": 30.0,
       "original_curr": "USD",
-      "official_ref_cny": 217.5,
+      "official_ref_cny": 201.37,
       "billing_cycle": "monthly",
       "warranty_days": 30,
       "delivery_type": "官方直订",
@@ -512,15 +512,15 @@
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": -2.34,
       "sparkline": [
-        222.72,
-        222.72,
-        220.98,
-        219.24,
-        215.76,
-        219.24,
-        217.5
+        206.2,
+        206.2,
+        204.59,
+        202.98,
+        199.76,
+        202.98,
+        201.37
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "970205f69a153c1d0dd9"
     },
     {
@@ -539,7 +539,7 @@
       "sub_group": "直充/代充",
       "original_price": null,
       "original_curr": "CNY",
-      "official_ref_cny": 217.5,
+      "official_ref_cny": 201.37,
       "billing_cycle": "monthly",
       "warranty_days": 30,
       "delivery_type": "人工代充",
@@ -557,7 +557,7 @@
         209.84,
         215.0
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "34f8657cfe1087fc67d2"
     },
     {
@@ -594,7 +594,7 @@
         13.89,
         14.0
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "9cea1dd986dac2abf18c"
     },
     {
@@ -613,14 +613,14 @@
       "sub_group": "拼车/共享",
       "original_price": null,
       "original_curr": "CNY",
-      "official_ref_cny": 145.0,
+      "official_ref_cny": 134.25,
       "billing_cycle": "monthly",
       "warranty_days": 3,
       "delivery_type": "自动发货",
       "stock_status": "in_stock",
       "source_url": "https://example.com/source",
       "risk_level": "high",
-      "risk_reason": "存在未核销举报/风控标记；质保较短(3天)；新注册域名(30天)；显著低于官方基准(26%)，警惕黑卡/共享；共享/临时方案存在封号或隐私风险",
+      "risk_reason": "存在未核销举报/风控标记；质保较短(3天)；新注册域名(30天)；显著低于官方基准(29%)，警惕黑卡/共享；共享/临时方案存在封号或隐私风险",
       "delta_7d_pct": -0.79,
       "sparkline": [
         39.31,
@@ -631,7 +631,7 @@
         39.0,
         39.0
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "e5db5d0571e3814cfced"
     },
     {
@@ -650,14 +650,14 @@
       "sub_group": "拼车/共享",
       "original_price": null,
       "original_curr": "CNY",
-      "official_ref_cny": 145.0,
+      "official_ref_cny": 134.25,
       "billing_cycle": "monthly",
       "warranty_days": 7,
       "delivery_type": "自动发货",
       "stock_status": "in_stock",
       "source_url": "https://example.com/source",
       "risk_level": "high",
-      "risk_reason": "处于观察名单；质保较短(7天)；新注册域名(52天)；显著低于官方基准(33%)，警惕黑卡/共享；共享/临时方案存在封号或隐私风险",
+      "risk_reason": "处于观察名单；质保较短(7天)；新注册域名(52天)；显著低于官方基准(35%)，警惕黑卡/共享；共享/临时方案存在封号或隐私风险",
       "delta_7d_pct": -2.34,
       "sparkline": [
         49.15,
@@ -668,7 +668,7 @@
         49.15,
         48.0
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "d8ce4b9f14f882112e0f"
     },
     {
@@ -705,12 +705,12 @@
         8.36,
         8.5
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "846bd69973bc8d638cf8"
     },
     {
       "title": "GitHub Copilot Pro 官方月付（$10/月基准）",
-      "price_cny": 72.5,
+      "price_cny": 67.12,
       "source_platform": "官方定价",
       "product_url": "https://github.com/features/copilot/plans",
       "merchant_name": "GitHub 官方",
@@ -724,7 +724,7 @@
       "sub_group": "官方直订",
       "original_price": 10.0,
       "original_curr": "USD",
-      "official_ref_cny": 72.5,
+      "official_ref_cny": 67.12,
       "billing_cycle": "monthly",
       "warranty_days": 30,
       "delivery_type": "官方直订",
@@ -734,20 +734,20 @@
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": 0.0,
       "sparkline": [
-        72.5,
-        74.24,
-        73.66,
-        73.08,
-        73.08,
-        71.34,
-        72.5
+        67.12,
+        68.73,
+        68.19,
+        67.66,
+        67.66,
+        66.05,
+        67.12
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "f347831dd7bf5ce94f85"
     },
     {
       "title": "Cursor Pro 官方月付（$20/月基准）",
-      "price_cny": 145.0,
+      "price_cny": 134.25,
       "source_platform": "官方定价",
       "product_url": "https://www.cursor.com/pricing",
       "merchant_name": "Cursor 官方",
@@ -761,7 +761,7 @@
       "sub_group": "官方直订",
       "original_price": 20.0,
       "original_curr": "USD",
-      "official_ref_cny": 145.0,
+      "official_ref_cny": 134.25,
       "billing_cycle": "monthly",
       "warranty_days": 30,
       "delivery_type": "官方直订",
@@ -771,20 +771,20 @@
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": 2.46,
       "sparkline": [
-        141.52,
-        141.52,
-        141.52,
-        145.0,
-        146.16,
-        143.84,
-        145.0
+        131.03,
+        131.03,
+        131.03,
+        134.25,
+        135.32,
+        133.18,
+        134.25
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "9f813c5eaa7da4c65771"
     },
     {
       "title": "Midjourney Standard 官方月付（$30/月基准）",
-      "price_cny": 217.5,
+      "price_cny": 201.37,
       "source_platform": "官方定价",
       "product_url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333",
       "merchant_name": "Midjourney 官方",
@@ -798,7 +798,7 @@
       "sub_group": "官方直订",
       "original_price": 30.0,
       "original_curr": "USD",
-      "official_ref_cny": 217.5,
+      "official_ref_cny": 201.37,
       "billing_cycle": "monthly",
       "warranty_days": 30,
       "delivery_type": "官方直订",
@@ -808,15 +808,15 @@
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": 1.63,
       "sparkline": [
-        214.02,
-        215.76,
-        212.28,
-        212.28,
-        217.5,
-        219.24,
-        217.5
+        198.15,
+        199.76,
+        196.54,
+        196.54,
+        201.37,
+        202.98,
+        201.37
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "28192ce7d472be7ffff4"
     },
     {
@@ -835,7 +835,7 @@
       "sub_group": "成品号",
       "original_price": null,
       "original_curr": "CNY",
-      "official_ref_cny": 145.0,
+      "official_ref_cny": 134.25,
       "billing_cycle": "monthly",
       "warranty_days": 30,
       "delivery_type": "自动发货",
@@ -853,7 +853,7 @@
         133.06,
         132.0
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "5a76212458ec1f21ee08"
     },
     {
@@ -890,7 +890,7 @@
         12.0,
         12.0
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "ca8cf995a3063218fe38"
     },
     {
@@ -927,7 +927,7 @@
         18.43,
         18.0
       ],
-      "fetched_at": "2026-12-22T16:24:51Z",
+      "fetched_at": "2026-12-23T03:59:20Z",
       "dedup_key": "dbb7f22539873dc3e0eb"
     }
   ]
