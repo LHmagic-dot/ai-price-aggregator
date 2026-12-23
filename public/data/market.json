@@ -4,16 +4,16 @@
   "attribution": "PriceAI（priceai.club），CC BY 4.0；与 AI价网（aiprice.club）同源",
   "license_url": "https://priceai.club/open-data",
   "status": "ok",
-  "checked_at": "2026-12-23T06:24:01Z",
-  "source_updated_at": "2026-12-23T06:14:45Z",
+  "checked_at": "2026-12-23T10:06:57Z",
+  "source_updated_at": "2026-12-23T09:50:07Z",
   "rows": [
     {
       "id": "gpt-go",
       "category": "ChatGPT",
       "name": "ChatGPT Go",
       "low_cny": 26.88,
-      "shop_count": 464,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "shop_count": 467,
+      "source_updated_at": "2026-12-23T09:50:07Z",
       "history": [
         {
           "at": "2026-12-23T03:51:03Z",
@@ -21,6 +21,10 @@
         },
         {
           "at": "2026-12-23T06:14:45Z",
+          "low_cny": 26.88
+        },
+        {
+          "at": "2026-12-23T09:50:07Z",
           "low_cny": 26.88
         }
       ],
@@ -30,22 +34,30 @@
       "methods": {
         "topup": {
           "low_cny": 26.88,
-          "shops": 316,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 317,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 26.88
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 26.88
             }
           ]
         },
         "warranty": {
           "low_cny": 26.88,
-          "shops": 366,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 367,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 26.88
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 26.88
             }
           ]
@@ -57,8 +69,8 @@
       "category": "ChatGPT",
       "name": "ChatGPT Plus",
       "low_cny": 11.88,
-      "shop_count": 1246,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "shop_count": 1240,
+      "source_updated_at": "2026-12-23T09:50:07Z",
       "history": [
         {
           "at": "2026-12-23T03:51:51Z",
@@ -66,6 +78,10 @@
         },
         {
           "at": "2026-12-23T06:14:45Z",
+          "low_cny": 11.88
+        },
+        {
+          "at": "2026-12-23T09:50:07Z",
           "low_cny": 11.88
         }
       ],
@@ -75,22 +91,30 @@
       "methods": {
         "topup": {
           "low_cny": 21.37,
-          "shops": 917,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 912,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 21.37
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 21.37
             }
           ]
         },
         "warranty": {
           "low_cny": 15.83,
-          "shops": 944,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 941,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 15.83
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 15.83
             }
           ]
@@ -102,8 +126,8 @@
       "category": "ChatGPT",
       "name": "ChatGPT Pro",
       "low_cny": 337.5,
-      "shop_count": 223,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "shop_count": 222,
+      "source_updated_at": "2026-12-23T09:50:07Z",
       "history": [
         {
           "at": "2026-12-23T03:48:17Z",
@@ -111,6 +135,10 @@
         },
         {
           "at": "2026-12-23T06:14:45Z",
+          "low_cny": 337.5
+        },
+        {
+          "at": "2026-12-23T09:50:07Z",
           "low_cny": 337.5
         }
       ],
@@ -120,22 +148,30 @@
       "methods": {
         "topup": {
           "low_cny": 620,
-          "shops": 122,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 121,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 620
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 620
             }
           ]
         },
         "warranty": {
           "low_cny": 432,
-          "shops": 113,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 109,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 432
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 432
             }
           ]
@@ -148,10 +184,14 @@
       "name": "ChatGPT Pro 100",
       "low_cny": 425.29,
       "shop_count": 940,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "source_updated_at": "2026-12-23T09:50:07Z",
       "history": [
         {
           "at": "2026-12-23T06:14:45Z",
+          "low_cny": 425.29
+        },
+        {
+          "at": "2026-12-23T09:50:07Z",
           "low_cny": 425.29
         }
       ],
@@ -161,22 +201,30 @@
       "methods": {
         "topup": {
           "low_cny": 580,
-          "shops": 720,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 721,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 580
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 580
             }
           ]
         },
         "warranty": {
           "low_cny": 466,
-          "shops": 666,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 664,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 466
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 466
             }
           ]
@@ -188,11 +236,15 @@
       "category": "ChatGPT",
       "name": "ChatGPT Pro 200",
       "low_cny": 500,
-      "shop_count": 926,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "shop_count": 928,
+      "source_updated_at": "2026-12-23T09:50:07Z",
       "history": [
         {
           "at": "2026-12-23T06:14:45Z",
+          "low_cny": 500
+        },
+        {
+          "at": "2026-12-23T09:50:07Z",
           "low_cny": 500
         }
       ],
@@ -203,10 +255,14 @@
         "topup": {
           "low_cny": 590,
           "shops": 702,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 590
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 590
             }
           ]
@@ -214,10 +270,14 @@
         "warranty": {
           "low_cny": 590,
           "shops": 610,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 590
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 590
             }
           ]
@@ -228,13 +288,17 @@
       "id": "gpt-pro-500",
       "category": "ChatGPT",
       "name": "ChatGPT Pro 500",
-      "low_cny": 990,
-      "shop_count": 465,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "low_cny": 999,
+      "shop_count": 466,
+      "source_updated_at": "2026-12-23T09:50:07Z",
       "history": [
         {
           "at": "2026-12-23T06:14:45Z",
           "low_cny": 990
+        },
+        {
+          "at": "2026-12-23T09:50:07Z",
+          "low_cny": 999
         }
       ],
       "risk": "渠道未核验",
@@ -244,10 +308,14 @@
         "topup": {
           "low_cny": 2900,
           "shops": 334,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 2900
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 2900
             }
           ]
@@ -255,10 +323,14 @@
         "warranty": {
           "low_cny": 1900,
           "shops": 337,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 1900
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 1900
             }
           ]
@@ -269,9 +341,9 @@
       "id": "gpt-team",
       "category": "ChatGPT",
       "name": "ChatGPT Team",
-      "low_cny": 9.9,
-      "shop_count": 335,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "low_cny": 15,
+      "shop_count": 323,
+      "source_updated_at": "2026-12-23T09:49:39Z",
       "history": [
         {
           "at": "2026-12-23T03:51:51Z",
@@ -280,6 +352,10 @@
         {
           "at": "2026-12-23T06:14:45Z",
           "low_cny": 9.9
+        },
+        {
+          "at": "2026-12-23T09:49:39Z",
+          "low_cny": 15
         }
       ],
       "risk": "渠道未核验",
@@ -289,21 +365,29 @@
         "topup": {
           "low_cny": 67.5,
           "shops": 10,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 67.5
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 67.5
             }
           ]
         },
         "warranty": {
           "low_cny": 45,
-          "shops": 154,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 149,
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 45
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 45
             }
           ]
@@ -315,8 +399,8 @@
       "category": "ChatGPT",
       "name": "ChatGPT Team 5x",
       "low_cny": 25.2,
-      "shop_count": 156,
-      "source_updated_at": "2026-12-23T06:10:28Z",
+      "shop_count": 143,
+      "source_updated_at": "2026-12-23T09:49:39Z",
       "history": [
         {
           "at": "2026-12-23T03:51:51Z",
@@ -324,6 +408,10 @@
         },
         {
           "at": "2026-12-23T06:10:28Z",
+          "low_cny": 25.2
+        },
+        {
+          "at": "2026-12-23T09:49:39Z",
           "low_cny": 25.2
         }
       ],
@@ -334,10 +422,14 @@
         "warranty": {
           "low_cny": 134,
           "shops": 1,
-          "source_updated_at": "2026-12-23T06:10:28Z",
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:10:28Z",
+              "low_cny": 134
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 134
             }
           ]
@@ -350,7 +442,7 @@
       "name": "Claude Max 20x",
       "low_cny": 1170,
       "shop_count": 264,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "source_updated_at": "2026-12-23T09:49:39Z",
       "history": [
         {
           "at": "2026-12-23T03:51:03Z",
@@ -358,6 +450,10 @@
         },
         {
           "at": "2026-12-23T06:14:45Z",
+          "low_cny": 1170
+        },
+        {
+          "at": "2026-12-23T09:49:39Z",
           "low_cny": 1170
         }
       ],
@@ -368,10 +464,14 @@
         "topup": {
           "low_cny": 1400,
           "shops": 204,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 1400
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 1400
             }
           ]
@@ -379,10 +479,14 @@
         "warranty": {
           "low_cny": 1400,
           "shops": 191,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 1400
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 1400
             }
           ]
@@ -395,7 +499,7 @@
       "name": "Claude Max 5x",
       "low_cny": 490,
       "shop_count": 315,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "source_updated_at": "2026-12-23T09:49:39Z",
       "history": [
         {
           "at": "2026-12-23T03:51:03Z",
@@ -403,6 +507,10 @@
         },
         {
           "at": "2026-12-23T06:14:45Z",
+          "low_cny": 490
+        },
+        {
+          "at": "2026-12-23T09:49:39Z",
           "low_cny": 490
         }
       ],
@@ -413,10 +521,14 @@
         "topup": {
           "low_cny": 720,
           "shops": 240,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 720
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 720
             }
           ]
@@ -424,10 +536,14 @@
         "warranty": {
           "low_cny": 490,
           "shops": 241,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 490
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 490
             }
           ]
@@ -439,8 +555,8 @@
       "category": "Claude",
       "name": "Claude Pro",
       "low_cny": 139,
-      "shop_count": 301,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "shop_count": 304,
+      "source_updated_at": "2026-12-23T09:49:39Z",
       "history": [
         {
           "at": "2026-12-23T03:45:04Z",
@@ -448,6 +564,10 @@
         },
         {
           "at": "2026-12-23T06:14:45Z",
+          "low_cny": 139
+        },
+        {
+          "at": "2026-12-23T09:49:39Z",
           "low_cny": 139
         }
       ],
@@ -457,22 +577,30 @@
       "methods": {
         "topup": {
           "low_cny": 139,
-          "shops": 162,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 163,
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 139
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 139
             }
           ]
         },
         "warranty": {
           "low_cny": 140,
-          "shops": 176,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 178,
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 140
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 140
             }
           ]
@@ -485,7 +613,7 @@
       "name": "Claude Team",
       "low_cny": 1230,
       "shop_count": 14,
-      "source_updated_at": "2026-12-23T06:09:29Z",
+      "source_updated_at": "2026-12-23T09:49:39Z",
       "history": [
         {
           "at": "2026-12-23T03:40:59Z",
@@ -493,6 +621,10 @@
         },
         {
           "at": "2026-12-23T06:09:29Z",
+          "low_cny": 1230
+        },
+        {
+          "at": "2026-12-23T09:49:39Z",
           "low_cny": 1230
         }
       ],
@@ -506,8 +638,8 @@
       "category": "Gemini",
       "name": "Gemini Plus",
       "low_cny": 21.99,
-      "shop_count": 102,
-      "source_updated_at": "2026-12-23T06:10:27Z",
+      "shop_count": 103,
+      "source_updated_at": "2026-12-23T09:49:39Z",
       "history": [
         {
           "at": "2026-12-23T03:51:03Z",
@@ -515,6 +647,10 @@
         },
         {
           "at": "2026-12-23T06:10:27Z",
+          "low_cny": 21.99
+        },
+        {
+          "at": "2026-12-23T09:49:39Z",
           "low_cny": 21.99
         }
       ],
@@ -524,11 +660,15 @@
       "methods": {
         "topup": {
           "low_cny": 35,
-          "shops": 65,
-          "source_updated_at": "2026-12-23T06:10:27Z",
+          "shops": 64,
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:10:27Z",
+              "low_cny": 35
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 35
             }
           ]
@@ -536,10 +676,14 @@
         "warranty": {
           "low_cny": 35,
           "shops": 37,
-          "source_updated_at": "2026-12-23T06:10:27Z",
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:10:27Z",
+              "low_cny": 35
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 35
             }
           ]
@@ -550,9 +694,9 @@
       "id": "gemini-pro",
       "category": "Gemini",
       "name": "Gemini Pro",
-      "low_cny": 33,
-      "shop_count": 548,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "low_cny": 30,
+      "shop_count": 534,
+      "source_updated_at": "2026-12-23T09:50:07Z",
       "history": [
         {
           "at": "2026-12-23T03:51:51Z",
@@ -561,6 +705,10 @@
         {
           "at": "2026-12-23T06:14:45Z",
           "low_cny": 33
+        },
+        {
+          "at": "2026-12-23T09:50:07Z",
+          "low_cny": 30
         }
       ],
       "risk": "渠道未核验",
@@ -569,22 +717,30 @@
       "methods": {
         "topup": {
           "low_cny": 38,
-          "shops": 214,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 211,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 38
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 38
             }
           ]
         },
         "warranty": {
           "low_cny": 69,
-          "shops": 150,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 153,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 69
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 69
             }
           ]
@@ -596,11 +752,15 @@
       "category": "Gemini",
       "name": "Gemini Ultra 20x",
       "low_cny": 770,
-      "shop_count": 358,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "shop_count": 360,
+      "source_updated_at": "2026-12-23T09:50:07Z",
       "history": [
         {
           "at": "2026-12-23T06:14:45Z",
+          "low_cny": 770
+        },
+        {
+          "at": "2026-12-23T09:50:07Z",
           "low_cny": 770
         }
       ],
@@ -610,22 +770,30 @@
       "methods": {
         "topup": {
           "low_cny": 770,
-          "shops": 266,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 271,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 770
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 770
             }
           ]
         },
         "warranty": {
           "low_cny": 799,
-          "shops": 274,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 278,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 799
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 799
             }
           ]
@@ -637,11 +805,15 @@
       "category": "Gemini",
       "name": "Gemini Ultra 5x",
       "low_cny": 460,
-      "shop_count": 431,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "shop_count": 427,
+      "source_updated_at": "2026-12-23T09:50:07Z",
       "history": [
         {
           "at": "2026-12-23T06:14:45Z",
+          "low_cny": 460
+        },
+        {
+          "at": "2026-12-23T09:50:07Z",
           "low_cny": 460
         }
       ],
@@ -651,22 +823,30 @@
       "methods": {
         "topup": {
           "low_cny": 480,
-          "shops": 363,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 360,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 480
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 480
             }
           ]
         },
         "warranty": {
           "low_cny": 599,
-          "shops": 324,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 317,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 599
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 599
             }
           ]
@@ -678,8 +858,8 @@
       "category": "Grok",
       "name": "Grok",
       "low_cny": 0.04,
-      "shop_count": 41,
-      "source_updated_at": "2026-12-23T06:10:27Z",
+      "shop_count": 40,
+      "source_updated_at": "2026-12-23T09:49:39Z",
       "history": [
         {
           "at": "2026-12-23T03:44:48Z",
@@ -687,6 +867,10 @@
         },
         {
           "at": "2026-12-23T06:10:27Z",
+          "low_cny": 0.04
+        },
+        {
+          "at": "2026-12-23T09:49:39Z",
           "low_cny": 0.04
         }
       ],
@@ -697,10 +881,14 @@
         "topup": {
           "low_cny": 55,
           "shops": 6,
-          "source_updated_at": "2026-12-23T06:10:27Z",
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:10:27Z",
+              "low_cny": 55
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 55
             }
           ]
@@ -708,10 +896,14 @@
         "warranty": {
           "low_cny": 55,
           "shops": 2,
-          "source_updated_at": "2026-12-23T06:10:27Z",
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:10:27Z",
+              "low_cny": 55
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 55
             }
           ]
@@ -722,9 +914,9 @@
       "id": "grok-plus",
       "category": "Grok",
       "name": "Grok Plus",
-      "low_cny": 36.8,
-      "shop_count": 332,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "low_cny": 46.8,
+      "shop_count": 330,
+      "source_updated_at": "2026-12-23T09:50:07Z",
       "history": [
         {
           "at": "2026-12-23T03:51:03Z",
@@ -733,6 +925,10 @@
         {
           "at": "2026-12-23T06:14:45Z",
           "low_cny": 36.8
+        },
+        {
+          "at": "2026-12-23T09:50:07Z",
+          "low_cny": 46.8
         }
       ],
       "risk": "渠道未核验",
@@ -742,10 +938,14 @@
         "topup": {
           "low_cny": 51,
           "shops": 201,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 51
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 51
             }
           ]
@@ -753,10 +953,14 @@
         "warranty": {
           "low_cny": 50,
           "shops": 188,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 50
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 50
             }
           ]
@@ -768,8 +972,8 @@
       "category": "Grok",
       "name": "Grok Premium",
       "low_cny": 128,
-      "shop_count": 283,
-      "source_updated_at": "2026-12-23T06:14:31Z",
+      "shop_count": 285,
+      "source_updated_at": "2026-12-23T09:49:39Z",
       "history": [
         {
           "at": "2026-12-23T03:51:51Z",
@@ -777,6 +981,10 @@
         },
         {
           "at": "2026-12-23T06:14:31Z",
+          "low_cny": 128
+        },
+        {
+          "at": "2026-12-23T09:49:39Z",
           "low_cny": 128
         }
       ],
@@ -787,21 +995,29 @@
         "topup": {
           "low_cny": 128,
           "shops": 132,
-          "source_updated_at": "2026-12-23T06:14:31Z",
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:14:31Z",
+              "low_cny": 128
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 128
             }
           ]
         },
         "warranty": {
           "low_cny": 130,
-          "shops": 135,
-          "source_updated_at": "2026-12-23T06:14:31Z",
+          "shops": 133,
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:14:31Z",
+              "low_cny": 130
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 130
             }
           ]
@@ -814,10 +1030,14 @@
       "name": "Grok Super",
       "low_cny": 404,
       "shop_count": 245,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "source_updated_at": "2026-12-23T09:49:39Z",
       "history": [
         {
           "at": "2026-12-23T06:14:45Z",
+          "low_cny": 404
+        },
+        {
+          "at": "2026-12-23T09:49:39Z",
           "low_cny": 404
         }
       ],
@@ -828,10 +1048,14 @@
         "topup": {
           "low_cny": 404,
           "shops": 140,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 404
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 404
             }
           ]
@@ -839,10 +1063,14 @@
         "warranty": {
           "low_cny": 404,
           "shops": 138,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 404
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 404
             }
           ]
@@ -854,11 +1082,15 @@
       "category": "Grok",
       "name": "Grok Ultra",
       "low_cny": 558,
-      "shop_count": 268,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "shop_count": 269,
+      "source_updated_at": "2026-12-23T09:50:07Z",
       "history": [
         {
           "at": "2026-12-23T06:14:45Z",
+          "low_cny": 558
+        },
+        {
+          "at": "2026-12-23T09:50:07Z",
           "low_cny": 558
         }
       ],
@@ -869,21 +1101,29 @@
         "topup": {
           "low_cny": 752,
           "shops": 144,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 752
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 752
             }
           ]
         },
         "warranty": {
           "low_cny": 610,
-          "shops": 142,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 141,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 610
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 610
             }
           ]
@@ -896,7 +1136,7 @@
       "name": "SuperGrok Heavy",
       "low_cny": 396,
       "shop_count": 6,
-      "source_updated_at": "2026-12-23T06:10:17Z",
+      "source_updated_at": "2026-12-23T09:43:46Z",
       "history": [
         {
           "at": "2026-12-23T03:44:32Z",
@@ -904,6 +1144,10 @@
         },
         {
           "at": "2026-12-23T06:10:17Z",
+          "low_cny": 396
+        },
+        {
+          "at": "2026-12-23T09:43:46Z",
           "low_cny": 396
         }
       ],
@@ -914,10 +1158,14 @@
         "topup": {
           "low_cny": 396,
           "shops": 2,
-          "source_updated_at": "2026-12-23T06:10:17Z",
+          "source_updated_at": "2026-12-23T09:43:46Z",
           "history": [
             {
               "at": "2026-12-23T06:10:17Z",
+              "low_cny": 396
+            },
+            {
+              "at": "2026-12-23T09:43:46Z",
               "low_cny": 396
             }
           ]
@@ -925,10 +1173,14 @@
         "warranty": {
           "low_cny": 1455.44,
           "shops": 1,
-          "source_updated_at": "2026-12-23T06:10:17Z",
+          "source_updated_at": "2026-12-23T09:43:46Z",
           "history": [
             {
               "at": "2026-12-23T06:10:17Z",
+              "low_cny": 1455.44
+            },
+            {
+              "at": "2026-12-23T09:43:46Z",
               "low_cny": 1455.44
             }
           ]
@@ -940,8 +1192,8 @@
       "category": "Grok",
       "name": "X Premium",
       "low_cny": 82,
-      "shop_count": 7,
-      "source_updated_at": "2026-12-23T06:13:47Z",
+      "shop_count": 6,
+      "source_updated_at": "2026-12-23T08:28:51Z",
       "history": [
         {
           "at": "2026-12-23T03:44:48Z",
@@ -950,32 +1202,24 @@
         {
           "at": "2026-12-23T06:13:47Z",
           "low_cny": 82
+        },
+        {
+          "at": "2026-12-23T08:28:51Z",
+          "low_cny": 82
         }
       ],
       "risk": "渠道未核验",
       "contact": "汇总接口不公开商家明细",
       "source_page": "https://priceai.club/subscriptions/x-premium",
-      "methods": {
-        "topup": {
-          "low_cny": 98,
-          "shops": 1,
-          "source_updated_at": "2026-12-23T06:13:47Z",
-          "history": [
-            {
-              "at": "2026-12-23T06:13:47Z",
-              "low_cny": 98
-            }
-          ]
-        }
-      }
+      "methods": {}
     },
     {
       "id": "canva",
       "category": "编程与创作",
       "name": "Canva",
       "low_cny": 51,
-      "shop_count": 37,
-      "source_updated_at": "2026-12-23T06:10:27Z",
+      "shop_count": 36,
+      "source_updated_at": "2026-12-23T09:49:39Z",
       "history": [
         {
           "at": "2026-12-23T03:44:48Z",
@@ -983,6 +1227,10 @@
         },
         {
           "at": "2026-12-23T06:10:27Z",
+          "low_cny": 51
+        },
+        {
+          "at": "2026-12-23T09:49:39Z",
           "low_cny": 51
         }
       ],
@@ -993,21 +1241,29 @@
         "topup": {
           "low_cny": 55,
           "shops": 20,
-          "source_updated_at": "2026-12-23T06:10:27Z",
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:10:27Z",
+              "low_cny": 55
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 55
             }
           ]
         },
         "warranty": {
           "low_cny": 55,
-          "shops": 22,
-          "source_updated_at": "2026-12-23T06:10:27Z",
+          "shops": 21,
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:10:27Z",
+              "low_cny": 55
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 55
             }
           ]
@@ -1019,8 +1275,8 @@
       "category": "编程与创作",
       "name": "Copilot",
       "low_cny": 1,
-      "shop_count": 14,
-      "source_updated_at": "2026-12-23T06:10:27Z",
+      "shop_count": 13,
+      "source_updated_at": "2026-12-23T09:49:39Z",
       "history": [
         {
           "at": "2026-12-23T03:44:48Z",
@@ -1028,6 +1284,10 @@
         },
         {
           "at": "2026-12-23T06:10:27Z",
+          "low_cny": 1
+        },
+        {
+          "at": "2026-12-23T09:49:39Z",
           "low_cny": 1
         }
       ],
@@ -1038,10 +1298,14 @@
         "topup": {
           "low_cny": 74,
           "shops": 2,
-          "source_updated_at": "2026-12-23T06:10:27Z",
+          "source_updated_at": "2026-12-23T09:49:39Z",
           "history": [
             {
               "at": "2026-12-23T06:10:27Z",
+              "low_cny": 74
+            },
+            {
+              "at": "2026-12-23T09:49:39Z",
               "low_cny": 74
             }
           ]
@@ -1053,8 +1317,8 @@
       "category": "编程与创作",
       "name": "Cursor",
       "low_cny": 49.9,
-      "shop_count": 109,
-      "source_updated_at": "2026-12-23T06:14:45Z",
+      "shop_count": 110,
+      "source_updated_at": "2026-12-23T09:50:07Z",
       "history": [
         {
           "at": "2026-12-23T03:51:03Z",
@@ -1062,6 +1326,10 @@
         },
         {
           "at": "2026-12-23T06:14:45Z",
+          "low_cny": 49.9
+        },
+        {
+          "at": "2026-12-23T09:50:07Z",
           "low_cny": 49.9
         }
       ],
@@ -1072,21 +1340,29 @@
         "topup": {
           "low_cny": 68,
           "shops": 20,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 68
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 68
             }
           ]
         },
         "warranty": {
           "low_cny": 66.9,
-          "shops": 77,
-          "source_updated_at": "2026-12-23T06:14:45Z",
+          "shops": 76,
+          "source_updated_at": "2026-12-23T09:50:07Z",
           "history": [
             {
               "at": "2026-12-23T06:14:45Z",
+              "low_cny": 66.9
+            },
+            {
+              "at": "2026-12-23T09:50:07Z",
               "low_cny": 66.9
             }
           ]
@@ -1099,7 +1375,7 @@
       "name": "Midjourney",
       "low_cny": 80,
       "shop_count": 2,
-      "source_updated_at": "2026-12-23T06:10:04Z",
+      "source_updated_at": "2026-12-23T08:29:25Z",
       "history": [
         {
           "at": "2026-12-23T03:44:24Z",
@@ -1107,6 +1383,10 @@
         },
         {
           "at": "2026-12-23T06:10:04Z",
+          "low_cny": 80
+        },
+        {
+          "at": "2026-12-23T08:29:25Z",
           "low_cny": 80
         }
       ],
@@ -1117,10 +1397,14 @@
         "topup": {
           "low_cny": 80,
           "shops": 1,
-          "source_updated_at": "2026-12-23T06:10:04Z",
+          "source_updated_at": "2026-12-23T08:29:25Z",
           "history": [
             {
               "at": "2026-12-23T06:10:04Z",
+              "low_cny": 80
+            },
+            {
+              "at": "2026-12-23T08:29:25Z",
               "low_cny": 80
             }
           ]
@@ -1133,7 +1417,7 @@
       "name": "Sora",
       "low_cny": 30,
       "shop_count": 1,
-      "source_updated_at": "2026-12-23T06:10:49Z",
+      "source_updated_at": "2026-12-23T08:29:50Z",
       "history": [
         {
           "at": "2026-12-23T03:45:04Z",
@@ -1141,6 +1425,10 @@
         },
         {
           "at": "2026-12-23T06:10:49Z",
+          "low_cny": 30
+        },
+        {
+          "at": "2026-12-23T08:29:50Z",
           "low_cny": 30
         }
       ],
@@ -1155,7 +1443,7 @@
       "name": "Suno",
       "low_cny": 30,
       "shop_count": 7,
-      "source_updated_at": "2026-12-23T06:10:27Z",
+      "source_updated_at": "2026-12-23T09:00:15Z",
       "history": [
         {
           "at": "2026-12-23T03:44:56Z",
@@ -1163,6 +1451,10 @@
         },
         {
           "at": "2026-12-23T06:10:27Z",
+          "low_cny": 30
+        },
+        {
+          "at": "2026-12-23T09:00:15Z",
           "low_cny": 30
         }
       ],
@@ -1173,10 +1465,14 @@
         "topup": {
           "low_cny": 75,
           "shops": 4,
-          "source_updated_at": "2026-12-23T06:10:27Z",
+          "source_updated_at": "2026-12-23T09:00:15Z",
           "history": [
             {
               "at": "2026-12-23T06:10:27Z",
+              "low_cny": 75
+            },
+            {
+              "at": "2026-12-23T09:00:15Z",
               "low_cny": 75
             }
           ]
@@ -1184,10 +1480,14 @@
         "warranty": {
           "low_cny": 75,
           "shops": 1,
-          "source_updated_at": "2026-12-23T06:10:27Z",
+          "source_updated_at": "2026-12-23T09:00:15Z",
           "history": [
             {
               "at": "2026-12-23T06:10:27Z",
+              "low_cny": 75
+            },
+            {
+              "at": "2026-12-23T09:00:15Z",
               "low_cny": 75
             }
           ]
@@ -1213,5 +1513,17 @@
       "methods": {}
     }
   ],
-  "history_archive": {}
+  "history_archive": {
+    "x-premium": {
+      "history": [],
+      "methods": {
+        "topup": [
+          {
+            "at": "2026-12-23T06:13:47Z",
+            "low_cny": 98
+          }
+        ]
+      }
+    }
+  }
 }
