@@ -6,14 +6,14 @@
     "compliance": "Read-only curated snapshot; respects priceai.cc non-clone license.",
     "timezone": "Asia/Shanghai"
   },
-  "updatedAt": null,
+  "updatedAt": "2026-12-24T00:07:24+08:00",
   "fxRate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": 6.7121,
-    "source": "owner-provided-snapshot",
-    "live": false,
-    "observedAt": null
+    "rate": 6.7124,
+    "source": "open.er-api.com/v6/latest/USD",
+    "live": true,
+    "observedAt": "2026-12-23T00:02:31+00:00"
   },
   "sampleCounts": {
     "total": 635,
@@ -110,7 +110,15 @@
       "history": null,
       "usUsd": 20.0,
       "mLow": 45,
-      "mHigh": 171.25
+      "mHigh": 171.25,
+      "licensedSummary": {
+        "source": "priceai.club",
+        "method": "topup",
+        "lowCny": 21.37,
+        "observedAt": "2026-12-23T15:18:14Z",
+        "stale": false,
+        "attribution": "PriceAI.club, CC BY 4.0"
+      }
     },
     {
       "id": "gpt-plus-acct",
@@ -289,7 +297,15 @@
       "history": null,
       "usUsd": 100.0,
       "mLow": 425,
-      "mHigh": 768.75
+      "mHigh": 768.75,
+      "licensedSummary": {
+        "source": "priceai.club",
+        "method": "topup",
+        "lowCny": 580.0,
+        "observedAt": "2026-12-23T15:18:14Z",
+        "stale": false,
+        "attribution": "PriceAI.club, CC BY 4.0"
+      }
     },
     {
       "id": "gpt-pro-20x",
@@ -308,7 +324,7 @@
       "offLowNote": "菲律宾",
       "offHigh": 1962,
       "offHighNote": "哥伦比亚",
-      "usOff": 1342.4,
+      "usOff": 1342.5,
       "usOffNote": "美国 $200",
       "platLowSite": "priceai.cc",
       "platHighSite": "aiprice.club",
@@ -350,7 +366,7 @@
         {
           "label": "美国官方价（官网直购）",
           "short": "美国官方",
-          "value": 1342.4,
+          "value": 1342.5,
           "platform": "priceai.cc/official-prices",
           "risk": "us",
           "delivery": "$200.00 USD 官网直购",
@@ -381,7 +397,15 @@
       "history": null,
       "usUsd": 200.0,
       "mLow": 314,
-      "mHigh": 1540
+      "mHigh": 1540,
+      "licensedSummary": {
+        "source": "priceai.club",
+        "method": "topup",
+        "lowCny": 590.0,
+        "observedAt": "2026-12-23T15:18:14Z",
+        "stale": false,
+        "attribution": "PriceAI.club, CC BY 4.0"
+      }
     },
     {
       "id": "claude-pro",
@@ -470,7 +494,15 @@
       "history": null,
       "usUsd": 20.0,
       "mLow": 128,
-      "mHigh": 348
+      "mHigh": 348,
+      "licensedSummary": {
+        "source": "priceai.club",
+        "method": "topup",
+        "lowCny": 139.0,
+        "observedAt": "2026-12-23T15:18:02Z",
+        "stale": false,
+        "attribution": "PriceAI.club, CC BY 4.0"
+      }
     },
     {
       "id": "claude-max-5x",
@@ -559,7 +591,15 @@
       "history": null,
       "usUsd": 100.0,
       "mLow": 490,
-      "mHigh": 1481
+      "mHigh": 1481,
+      "licensedSummary": {
+        "source": "priceai.club",
+        "method": "topup",
+        "lowCny": 720.0,
+        "observedAt": "2026-12-23T15:18:02Z",
+        "stale": false,
+        "attribution": "PriceAI.club, CC BY 4.0"
+      }
     },
     {
       "id": "gemini-pro",
@@ -648,7 +688,15 @@
       "history": null,
       "usUsd": 19.99,
       "mLow": 30,
-      "mHigh": 202
+      "mHigh": 202,
+      "licensedSummary": {
+        "source": "priceai.club",
+        "method": "topup",
+        "lowCny": 38.0,
+        "observedAt": "2026-12-23T15:18:14Z",
+        "stale": false,
+        "attribution": "PriceAI.club, CC BY 4.0"
+      }
     },
     {
       "id": "gemini-ultra-5x",
@@ -664,7 +712,7 @@
       "offLowNote": "孟加拉国",
       "offHigh": 1042,
       "offHighNote": "伊拉克",
-      "usOff": 671.1,
+      "usOff": 671.2,
       "usOffNote": "美国 $99.99",
       "platLowSite": "aiprice.club",
       "platHighSite": "aiprice.club",
@@ -706,7 +754,7 @@
         {
           "label": "美国官方价（官网直购）",
           "short": "美国官方",
-          "value": 671.1,
+          "value": 671.2,
           "platform": "priceai.cc/official-prices",
           "risk": "us",
           "delivery": "$99.99 USD 官网直购",
@@ -737,7 +785,15 @@
       "history": null,
       "usUsd": 99.99,
       "mLow": 460,
-      "mHigh": 1230
+      "mHigh": 1230,
+      "licensedSummary": {
+        "source": "priceai.club",
+        "method": "topup",
+        "lowCny": 480.0,
+        "observedAt": "2026-12-23T15:18:07Z",
+        "stale": false,
+        "attribution": "PriceAI.club, CC BY 4.0"
+      }
     },
     {
       "id": "gemini-ultra-20x",
@@ -826,7 +882,15 @@
       "history": null,
       "usUsd": 199.99,
       "mLow": 128.75,
-      "mHigh": 2079
+      "mHigh": 2079,
+      "licensedSummary": {
+        "source": "priceai.club",
+        "method": "topup",
+        "lowCny": 770.0,
+        "observedAt": "2026-12-23T15:17:57Z",
+        "stale": false,
+        "attribution": "PriceAI.club, CC BY 4.0"
+      }
     },
     {
       "id": "grok-plus",
@@ -905,7 +969,15 @@
       "history": null,
       "usUsd": 8.0,
       "mLow": 35.9,
-      "mHigh": 124
+      "mHigh": 124,
+      "licensedSummary": {
+        "source": "priceai.club",
+        "method": "topup",
+        "lowCny": 51.0,
+        "observedAt": "2026-12-23T15:18:14Z",
+        "stale": false,
+        "attribution": "PriceAI.club, CC BY 4.0"
+      }
     },
     {
       "id": "grok-premium",
@@ -997,7 +1069,15 @@
       "history": null,
       "usUsd": 30.0,
       "mLow": 65.8,
-      "mHigh": 306
+      "mHigh": 306,
+      "licensedSummary": {
+        "source": "priceai.club",
+        "method": "topup",
+        "lowCny": 128.0,
+        "observedAt": "2026-12-23T15:18:07Z",
+        "stale": false,
+        "attribution": "PriceAI.club, CC BY 4.0"
+      }
     },
     {
       "id": "grok-super",
@@ -1076,7 +1156,15 @@
       "history": null,
       "usUsd": 100.0,
       "mLow": 379,
-      "mHigh": 1080
+      "mHigh": 1080,
+      "licensedSummary": {
+        "source": "priceai.club",
+        "method": "warranty",
+        "lowCny": 404.0,
+        "observedAt": "2026-12-23T15:18:07Z",
+        "stale": false,
+        "attribution": "PriceAI.club, CC BY 4.0"
+      }
     },
     {
       "id": "muse-acct",
