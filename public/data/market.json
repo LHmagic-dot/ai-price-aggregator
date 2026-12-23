@@ -4,8 +4,8 @@
   "attribution": "PriceAI（priceai.club），CC BY 4.0；与 AI价网（aiprice.club）同源",
   "license_url": "https://priceai.club/open-data",
   "status": "ok",
-  "checked_at": "2026-12-23T04:09:29Z",
-  "source_updated_at": "2026-12-23T03:51:51Z",
+  "checked_at": "2026-12-23T06:24:01Z",
+  "source_updated_at": "2026-12-23T06:14:45Z",
   "rows": [
     {
       "id": "gpt-go",
@@ -13,31 +13,89 @@
       "name": "ChatGPT Go",
       "low_cny": 26.88,
       "shop_count": 464,
-      "source_updated_at": "2026-12-23T03:51:03Z",
+      "source_updated_at": "2026-12-23T06:14:45Z",
       "history": [
         {
           "at": "2026-12-23T03:51:03Z",
           "low_cny": 26.88
+        },
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 26.88
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/gpt-go",
+      "methods": {
+        "topup": {
+          "low_cny": 26.88,
+          "shops": 316,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 26.88
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 26.88,
+          "shops": 366,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 26.88
+            }
+          ]
+        }
+      }
     },
     {
       "id": "gpt-plus",
       "category": "ChatGPT",
       "name": "ChatGPT Plus",
       "low_cny": 11.88,
-      "shop_count": 1245,
-      "source_updated_at": "2026-12-23T03:51:51Z",
+      "shop_count": 1246,
+      "source_updated_at": "2026-12-23T06:14:45Z",
       "history": [
         {
           "at": "2026-12-23T03:51:51Z",
           "low_cny": 11.88
+        },
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 11.88
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/gpt-plus",
+      "methods": {
+        "topup": {
+          "low_cny": 21.37,
+          "shops": 917,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 21.37
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 15.83,
+          "shops": 944,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 15.83
+            }
+          ]
+        }
+      }
     },
     {
       "id": "gpt-pro",
@@ -45,47 +103,246 @@
       "name": "ChatGPT Pro",
       "low_cny": 337.5,
       "shop_count": 223,
-      "source_updated_at": "2026-12-23T03:48:17Z",
+      "source_updated_at": "2026-12-23T06:14:45Z",
       "history": [
         {
           "at": "2026-12-23T03:48:17Z",
           "low_cny": 337.5
+        },
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 337.5
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/gpt-pro",
+      "methods": {
+        "topup": {
+          "low_cny": 620,
+          "shops": 122,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 620
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 432,
+          "shops": 113,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 432
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gpt-pro-100",
+      "category": "ChatGPT",
+      "name": "ChatGPT Pro 100",
+      "low_cny": 425.29,
+      "shop_count": 940,
+      "source_updated_at": "2026-12-23T06:14:45Z",
+      "history": [
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 425.29
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/gpt-pro-100",
+      "methods": {
+        "topup": {
+          "low_cny": 580,
+          "shops": 720,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 580
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 466,
+          "shops": 666,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 466
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gpt-pro-200",
+      "category": "ChatGPT",
+      "name": "ChatGPT Pro 200",
+      "low_cny": 500,
+      "shop_count": 926,
+      "source_updated_at": "2026-12-23T06:14:45Z",
+      "history": [
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 500
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/gpt-pro-200",
+      "methods": {
+        "topup": {
+          "low_cny": 590,
+          "shops": 702,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 590
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 590,
+          "shops": 610,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 590
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gpt-pro-500",
+      "category": "ChatGPT",
+      "name": "ChatGPT Pro 500",
+      "low_cny": 990,
+      "shop_count": 465,
+      "source_updated_at": "2026-12-23T06:14:45Z",
+      "history": [
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 990
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/gpt-pro-500",
+      "methods": {
+        "topup": {
+          "low_cny": 2900,
+          "shops": 334,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 2900
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 1900,
+          "shops": 337,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 1900
+            }
+          ]
+        }
+      }
     },
     {
       "id": "gpt-team",
       "category": "ChatGPT",
       "name": "ChatGPT Team",
-      "low_cny": 8,
-      "shop_count": 340,
-      "source_updated_at": "2026-12-23T03:51:51Z",
+      "low_cny": 9.9,
+      "shop_count": 335,
+      "source_updated_at": "2026-12-23T06:14:45Z",
       "history": [
         {
           "at": "2026-12-23T03:51:51Z",
           "low_cny": 8
+        },
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 9.9
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/gpt-team",
+      "methods": {
+        "topup": {
+          "low_cny": 67.5,
+          "shops": 10,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 67.5
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 45,
+          "shops": 154,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 45
+            }
+          ]
+        }
+      }
     },
     {
       "id": "gpt-team-5x",
       "category": "ChatGPT",
       "name": "ChatGPT Team 5x",
-      "low_cny": 32.3,
-      "shop_count": 158,
-      "source_updated_at": "2026-12-23T03:51:51Z",
+      "low_cny": 25.2,
+      "shop_count": 156,
+      "source_updated_at": "2026-12-23T06:10:28Z",
       "history": [
         {
           "at": "2026-12-23T03:51:51Z",
           "low_cny": 32.3
+        },
+        {
+          "at": "2026-12-23T06:10:28Z",
+          "low_cny": 25.2
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/gpt-team-5x",
+      "methods": {
+        "warranty": {
+          "low_cny": 134,
+          "shops": 1,
+          "source_updated_at": "2026-12-23T06:10:28Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:10:28Z",
+              "low_cny": 134
+            }
+          ]
+        }
+      }
     },
     {
       "id": "claude-max-20x",
@@ -93,15 +350,44 @@
       "name": "Claude Max 20x",
       "low_cny": 1170,
       "shop_count": 264,
-      "source_updated_at": "2026-12-23T03:51:03Z",
+      "source_updated_at": "2026-12-23T06:14:45Z",
       "history": [
         {
           "at": "2026-12-23T03:51:03Z",
           "low_cny": 1170
+        },
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 1170
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/claude-max-20x",
+      "methods": {
+        "topup": {
+          "low_cny": 1400,
+          "shops": 204,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 1400
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 1400,
+          "shops": 191,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 1400
+            }
+          ]
+        }
+      }
     },
     {
       "id": "claude-max-5x",
@@ -109,31 +395,89 @@
       "name": "Claude Max 5x",
       "low_cny": 490,
       "shop_count": 315,
-      "source_updated_at": "2026-12-23T03:51:03Z",
+      "source_updated_at": "2026-12-23T06:14:45Z",
       "history": [
         {
           "at": "2026-12-23T03:51:03Z",
           "low_cny": 490
+        },
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 490
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/claude-max-5x",
+      "methods": {
+        "topup": {
+          "low_cny": 720,
+          "shops": 240,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 720
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 490,
+          "shops": 241,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 490
+            }
+          ]
+        }
+      }
     },
     {
       "id": "claude-pro",
       "category": "Claude",
       "name": "Claude Pro",
       "low_cny": 139,
-      "shop_count": 302,
-      "source_updated_at": "2026-12-23T03:45:04Z",
+      "shop_count": 301,
+      "source_updated_at": "2026-12-23T06:14:45Z",
       "history": [
         {
           "at": "2026-12-23T03:45:04Z",
           "low_cny": 139
+        },
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 139
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/claude-pro",
+      "methods": {
+        "topup": {
+          "low_cny": 139,
+          "shops": 162,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 139
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 140,
+          "shops": 176,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 140
+            }
+          ]
+        }
+      }
     },
     {
       "id": "claude-team",
@@ -141,47 +485,193 @@
       "name": "Claude Team",
       "low_cny": 1230,
       "shop_count": 14,
-      "source_updated_at": "2026-12-23T03:40:59Z",
+      "source_updated_at": "2026-12-23T06:09:29Z",
       "history": [
         {
           "at": "2026-12-23T03:40:59Z",
           "low_cny": 1230
+        },
+        {
+          "at": "2026-12-23T06:09:29Z",
+          "low_cny": 1230
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/claude-team",
+      "methods": {}
     },
     {
       "id": "gemini-plus",
       "category": "Gemini",
       "name": "Gemini Plus",
-      "low_cny": 16,
-      "shop_count": 103,
-      "source_updated_at": "2026-12-23T03:51:03Z",
+      "low_cny": 21.99,
+      "shop_count": 102,
+      "source_updated_at": "2026-12-23T06:10:27Z",
       "history": [
         {
           "at": "2026-12-23T03:51:03Z",
           "low_cny": 16
+        },
+        {
+          "at": "2026-12-23T06:10:27Z",
+          "low_cny": 21.99
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/gemini-plus",
+      "methods": {
+        "topup": {
+          "low_cny": 35,
+          "shops": 65,
+          "source_updated_at": "2026-12-23T06:10:27Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:10:27Z",
+              "low_cny": 35
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 35,
+          "shops": 37,
+          "source_updated_at": "2026-12-23T06:10:27Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:10:27Z",
+              "low_cny": 35
+            }
+          ]
+        }
+      }
     },
     {
       "id": "gemini-pro",
       "category": "Gemini",
       "name": "Gemini Pro",
       "low_cny": 33,
-      "shop_count": 549,
-      "source_updated_at": "2026-12-23T03:51:51Z",
+      "shop_count": 548,
+      "source_updated_at": "2026-12-23T06:14:45Z",
       "history": [
         {
           "at": "2026-12-23T03:51:51Z",
           "low_cny": 33
+        },
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 33
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/gemini-pro",
+      "methods": {
+        "topup": {
+          "low_cny": 38,
+          "shops": 214,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 38
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 69,
+          "shops": 150,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 69
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gemini-ultra-20x",
+      "category": "Gemini",
+      "name": "Gemini Ultra 20x",
+      "low_cny": 770,
+      "shop_count": 358,
+      "source_updated_at": "2026-12-23T06:14:45Z",
+      "history": [
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 770
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/gemini-ultra-20x",
+      "methods": {
+        "topup": {
+          "low_cny": 770,
+          "shops": 266,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 770
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 799,
+          "shops": 274,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 799
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gemini-ultra-5x",
+      "category": "Gemini",
+      "name": "Gemini Ultra 5x",
+      "low_cny": 460,
+      "shop_count": 431,
+      "source_updated_at": "2026-12-23T06:14:45Z",
+      "history": [
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 460
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/gemini-ultra-5x",
+      "methods": {
+        "topup": {
+          "low_cny": 480,
+          "shops": 363,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 480
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 599,
+          "shops": 324,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 599
+            }
+          ]
+        }
+      }
     },
     {
       "id": "grok",
@@ -189,15 +679,44 @@
       "name": "Grok",
       "low_cny": 0.04,
       "shop_count": 41,
-      "source_updated_at": "2026-12-23T03:44:48Z",
+      "source_updated_at": "2026-12-23T06:10:27Z",
       "history": [
         {
           "at": "2026-12-23T03:44:48Z",
           "low_cny": 0.04
+        },
+        {
+          "at": "2026-12-23T06:10:27Z",
+          "low_cny": 0.04
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/grok",
+      "methods": {
+        "topup": {
+          "low_cny": 55,
+          "shops": 6,
+          "source_updated_at": "2026-12-23T06:10:27Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:10:27Z",
+              "low_cny": 55
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 55,
+          "shops": 2,
+          "source_updated_at": "2026-12-23T06:10:27Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:10:27Z",
+              "low_cny": 55
+            }
+          ]
+        }
+      }
     },
     {
       "id": "grok-plus",
@@ -205,31 +724,171 @@
       "name": "Grok Plus",
       "low_cny": 36.8,
       "shop_count": 332,
-      "source_updated_at": "2026-12-23T03:51:03Z",
+      "source_updated_at": "2026-12-23T06:14:45Z",
       "history": [
         {
           "at": "2026-12-23T03:51:03Z",
           "low_cny": 36.8
+        },
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 36.8
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/grok-plus",
+      "methods": {
+        "topup": {
+          "low_cny": 51,
+          "shops": 201,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 51
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 50,
+          "shops": 188,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 50
+            }
+          ]
+        }
+      }
     },
     {
       "id": "grok-premium",
       "category": "Grok",
       "name": "Grok Premium",
       "low_cny": 128,
-      "shop_count": 285,
-      "source_updated_at": "2026-12-23T03:51:51Z",
+      "shop_count": 283,
+      "source_updated_at": "2026-12-23T06:14:31Z",
       "history": [
         {
           "at": "2026-12-23T03:51:51Z",
           "low_cny": 128
+        },
+        {
+          "at": "2026-12-23T06:14:31Z",
+          "low_cny": 128
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/grok-premium",
+      "methods": {
+        "topup": {
+          "low_cny": 128,
+          "shops": 132,
+          "source_updated_at": "2026-12-23T06:14:31Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:31Z",
+              "low_cny": 128
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 130,
+          "shops": 135,
+          "source_updated_at": "2026-12-23T06:14:31Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:31Z",
+              "low_cny": 130
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "grok-super",
+      "category": "Grok",
+      "name": "Grok Super",
+      "low_cny": 404,
+      "shop_count": 245,
+      "source_updated_at": "2026-12-23T06:14:45Z",
+      "history": [
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 404
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/grok-super",
+      "methods": {
+        "topup": {
+          "low_cny": 404,
+          "shops": 140,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 404
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 404,
+          "shops": 138,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 404
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "grok-ultra",
+      "category": "Grok",
+      "name": "Grok Ultra",
+      "low_cny": 558,
+      "shop_count": 268,
+      "source_updated_at": "2026-12-23T06:14:45Z",
+      "history": [
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 558
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/grok-ultra",
+      "methods": {
+        "topup": {
+          "low_cny": 752,
+          "shops": 144,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 752
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 610,
+          "shops": 142,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 610
+            }
+          ]
+        }
+      }
     },
     {
       "id": "supergrok-heavy",
@@ -237,15 +896,44 @@
       "name": "SuperGrok Heavy",
       "low_cny": 396,
       "shop_count": 6,
-      "source_updated_at": "2026-12-23T03:44:32Z",
+      "source_updated_at": "2026-12-23T06:10:17Z",
       "history": [
         {
           "at": "2026-12-23T03:44:32Z",
           "low_cny": 396
+        },
+        {
+          "at": "2026-12-23T06:10:17Z",
+          "low_cny": 396
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/supergrok-heavy",
+      "methods": {
+        "topup": {
+          "low_cny": 396,
+          "shops": 2,
+          "source_updated_at": "2026-12-23T06:10:17Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:10:17Z",
+              "low_cny": 396
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 1455.44,
+          "shops": 1,
+          "source_updated_at": "2026-12-23T06:10:17Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:10:17Z",
+              "low_cny": 1455.44
+            }
+          ]
+        }
+      }
     },
     {
       "id": "x-premium",
@@ -253,31 +941,78 @@
       "name": "X Premium",
       "low_cny": 82,
       "shop_count": 7,
-      "source_updated_at": "2026-12-23T03:44:48Z",
+      "source_updated_at": "2026-12-23T06:13:47Z",
       "history": [
         {
           "at": "2026-12-23T03:44:48Z",
           "low_cny": 82
+        },
+        {
+          "at": "2026-12-23T06:13:47Z",
+          "low_cny": 82
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/x-premium",
+      "methods": {
+        "topup": {
+          "low_cny": 98,
+          "shops": 1,
+          "source_updated_at": "2026-12-23T06:13:47Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:13:47Z",
+              "low_cny": 98
+            }
+          ]
+        }
+      }
     },
     {
       "id": "canva",
       "category": "编程与创作",
       "name": "Canva",
       "low_cny": 51,
-      "shop_count": 36,
-      "source_updated_at": "2026-12-23T03:44:48Z",
+      "shop_count": 37,
+      "source_updated_at": "2026-12-23T06:10:27Z",
       "history": [
         {
           "at": "2026-12-23T03:44:48Z",
           "low_cny": 51
+        },
+        {
+          "at": "2026-12-23T06:10:27Z",
+          "low_cny": 51
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/canva",
+      "methods": {
+        "topup": {
+          "low_cny": 55,
+          "shops": 20,
+          "source_updated_at": "2026-12-23T06:10:27Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:10:27Z",
+              "low_cny": 55
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 55,
+          "shops": 22,
+          "source_updated_at": "2026-12-23T06:10:27Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:10:27Z",
+              "low_cny": 55
+            }
+          ]
+        }
+      }
     },
     {
       "id": "copilot",
@@ -285,15 +1020,33 @@
       "name": "Copilot",
       "low_cny": 1,
       "shop_count": 14,
-      "source_updated_at": "2026-12-23T03:44:48Z",
+      "source_updated_at": "2026-12-23T06:10:27Z",
       "history": [
         {
           "at": "2026-12-23T03:44:48Z",
           "low_cny": 1
+        },
+        {
+          "at": "2026-12-23T06:10:27Z",
+          "low_cny": 1
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/copilot",
+      "methods": {
+        "topup": {
+          "low_cny": 74,
+          "shops": 2,
+          "source_updated_at": "2026-12-23T06:10:27Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:10:27Z",
+              "low_cny": 74
+            }
+          ]
+        }
+      }
     },
     {
       "id": "cursor",
@@ -301,15 +1054,44 @@
       "name": "Cursor",
       "low_cny": 49.9,
       "shop_count": 109,
-      "source_updated_at": "2026-12-23T03:51:03Z",
+      "source_updated_at": "2026-12-23T06:14:45Z",
       "history": [
         {
           "at": "2026-12-23T03:51:03Z",
           "low_cny": 49.9
+        },
+        {
+          "at": "2026-12-23T06:14:45Z",
+          "low_cny": 49.9
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/cursor",
+      "methods": {
+        "topup": {
+          "low_cny": 68,
+          "shops": 20,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 68
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 66.9,
+          "shops": 77,
+          "source_updated_at": "2026-12-23T06:14:45Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:14:45Z",
+              "low_cny": 66.9
+            }
+          ]
+        }
+      }
     },
     {
       "id": "midjourney",
@@ -317,15 +1099,33 @@
       "name": "Midjourney",
       "low_cny": 80,
       "shop_count": 2,
-      "source_updated_at": "2026-12-23T03:44:24Z",
+      "source_updated_at": "2026-12-23T06:10:04Z",
       "history": [
         {
           "at": "2026-12-23T03:44:24Z",
           "low_cny": 80
+        },
+        {
+          "at": "2026-12-23T06:10:04Z",
+          "low_cny": 80
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/midjourney",
+      "methods": {
+        "topup": {
+          "low_cny": 80,
+          "shops": 1,
+          "source_updated_at": "2026-12-23T06:10:04Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:10:04Z",
+              "low_cny": 80
+            }
+          ]
+        }
+      }
     },
     {
       "id": "sora",
@@ -333,15 +1133,21 @@
       "name": "Sora",
       "low_cny": 30,
       "shop_count": 1,
-      "source_updated_at": "2026-12-23T03:45:04Z",
+      "source_updated_at": "2026-12-23T06:10:49Z",
       "history": [
         {
           "at": "2026-12-23T03:45:04Z",
           "low_cny": 30
+        },
+        {
+          "at": "2026-12-23T06:10:49Z",
+          "low_cny": 30
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/sora",
+      "methods": {}
     },
     {
       "id": "suno",
@@ -349,15 +1155,44 @@
       "name": "Suno",
       "low_cny": 30,
       "shop_count": 7,
-      "source_updated_at": "2026-12-23T03:44:56Z",
+      "source_updated_at": "2026-12-23T06:10:27Z",
       "history": [
         {
           "at": "2026-12-23T03:44:56Z",
           "low_cny": 30
+        },
+        {
+          "at": "2026-12-23T06:10:27Z",
+          "low_cny": 30
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/suno",
+      "methods": {
+        "topup": {
+          "low_cny": 75,
+          "shops": 4,
+          "source_updated_at": "2026-12-23T06:10:27Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:10:27Z",
+              "low_cny": 75
+            }
+          ]
+        },
+        "warranty": {
+          "low_cny": 75,
+          "shops": 1,
+          "source_updated_at": "2026-12-23T06:10:27Z",
+          "history": [
+            {
+              "at": "2026-12-23T06:10:27Z",
+              "low_cny": 75
+            }
+          ]
+        }
+      }
     },
     {
       "id": "windsurf",
@@ -373,7 +1208,10 @@
         }
       ],
       "risk": "渠道未核验",
-      "contact": "汇总接口不公开商家明细"
+      "contact": "汇总接口不公开商家明细",
+      "source_page": "https://priceai.club/subscriptions/windsurf",
+      "methods": {}
     }
-  ]
+  ],
+  "history_archive": {}
 }
