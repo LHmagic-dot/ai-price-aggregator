@@ -1,0 +1,6 @@
+category,sub_group,title,price_cny,billing_cycle,warranty_days,delivery_type,stock_status,merchant_name,merchant_domain,domain_age_days,contact_channel,contact_value,report_status,platform_rating,product_url,source_platform,source_url
+ChatGPT,成品号,ChatGPT Plus 独立成品号（月付 · 质保 30 天）,138.0,monthly,30,自动发货,in_stock,示例星火数科,spark-demo.example,420,telegram,@spark_demo_support,clean,4.8,https://example.com/offers/chatgpt-plus-account,商户自提Feed,https://example.com/feed.csv
+ChatGPT,直充/代充,ChatGPT Plus 官方代充（需邮箱验证码）,149.0,monthly,30,人工代充,in_stock,示例云帆订阅,sail-demo.example,680,wechat,sail_demo_wx,clean,4.9,https://example.com/offers/chatgpt-plus-topup,商户自提Feed,https://example.com/feed.csv
+Claude,直充/代充,Claude Pro 官方渠道代充（月付）,158.0,monthly,30,人工代充,in_stock,示例云帆订阅,sail-demo.example,680,wechat,sail_demo_wx,clean,4.9,https://example.com/offers/claude-pro-topup,商户自提Feed,https://example.com/feed.csv
+Gemini,成品号,Google AI Pro 独享成品号（含 2TB 空间 · 月付）,119.0,monthly,15,自动发货,low_stock,示例北极光店,aurora-demo.example,190,telegram,@aurora_demo,watch,4.2,https://example.com/offers/google-ai-pro,商户自提Feed,https://example.com/feed.csv
+API 与中转,按量中转,多模型兼容 API 额度包（100 刀等值 · 限合规自用）,68.0,per_token,7,API 密钥,in_stock,示例极速网关,relay-demo.example,95,email,ops@relay-demo.example,clean,4.3,https://example.com/offers/api-pack-100,商户自提Feed,https://example.com/feed.csv

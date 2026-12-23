@@ -1,42 +1,60 @@
-name: Update prices
+name: Update AI Price Snapshot
 
 on:
-  workflow_dispatch:
   schedule:
-    # Hourly, shortly after the source's usual refresh window.
-    - cron: "17 * * * *"
+    # 每 60 分钟自动执行一次（UTC 时间）
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    # 支持在 GitHub Actions 页面一键手动触发
+    inputs:
+      offline_mode:
+        description: '是否使用离线回退汇率 (true/false)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-prices
+  group: price-update-pipeline
   cancel-in-progress: false
 
 jobs:
-  update:
+  collect-and-publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+
     steps:
-      - name: Check out repository
+      - name: 检出仓库代码
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: 配置 Python 3.12 环境
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: '3.12'
 
-      - name: Refresh price snapshot
-        run: python scripts/update_prices.py
-
-      - name: Commit snapshot if changed
-        shell: bash
+      - name: 运行采集与构建脚本（纯标准库，零额外依赖）
+        env:
+          PUBLIC_JSON_ENDPOINT: ${{ vars.PUBLIC_JSON_ENDPOINT }}
+          OFFLINE_MODE: ${{ github.event.inputs.offline_mode }}
         run: |
-          if git diff --quiet -- public/data/status.json; then
-            echo "No price snapshot changes."
+          OFFLINE_FLAG=""
+          if [ "$OFFLINE_MODE" = "true" ]; then
+            OFFLINE_FLAG="--offline"
+          fi
+          python3 -m py_compile collector/collect.py
+          python3 collector/collect.py $OFFLINE_FLAG \
+            --db data/prices.db \
+            --json public/data/prices.json
+
+      - name: 检查数据变更并自动提交（触发 Cloudflare Pages / GitHub Pages 部署）
+        run: |
+          if git diff --quiet -- public/data/prices.json data/prices.db; then
+            echo "价格快照无变更，跳过提交。"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/status.json
-          git commit -m "chore: update price snapshot"
+          git add public/data/prices.json data/prices.db
+          git commit -m "chore(data): 自动更新 AI 订阅价格快照 [$(date -u +'%Y-%m-%d %H:%M UTC')]"
           git push
