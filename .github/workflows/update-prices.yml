@@ -1,10 +1,6 @@
 name: Update AI Price Snapshot
 
 on:
-  schedule:
-    # Check readiness every 20 minutes; the serialized 60-minute gate
-    # strictly limits actual upstream requests to once per hour.
-    - cron: '17,37,57 * * * *'
   push:
     branches: [main]
     paths:
@@ -46,24 +42,8 @@ jobs:
         run: |
           python3 -m py_compile collector/market_watch.py
           PYTHONPATH=collector python3 -m unittest discover -s collector/tests -p 'test_market_watch.py'
-          python3 - <<'PY'
-          import json, os
-          from datetime import datetime, timezone
-          from pathlib import Path
-          try:
-              last = json.loads(Path("public/data/market.json").read_text())["checked_at"]
-              checked = datetime.fromisoformat(last.replace("Z", "+00:00"))
-              age = (datetime.now(timezone.utc) - checked).total_seconds()
-          except (OSError, ValueError, TypeError, KeyError):
-              age = -1
-          # Serialize all triggers and avoid an additional successful or failed source request
-          # within 60 minutes. If a scheduled job arrives early it waits for the next run.
-          due = not (0 <= age < 3600)
-          if not due:
-              print(f"上次联网检查距今 {age/60:.1f} 分钟；保留原始价格和采集时间。")
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              print("due=" + ("true" if due else "false"), file=f)
-          PY
+          echo "due=false" >> "$GITHUB_OUTPUT"
+          echo "公开接口自动请求已暂停；仅运行离线测试，保留历史。"
 
       - name: 离线回退测试（不发布）
         if: inputs.offline_mode == true

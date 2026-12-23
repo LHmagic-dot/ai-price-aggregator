@@ -3,7 +3,7 @@
   "source": "https://priceai.club/open-data/plans.json",
   "attribution": "PriceAI（priceai.club），CC BY 4.0；与 AI价网（aiprice.club）同源",
   "license_url": "https://priceai.club/open-data",
-  "status": "ok",
+  "status": "stale",
   "checked_at": "2026-12-23T16:41:20Z",
   "source_updated_at": "2026-12-23T16:19:27Z",
   "rows": [
@@ -3128,5 +3128,6 @@
     "retained_group_observations": 273,
     "upstream_shop_count": 1835,
     "upstream_offer_count": 79611
-  }
+  },
+  "message": "依用户要求已暂停公开接口自动请求；保留最后一次真实授权汇总。商家样本由网页观察单列。"
 }

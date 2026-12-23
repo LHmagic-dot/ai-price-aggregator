@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T00:51:52+08:00",
+  "checked_at": "2026-12-24T01:00:29+08:00",
   "note": "有限人工引用；商家标价非实付或品质证明。不含联系信息；源页面显示相对更新时间时不推算绝对时间。不得与分组观测或上游覆盖量合并。",
   "quotes": [
     {
@@ -146,6 +146,66 @@
       "url": "https://hmd.ngo/p/claude-pro",
       "scope": "Claude Pro 官方直充月卡，质保期限未明",
       "checked_at": "2026-12-24T00:51:52+08:00"
+    },
+    {
+      "source": "priceai.cc",
+      "sku": "claude-max-5x",
+      "merchant": "与世隔绝的AI小店",
+      "cny": 802.37,
+      "source_recency": "18分钟前",
+      "url": "https://priceai.cc/products/claude-max-5x",
+      "scope": "Claude Max 5x iOS正价代充，标称订阅质保",
+      "checked_at": "2026-12-24T01:00:29+08:00"
+    },
+    {
+      "source": "aiprice.club",
+      "sku": "claude-max-5x",
+      "merchant": "Aisou智充",
+      "cny": 720,
+      "source_recency": "6分钟前",
+      "url": "https://aiprice.club/market/category/claude-max-5x",
+      "scope": "Claude Max 5x 美区卡付充值月卡",
+      "checked_at": "2026-12-24T01:00:29+08:00"
+    },
+    {
+      "source": "hmd.ngo",
+      "sku": "claude-max-5x",
+      "merchant": "麦当蟹AI",
+      "cny": 728.99,
+      "source_at": "2026-12-23T23:10:00+08:00",
+      "url": "https://hmd.ngo/p/claude-max-5x",
+      "scope": "Claude Max 5x 卡冲，标称订阅质保",
+      "checked_at": "2026-12-24T01:00:29+08:00"
+    },
+    {
+      "source": "priceai.cc",
+      "sku": "gemini-pro",
+      "merchant": "小米专卖",
+      "cny": 88.92,
+      "source_recency": "17分钟前",
+      "url": "https://priceai.cc/products/gemini-pro-recharge",
+      "scope": "Gemini Pro iOS独享月卡CDK直充，标称30天质保",
+      "checked_at": "2026-12-24T01:00:29+08:00"
+    },
+    {
+      "source": "aiprice.club",
+      "sku": "gemini-pro",
+      "merchant": "杰哥Ai铺",
+      "cny": 95.7,
+      "source_recency": "1小时前",
+      "url": "https://aiprice.club/market/category/gemini-pro",
+      "scope": "Gemini Pro 独享月卡代充，标称30天质保",
+      "checked_at": "2026-12-24T01:00:29+08:00"
+    },
+    {
+      "source": "hmd.ngo",
+      "sku": "gemini-pro",
+      "merchant": "旧梦 AI小铺",
+      "cny": 91.35,
+      "source_at": "2026-12-24T00:11:00+08:00",
+      "url": "https://hmd.ngo/p/gemini-pro",
+      "scope": "Gemini Pro 独享月卡代充，标称30天质保",
+      "checked_at": "2026-12-24T01:00:29+08:00"
     }
   ],
   "targets": {
