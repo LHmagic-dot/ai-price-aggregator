@@ -81,7 +81,10 @@ def normalize(feed, old):
         hist=append_source_point(prev_hist, observed, p)
         page = r.get("page")
         expected_page = "https://priceai.club/subscriptions/" + pid
-        row = {"id":pid,"category":cat,"name":str(r.get("name") or pid)[:100],"low_cny":round(p,2),"shop_count":n,"source_updated_at":observed,"history":hist,"risk":"渠道未核验","contact":"汇总接口不公开商家明细"}
+        row = {"id":pid,"category":cat,"name":str(r.get("name") or pid)[:100],"low_cny":round(p,2),"shop_count":n,"source_updated_at":observed,"history":hist,"risk":"渠道未核验"}
+        offers = r.get("inStockOffers")
+        if isinstance(offers,int) and not isinstance(offers,bool) and offers>=0:
+            row["in_stock_offer_count"] = offers
         if page == expected_page:
             row["source_page"] = page
         # Separately track comparable upstream methods; these groups may overlap,
@@ -112,7 +115,11 @@ def normalize(feed, old):
     if not rows:
         raise ValueError("no eligible standard products in feed")
     rows.sort(key=lambda r:(CATEGORIES.index(r["category"]),r["name"],r["low_cny"]))
-    return {"schema":1,"source":SOURCE,"attribution":ATTRIBUTION,"license_url":LICENSE,"status":"ok","checked_at":now(),"source_updated_at":at,"rows":rows,"history_archive":archive}
+    coverage = {"upstream_plan_count": len(feed.get("plans", [])), "normalized_plan_count": len(rows)}
+    for src, dst in (("shops","upstream_shop_count"),("offers","upstream_offer_count")):
+        n = feed.get(src)
+        if isinstance(n,int) and not isinstance(n,bool) and n>=0: coverage[dst] = n
+    return {"schema":1,"source":SOURCE,"attribution":ATTRIBUTION,"license_url":LICENSE,"status":"ok","checked_at":now(),"source_updated_at":at,"rows":rows,"history_archive":archive,"coverage":coverage}
 def refresh(output, offline=False, fixture=None):
     try: old=json.loads(output.read_text())
     except (OSError,ValueError): old={}

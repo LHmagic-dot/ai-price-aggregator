@@ -500,6 +500,8 @@
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
     .site-link:hover { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+    .site-link.is-unavailable {opacity:.58; cursor:default; border-style:dashed;}
+    .site-link.is-unavailable:hover {background:transparent;color:var(--ink-secondary);border-style:dashed;}
     .site-link.is-broad { border-style: dashed; color: var(--ink-secondary); }
     .site-link.is-broad:hover { border-style: solid; color: #FFFFFF; }
     .site-link .arrow { font-size: 10.5px; opacity: 0.7; }
@@ -609,9 +611,9 @@
     <header class="header">
       <div class="header-top">
         <div class="title-block">
-          <span class="eyebrow">AI Subscription Market · 2026-12-23 Round-4 Ceiling · 635 Samples</span>
+          <span class="eyebrow" id="header-eyebrow">AI Subscription Market · 2026-12-23 Round-4 Ceiling · 635 Samples</span>
           <h1>AI 订阅价格趋势与三站直达</h1>
-          <p class="subtitle">全部 25 个独立 SKU 统一采用<strong>五锚点标准</strong>（官方最低 · 美国官方 · 官方最高 · 三站商家最低 · 三站商家最高），已完成第四轮自然上限采集共 <strong>635 条去重实采样本</strong>（priceai.cc 224 / hmd.ngo 217 / aiprice.club 194），叠加 13 个全球官方计划与三站全类目汇总区间；官方 USD 档按 priceai.cc 汇率 ≈¥6.7121/USD 折算。</p>
+          <p class="subtitle">全部 25 个独立 SKU 统一采用<strong>五锚点标准</strong>（官方最低 · 美国官方 · 官方最高 · 三站商家最低 · 三站商家最高），原稿记录第四轮共 <strong>635 条去重样本</strong>（原始635条未提供）（priceai.cc 224 / hmd.ngo 217 / aiprice.club 194），叠加 13 个全球官方计划与三站全类目汇总区间；官方 USD 档按 priceai.cc 汇率 ≈¥6.7121/USD 折算。</p>
         </div>
         <div class="meta-strip">
           <span class="meta-pill"><span class="risk-dot low"></span>平台低价 / 合理</span>
@@ -619,7 +621,7 @@
           <span class="meta-pill"><span class="risk-dot high"></span>异常 / 高危</span>
           <span class="meta-pill"><span class="risk-dot us"></span>美国官方</span>
           <span class="meta-pill"><span class="risk-dot ref"></span>官方基准</span>
-          <span class="meta-pill">去重样本 <strong class="tabular">635</strong> 条</span>
+          <span class="meta-pill">原稿样本 <strong class="tabular">635</strong> 条</span><span class="meta-pill" id="source-coverage">授权数据读取中</span>
           <span class="meta-pill" id="meta-snapshots">本地追加 <strong class="tabular">0</strong> 期</span>
         </div>
       </div>
@@ -675,9 +677,9 @@
     </section>
 
     <footer class="footer">
-      <span>数据说明：本页为 <strong>2026-12-23 第四轮自然上限只读快照</strong>，共收录 <strong>635 条去重实采样本</strong>（priceai.cc 224 条含 /api-transit 60/60 站全量；hmd.ngo 217 条已穷尽 41/41 /p/* 全类目；aiprice.club 194 条含 /llm-gateway 前 180/2,864 Claude 站），并遵守非克隆与加载上限。此已达到三站静态只读浏览的自然覆盖上限，后续追踪需依托定时自动化快照而非人工静态翻页；无 1:1 官方订阅档的品类如实标注「无官方档」。</span>
-      <span>核实日期：2026-12-23 · USD 折算 ≈¥6.7121 / USD</span>
-    </footer>
+      <span>数据说明：本页为 <strong>2026-12-23 第四轮自然上限只读快照</strong>，原稿标注 <strong>635 条去重样本</strong>（未独立验收逐条明细）（priceai.cc 224 条含 /api-transit 60/60 站全量；hmd.ngo 217 条已穷尽 41/41 /p/* 全类目；aiprice.club 194 条含 /llm-gateway 前 180/2,864 Claude 站），并遵守非克隆与加载上限。此已达到三站静态只读浏览的自然覆盖上限，后续追踪需依托定时自动化快照而非人工静态翻页；无 1:1 官方订阅档的品类如实标注「无官方档」。</span>
+      <span>原稿日期：2026-12-23 · USD 折算 ≈¥6.7121 / USD</span>
+    <span><a href="https://priceai.club/open-data" target="_blank" rel="noopener noreferrer">数据来源：PriceAI（priceai.club，AI价网同源），CC BY 4.0</a> · 当次单站公开低价不等于三站完整最低/最高；原始五项报价保留日期。PriceAI.cc、货名单提供原页直达，非复制其数据库。</span></footer>
   </div>
 
   <script>
@@ -708,1867 +710,1926 @@
 
       // Unified 5-anchor standard for all 25 SKUs (zero fabricated shops, verified benchmarks only)
       var BASE_SKUS = [
-        {
-          "id": "gpt-plus-recharge",
-          "group": "chatgpt",
-          "name": "Plus 月付直充",
-          "meta": "12-23 实时 · aiprice ≥28天 P50¥63.99/P75¥75/P90¥83(成品/代充混) · priceai ¥108.95 · hmd 高¥171.25",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 45,
-          "platHigh": 171.25,
-          "offLow": 102.6,
-          "offLowNote": "菲律宾",
-          "offHigh": 196,
-          "offHighNote": "哥伦比亚",
-          "usOff": 134.2,
-          "usOffNote": "美国 $20",
-          "platLowSite": "aiprice.club",
-          "platHighSite": "hmd.ngo",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/chatgpt-plus-recharge",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/gpt-plus",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/chatgpt-plus",
-              "broad": false
-            }
+  {
+    "id": "gpt-plus-recharge",
+    "group": "chatgpt",
+    "name": "Plus 月付直充",
+    "meta": "12-23 快照 · aiprice ≥28天 P50¥63.99/P75¥75/P90¥83(成品/代充混) · priceai ¥108.95 · hmd 高¥171.25",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 45,
+    "platHigh": 171.25,
+    "offLow": 102.6,
+    "offLowNote": "菲律宾",
+    "offHigh": 196,
+    "offHighNote": "哥伦比亚",
+    "usOff": 134.2,
+    "usOffNote": "美国 $20",
+    "platLowSite": "aiprice.club",
+    "platHighSite": "hmd.ngo",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/chatgpt-plus-recharge",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/gpt-plus",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/chatgpt-plus",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（AI批发的杂货店 · 代充30天）",
+        "short": "商家低",
+        "value": 45,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "30天代充（12-23实采）",
+        "reason": "远低于菲区成本，需核实渠道",
+        "url": "https://aiprice.club/market/category/gpt-plus"
+      },
+      {
+        "label": "官方最低价（菲律宾 · 官网）",
+        "short": "官方低",
+        "value": 102.6,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "₱982.14 PHP 官网直购",
+        "reason": "106个地区最低（较美区-24%）",
+        "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly"
+      },
+      {
+        "label": "美国官方价（官网直购）",
+        "short": "美国官方",
+        "value": 134.2,
+        "platform": "priceai.cc/official-prices",
+        "risk": "us",
+        "delivery": "$20.00 USD 官网直购",
+        "reason": "美区基准（汇率 ≈¥6.7121）",
+        "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly"
+      },
+      {
+        "label": "商家最高实采（hmd.ngo 抽样高）",
+        "short": "商家高",
+        "value": 171.25,
+        "platform": "hmd.ngo",
+        "risk": "mid",
+        "delivery": "939/2,665在售（最高抽样）",
+        "reason": "子档参考：Go ¥26 / 半月 ¥55 / 年付 ¥1,199",
+        "url": "https://hmd.ngo/p/chatgpt-plus"
+      },
+      {
+        "label": "官方最高价（哥伦比亚 · 官网/iOS）",
+        "short": "官方高",
+        "value": 196,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "COP 99,900",
+        "reason": "106个地区最高",
+        "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "gpt-plus-acct",
+    "group": "chatgpt",
+    "name": "Plus 成品号",
+    "meta": "12-23 深度 · priceai 1,687/2,647在售(¥9.04–¥10.09) · 崽崽gpt 30天¥100起 · AI小店实测 ¥56.4",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": {
+      "text": "含7日走势",
+      "tone": "emerald"
+    },
+    "platLow": 9.04,
+    "platHigh": 100,
+    "offLow": null,
+    "offHigh": null,
+    "usOff": null,
+    "usOffNote": "",
+    "platLowSite": "priceai.cc",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/chatgpt-plus",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/gpt-plus",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/acct-chatgpt-plus",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（priceai 成品/试用 1,687在售）",
+        "short": "商家低",
+        "value": 9.04,
+        "platform": "priceai.cc",
+        "risk": "high",
+        "delivery": "已加载 ¥9.04–¥10.09",
+        "reason": "极低价无长期质保，谨防封号",
+        "url": "https://priceai.cc/products/chatgpt-plus"
+      },
+      {
+        "label": "商家最高价（崽崽gpt · 官方合作置顶）",
+        "short": "商家高",
+        "value": 100,
+        "platform": "aiprice.club",
+        "risk": "low",
+        "delivery": "30天质保成品号（12-23新采）",
+        "reason": "aiprice 类目中位约 ¥95",
+        "url": "https://aiprice.club/market/category/gpt-plus"
+      }
+    ],
+    "history": [
+      {
+        "name": "蔚莱云",
+        "color": "#B45309",
+        "risk": "mid",
+        "points": [
+          {
+            "date": "7日前",
+            "value": 58
           },
-          "points": [
-            {
-              "label": "商家最低价（AI批发的杂货店 · 代充30天）",
-              "short": "商家低",
-              "value": 45,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "30天代充（12-23实采）",
-              "reason": "远低于菲区成本，需核实渠道",
-              "url": "https://aiprice.club/market/category/gpt-plus"
-            },
-            {
-              "label": "官方最低价（菲律宾 · 官网）",
-              "short": "官方低",
-              "value": 102.6,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "₱982.14 PHP 官网直购",
-              "reason": "106个地区最低（较美区-24%）",
-              "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly"
-            },
-            {
-              "label": "美国官方价（官网直购）",
-              "short": "美国官方",
-              "value": 134.2,
-              "platform": "priceai.cc/official-prices",
-              "risk": "us",
-              "delivery": "$20.00 USD 官网直购",
-              "reason": "美区基准（汇率 ≈¥6.7121）",
-              "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly"
-            },
-            {
-              "label": "商家最高实采（hmd.ngo 抽样高）",
-              "short": "商家高",
-              "value": 171.25,
-              "platform": "hmd.ngo",
-              "risk": "mid",
-              "delivery": "939/2,665在售（最高抽样）",
-              "reason": "子档参考：Go ¥26 / 半月 ¥55 / 年付 ¥1,199",
-              "url": "https://hmd.ngo/p/chatgpt-plus"
-            },
-            {
-              "label": "官方最高价（哥伦比亚 · 官网/iOS）",
-              "short": "官方高",
-              "value": 196,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "COP 99,900",
-              "reason": "106个地区最高",
-              "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "gpt-plus-acct",
-          "group": "chatgpt",
-          "name": "Plus 成品号",
-          "meta": "12-23 深度 · priceai 1,687/2,647在售(¥9.04–¥10.09) · 崽崽gpt 30天¥100起 · AI小店实测 ¥56.4",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": {
-            "text": "含7日走势",
-            "tone": "emerald"
+          {
+            "date": "12-22",
+            "value": 88
+          }
+        ]
+      },
+      {
+        "name": "AI小店",
+        "color": "#0F6E56",
+        "risk": "low",
+        "points": [
+          {
+            "date": "7日前",
+            "value": 66
           },
-          "platLow": 9.04,
-          "platHigh": 100,
-          "offLow": null,
-          "offHigh": null,
-          "usOff": null,
-          "usOffNote": "",
-          "platLowSite": "priceai.cc",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/chatgpt-plus",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/gpt-plus",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/chatgpt-plus",
-              "broad": false
-            }
+          {
+            "date": "12-22",
+            "value": 56.4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gpt-pro-5x",
+    "group": "chatgpt",
+    "name": "Pro 5x ($100)",
+    "meta": "12-23 快照 · ≥28天 P50¥630/P75¥653/P90¥685 · hmd成品¥350–¥1,450 · codex 250–2500点¥65–¥750",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 425,
+    "platHigh": 768.75,
+    "offLow": 571.4,
+    "offLowNote": "墨西哥",
+    "offHigh": 802.5,
+    "offHighNote": "挪威",
+    "usOff": 671.2,
+    "usOffNote": "美国 $100",
+    "platLowSite": "aiprice.club",
+    "platHighSite": "hmd.ngo",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/chatgpt-pro-5x",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/gpt-pro-100",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/chatgpt-pro-5x",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（Ai二向箔 · 成品首登）",
+        "short": "商家低",
+        "value": 425,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "938渠道/5,920报价（≥28天 ¥466）",
+        "reason": "aiprice 中位 ~¥660；合作高 ¥638–¥693",
+        "url": "https://aiprice.club/market/category/gpt-pro-100"
+      },
+      {
+        "label": "官方最低价（墨西哥 · 官网）",
+        "short": "官方低",
+        "value": 571.4,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "MX$1,700 官网直购",
+        "reason": "99个地区最低（较美区-15%）",
+        "url": "https://priceai.cc/official-prices/chatgpt__pro-5x"
+      },
+      {
+        "label": "美国官方价（官网直购）",
+        "short": "美国官方",
+        "value": 671.2,
+        "platform": "priceai.cc/official-prices",
+        "risk": "us",
+        "delivery": "$100.00 USD 官网直购",
+        "reason": "美区基准（汇率 ≈¥6.7121）",
+        "url": "https://priceai.cc/official-prices/chatgpt__pro-5x"
+      },
+      {
+        "label": "商家最高实采（hmd llcuio 1个月）",
+        "short": "商家高",
+        "value": 768.75,
+        "platform": "hmd.ngo",
+        "risk": "mid",
+        "delivery": "1个月抽样高价",
+        "reason": "接近挪威高区价位",
+        "url": "https://hmd.ngo/p/chatgpt-pro-5x"
+      },
+      {
+        "label": "官方最高价（挪威 · iOS）",
+        "short": "官方高",
+        "value": 802.5,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "1,190 kr NOK",
+        "reason": "99个地区最高",
+        "url": "https://priceai.cc/official-prices/chatgpt__pro-5x"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "gpt-pro-20x",
+    "group": "chatgpt",
+    "name": "Pro 20x ($200)",
+    "meta": "12-23 快照 · ≥28天 P50¥990/P75¥1,050/P90¥1,100 · hmd ¥950 / priceai ¥989.85 / 往期¥314",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": {
+      "text": "价差极大",
+      "tone": "rose"
+    },
+    "platLow": 314,
+    "platHigh": 1540,
+    "offLow": 931.8,
+    "offLowNote": "菲律宾",
+    "offHigh": 1962,
+    "offHighNote": "哥伦比亚",
+    "usOff": 1342.4,
+    "usOffNote": "美国 $200",
+    "platLowSite": "priceai.cc",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/chatgpt-pro-20x",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/gpt-pro-200",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/chatgpt-pro-20x",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      }
+    },
+    "points": [
+      {
+        "label": "商家历史低价（priceai 往期异常）",
+        "short": "商家低",
+        "value": 314,
+        "platform": "priceai.cc",
+        "risk": "high",
+        "delivery": "高危黑卡/极短质保样本",
+        "reason": "12-23 正常在售 XAI店铺 ¥500(24h) 起",
+        "url": "https://priceai.cc/products/chatgpt-pro-20x"
+      },
+      {
+        "label": "官方最低价（菲律宾 · 官网）",
+        "short": "官方低",
+        "value": 931.8,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "₱8,919.64 PHP 官网直购",
+        "reason": "146个地区最低（较美区-31%）",
+        "url": "https://priceai.cc/official-prices/chatgpt__pro-20x"
+      },
+      {
+        "label": "美国官方价（官网直购）",
+        "short": "美国官方",
+        "value": 1342.4,
+        "platform": "priceai.cc/official-prices",
+        "risk": "us",
+        "delivery": "$200.00 USD 官网直购",
+        "reason": "美区基准（汇率 ≈¥6.7121）",
+        "url": "https://priceai.cc/official-prices/chatgpt__pro-20x"
+      },
+      {
+        "label": "商家最高参考（aiprice 典型高区间）",
+        "short": "商家高",
+        "value": 1540,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "926/5,777在售 · 中位 ~¥1,099",
+        "reason": "典型高区间 ¥1,399–¥1,540；hmd顶桶¥1,500+",
+        "url": "https://aiprice.club/market/category/gpt-pro-200"
+      },
+      {
+        "label": "官方最高价（哥伦比亚 · 官网/iOS）",
+        "short": "官方高",
+        "value": 1962,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "COP 999,900",
+        "reason": "146个地区最高",
+        "url": "https://priceai.cc/official-prices/chatgpt__pro-20x"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "claude-pro",
+    "group": "claude",
+    "name": "Pro 直充",
+    "meta": "12-23 快照 · ≥28天 P50¥260/P75¥313/P90¥396 · hmd ¥128 / priceai ¥138.76(15件起购/封号不保)",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 128,
+    "platHigh": 348,
+    "offLow": 118.9,
+    "offLowNote": "巴基斯坦",
+    "offHigh": 196,
+    "offHighNote": "哥伦比亚",
+    "usOff": 134.2,
+    "usOffNote": "美国 $20",
+    "platLowSite": "hmd.ngo",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/claude-pro-month",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/claude-pro",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/claude-pro",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      }
+    },
+    "points": [
+      {
+        "label": "官方最低价（巴基斯坦 · iOS）",
+        "short": "官方低",
+        "value": 118.9,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "Rs 4,900.00 PKR",
+        "reason": "109个地区最低（较美区-11%）",
+        "url": "https://priceai.cc/official-prices/claude__pro-monthly"
+      },
+      {
+        "label": "商家最低价（hmd.ngo 实时低价）",
+        "short": "商家低",
+        "value": 128,
+        "platform": "hmd.ngo",
+        "risk": "low",
+        "delivery": "priceai ¥138.76 需 15件起购/封号不保",
+        "reason": "略高于巴基斯坦官价 ¥118.9",
+        "url": "https://hmd.ngo/p/claude-pro"
+      },
+      {
+        "label": "美国官方价（官网直购）",
+        "short": "美国官方",
+        "value": 134.2,
+        "platform": "priceai.cc/official-prices",
+        "risk": "us",
+        "delivery": "$20.00 USD 官网直购",
+        "reason": "美区基准（汇率 ≈¥6.7121）",
+        "url": "https://priceai.cc/official-prices/claude__pro-monthly"
+      },
+      {
+        "label": "官方最高价（哥伦比亚 · iOS）",
+        "short": "官方高",
+        "value": 196,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "COP 99,900",
+        "reason": "109个地区最高",
+        "url": "https://priceai.cc/official-prices/claude__pro-monthly"
+      },
+      {
+        "label": "商家最高参考（aiprice 典型高区间）",
+        "short": "商家高",
+        "value": 348,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "302/1,258在售 · 中位 ~¥179",
+        "reason": "典型高 ¥320–¥348（全区间 ¥139–¥400）",
+        "url": "https://aiprice.club/market/category/claude-pro"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "claude-max-5x",
+    "group": "claude",
+    "name": "Max 5x ($100)",
+    "meta": "12-23 快照 · ≥28天 P50¥930/P75¥990/P90¥1,329 · 成品¥1,090–¥2,400 · Team¥1,030–¥1,850",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 490,
+    "platHigh": 1481,
+    "offLow": 626.7,
+    "offLowNote": "新西兰",
+    "offHigh": 1179,
+    "offHighNote": "匈牙利",
+    "usOff": 671.2,
+    "usOffNote": "美国 $100",
+    "platLowSite": "aiprice.club",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/claude-max-5x",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/claude-max-5x",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/claude-max-5x",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（AI工具大全 · aiprice）",
+        "short": "商家低",
+        "value": 490,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "315/1,031在售（源头AI ¥721）",
+        "reason": "低于新西兰官价；成品号 priceai 低至 ¥390.64",
+        "url": "https://aiprice.club/market/category/claude-max-5x"
+      },
+      {
+        "label": "官方最低价（新西兰 · 官网）",
+        "short": "官方低",
+        "value": 626.7,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "NZ$173.91 官网直购",
+        "reason": "81个地区最低（较美区-7%）",
+        "url": "https://priceai.cc/official-prices/claude__max-5x-monthly"
+      },
+      {
+        "label": "美国官方价（官网直购）",
+        "short": "美国官方",
+        "value": 671.2,
+        "platform": "priceai.cc/official-prices",
+        "risk": "us",
+        "delivery": "$100.00 USD 官网直购",
+        "reason": "美区基准（汇率 ≈¥6.7121）",
+        "url": "https://priceai.cc/official-prices/claude__max-5x-monthly"
+      },
+      {
+        "label": "官方最高价（匈牙利 · iOS）",
+        "short": "官方高",
+        "value": 1179,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "HUF 59,990.00",
+        "reason": "81个地区最高",
+        "url": "https://priceai.cc/official-prices/claude__max-5x-monthly"
+      },
+      {
+        "label": "商家最高参考（aiprice 典型高区间）",
+        "short": "商家高",
+        "value": 1481,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "中位 ~¥897 · 全区间 ¥490–¥1,800",
+        "reason": "典型高 ¥1,287–¥1,481；hmd顶桶¥1,300+",
+        "url": "https://aiprice.club/market/category/claude-max-5x"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "gemini-pro",
+    "group": "gemini",
+    "name": "Pro 月付直充",
+    "meta": "12-23 快照 · ≥28天 P50¥138/P75¥150/P90¥168 · aiprice ¥30 / 3月档参考¥20–¥180",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 30,
+    "platHigh": 202,
+    "offLow": 80,
+    "offLowNote": "玻利维亚",
+    "offHigh": 190.5,
+    "offHighNote": "肯尼亚",
+    "usOff": 134.2,
+    "usOffNote": "美国 $19.99",
+    "platLowSite": "aiprice.club",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/gemini-pro-recharge",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/gemini-pro",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/gemini-pro",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（aiprice 实时低价）",
+        "short": "商家低",
+        "value": 30,
+        "platform": "aiprice.club",
+        "risk": "high",
+        "delivery": "实时核验低价 ¥30（SheerID CDK ¥35）",
+        "reason": "priceai 代充 ¥33.83；年付/成品参考仅列说明",
+        "url": "https://aiprice.club/market/category/gemini-pro"
+      },
+      {
+        "label": "官方最低价（玻利维亚 · 官网）",
+        "short": "官方低",
+        "value": 80,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "BOB 139.99 官网直购",
+        "reason": "144个地区最低（较美区-40%）",
+        "url": "https://priceai.cc/official-prices/gemini__ai-pro"
+      },
+      {
+        "label": "美国官方价（官网直购）",
+        "short": "美国官方",
+        "value": 134.2,
+        "platform": "priceai.cc/official-prices",
+        "risk": "us",
+        "delivery": "$19.99 USD 官网直购",
+        "reason": "美区基准（汇率 ≈¥6.7121）",
+        "url": "https://priceai.cc/official-prices/gemini__ai-pro"
+      },
+      {
+        "label": "官方最高价（肯尼亚 · 官网）",
+        "short": "官方高",
+        "value": 190.5,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "KES 3,700",
+        "reason": "144个地区最高",
+        "url": "https://priceai.cc/official-prices/gemini__ai-pro"
+      },
+      {
+        "label": "商家最高参考（aiprice 典型高区间）",
+        "short": "商家高",
+        "value": 202,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "中位 ~¥135 · hmd顶桶 ¥170+",
+        "reason": "典型高区间 ¥174–¥202",
+        "url": "https://aiprice.club/market/category/gemini-pro"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "gemini-ultra-5x",
+    "group": "gemini",
+    "name": "Ultra 5x ($100)",
+    "meta": "12-23 快照 · ≥28天 P50¥680/P75¥705/P90¥743 · aiprice ¥460 / hmd ¥480 / priceai ¥493.44",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 460,
+    "platHigh": 1230,
+    "offLow": 435,
+    "offLowNote": "孟加拉国",
+    "offHigh": 1042,
+    "offHighNote": "伊拉克",
+    "usOff": 671.1,
+    "usOffNote": "美国 $99.99",
+    "platLowSite": "aiprice.club",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/gemini-ultra-5x",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/gemini-ultra-5x",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/gemini-ultra-5x",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      }
+    },
+    "points": [
+      {
+        "label": "官方最低价（孟加拉国 · 官网）",
+        "short": "官方低",
+        "value": 435,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "BDT 8,100 官网直购",
+        "reason": "96个地区最低（较美区-35%）",
+        "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x"
+      },
+      {
+        "label": "商家最低价（aiprice 实时低价）",
+        "short": "商家低",
+        "value": 460,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "hmd 实时 ¥480 · priceai 涨至 ¥493.44",
+        "reason": "高于孟加拉官价 ¥435，跨站实核最低",
+        "url": "https://aiprice.club/market/category/gemini-ultra-5x"
+      },
+      {
+        "label": "美国官方价（官网直购）",
+        "short": "美国官方",
+        "value": 671.1,
+        "platform": "priceai.cc/official-prices",
+        "risk": "us",
+        "delivery": "$99.99 USD 官网直购",
+        "reason": "美区基准（汇率 ≈¥6.7121）",
+        "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x"
+      },
+      {
+        "label": "官方最高价（伊拉克 · 官网）",
+        "short": "官方高",
+        "value": 1042,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "IQD 235,000",
+        "reason": "96个地区最高",
+        "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x"
+      },
+      {
+        "label": "商家最高价（aiprice 215行最大）",
+        "short": "商家高",
+        "value": 1230,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "428渠道/1,564报价（P95 ¥756）",
+        "reason": "常规 P75 ¥699 / P90 ¥735",
+        "url": "https://aiprice.club/market/category/gemini-ultra-5x"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "gemini-ultra-20x",
+    "group": "gemini",
+    "name": "Ultra 20x ($200)",
+    "meta": "12-23 快照 · ≥28天 P50¥1,379/P75¥1,449/P90¥1,494 · priceai ¥128.75(5件起批/反重力封禁) / hmd ¥1,100",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 128.75,
+    "platHigh": 2079,
+    "offLow": 800,
+    "offLowNote": "玻利维亚",
+    "offHigh": 1905,
+    "offHighNote": "肯尼亚",
+    "usOff": 1342.4,
+    "usOffNote": "美国 $199.99",
+    "platLowSite": "priceai.cc",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/gemini-ultra",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/gemini-ultra-20x",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/gemini-ultra-20x",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（priceai gemini-ultra 231在售）",
+        "short": "商家低",
+        "value": 128.75,
+        "platform": "priceai.cc",
+        "risk": "high",
+        "delivery": "5件起批/反重力封禁 · 质保 ¥463.50",
+        "reason": "极低价批量/功能受限样本；hmd 实时低 ¥1,100",
+        "url": "https://priceai.cc/products/gemini-ultra"
+      },
+      {
+        "label": "官方最低价（玻利维亚 · 官网）",
+        "short": "官方低",
+        "value": 800,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "BOB 1,399.99 官网直购",
+        "reason": "179个地区最低（较美区-40%）",
+        "url": "https://priceai.cc/official-prices/gemini__ai-ultra"
+      },
+      {
+        "label": "美国官方价（官网直购）",
+        "short": "美国官方",
+        "value": 1342.4,
+        "platform": "priceai.cc/official-prices",
+        "risk": "us",
+        "delivery": "$199.99 USD 官网直购",
+        "reason": "美区基准（aiprice 中位 ~¥1,390）",
+        "url": "https://priceai.cc/official-prices/gemini__ai-ultra"
+      },
+      {
+        "label": "官方最高价（肯尼亚 · 官网）",
+        "short": "官方高",
+        "value": 1905,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "KES 37,000",
+        "reason": "179个地区最高",
+        "url": "https://priceai.cc/official-prices/gemini__ai-ultra"
+      },
+      {
+        "label": "商家最高参考（aiprice 典型高区间）",
+        "short": "商家高",
+        "value": 2079,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "典型高 ¥1,656–¥2,079",
+        "reason": "hmd 顶桶 ¥1,700+",
+        "url": "https://aiprice.club/market/category/gemini-ultra-20x"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "grok-plus",
+    "group": "grok",
+    "name": "Plus ($8)",
+    "meta": "12-23 实采 · priceai ¥35.93 / OpenGate ¥36.80(7天) / hmd ¥40 · 美国即最低",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 35.9,
+    "platHigh": 124,
+    "offLow": 53.7,
+    "offLowNote": "美国",
+    "offHigh": 97.9,
+    "offHighNote": "哥伦比亚",
+    "usOff": 53.7,
+    "usOffNote": "美国即最低",
+    "platLowSite": "priceai.cc",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/super-grok-lite",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/grok-plus",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/grok-plus",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（priceai 153/183在售）",
+        "short": "商家低",
+        "value": 35.9,
+        "platform": "priceai.cc",
+        "risk": "mid",
+        "delivery": "质保 ¥52.43 · 区间 ¥35.93–¥57.57",
+        "reason": "aiprice OpenGate 7天 ¥36.80",
+        "url": "https://priceai.cc/products/super-grok-lite"
+      },
+      {
+        "label": "美国官方 / 全球最低（官网）",
+        "short": "美国/官低",
+        "value": 53.7,
+        "platform": "priceai.cc/official-prices",
+        "risk": "us",
+        "delivery": "$8.00 USD 官网直购",
+        "reason": "47个地区最低，美国即全球低",
+        "url": "https://priceai.cc/official-prices/grok__supergrok-lite"
+      },
+      {
+        "label": "官方最高价（哥伦比亚 · iOS旧版）",
+        "short": "官方高",
+        "value": 97.9,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "COP 49,900（旧版 Lite 内购）",
+        "reason": "47个地区最高",
+        "url": "https://priceai.cc/official-prices/grok__supergrok-lite"
+      },
+      {
+        "label": "商家最高参考（aiprice 典型高区间）",
+        "short": "商家高",
+        "value": 124,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "331/834在售 · 中位 ~¥61.20",
+        "reason": "典型高区间 ¥86–¥124；hmd顶桶¥80+",
+        "url": "https://aiprice.club/market/category/grok-plus"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "grok-premium",
+    "group": "grok",
+    "name": "Premium ($30)",
+    "meta": "12-23 快照 · priceai 14天短期号¥65.80(波动大) / aiprice ¥128–¥306(中位~¥229)",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": {
+      "text": "需半价资格",
+      "tone": "amber"
+    },
+    "platLow": 65.8,
+    "platHigh": 306,
+    "offLow": 195.9,
+    "offLowNote": "加拿大",
+    "offHigh": 294.6,
+    "offHighNote": "匈牙利",
+    "usOff": 201.4,
+    "usOffNote": "美国 $30",
+    "platLowSite": "priceai.cc",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/super-grok",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/grok-premium",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/grok-premium",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（priceai 14天短期号）",
+        "short": "商家低",
+        "value": 65.8,
+        "platform": "priceai.cc",
+        "risk": "high",
+        "delivery": "14天短期号/波动大（原 ¥118.45）",
+        "reason": "低价为短期号且价格波动大，常规需半价资格",
+        "url": "https://priceai.cc/products/super-grok"
+      },
+      {
+        "label": "官方最低价（加拿大 · iOS）",
+        "short": "官方低",
+        "value": 195.9,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "CAD 41.99",
+        "reason": "49个地区最低",
+        "url": "https://priceai.cc/official-prices/grok__supergrok"
+      },
+      {
+        "label": "美国官方价（官网直购）",
+        "short": "美国官方",
+        "value": 201.4,
+        "platform": "priceai.cc/official-prices",
+        "risk": "us",
+        "delivery": "$30.00 USD 官网直购",
+        "reason": "美区基准（汇率 ≈¥6.7121）",
+        "url": "https://priceai.cc/official-prices/grok__supergrok"
+      },
+      {
+        "label": "官方最高价（匈牙利 · iOS）",
+        "short": "官方高",
+        "value": 294.6,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "HUF 14,990.00",
+        "reason": "49个地区最高",
+        "url": "https://priceai.cc/official-prices/grok__supergrok"
+      },
+      {
+        "label": "商家最高价（aiprice 694报价最大值）",
+        "short": "商家高",
+        "value": 306,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "283渠道 · P75 ¥242 / P90 ¥253",
+        "reason": "中位 ~¥229（P95 ¥259）",
+        "url": "https://aiprice.club/market/category/grok-premium"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "grok-super",
+    "group": "grok",
+    "name": "Super ($100)",
+    "meta": "12-23 深度 · Super ¥379–¥1,080(中位~¥726) · 另 Heavy/Ultra: aiprice ¥396–¥1,960 / priceai ¥632–¥1,327",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 379,
+    "platHigh": 1080,
+    "offLow": 671.2,
+    "offLowNote": "美国",
+    "offHigh": 980.8,
+    "offHighNote": "哥伦比亚",
+    "usOff": 671.2,
+    "usOffNote": "美国即最低",
+    "platLowSite": "priceai.cc",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/grok-super",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/grok-super",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/supergrok",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（priceai 83/119在售）",
+        "short": "商家低",
+        "value": 379,
+        "platform": "priceai.cc",
+        "risk": "low",
+        "delivery": "质保 ¥678.48 · 区间 ¥379–¥746.33",
+        "reason": "aiprice 爱搜AISO 30天 ¥428",
+        "url": "https://priceai.cc/products/grok-super"
+      },
+      {
+        "label": "美国官方 / 全球最低（官网）",
+        "short": "美国/官低",
+        "value": 671.2,
+        "platform": "priceai.cc/official-prices",
+        "risk": "us",
+        "delivery": "$100.00 USD 官网直购",
+        "reason": "49个地区最低，美国即全球低",
+        "url": "https://priceai.cc/official-prices/grok__supergrok-plus"
+      },
+      {
+        "label": "官方最高价（哥伦比亚 · iOS）",
+        "short": "官方高",
+        "value": 980.8,
+        "platform": "priceai.cc/official-prices",
+        "risk": "ref",
+        "delivery": "COP 499,900",
+        "reason": "49个地区最高",
+        "url": "https://priceai.cc/official-prices/grok__supergrok-plus"
+      },
+      {
+        "label": "商家最高参考（aiprice Super 典型高区间）",
+        "short": "商家高",
+        "value": 1080,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "245/550在售 · 中位 ~¥726",
+        "reason": "典型高 ¥910–¥1,080；hmd 顶桶 ¥900+（不含 Heavy/Ultra）",
+        "url": "https://aiprice.club/market/category/grok-super"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "muse-acct",
+    "group": "coding",
+    "name": "Muse 成品号",
+    "meta": "12-23 快照 · priceai ¥0.01(邀请码/非成品号) / 质保¥184.79 · aiprice 中位¥5",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 0.01,
+    "platHigh": 184.8,
+    "offLow": null,
+    "offHigh": null,
+    "usOff": null,
+    "usOffNote": "",
+    "platLowSite": "priceai.cc",
+    "platHighSite": "priceai.cc",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/muse-ai-account",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/muse",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/muse-acct",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（邀请码 · 非成品号）",
+        "short": "商家低",
+        "value": 0.01,
+        "platform": "priceai.cc",
+        "risk": "high",
+        "delivery": "邀请码（非成品号）· 常规 ¥0.01–¥0.25",
+        "reason": "注意并非可用成品号；muse-boost 低 ¥1",
+        "url": "https://priceai.cc/products/muse-ai-account"
+      },
+      {
+        "label": "商家最高价（priceai 质保档）",
+        "short": "商家高",
+        "value": 184.8,
+        "platform": "priceai.cc",
+        "risk": "low",
+        "delivery": "质保 ¥184.79（hmd ≥28天 ¥168）",
+        "reason": "muse-boost hmd 高 ¥188",
+        "url": "https://priceai.cc/products/muse-ai-account"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "cursor-monthly",
+    "group": "coding",
+    "name": "Cursor 月卡",
+    "meta": "12-23 快照 · priceai ¥0.80(Free 空白账号) / aiprice 月卡¥49.9–¥1,318(中位¥131) · 含账号/年付尾档",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": {
+      "text": "异常低价",
+      "tone": "rose"
+    },
+    "platLow": 0.8,
+    "platHigh": 1318,
+    "offLow": 54,
+    "offLowNote": "全球统一",
+    "offHigh": 201,
+    "offHighNote": "全球统一",
+    "usOff": null,
+    "usOffNote": "$8/$30",
+    "platLowSite": "priceai.cc",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/cursor-account",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/cursor",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "hmd": {
+        "url": "",
+        "broad": true,
+        "title": "hmd.ngo 暂无核实的对应商品页"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（priceai cursor-account）",
+        "short": "商家低",
+        "value": 0.8,
+        "platform": "priceai.cc",
+        "risk": "high",
+        "delivery": "Free 空白账号（非 Pro 月卡）",
+        "reason": "仅 Free 空白账号；常规月卡 CDK ¥66.9 起",
+        "url": "https://priceai.cc/products/cursor-account"
+      },
+      {
+        "label": "官方最低档（全球统一）",
+        "short": "官方低",
+        "value": 54,
+        "platform": "官方基准",
+        "risk": "ref",
+        "delivery": "入门档 $8/月",
+        "reason": "全球统一美元定价",
+        "url": "https://aiprice.club/market/category/cursor"
+      },
+      {
+        "label": "官方最高档（全球统一）",
+        "short": "官方高",
+        "value": 201,
+        "platform": "官方基准",
+        "risk": "ref",
+        "delivery": "常规高档 $30/月",
+        "reason": "全球统一美元定价",
+        "url": "https://aiprice.club/market/category/cursor"
+      },
+      {
+        "label": "商家最高价（aiprice 实时尾档）",
+        "short": "商家高",
+        "value": 1318,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "含高阶席位/年付商品（实时上移至 ¥1,318）",
+        "reason": "显著高于单月 Pro 价",
+        "url": "https://aiprice.club/market/category/cursor"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "github-copilot-pro",
+    "group": "coding",
+    "name": "GitHub Copilot Pro",
+    "meta": "12-23 实采 · aiprice ¥1异常 / 代充¥74 / 壹号铺¥86 / 中位¥551 · 常规代充 ¥74 · 含账号/年付尾档",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 1,
+    "platHigh": 635,
+    "offLow": 67,
+    "offLowNote": "全球统一",
+    "offHigh": 67,
+    "offHighNote": "全球统一",
+    "usOff": 67,
+    "usOffNote": "美国 $10",
+    "platLowSite": "aiprice.club",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "",
+        "broad": true,
+        "title": "priceai.cc 暂无核实的对应商品页"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/copilot",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "hmd": {
+        "url": "",
+        "broad": true,
+        "title": "hmd.ngo 暂无核实的对应商品页"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（aiprice 极低引流）",
+        "short": "商家低",
+        "value": 1,
+        "platform": "aiprice.club",
+        "risk": "high",
+        "delivery": "14/19在售（非正常月付价）",
+        "reason": "常规代充 ¥74 / 成品 ¥79 / 壹号铺 ¥86",
+        "url": "https://aiprice.club/market/category/copilot"
+      },
+      {
+        "label": "全球统一官价（美国 $10/月）",
+        "short": "美国官方",
+        "value": 67,
+        "platform": "官方基准",
+        "risk": "us",
+        "delivery": "$10.00 USD/月 官网直购",
+        "reason": "全球统一定价（汇率 ≈¥6.7121）",
+        "url": "https://github.com/features/copilot/plans"
+      },
+      {
+        "label": "商家最高价（年付/高阶尾档）",
+        "short": "商家高",
+        "value": 635,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "中位 ¥551（土豆的AI小铺 ¥551）",
+        "reason": "多为年付或企业/团队高阶档",
+        "url": "https://aiprice.club/market/category/copilot"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "gmail-2fa",
+    "group": "email",
+    "name": "Gmail (2FA/普号)",
+    "meta": "12-23 实采 · 小猫¥2.16 / 光年¥2.17 / priceai ¥2.97起 / 中位¥8.80 / 质保¥49 · aiprice 中位 ¥8.8",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 1.6,
+    "platHigh": 49,
+    "offLow": null,
+    "offHigh": null,
+    "usOff": null,
+    "usOffNote": "",
+    "platLowSite": "hmd.ngo",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/gmail-account",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/gmail",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/gmail",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（常规普号/2FA）",
+        "short": "商家低",
+        "value": 1.6,
+        "platform": "hmd.ngo",
+        "risk": "mid",
+        "delivery": "小猫AI ¥2.16 · 光年AI ¥2.17",
+        "reason": "priceai 原始 ¥2.97（清仓极低 ¥0.03 另列）",
+        "url": "https://hmd.ngo/p/gmail"
+      },
+      {
+        "label": "商家最高价（≥28天质保档）",
+        "short": "商家高",
+        "value": 49,
+        "platform": "aiprice.club",
+        "risk": "low",
+        "delivery": "代充/高权重 ¥40 · 质保 ¥49",
+        "reason": "高权重老号或长期售后账号",
+        "url": "https://aiprice.club/market/category/gmail"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "email-clearance",
+    "group": "email",
+    "name": "二手/停用清仓邮箱",
+    "meta": "12-23 实采 · aiprice 类目底价¥0.03 / priceai ¥0.30 · 高危清仓",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": {
+      "text": "极高危",
+      "tone": "rose"
+    },
+    "platLow": 0.03,
+    "platHigh": 0.3,
+    "offLow": null,
+    "offHigh": null,
+    "usOff": null,
+    "usOffNote": "",
+    "platLowSite": "aiprice.club",
+    "platHighSite": "priceai.cc",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/gmail-account",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/gmail",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "hmd": {
+        "url": "",
+        "broad": true,
+        "title": "hmd.ngo 暂无核实的对应商品页"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（aiprice 类目极低）",
+        "short": "商家低",
+        "value": 0.03,
+        "platform": "aiprice.club",
+        "risk": "high",
+        "delivery": "停用/清仓/批量废号",
+        "reason": "极高风控，不建议绑定重要账号",
+        "url": "https://aiprice.club/market/category/gmail"
+      },
+      {
+        "label": "商家最高价（priceai 清仓上限）",
+        "short": "商家高",
+        "value": 0.3,
+        "platform": "priceai.cc",
+        "risk": "high",
+        "delivery": "二手批量邮箱",
+        "reason": "回收与封禁率极高",
+        "url": "https://priceai.cc/products/gmail-account"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "apple-id-us",
+    "group": "email",
+    "name": "美区 Apple ID",
+    "meta": "12-23 快照 · aiprice ¥2–¥49.8(中位¥10) · hmd ¥4.9 · PriceAI 0/7 缺货",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 2,
+    "platHigh": 49.8,
+    "offLow": null,
+    "offHigh": null,
+    "usOff": null,
+    "usOffNote": "",
+    "platLowSite": "aiprice.club",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/apple-id-account",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/apple-id",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "hmd": {
+        "url": "",
+        "broad": true,
+        "title": "hmd.ngo 暂无核实的对应商品页"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（云梦商城 · aiprice）",
+        "short": "商家低",
+        "value": 2,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "18/145在售（hmd ¥4.9）",
+        "reason": "普通新注册号，建议改密开双重认证",
+        "url": "https://aiprice.club/market/category/apple-id"
+      },
+      {
+        "label": "商家最高价（aiprice 高阶/带余额尾档）",
+        "short": "商家高",
+        "value": 49.8,
+        "platform": "aiprice.club",
+        "risk": "low",
+        "delivery": "高权重/老号或成品套装",
+        "reason": "已补全曲线，不再是孤立单点",
+        "url": "https://aiprice.club/market/category/apple-id"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "sms-short-otp",
+    "group": "sms",
+    "name": "短效验证码 / 一次码",
+    "meta": "12-23 快照 · 老冯¥0.10起 / priceai ¥0.72(20件起购)–¥1.29 / 解忧¥0.80",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 0.1,
+    "platHigh": 1.29,
+    "offLow": null,
+    "offHigh": null,
+    "usOff": null,
+    "usOffNote": "",
+    "platLowSite": "aiprice.club",
+    "platHighSite": "priceai.cc",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/openai-phone-verification",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/phone-verification",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/sms",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（老冯Ai小店 · 真实OTP）",
+        "short": "商家低",
+        "value": 0.1,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "解忧杂货铺 ¥0.80起",
+        "reason": "已剔除 ¥0.02 误分类 GPT Free 样本",
+        "url": "https://aiprice.club/market/category/phone-verification"
+      },
+      {
+        "label": "商家最高价（priceai 已加载上限）",
+        "short": "商家高",
+        "value": 1.29,
+        "platform": "priceai.cc",
+        "risk": "low",
+        "delivery": "已加载区间 ¥0.72–¥1.29",
+        "reason": "参考：priceai OpenAI 接码 ¥0.72 需 20件起购",
+        "url": "https://priceai.cc/products/openai-phone-verification"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "sms-us-real",
+    "group": "sms",
+    "name": "OTP / 美区实卡接码",
+    "meta": "12-23 快照 · aiprice中位¥2.30 / hmd ¥2.58 / ≥28天尾档¥36.90",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": {
+      "text": "含7日走势",
+      "tone": "emerald"
+    },
+    "platLow": 2.3,
+    "platHigh": 36.9,
+    "offLow": null,
+    "offHigh": null,
+    "usOff": null,
+    "usOffNote": "",
+    "platLowSite": "aiprice.club",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/openai-phone-verification",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/phone-verification",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/sms",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（aiprice 类目中位）",
+        "short": "商家低",
+        "value": 2.3,
+        "platform": "aiprice.club",
+        "risk": "low",
+        "delivery": "792/8,468在售 · hmd ¥2.58",
+        "reason": "实卡/稳定接码入门档",
+        "url": "https://aiprice.club/market/category/phone-verification"
+      },
+      {
+        "label": "商家最高价（aiprice ≥28天实时尾档）",
+        "short": "商家高",
+        "value": 36.9,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "≥28天长期卡/尾档（由 ¥29.23 上移）",
+        "reason": "适用于多平台长效验证",
+        "url": "https://aiprice.club/market/category/phone-verification"
+      }
+    ],
+    "history": [
+      {
+        "name": "OTP 接码",
+        "color": "#0F6E56",
+        "risk": "low",
+        "points": [
+          {
+            "date": "7日前",
+            "value": 2.56
           },
-          "points": [
-            {
-              "label": "商家最低价（priceai 成品/试用 1,687在售）",
-              "short": "商家低",
-              "value": 9.04,
-              "platform": "priceai.cc",
-              "risk": "high",
-              "delivery": "已加载 ¥9.04–¥10.09",
-              "reason": "极低价无长期质保，谨防封号",
-              "url": "https://priceai.cc/products/chatgpt-plus"
-            },
-            {
-              "label": "商家最高价（崽崽gpt · 官方合作置顶）",
-              "short": "商家高",
-              "value": 100,
-              "platform": "aiprice.club",
-              "risk": "low",
-              "delivery": "30天质保成品号（12-23新采）",
-              "reason": "aiprice 类目中位约 ¥95",
-              "url": "https://aiprice.club/market/category/gpt-plus"
-            }
-          ],
-          "history": [
-            {
-              "name": "蔚莱云",
-              "color": "#B45309",
-              "risk": "mid",
-              "points": [
-                {
-                  "date": "7日前",
-                  "value": 58
-                },
-                {
-                  "date": "12-22",
-                  "value": 88
-                }
-              ]
-            },
-            {
-              "name": "AI小店",
-              "color": "#0F6E56",
-              "risk": "low",
-              "points": [
-                {
-                  "date": "7日前",
-                  "value": 66
-                },
-                {
-                  "date": "12-22",
-                  "value": 56.4
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "gpt-pro-5x",
-          "group": "chatgpt",
-          "name": "Pro 5x ($100)",
-          "meta": "12-23 实时 · ≥28天 P50¥630/P75¥653/P90¥685 · hmd成品¥350–¥1,450 · codex 250–2500点¥65–¥750",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 425,
-          "platHigh": 768.75,
-          "offLow": 571.4,
-          "offLowNote": "墨西哥",
-          "offHigh": 802.5,
-          "offHighNote": "挪威",
-          "usOff": 671.2,
-          "usOffNote": "美国 $100",
-          "platLowSite": "aiprice.club",
-          "platHighSite": "hmd.ngo",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/chatgpt-pro-5x",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/gpt-pro-100",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/chatgpt-pro-5x",
-              "broad": false
-            }
+          {
+            "date": "12-22",
+            "value": 2.57
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "team-seat",
+    "group": "pool",
+    "name": "Team 席位 / 拼车",
+    "meta": "12-23 快照 · priceai ¥8.65(仅反代/商品风险) / 质保¥36.05 / hmd 拼车¥80.34–¥120",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": {
+      "text": "含7日走势",
+      "tone": "emerald"
+    },
+    "platLow": 8.65,
+    "platHigh": 120,
+    "offLow": null,
+    "offHigh": null,
+    "usOff": null,
+    "usOffNote": "",
+    "platLowSite": "priceai.cc",
+    "platHighSite": "hmd.ngo",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/chatgpt-team-business",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/gpt-team",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/pool",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（priceai 仅反代/商品风险）",
+        "short": "商家低",
+        "value": 8.65,
+        "platform": "priceai.cc",
+        "risk": "high",
+        "delivery": "仅反代/商品风险（无长期质保）",
+        "reason": "极低价拼车/反代易翻车，慎选",
+        "url": "https://priceai.cc/products/chatgpt-team-business"
+      },
+      {
+        "label": "商家最高参考（hmd 拼车≥28天）",
+        "short": "商家高",
+        "value": 120,
+        "platform": "hmd.ngo",
+        "risk": "low",
+        "delivery": "136/380在售（低 ¥80.34 · 顶桶 ¥1,200+）",
+        "reason": "28天质保独享车位",
+        "url": "https://hmd.ngo/p/pool"
+      }
+    ],
+    "history": [
+      {
+        "name": "Team 席位",
+        "color": "#B45309",
+        "risk": "mid",
+        "points": [
+          {
+            "date": "7日前",
+            "value": 60
           },
-          "points": [
-            {
-              "label": "商家最低价（Ai二向箔 · 成品首登）",
-              "short": "商家低",
-              "value": 425,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "938渠道/5,920报价（≥28天 ¥466）",
-              "reason": "aiprice 中位 ~¥660；合作高 ¥638–¥693",
-              "url": "https://aiprice.club/market/category/gpt-pro-100"
-            },
-            {
-              "label": "官方最低价（墨西哥 · 官网）",
-              "short": "官方低",
-              "value": 571.4,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "MX$1,700 官网直购",
-              "reason": "99个地区最低（较美区-15%）",
-              "url": "https://priceai.cc/official-prices/chatgpt__pro-5x"
-            },
-            {
-              "label": "美国官方价（官网直购）",
-              "short": "美国官方",
-              "value": 671.2,
-              "platform": "priceai.cc/official-prices",
-              "risk": "us",
-              "delivery": "$100.00 USD 官网直购",
-              "reason": "美区基准（汇率 ≈¥6.7121）",
-              "url": "https://priceai.cc/official-prices/chatgpt__pro-5x"
-            },
-            {
-              "label": "商家最高实采（hmd llcuio 1个月）",
-              "short": "商家高",
-              "value": 768.75,
-              "platform": "hmd.ngo",
-              "risk": "mid",
-              "delivery": "1个月抽样高价",
-              "reason": "接近挪威高区价位",
-              "url": "https://hmd.ngo/p/chatgpt-pro-5x"
-            },
-            {
-              "label": "官方最高价（挪威 · iOS）",
-              "short": "官方高",
-              "value": 802.5,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "1,190 kr NOK",
-              "reason": "99个地区最高",
-              "url": "https://priceai.cc/official-prices/chatgpt__pro-5x"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "gpt-pro-20x",
-          "group": "chatgpt",
-          "name": "Pro 20x ($200)",
-          "meta": "12-23 实时 · ≥28天 P50¥990/P75¥1,050/P90¥1,100 · hmd ¥950 / priceai ¥989.85 / 往期¥314",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": {
-            "text": "价差极大",
-            "tone": "rose"
+          {
+            "date": "12-22",
+            "value": 85
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gpt-plus-daily",
+    "group": "pool",
+    "name": "GPT Plus 日抛号",
+    "meta": "12-23 实采 · hmd 54/225在售 · 低价¥9 / 顶桶¥20+",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": {
+      "text": "含7日走势",
+      "tone": "emerald"
+    },
+    "platLow": 9,
+    "platHigh": 20,
+    "offLow": null,
+    "offHigh": null,
+    "usOff": null,
+    "usOffNote": "",
+    "platLowSite": "hmd.ngo",
+    "platHighSite": "hmd.ngo",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/chatgpt-plus",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/gpt-plus",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/daily",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（hmd.ngo 54/225在售）",
+        "short": "商家低",
+        "value": 9,
+        "platform": "hmd.ngo",
+        "risk": "low",
+        "delivery": "单日体验日抛号",
+        "reason": "较前期 ¥10.3 小幅下探",
+        "url": "https://hmd.ngo/p/daily"
+      },
+      {
+        "label": "商家最高参考（hmd 顶桶 ¥20+）",
+        "short": "商家高",
+        "value": 20,
+        "platform": "hmd.ngo",
+        "risk": "mid",
+        "delivery": "高价/包赔或短周期日抛",
+        "reason": "多日/高额保障日抛档",
+        "url": "https://hmd.ngo/p/daily"
+      }
+    ],
+    "history": [
+      {
+        "name": "日抛号",
+        "color": "#0F6E56",
+        "risk": "low",
+        "points": [
+          {
+            "date": "D-3",
+            "value": 10.45
           },
-          "platLow": 314,
-          "platHigh": 1540,
-          "offLow": 931.8,
-          "offLowNote": "菲律宾",
-          "offHigh": 1962,
-          "offHighNote": "哥伦比亚",
-          "usOff": 1342.4,
-          "usOffNote": "美国 $200",
-          "platLowSite": "priceai.cc",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/chatgpt-pro-20x",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/gpt-pro-200",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/chatgpt-pro-20x",
-              "broad": false
-            }
+          {
+            "date": "D-2",
+            "value": 11
           },
-          "points": [
-            {
-              "label": "商家历史低价（priceai 往期异常）",
-              "short": "商家低",
-              "value": 314,
-              "platform": "priceai.cc",
-              "risk": "high",
-              "delivery": "高危黑卡/极短质保样本",
-              "reason": "12-23 正常在售 XAI店铺 ¥500(24h) 起",
-              "url": "https://priceai.cc/products/chatgpt-pro-20x"
-            },
-            {
-              "label": "官方最低价（菲律宾 · 官网）",
-              "short": "官方低",
-              "value": 931.8,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "₱8,919.64 PHP 官网直购",
-              "reason": "146个地区最低（较美区-31%）",
-              "url": "https://priceai.cc/official-prices/chatgpt__pro-20x"
-            },
-            {
-              "label": "美国官方价（官网直购）",
-              "short": "美国官方",
-              "value": 1342.4,
-              "platform": "priceai.cc/official-prices",
-              "risk": "us",
-              "delivery": "$200.00 USD 官网直购",
-              "reason": "美区基准（汇率 ≈¥6.7121）",
-              "url": "https://priceai.cc/official-prices/chatgpt__pro-20x"
-            },
-            {
-              "label": "商家最高参考（aiprice 典型高区间）",
-              "short": "商家高",
-              "value": 1540,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "926/5,777在售 · 中位 ~¥1,099",
-              "reason": "典型高区间 ¥1,399–¥1,540；hmd顶桶¥1,500+",
-              "url": "https://aiprice.club/market/category/gpt-pro-200"
-            },
-            {
-              "label": "官方最高价（哥伦比亚 · 官网/iOS）",
-              "short": "官方高",
-              "value": 1962,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "COP 999,900",
-              "reason": "146个地区最高",
-              "url": "https://priceai.cc/official-prices/chatgpt__pro-20x"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "claude-pro",
-          "group": "claude",
-          "name": "Pro 直充",
-          "meta": "12-23 实时 · ≥28天 P50¥260/P75¥313/P90¥396 · hmd ¥128 / priceai ¥138.76(15件起购/封号不保)",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 128,
-          "platHigh": 348,
-          "offLow": 118.9,
-          "offLowNote": "巴基斯坦",
-          "offHigh": 196,
-          "offHighNote": "哥伦比亚",
-          "usOff": 134.2,
-          "usOffNote": "美国 $20",
-          "platLowSite": "hmd.ngo",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/claude-pro-month",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/claude-pro",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/claude-pro",
-              "broad": false
-            }
+          {
+            "date": "D-1",
+            "value": 10.45
           },
-          "points": [
-            {
-              "label": "官方最低价（巴基斯坦 · iOS）",
-              "short": "官方低",
-              "value": 118.9,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "Rs 4,900.00 PKR",
-              "reason": "109个地区最低（较美区-11%）",
-              "url": "https://priceai.cc/official-prices/claude__pro-monthly"
-            },
-            {
-              "label": "商家最低价（hmd.ngo 实时低价）",
-              "short": "商家低",
-              "value": 128,
-              "platform": "hmd.ngo",
-              "risk": "low",
-              "delivery": "priceai ¥138.76 需 15件起购/封号不保",
-              "reason": "略高于巴基斯坦官价 ¥118.9",
-              "url": "https://hmd.ngo/p/claude-pro"
-            },
-            {
-              "label": "美国官方价（官网直购）",
-              "short": "美国官方",
-              "value": 134.2,
-              "platform": "priceai.cc/official-prices",
-              "risk": "us",
-              "delivery": "$20.00 USD 官网直购",
-              "reason": "美区基准（汇率 ≈¥6.7121）",
-              "url": "https://priceai.cc/official-prices/claude__pro-monthly"
-            },
-            {
-              "label": "官方最高价（哥伦比亚 · iOS）",
-              "short": "官方高",
-              "value": 196,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "COP 99,900",
-              "reason": "109个地区最高",
-              "url": "https://priceai.cc/official-prices/claude__pro-monthly"
-            },
-            {
-              "label": "商家最高参考（aiprice 典型高区间）",
-              "short": "商家高",
-              "value": 348,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "302/1,258在售 · 中位 ~¥179",
-              "reason": "典型高 ¥320–¥348（全区间 ¥139–¥400）",
-              "url": "https://aiprice.club/market/category/claude-pro"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "claude-max-5x",
-          "group": "claude",
-          "name": "Max 5x ($100)",
-          "meta": "12-23 实时 · ≥28天 P50¥930/P75¥990/P90¥1,329 · 成品¥1,090–¥2,400 · Team¥1,030–¥1,850",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 490,
-          "platHigh": 1481,
-          "offLow": 626.7,
-          "offLowNote": "新西兰",
-          "offHigh": 1179,
-          "offHighNote": "匈牙利",
-          "usOff": 671.2,
-          "usOffNote": "美国 $100",
-          "platLowSite": "aiprice.club",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/claude-max-5x",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/claude-max-5x",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/claude-max-5x",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（AI工具大全 · aiprice）",
-              "short": "商家低",
-              "value": 490,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "315/1,031在售（源头AI ¥721）",
-              "reason": "低于新西兰官价；成品号 priceai 低至 ¥390.64",
-              "url": "https://aiprice.club/market/category/claude-max-5x"
-            },
-            {
-              "label": "官方最低价（新西兰 · 官网）",
-              "short": "官方低",
-              "value": 626.7,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "NZ$173.91 官网直购",
-              "reason": "81个地区最低（较美区-7%）",
-              "url": "https://priceai.cc/official-prices/claude__max-5x-monthly"
-            },
-            {
-              "label": "美国官方价（官网直购）",
-              "short": "美国官方",
-              "value": 671.2,
-              "platform": "priceai.cc/official-prices",
-              "risk": "us",
-              "delivery": "$100.00 USD 官网直购",
-              "reason": "美区基准（汇率 ≈¥6.7121）",
-              "url": "https://priceai.cc/official-prices/claude__max-5x-monthly"
-            },
-            {
-              "label": "官方最高价（匈牙利 · iOS）",
-              "short": "官方高",
-              "value": 1179,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "HUF 59,990.00",
-              "reason": "81个地区最高",
-              "url": "https://priceai.cc/official-prices/claude__max-5x-monthly"
-            },
-            {
-              "label": "商家最高参考（aiprice 典型高区间）",
-              "short": "商家高",
-              "value": 1481,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "中位 ~¥897 · 全区间 ¥490–¥1,800",
-              "reason": "典型高 ¥1,287–¥1,481；hmd顶桶¥1,300+",
-              "url": "https://aiprice.club/market/category/claude-max-5x"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "gemini-pro",
-          "group": "gemini",
-          "name": "Pro 月付直充",
-          "meta": "12-23 实时 · ≥28天 P50¥138/P75¥150/P90¥168 · aiprice ¥30 / 3月档参考¥20–¥180",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 30,
-          "platHigh": 202,
-          "offLow": 80,
-          "offLowNote": "玻利维亚",
-          "offHigh": 190.5,
-          "offHighNote": "肯尼亚",
-          "usOff": 134.2,
-          "usOffNote": "美国 $19.99",
-          "platLowSite": "aiprice.club",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/gemini-pro-recharge",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/gemini-pro",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/gemini-pro",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（aiprice 实时低价）",
-              "short": "商家低",
-              "value": 30,
-              "platform": "aiprice.club",
-              "risk": "high",
-              "delivery": "实时核验低价 ¥30（SheerID CDK ¥35）",
-              "reason": "priceai 代充 ¥33.83；年付/成品参考仅列说明",
-              "url": "https://aiprice.club/market/category/gemini-pro"
-            },
-            {
-              "label": "官方最低价（玻利维亚 · 官网）",
-              "short": "官方低",
-              "value": 80,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "BOB 139.99 官网直购",
-              "reason": "144个地区最低（较美区-40%）",
-              "url": "https://priceai.cc/official-prices/gemini__ai-pro"
-            },
-            {
-              "label": "美国官方价（官网直购）",
-              "short": "美国官方",
-              "value": 134.2,
-              "platform": "priceai.cc/official-prices",
-              "risk": "us",
-              "delivery": "$19.99 USD 官网直购",
-              "reason": "美区基准（汇率 ≈¥6.7121）",
-              "url": "https://priceai.cc/official-prices/gemini__ai-pro"
-            },
-            {
-              "label": "官方最高价（肯尼亚 · 官网）",
-              "short": "官方高",
-              "value": 190.5,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "KES 3,700",
-              "reason": "144个地区最高",
-              "url": "https://priceai.cc/official-prices/gemini__ai-pro"
-            },
-            {
-              "label": "商家最高参考（aiprice 典型高区间）",
-              "short": "商家高",
-              "value": 202,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "中位 ~¥135 · hmd顶桶 ¥170+",
-              "reason": "典型高区间 ¥174–¥202",
-              "url": "https://aiprice.club/market/category/gemini-pro"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "gemini-ultra-5x",
-          "group": "gemini",
-          "name": "Ultra 5x ($100)",
-          "meta": "12-23 实时 · ≥28天 P50¥680/P75¥705/P90¥743 · aiprice ¥460 / hmd ¥480 / priceai ¥493.44",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 460,
-          "platHigh": 1230,
-          "offLow": 435,
-          "offLowNote": "孟加拉国",
-          "offHigh": 1042,
-          "offHighNote": "伊拉克",
-          "usOff": 671.1,
-          "usOffNote": "美国 $99.99",
-          "platLowSite": "aiprice.club",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/gemini-ultra-5x",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/gemini-ultra-5x",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/gemini-ultra-5x",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "官方最低价（孟加拉国 · 官网）",
-              "short": "官方低",
-              "value": 435,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "BDT 8,100 官网直购",
-              "reason": "96个地区最低（较美区-35%）",
-              "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x"
-            },
-            {
-              "label": "商家最低价（aiprice 实时低价）",
-              "short": "商家低",
-              "value": 460,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "hmd 实时 ¥480 · priceai 涨至 ¥493.44",
-              "reason": "高于孟加拉官价 ¥435，跨站实核最低",
-              "url": "https://aiprice.club/market/category/gemini-ultra-5x"
-            },
-            {
-              "label": "美国官方价（官网直购）",
-              "short": "美国官方",
-              "value": 671.1,
-              "platform": "priceai.cc/official-prices",
-              "risk": "us",
-              "delivery": "$99.99 USD 官网直购",
-              "reason": "美区基准（汇率 ≈¥6.7121）",
-              "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x"
-            },
-            {
-              "label": "官方最高价（伊拉克 · 官网）",
-              "short": "官方高",
-              "value": 1042,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "IQD 235,000",
-              "reason": "96个地区最高",
-              "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x"
-            },
-            {
-              "label": "商家最高价（aiprice 215行最大）",
-              "short": "商家高",
-              "value": 1230,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "428渠道/1,564报价（P95 ¥756）",
-              "reason": "常规 P75 ¥699 / P90 ¥735",
-              "url": "https://aiprice.club/market/category/gemini-ultra-5x"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "gemini-ultra-20x",
-          "group": "gemini",
-          "name": "Ultra 20x ($200)",
-          "meta": "12-23 实时 · ≥28天 P50¥1,379/P75¥1,449/P90¥1,494 · priceai ¥128.75(5件起批/反重力封禁) / hmd ¥1,100",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 128.75,
-          "platHigh": 2079,
-          "offLow": 800,
-          "offLowNote": "玻利维亚",
-          "offHigh": 1905,
-          "offHighNote": "肯尼亚",
-          "usOff": 1342.4,
-          "usOffNote": "美国 $199.99",
-          "platLowSite": "priceai.cc",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/gemini-ultra",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/gemini-ultra-20x",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/gemini-ultra-20x",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（priceai gemini-ultra 231在售）",
-              "short": "商家低",
-              "value": 128.75,
-              "platform": "priceai.cc",
-              "risk": "high",
-              "delivery": "5件起批/反重力封禁 · 质保 ¥463.50",
-              "reason": "极低价批量/功能受限样本；hmd 实时低 ¥1,100",
-              "url": "https://priceai.cc/products/gemini-ultra"
-            },
-            {
-              "label": "官方最低价（玻利维亚 · 官网）",
-              "short": "官方低",
-              "value": 800,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "BOB 1,399.99 官网直购",
-              "reason": "179个地区最低（较美区-40%）",
-              "url": "https://priceai.cc/official-prices/gemini__ai-ultra"
-            },
-            {
-              "label": "美国官方价（官网直购）",
-              "short": "美国官方",
-              "value": 1342.4,
-              "platform": "priceai.cc/official-prices",
-              "risk": "us",
-              "delivery": "$199.99 USD 官网直购",
-              "reason": "美区基准（aiprice 中位 ~¥1,390）",
-              "url": "https://priceai.cc/official-prices/gemini__ai-ultra"
-            },
-            {
-              "label": "官方最高价（肯尼亚 · 官网）",
-              "short": "官方高",
-              "value": 1905,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "KES 37,000",
-              "reason": "179个地区最高",
-              "url": "https://priceai.cc/official-prices/gemini__ai-ultra"
-            },
-            {
-              "label": "商家最高参考（aiprice 典型高区间）",
-              "short": "商家高",
-              "value": 2079,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "典型高 ¥1,656–¥2,079",
-              "reason": "hmd 顶桶 ¥1,700+",
-              "url": "https://aiprice.club/market/category/gemini-ultra-20x"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "grok-plus",
-          "group": "grok",
-          "name": "Plus ($8)",
-          "meta": "12-23 实采 · priceai ¥35.93 / OpenGate ¥36.80(7天) / hmd ¥40 · 美国即最低",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 35.9,
-          "platHigh": 124,
-          "offLow": 53.7,
-          "offLowNote": "美国",
-          "offHigh": 97.9,
-          "offHighNote": "哥伦比亚",
-          "usOff": 53.7,
-          "usOffNote": "美国即最低",
-          "platLowSite": "priceai.cc",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/super-grok-lite",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/grok-plus",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/grok-plus",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（priceai 153/183在售）",
-              "short": "商家低",
-              "value": 35.9,
-              "platform": "priceai.cc",
-              "risk": "mid",
-              "delivery": "质保 ¥52.43 · 区间 ¥35.93–¥57.57",
-              "reason": "aiprice OpenGate 7天 ¥36.80",
-              "url": "https://priceai.cc/products/super-grok-lite"
-            },
-            {
-              "label": "美国官方 / 全球最低（官网）",
-              "short": "美国/官低",
-              "value": 53.7,
-              "platform": "priceai.cc/official-prices",
-              "risk": "us",
-              "delivery": "$8.00 USD 官网直购",
-              "reason": "47个地区最低，美国即全球低",
-              "url": "https://priceai.cc/official-prices/grok__supergrok-lite"
-            },
-            {
-              "label": "官方最高价（哥伦比亚 · iOS旧版）",
-              "short": "官方高",
-              "value": 97.9,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "COP 49,900（旧版 Lite 内购）",
-              "reason": "47个地区最高",
-              "url": "https://priceai.cc/official-prices/grok__supergrok-lite"
-            },
-            {
-              "label": "商家最高参考（aiprice 典型高区间）",
-              "short": "商家高",
-              "value": 124,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "331/834在售 · 中位 ~¥61.20",
-              "reason": "典型高区间 ¥86–¥124；hmd顶桶¥80+",
-              "url": "https://aiprice.club/market/category/grok-plus"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "grok-premium",
-          "group": "grok",
-          "name": "Premium ($30)",
-          "meta": "12-23 实时 · priceai 14天短期号¥65.80(波动大) / aiprice ¥128–¥306(中位~¥229)",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": {
-            "text": "需半价资格",
-            "tone": "amber"
-          },
-          "platLow": 65.8,
-          "platHigh": 306,
-          "offLow": 195.9,
-          "offLowNote": "加拿大",
-          "offHigh": 294.6,
-          "offHighNote": "匈牙利",
-          "usOff": 201.4,
-          "usOffNote": "美国 $30",
-          "platLowSite": "priceai.cc",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/super-grok",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/grok-premium",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/grok-premium",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（priceai 14天短期号）",
-              "short": "商家低",
-              "value": 65.8,
-              "platform": "priceai.cc",
-              "risk": "high",
-              "delivery": "14天短期号/波动大（原 ¥118.45）",
-              "reason": "低价为短期号且价格波动大，常规需半价资格",
-              "url": "https://priceai.cc/products/super-grok"
-            },
-            {
-              "label": "官方最低价（加拿大 · iOS）",
-              "short": "官方低",
-              "value": 195.9,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "CAD 41.99",
-              "reason": "49个地区最低",
-              "url": "https://priceai.cc/official-prices/grok__supergrok"
-            },
-            {
-              "label": "美国官方价（官网直购）",
-              "short": "美国官方",
-              "value": 201.4,
-              "platform": "priceai.cc/official-prices",
-              "risk": "us",
-              "delivery": "$30.00 USD 官网直购",
-              "reason": "美区基准（汇率 ≈¥6.7121）",
-              "url": "https://priceai.cc/official-prices/grok__supergrok"
-            },
-            {
-              "label": "官方最高价（匈牙利 · iOS）",
-              "short": "官方高",
-              "value": 294.6,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "HUF 14,990.00",
-              "reason": "49个地区最高",
-              "url": "https://priceai.cc/official-prices/grok__supergrok"
-            },
-            {
-              "label": "商家最高价（aiprice 694报价最大值）",
-              "short": "商家高",
-              "value": 306,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "283渠道 · P75 ¥242 / P90 ¥253",
-              "reason": "中位 ~¥229（P95 ¥259）",
-              "url": "https://aiprice.club/market/category/grok-premium"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "grok-super",
-          "group": "grok",
-          "name": "Super ($100)",
-          "meta": "12-23 深度 · Super ¥379–¥1,080(中位~¥726) · 另 Heavy/Ultra: aiprice ¥396–¥1,960 / priceai ¥632–¥1,327",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 379,
-          "platHigh": 1080,
-          "offLow": 671.2,
-          "offLowNote": "美国",
-          "offHigh": 980.8,
-          "offHighNote": "哥伦比亚",
-          "usOff": 671.2,
-          "usOffNote": "美国即最低",
-          "platLowSite": "priceai.cc",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/grok-super",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/grok-super",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/supergrok",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（priceai 83/119在售）",
-              "short": "商家低",
-              "value": 379,
-              "platform": "priceai.cc",
-              "risk": "low",
-              "delivery": "质保 ¥678.48 · 区间 ¥379–¥746.33",
-              "reason": "aiprice 爱搜AISO 30天 ¥428",
-              "url": "https://priceai.cc/products/grok-super"
-            },
-            {
-              "label": "美国官方 / 全球最低（官网）",
-              "short": "美国/官低",
-              "value": 671.2,
-              "platform": "priceai.cc/official-prices",
-              "risk": "us",
-              "delivery": "$100.00 USD 官网直购",
-              "reason": "49个地区最低，美国即全球低",
-              "url": "https://priceai.cc/official-prices/grok__supergrok-plus"
-            },
-            {
-              "label": "官方最高价（哥伦比亚 · iOS）",
-              "short": "官方高",
-              "value": 980.8,
-              "platform": "priceai.cc/official-prices",
-              "risk": "ref",
-              "delivery": "COP 499,900",
-              "reason": "49个地区最高",
-              "url": "https://priceai.cc/official-prices/grok__supergrok-plus"
-            },
-            {
-              "label": "商家最高参考（aiprice Super 典型高区间）",
-              "short": "商家高",
-              "value": 1080,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "245/550在售 · 中位 ~¥726",
-              "reason": "典型高 ¥910–¥1,080；hmd 顶桶 ¥900+（不含 Heavy/Ultra）",
-              "url": "https://aiprice.club/market/category/grok-super"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "muse-acct",
-          "group": "coding",
-          "name": "Muse 成品号",
-          "meta": "12-23 实时 · priceai ¥0.01(邀请码/非成品号) / 质保¥184.79 · aiprice 中位¥5",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 0.01,
-          "platHigh": 184.8,
-          "offLow": null,
-          "offHigh": null,
-          "usOff": null,
-          "usOffNote": "",
-          "platLowSite": "priceai.cc",
-          "platHighSite": "priceai.cc",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/muse-ai-account",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/muse",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/muse-acct",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（邀请码 · 非成品号）",
-              "short": "商家低",
-              "value": 0.01,
-              "platform": "priceai.cc",
-              "risk": "high",
-              "delivery": "邀请码（非成品号）· 常规 ¥0.01–¥0.25",
-              "reason": "注意并非可用成品号；muse-boost 低 ¥1",
-              "url": "https://priceai.cc/products/muse-ai-account"
-            },
-            {
-              "label": "商家最高价（priceai 质保档）",
-              "short": "商家高",
-              "value": 184.8,
-              "platform": "priceai.cc",
-              "risk": "low",
-              "delivery": "质保 ¥184.79（hmd ≥28天 ¥168）",
-              "reason": "muse-boost hmd 高 ¥188",
-              "url": "https://priceai.cc/products/muse-ai-account"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "cursor-monthly",
-          "group": "coding",
-          "name": "Cursor 月卡",
-          "meta": "12-23 实时 · priceai ¥0.80(Free 空白账号) / aiprice 月卡¥49.9–¥1,318(中位¥131) · 含账号/年付尾档",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": {
-            "text": "异常低价",
-            "tone": "rose"
-          },
-          "platLow": 0.8,
-          "platHigh": 1318,
-          "offLow": 54,
-          "offLowNote": "全球统一",
-          "offHigh": 201,
-          "offHighNote": "全球统一",
-          "usOff": null,
-          "usOffNote": "$8/$30",
-          "platLowSite": "priceai.cc",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc",
-              "broad": true,
-              "title": "前往 priceai.cc 搜索"
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/cursor",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo",
-              "broad": true,
-              "title": "前往 hmd.ngo 搜索"
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（priceai cursor-account）",
-              "short": "商家低",
-              "value": 0.8,
-              "platform": "priceai.cc",
-              "risk": "high",
-              "delivery": "Free 空白账号（非 Pro 月卡）",
-              "reason": "仅 Free 空白账号；常规月卡 CDK ¥66.9 起",
-              "url": "https://priceai.cc/products/cursor-account"
-            },
-            {
-              "label": "官方最低档（全球统一）",
-              "short": "官方低",
-              "value": 54,
-              "platform": "官方基准",
-              "risk": "ref",
-              "delivery": "入门档 $8/月",
-              "reason": "全球统一美元定价",
-              "url": "https://aiprice.club/market/category/cursor"
-            },
-            {
-              "label": "官方最高档（全球统一）",
-              "short": "官方高",
-              "value": 201,
-              "platform": "官方基准",
-              "risk": "ref",
-              "delivery": "常规高档 $30/月",
-              "reason": "全球统一美元定价",
-              "url": "https://aiprice.club/market/category/cursor"
-            },
-            {
-              "label": "商家最高价（aiprice 实时尾档）",
-              "short": "商家高",
-              "value": 1318,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "含高阶席位/年付商品（实时上移至 ¥1,318）",
-              "reason": "显著高于单月 Pro 价",
-              "url": "https://aiprice.club/market/category/cursor"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "github-copilot-pro",
-          "group": "coding",
-          "name": "GitHub Copilot Pro",
-          "meta": "12-23 实采 · aiprice ¥1异常 / 代充¥74 / 壹号铺¥86 / 中位¥551 · 常规代充 ¥74 · 含账号/年付尾档",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 1,
-          "platHigh": 635,
-          "offLow": 67,
-          "offLowNote": "全球统一",
-          "offHigh": 67,
-          "offHighNote": "全球统一",
-          "usOff": 67,
-          "usOffNote": "美国 $10",
-          "platLowSite": "aiprice.club",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc",
-              "broad": true,
-              "title": "前往 priceai.cc 搜索"
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/copilot",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo",
-              "broad": true,
-              "title": "前往 hmd.ngo 搜索"
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（aiprice 极低引流）",
-              "short": "商家低",
-              "value": 1,
-              "platform": "aiprice.club",
-              "risk": "high",
-              "delivery": "14/19在售（非正常月付价）",
-              "reason": "常规代充 ¥74 / 成品 ¥79 / 壹号铺 ¥86",
-              "url": "https://aiprice.club/market/category/copilot"
-            },
-            {
-              "label": "全球统一官价（美国 $10/月）",
-              "short": "美国官方",
-              "value": 67,
-              "platform": "官方基准",
-              "risk": "us",
-              "delivery": "$10.00 USD/月 官网直购",
-              "reason": "全球统一定价（汇率 ≈¥6.7121）",
-              "url": "https://github.com/features/copilot/plans"
-            },
-            {
-              "label": "商家最高价（年付/高阶尾档）",
-              "short": "商家高",
-              "value": 635,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "中位 ¥551（土豆的AI小铺 ¥551）",
-              "reason": "多为年付或企业/团队高阶档",
-              "url": "https://aiprice.club/market/category/copilot"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "gmail-2fa",
-          "group": "email",
-          "name": "Gmail (2FA/普号)",
-          "meta": "12-23 实采 · 小猫¥2.16 / 光年¥2.17 / priceai ¥2.97起 / 中位¥8.80 / 质保¥49 · aiprice 中位 ¥8.8",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 1.6,
-          "platHigh": 49,
-          "offLow": null,
-          "offHigh": null,
-          "usOff": null,
-          "usOffNote": "",
-          "platLowSite": "hmd.ngo",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/gmail-account",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/gmail",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/gmail",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（常规普号/2FA）",
-              "short": "商家低",
-              "value": 1.6,
-              "platform": "hmd.ngo",
-              "risk": "mid",
-              "delivery": "小猫AI ¥2.16 · 光年AI ¥2.17",
-              "reason": "priceai 原始 ¥2.97（清仓极低 ¥0.03 另列）",
-              "url": "https://hmd.ngo/p/gmail"
-            },
-            {
-              "label": "商家最高价（≥28天质保档）",
-              "short": "商家高",
-              "value": 49,
-              "platform": "aiprice.club",
-              "risk": "low",
-              "delivery": "代充/高权重 ¥40 · 质保 ¥49",
-              "reason": "高权重老号或长期售后账号",
-              "url": "https://aiprice.club/market/category/gmail"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "email-clearance",
-          "group": "email",
-          "name": "二手/停用清仓邮箱",
-          "meta": "12-23 实采 · aiprice 类目底价¥0.03 / priceai ¥0.30 · 高危清仓",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": {
-            "text": "极高危",
-            "tone": "rose"
-          },
-          "platLow": 0.03,
-          "platHigh": 0.3,
-          "offLow": null,
-          "offHigh": null,
-          "usOff": null,
-          "usOffNote": "",
-          "platLowSite": "aiprice.club",
-          "platHighSite": "priceai.cc",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/gmail-account",
-              "broad": true,
-              "title": "指向 Gmail 分类页"
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/gmail",
-              "broad": true,
-              "title": "指向 Gmail 分类页"
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/gmail",
-              "broad": true,
-              "title": "指向 Gmail 分类页"
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（aiprice 类目极低）",
-              "short": "商家低",
-              "value": 0.03,
-              "platform": "aiprice.club",
-              "risk": "high",
-              "delivery": "停用/清仓/批量废号",
-              "reason": "极高风控，不建议绑定重要账号",
-              "url": "https://aiprice.club/market/category/gmail"
-            },
-            {
-              "label": "商家最高价（priceai 清仓上限）",
-              "short": "商家高",
-              "value": 0.3,
-              "platform": "priceai.cc",
-              "risk": "high",
-              "delivery": "二手批量邮箱",
-              "reason": "回收与封禁率极高",
-              "url": "https://priceai.cc/products/gmail-account"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "apple-id-us",
-          "group": "email",
-          "name": "美区 Apple ID",
-          "meta": "12-23 实时 · aiprice ¥2–¥49.8(中位¥10) · hmd ¥4.9 · PriceAI 0/7 缺货",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 2,
-          "platHigh": 49.8,
-          "offLow": null,
-          "offHigh": null,
-          "usOff": null,
-          "usOffNote": "",
-          "platLowSite": "aiprice.club",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc",
-              "broad": true,
-              "title": "前往 priceai.cc 搜索"
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/apple-id",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo",
-              "broad": true,
-              "title": "前往 hmd.ngo 搜索"
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（云梦商城 · aiprice）",
-              "short": "商家低",
-              "value": 2,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "18/145在售（hmd ¥4.9）",
-              "reason": "普通新注册号，建议改密开双重认证",
-              "url": "https://aiprice.club/market/category/apple-id"
-            },
-            {
-              "label": "商家最高价（aiprice 高阶/带余额尾档）",
-              "short": "商家高",
-              "value": 49.8,
-              "platform": "aiprice.club",
-              "risk": "low",
-              "delivery": "高权重/老号或成品套装",
-              "reason": "已补全曲线，不再是孤立单点",
-              "url": "https://aiprice.club/market/category/apple-id"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "sms-short-otp",
-          "group": "sms",
-          "name": "短效验证码 / 一次码",
-          "meta": "12-23 实时 · 老冯¥0.10起 / priceai ¥0.72(20件起购)–¥1.29 / 解忧¥0.80",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 0.1,
-          "platHigh": 1.29,
-          "offLow": null,
-          "offHigh": null,
-          "usOff": null,
-          "usOffNote": "",
-          "platLowSite": "aiprice.club",
-          "platHighSite": "priceai.cc",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/openai-phone-verification",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/phone-verification",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/sms",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（老冯Ai小店 · 真实OTP）",
-              "short": "商家低",
-              "value": 0.1,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "解忧杂货铺 ¥0.80起",
-              "reason": "已剔除 ¥0.02 误分类 GPT Free 样本",
-              "url": "https://aiprice.club/market/category/phone-verification"
-            },
-            {
-              "label": "商家最高价（priceai 已加载上限）",
-              "short": "商家高",
-              "value": 1.29,
-              "platform": "priceai.cc",
-              "risk": "low",
-              "delivery": "已加载区间 ¥0.72–¥1.29",
-              "reason": "参考：priceai OpenAI 接码 ¥0.72 需 20件起购",
-              "url": "https://priceai.cc/products/openai-phone-verification"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "sms-us-real",
-          "group": "sms",
-          "name": "OTP / 美区实卡接码",
-          "meta": "12-23 实时 · aiprice中位¥2.30 / hmd ¥2.58 / ≥28天尾档¥36.90",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": {
-            "text": "含7日走势",
-            "tone": "emerald"
-          },
-          "platLow": 2.3,
-          "platHigh": 36.9,
-          "offLow": null,
-          "offHigh": null,
-          "usOff": null,
-          "usOffNote": "",
-          "platLowSite": "aiprice.club",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/openai-phone-verification",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/phone-verification",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/sms",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（aiprice 类目中位）",
-              "short": "商家低",
-              "value": 2.3,
-              "platform": "aiprice.club",
-              "risk": "low",
-              "delivery": "792/8,468在售 · hmd ¥2.58",
-              "reason": "实卡/稳定接码入门档",
-              "url": "https://aiprice.club/market/category/phone-verification"
-            },
-            {
-              "label": "商家最高价（aiprice ≥28天实时尾档）",
-              "short": "商家高",
-              "value": 36.9,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "≥28天长期卡/尾档（由 ¥29.23 上移）",
-              "reason": "适用于多平台长效验证",
-              "url": "https://aiprice.club/market/category/phone-verification"
-            }
-          ],
-          "history": [
-            {
-              "name": "OTP 接码",
-              "color": "#0F6E56",
-              "risk": "low",
-              "points": [
-                {
-                  "date": "7日前",
-                  "value": 2.56
-                },
-                {
-                  "date": "12-22",
-                  "value": 2.57
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "team-seat",
-          "group": "pool",
-          "name": "Team 席位 / 拼车",
-          "meta": "12-23 实时 · priceai ¥8.65(仅反代/商品风险) / 质保¥36.05 / hmd 拼车¥80.34–¥120",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": {
-            "text": "含7日走势",
-            "tone": "emerald"
-          },
-          "platLow": 8.65,
-          "platHigh": 120,
-          "offLow": null,
-          "offHigh": null,
-          "usOff": null,
-          "usOffNote": "",
-          "platLowSite": "priceai.cc",
-          "platHighSite": "hmd.ngo",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/chatgpt-team-business",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/gpt-plus",
-              "broad": true,
-              "title": "指向 GPT 分类页"
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/pool",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（priceai 仅反代/商品风险）",
-              "short": "商家低",
-              "value": 8.65,
-              "platform": "priceai.cc",
-              "risk": "high",
-              "delivery": "仅反代/商品风险（无长期质保）",
-              "reason": "极低价拼车/反代易翻车，慎选",
-              "url": "https://priceai.cc/products/chatgpt-team-business"
-            },
-            {
-              "label": "商家最高参考（hmd 拼车≥28天）",
-              "short": "商家高",
-              "value": 120,
-              "platform": "hmd.ngo",
-              "risk": "low",
-              "delivery": "136/380在售（低 ¥80.34 · 顶桶 ¥1,200+）",
-              "reason": "28天质保独享车位",
-              "url": "https://hmd.ngo/p/pool"
-            }
-          ],
-          "history": [
-            {
-              "name": "Team 席位",
-              "color": "#B45309",
-              "risk": "mid",
-              "points": [
-                {
-                  "date": "7日前",
-                  "value": 60
-                },
-                {
-                  "date": "12-22",
-                  "value": 85
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "gpt-plus-daily",
-          "group": "pool",
-          "name": "GPT Plus 日抛号",
-          "meta": "12-23 实采 · hmd 54/225在售 · 低价¥9 / 顶桶¥20+",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": {
-            "text": "含7日走势",
-            "tone": "emerald"
-          },
-          "platLow": 9,
-          "platHigh": 20,
-          "offLow": null,
-          "offHigh": null,
-          "usOff": null,
-          "usOffNote": "",
-          "platLowSite": "hmd.ngo",
-          "platHighSite": "hmd.ngo",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/chatgpt-plus",
-              "broad": true,
-              "title": "指向 GPT Plus 成品页"
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/gpt-plus",
-              "broad": true,
-              "title": "指向 GPT Plus 分类页"
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/daily",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（hmd.ngo 54/225在售）",
-              "short": "商家低",
-              "value": 9,
-              "platform": "hmd.ngo",
-              "risk": "low",
-              "delivery": "单日体验日抛号",
-              "reason": "较前期 ¥10.3 小幅下探",
-              "url": "https://hmd.ngo/p/daily"
-            },
-            {
-              "label": "商家最高参考（hmd 顶桶 ¥20+）",
-              "short": "商家高",
-              "value": 20,
-              "platform": "hmd.ngo",
-              "risk": "mid",
-              "delivery": "高价/包赔或短周期日抛",
-              "reason": "多日/高额保障日抛档",
-              "url": "https://hmd.ngo/p/daily"
-            }
-          ],
-          "history": [
-            {
-              "name": "日抛号",
-              "color": "#0F6E56",
-              "risk": "low",
-              "points": [
-                {
-                  "date": "D-3",
-                  "value": 10.45
-                },
-                {
-                  "date": "D-2",
-                  "value": 11
-                },
-                {
-                  "date": "D-1",
-                  "value": 10.45
-                },
-                {
-                  "date": "12-22",
-                  "value": 10.34
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "gpt-plus-mirror",
-          "group": "pool",
-          "name": "GPT Plus 网页镜像站",
-          "meta": "12-23 实时 · hmd 低¥27.99(少量，下档有货¥29) / ≥28天¥41.2 / 顶桶¥200+",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 27.99,
-          "platHigh": 200,
-          "offLow": null,
-          "offHigh": null,
-          "usOff": null,
-          "usOffNote": "",
-          "platLowSite": "hmd.ngo",
-          "platHighSite": "hmd.ngo",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/products/chatgpt-plus",
-              "broad": true,
-              "title": "指向 GPT Plus 分类页"
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/market/category/gpt-plus",
-              "broad": true,
-              "title": "指向 GPT Plus 分类页"
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/mirror",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（hmd.ngo 少量）",
-              "short": "商家低",
-              "value": 27.99,
-              "platform": "hmd.ngo",
-              "risk": "mid",
-              "delivery": "第三方网页镜像（少量；下一档有货 ¥29）",
-              "reason": "注意对话隐私与并发限制",
-              "url": "https://hmd.ngo/p/mirror"
-            },
-            {
-              "label": "商家最高参考（hmd 顶桶 ¥200+）",
-              "short": "商家高",
-              "value": 200,
-              "platform": "hmd.ngo",
-              "risk": "mid",
-              "delivery": "高配/年付或团队镜像",
-              "reason": "顶桶参考线",
-              "url": "https://hmd.ngo/p/mirror"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "api-coding-plan",
-          "group": "api",
-          "name": "官方 Coding Plan",
-          "meta": "官方档位 ¥10–¥200 · 另 hmd /p/api 152在售(低¥30 / ≥28天¥79.81 / 顶桶¥600+)",
-          "unitPrefix": "¥",
-          "unitSuffix": "",
-          "badge": null,
-          "platLow": 10,
-          "platHigh": 200,
-          "offLow": 10,
-          "offLowNote": "入门",
-          "offHigh": 200,
-          "offHighNote": "高阶",
-          "usOff": null,
-          "usOffNote": "无单一档",
-          "platLowSite": "官方定价",
-          "platHighSite": "官方定价",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/api-transit",
-              "broad": true,
-              "title": "指向 API 中转页"
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/llm-gateway",
-              "broad": true,
-              "title": "指向 LLM Gateway 页"
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/api",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "官方最低档（入门 Coding Plan）",
-              "short": "官方低",
-              "value": 10,
-              "platform": "官方定价",
-              "risk": "ref",
-              "delivery": "低额度入门月包",
-              "reason": "无单一美区对照；hmd /p/api 常规低 ¥30",
-              "url": "https://hmd.ngo/p/api"
-            },
-            {
-              "label": "官方最高档（高阶 Coding Plan）",
-              "short": "官方高",
-              "value": 200,
-              "platform": "官方定价",
-              "risk": "ref",
-              "delivery": "高额度开发月包",
-              "reason": "hmd /p/api ≥28天 ¥79.81 · 顶桶 ¥600+",
-              "url": "https://hmd.ngo/p/api"
-            }
-          ],
-          "history": null
-        },
-        {
-          "id": "api-transit-ratio",
-          "group": "api",
-          "name": "第三方中转站 (倍率)",
-          "meta": "12-23 实时 · priceai.cc 60/60站全量收录 · aiprice 4,387站(0.02x–7x，另6.6x)",
-          "unitPrefix": "",
-          "unitSuffix": "x",
-          "badge": {
-            "text": "防掺水/降智",
-            "tone": "rose"
-          },
-          "platLow": 0.02,
-          "platHigh": 7,
-          "offLow": 1,
-          "offLowNote": "官价基准",
-          "offHigh": 1,
-          "offHighNote": "官价基准",
-          "usOff": 1,
-          "usOffNote": "统一倍率",
-          "platLowSite": "aiprice.club",
-          "platHighSite": "aiprice.club",
-          "links": {
-            "priceai": {
-              "url": "https://priceai.cc/api-transit",
-              "broad": false
-            },
-            "aiprice": {
-              "url": "https://aiprice.club/llm-gateway",
-              "broad": false
-            },
-            "hmd": {
-              "url": "https://hmd.ngo/p/api",
-              "broad": false
-            }
-          },
-          "points": [
-            {
-              "label": "商家最低价（aiprice GPT 最低倍率）",
-              "short": "商家低",
-              "value": 0.02,
-              "platform": "aiprice.club",
-              "risk": "high",
-              "delivery": "4,378站（Claude 0.05x / Gemini 0.1x）",
-              "reason": "priceai Claude 低 0.045x / Gemini 低 0.022x",
-              "url": "https://aiprice.club/llm-gateway"
-            },
-            {
-              "label": "官方 API 统一基准",
-              "short": "美国官方",
-              "value": 1,
-              "platform": "官方基准",
-              "risk": "us",
-              "delivery": "直连官方 1.0x 倍率",
-              "reason": "无逆向/掺水参考线",
-              "url": "https://priceai.cc/api-transit"
-            },
-            {
-              "label": "商家最高倍率（aiprice 非异常顶档）",
-              "short": "商家高",
-              "value": 7,
-              "platform": "aiprice.club",
-              "risk": "mid",
-              "delivery": "实时最高 7x（另见 6.6x / VibeLearning 5.8x）",
-              "reason": "官方直连/企业高保障池参考上限",
-              "url": "https://aiprice.club/llm-gateway"
-            }
-          ],
-          "history": null
-        }
-      ];
+          {
+            "date": "12-22",
+            "value": 10.34
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gpt-plus-mirror",
+    "group": "pool",
+    "name": "GPT Plus 网页镜像站",
+    "meta": "12-23 快照 · hmd 低¥27.99(少量，下档有货¥29) / ≥28天¥41.2 / 顶桶¥200+",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 27.99,
+    "platHigh": 200,
+    "offLow": null,
+    "offHigh": null,
+    "usOff": null,
+    "usOffNote": "",
+    "platLowSite": "hmd.ngo",
+    "platHighSite": "hmd.ngo",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/products/chatgpt-plus",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/gpt-plus",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/mirror",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（hmd.ngo 少量）",
+        "short": "商家低",
+        "value": 27.99,
+        "platform": "hmd.ngo",
+        "risk": "mid",
+        "delivery": "第三方网页镜像（少量；下一档有货 ¥29）",
+        "reason": "注意对话隐私与并发限制",
+        "url": "https://hmd.ngo/p/mirror"
+      },
+      {
+        "label": "商家最高参考（hmd 顶桶 ¥200+）",
+        "short": "商家高",
+        "value": 200,
+        "platform": "hmd.ngo",
+        "risk": "mid",
+        "delivery": "高配/年付或团队镜像",
+        "reason": "顶桶参考线",
+        "url": "https://hmd.ngo/p/mirror"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "api-coding-plan",
+    "group": "api",
+    "name": "官方 Coding Plan",
+    "meta": "官方档位 ¥10–¥200 · 另 hmd /p/api 152在售(低¥30 / ≥28天¥79.81 / 顶桶¥600+)",
+    "unitPrefix": "¥",
+    "unitSuffix": "",
+    "badge": null,
+    "platLow": 10,
+    "platHigh": 200,
+    "offLow": 10,
+    "offLowNote": "入门",
+    "offHigh": 200,
+    "offHighNote": "高阶",
+    "usOff": null,
+    "usOffNote": "无单一档",
+    "platLowSite": "官方定价",
+    "platHighSite": "官方定价",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/official-api",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/market/category/api-gateway",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/api",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      }
+    },
+    "points": [
+      {
+        "label": "官方最低档（入门 Coding Plan）",
+        "short": "官方低",
+        "value": 10,
+        "platform": "官方定价",
+        "risk": "ref",
+        "delivery": "低额度入门月包",
+        "reason": "无单一美区对照；hmd /p/api 常规低 ¥30",
+        "url": "https://hmd.ngo/p/api"
+      },
+      {
+        "label": "官方最高档（高阶 Coding Plan）",
+        "short": "官方高",
+        "value": 200,
+        "platform": "官方定价",
+        "risk": "ref",
+        "delivery": "高额度开发月包",
+        "reason": "hmd /p/api ≥28天 ¥79.81 · 顶桶 ¥600+",
+        "url": "https://hmd.ngo/p/api"
+      }
+    ],
+    "history": null
+  },
+  {
+    "id": "api-transit-ratio",
+    "group": "api",
+    "name": "第三方中转站 (倍率)",
+    "meta": "12-23 快照 · priceai.cc 60/60站全量收录 · aiprice 4,387站(0.02x–7x，另6.6x)",
+    "unitPrefix": "",
+    "unitSuffix": "x",
+    "badge": {
+      "text": "防掺水/降智",
+      "tone": "rose"
+    },
+    "platLow": 0.02,
+    "platHigh": 7,
+    "offLow": 1,
+    "offLowNote": "官价基准",
+    "offHigh": 1,
+    "offHighNote": "官价基准",
+    "usOff": 1,
+    "usOffNote": "统一倍率",
+    "platLowSite": "aiprice.club",
+    "platHighSite": "aiprice.club",
+    "links": {
+      "priceai": {
+        "url": "https://priceai.cc/api-transit",
+        "broad": false,
+        "title": "已核对对应来源的商品分类页"
+      },
+      "aiprice": {
+        "url": "https://aiprice.club/llm-gateway",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      },
+      "hmd": {
+        "url": "https://hmd.ngo/p/api",
+        "broad": true,
+        "title": "相关分类，需核对具体交付方式/期限"
+      }
+    },
+    "points": [
+      {
+        "label": "商家最低价（aiprice GPT 最低倍率）",
+        "short": "商家低",
+        "value": 0.02,
+        "platform": "aiprice.club",
+        "risk": "high",
+        "delivery": "4,378站（Claude 0.05x / Gemini 0.1x）",
+        "reason": "priceai Claude 低 0.045x / Gemini 低 0.022x",
+        "url": "https://aiprice.club/llm-gateway"
+      },
+      {
+        "label": "官方 API 统一基准",
+        "short": "美国官方",
+        "value": 1,
+        "platform": "官方基准",
+        "risk": "us",
+        "delivery": "直连官方 1.0x 倍率",
+        "reason": "无逆向/掺水参考线",
+        "url": "https://priceai.cc/api-transit"
+      },
+      {
+        "label": "商家最高倍率（aiprice 非异常顶档）",
+        "short": "商家高",
+        "value": 7,
+        "platform": "aiprice.club",
+        "risk": "mid",
+        "delivery": "实时最高 7x（另见 6.6x / VibeLearning 5.8x）",
+        "reason": "官方直连/企业高保障池参考上限",
+        "url": "https://aiprice.club/llm-gateway"
+      }
+    ],
+    "history": null
+  }
+];
 
       var state = {
         group: 'all',
@@ -2698,11 +2759,11 @@
             risk: (e.risk && RISK_META[e.risk]) ? e.risk : 'low',
             delivery: '用户追加快照',
             reason: '日期 ' + String(snap.date || ''),
-            url: base.links.hmd.url
+            url: ({'priceai.cc':base.links.priceai.url,'aiprice.club':base.links.aiprice.url,'hmd.ngo':base.links.hmd.url})[e.platform] || ''
           });
           if (e.value < pLow) pLow = e.value;
           if (e.value > pHigh) pHigh = e.value;
-          if (hist) hist[0].points.push({ date: shortDate || '新', value: e.value });
+          // User-entered quotes are not observations of the named historical series.
           singleMarker = false;
           added += 1;
         });
@@ -2934,13 +2995,14 @@
       }
 
       function renderSiteLink(label, obj) {
+        if(!obj || !obj.url)return '<span class="site-link is-unavailable" title="暂无核实的对应商品页">'+esc(label)+' · 暂无</span>';
         var cls = 'site-link' + (obj.broad ? ' is-broad' : '');
         var t = obj.title ? ' title="' + esc(obj.title) + '"' : '';
-        return '<a class="' + cls + '" href="' + esc(obj.url) + '" target="_blank" rel="noopener noreferrer"' + t + '><span>' + esc(label) + '</span><span class="arrow">↗</span></a>';
+        return '<a class="' + cls + '" href="' + esc(obj.url) + '" target="_blank" rel="noopener noreferrer"' + t + '><span>' + esc(label+(obj.broad?' · 分类':'')) + '</span><span class="arrow">↗</span></a>';
       }
 
       function render() {
-        var merged = BASE_SKUS.map(mergeSku);
+        var merged = BASE_SKUS.map(mergeSku).map(appendSourceSummary);
         renderTabs(merged);
         document.getElementById('meta-snapshots').innerHTML = '本地追加 <strong class="tabular">' + state.appended.length + '</strong> 期';
 
@@ -3144,8 +3206,46 @@
         setFb('已重置为首期核实基准。', 'ok');
       });
 
+
+      var liveSummary = null;
+      var STANDARD_MAP = {
+        'gpt-plus-recharge':['gpt-plus','topup'],'gpt-pro-5x':['gpt-pro-100','topup'],'gpt-pro-20x':['gpt-pro-200','topup'],
+        'claude-pro':['claude-pro','topup'],'claude-max-5x':['claude-max-5x','topup'],'gemini-pro':['gemini-pro','topup'],
+        'gemini-ultra-5x':['gemini-ultra-5x','topup'],'gemini-ultra-20x':['gemini-ultra-20x','topup'],
+        'grok-plus':['grok-plus','topup'],'grok-premium':['grok-premium','topup'],'grok-super':['grok-super','warranty']
+      };
+      var HMD_QUOTES={
+        'gpt-plus-recharge':{low:78,at:'2026-12-23T11:29:00+08:00',scope:'月付直充'},
+        'claude-max-5x':{low:720,at:'2026-12-24T00:06:00+08:00',scope:'$100月付'},
+        'gemini-pro':{low:88.5,at:'2026-12-23T23:07:00+08:00',scope:'Gemini Pro'}
+      };
+      function localTime(t){return new Date(t).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});}
+      function appendSourceSummary(s){
+        var m=STANDARD_MAP[s.id],h=HMD_QUOTES[s.id],parts=[];
+        if(m&&liveSummary&&Array.isArray(liveSummary.rows)){
+          var r=liveSummary.rows.find(function(r){return r.id===m[0];}),v=r&&r.methods&&r.methods[m[1]];
+          if(v&&typeof v.low_cny==='number'&&isFinite(v.low_cny)&&v.low_cny>0&&Number.isFinite(Date.parse(v.source_updated_at))){
+            var stale=liveSummary.status!=='ok'||Date.now()-Date.parse(v.source_updated_at)>130*60000;
+            parts.push('AI价网'+(m[1]==='topup'?'代充':'长质保')+'最低 ¥'+v.low_cny+'（北京时间 '+localTime(v.source_updated_at)+(stale?'；陈旧':'')+'；单站、'+v.shops+'家有货）');
+          }
+        }
+        if(h)parts.push('货名单 '+h.scope+'最低 ¥'+h.low+'（'+localTime(h.at)+'读取；来源快照）');
+        return parts.length?Object.assign({},s,{meta:s.meta+' · '+parts.join(' · ')}):s;
+      }
+      function loadOpenSummary(){
+        if(!window.location||!/^https?:/.test(window.location.protocol)||typeof window.fetch!=='function')return;
+        window.fetch('./data/market.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(function(d){
+          if(!d||d.source!=='https://priceai.club/open-data/plans.json'||!Array.isArray(d.rows))throw Error('source mismatch');
+          liveSummary=d;
+          var c=d.coverage||{},n=typeof c.upstream_offer_count==='number'?('上游 '+c.upstream_offer_count.toLocaleString()+'条报价覆盖（非逐条实采） · '):'';
+          var badge=document.getElementById('source-coverage');
+          if(badge)badge.textContent=n+d.rows.length+'个标准品汇总'+(d.status==='ok'?'':'（陈旧）')+' · '+localTime(d.source_updated_at);
+          render();
+        }).catch(function(){var badge=document.getElementById('source-coverage');if(badge)badge.textContent='授权汇总暂不可用；保留原稿报价';});
+      }
       renderSkuChips();
       render();
+      loadOpenSummary();
     })();
   </script>
 </body>
