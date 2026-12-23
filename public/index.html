@@ -3042,7 +3042,7 @@
               : (sku.singleMarkerOnly ? '无官方对应档 · 唯一实采值' : '五锚点价格分布曲线');
 
             html += '<article class="sku-card" data-id="' + esc(sku.id) + '">' +
-              '<div class="card-head"><div class="card-identity"><div class="sku-title-row"><h3 class="sku-name">' + esc(sku.name) + '</h3>' + badgeHtml + '</div><p class="sku-meta">' + esc(sku.meta) + '</p></div></div>' +
+              '<div class="card-head"><div class="card-identity"><div class="sku-title-row"><h3 class="sku-name">' + esc(sku.name) + '</h3>' + badgeHtml + '</div></div></div>' +
               renderAnchorStrip(sku) +
               '<div class="chart-frame"><div class="chart-topbar"><div class="chart-caption-left"><span class="sample-badge">' + esc(sampleLabel) + '</span></div>' + switchHtml + '</div>' + renderChartSVG(sku, mode) + '<div class="chart-tooltip" role="tooltip"></div></div>' +
               '<div class="card-links">' + renderSiteLink('priceai.cc', sku.links.priceai) + renderSiteLink('aiprice.club', sku.links.aiprice) + renderSiteLink('hmd.ngo', sku.links.hmd) + '</div>' +
