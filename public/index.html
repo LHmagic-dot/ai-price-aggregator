@@ -431,6 +431,7 @@
     .market-table td,.market-table th {padding:8px; text-align:left; border-bottom:1px solid #e4e4e7}
     .market-table td:nth-child(3) {font-weight:700}
     .market-panel a {color:#075985;text-decoration:underline}
+    .trend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.trend-card{border:1px solid #d4d4d8;border-radius:9px;padding:12px;min-width:0}.trend-card h3{font-size:1rem;margin:0 0 6px}.trend-card svg{width:100%;height:auto;display:block}.trend-price{font-weight:700;font-size:1.25rem}.trend-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0}.trend-meta{font-size:.82rem;color:#52525b}.trend-controls button,.trend-controls select{font:inherit;padding:6px 10px;border:1px solid #a1a1aa;border-radius:6px;background:white}.trend-card p{overflow-wrap:anywhere}
   </style>
 </head>
 <body>
@@ -451,6 +452,7 @@
       <strong>数据说明：</strong>重点观察 PriceAI.cc、AI价网与货名单的公开市场价格，不展示官方直订或逐商家购买信息。停止商家原站自动采集。站点采用 AI价网团队开放汇总，其他两站的有限价格观察用于用户个人分析。各站与交付方式的价格口径不同，不应直接混成同一曲线。
     </div>
 
+    <section class="market-panel" id="private-trends" aria-label="三站个人价格曲线"><h2>三站价格曲线 · 个人观察</h2><p>三个来源的价格口径不同，分别记录；同一产品使用相同人民币纵轴。专享快照仅存本浏览器，不写入公开仓库。打开新观察链接即可合并更新，也可导入价格快照 JSON。</p><div class="trend-controls"><label>产品 <select id="trend-product" aria-label="价格曲线产品"></select></label><label>导入 <input id="trend-import" type="file" accept=".json,application/json"></label><button id="trend-export" type="button">导出本机记录</button></div><p id="trend-status" aria-live="polite">正在读取本机快照…</p><div class="trend-grid" id="trend-cards"></div></section>
     <nav class="tabs" id="category-tabs" aria-label="商品分类"></nav>
 
     <section class="toolbar" aria-label="筛选与排序">
@@ -784,6 +786,79 @@
           state.loading = false;
         }
       }
+
+      // Local-only observation history. No fetch, analytics or server upload.
+      const TREND_SOURCES=[
+        {name:"PriceAI.cc",metric:"有货质保至少 15 天参考价",color:"#2563eb",url:"https://priceai.cc/"},
+        {name:"AI价网",metric:"同源开放数据：代充最低参考价",color:"#059669",url:"https://priceai.club/open-data"},
+        {name:"货名单",metric:"本产品月付/订阅有货最低参考价",color:"#b45309",url:"https://hmd.ngo/"}
+      ];
+      const TREND_KEY="hao-price-trends-v1";
+      const trendUI={select:document.getElementById("trend-product"),file:document.getElementById("trend-import"),out:document.getElementById("trend-export"),status:document.getElementById("trend-status"),cards:document.getElementById("trend-cards")};
+      let personal={v:1,p:[],r:[]};
+      function validatedTrend(d){
+        if(!d||d.v!==1||!Array.isArray(d.p)||!Array.isArray(d.r)||d.p.length>200||d.r.length>6000)throw Error("快照格式无效");
+        if(!d.p.every(p=>typeof p==="string"&&p.length>0&&p.length<=100))throw Error("产品名称无效");
+        const rows=d.r.filter(r=>Array.isArray(r)&&r.length===5&&Number.isInteger(r[0])&&r[0]>=0&&r[0]<3&&Number.isInteger(r[1])&&r[1]>=0&&r[1]<d.p.length&&Number.isInteger(r[2])&&r[2]>1600000000&&r[2]<4102444800&&Number.isInteger(r[3])&&r[3]>=r[2]&&r[3]<4102444800&&typeof r[4]==="number"&&Number.isFinite(r[4])&&r[4]>0&&r[4]<1e8);
+        if(rows.length!==d.r.length)throw Error("含无效价格记录");
+        return {v:1,p:d.p,r:rows};
+      }
+      function mergeTrend(incoming){
+        const d=validatedTrend(incoming), p=[...new Set([...personal.p,...d.p])];
+        const rows=new Map();
+        for(const src of [personal,d])for(const row of src.r){const rr=[row[0],p.indexOf(src.p[row[1]]),row[2],row[3],row[4]],key=rr.slice(0,3).join(":");const prev=rows.get(key);if(!prev||rr[3]>=prev[3])rows.set(key,rr)}
+        personal={v:1,p,r:[...rows.values()].sort((a,b)=>a[2]-b[2]).slice(-6000)};
+        try{localStorage.setItem(TREND_KEY,JSON.stringify(personal));return true}catch{return false}
+      }
+      function bj(sec){return new Date(sec*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false})}
+      function chartTrend(rows,t0,t1,lo,hi,color){
+        if(!rows.length)return '<p class="trend-meta">等待该站实际观测。</p>';
+        const w=300,h=145,L=47,R=12,T=12,B=38;
+        const x=t=>L+(t-t0)/(t1-t0||1)*(w-L-R);
+        const y=v=>T+(hi-v)/(hi-lo||1)*(h-T-B);
+        const points=rows.map(r=>x(r[2]).toFixed(2)+","+y(r[4]).toFixed(2)).join(" ");
+        const circles=rows.map(r=>'<circle cx="'+x(r[2]).toFixed(2)+'" cy="'+y(r[4]).toFixed(2)+'" r="3" fill="'+color+'"><title>'+esc(bj(r[2])+" ¥"+r[4].toFixed(2))+'</title></circle>').join("");
+        return '<svg viewBox="0 0 300 145" role="img" aria-label="真实价格观测曲线，人民币，时间为北京时间"><path d="M47 12V107H288" fill="none" stroke="#a1a1aa"/><text x="3" y="16" font-size="10" fill="#52525b">'+hi.toFixed(1)+'</text><text x="3" y="108" font-size="10" fill="#52525b">'+lo.toFixed(1)+'</text><text x="47" y="125" font-size="9" fill="#52525b">'+esc(bj(t0))+'</text><text x="288" y="139" text-anchor="end" font-size="9" fill="#52525b">'+esc(bj(t1))+'</text>'+(rows.length>1?'<polyline points="'+points+'" stroke="'+color+'" stroke-width="2" fill="none"/>':'')+circles+'</svg>';
+      }
+      function renderPersonal(){
+        const prev=trendUI.select.value;
+        trendUI.select.innerHTML=personal.p.map((p,i)=>'<option value="'+i+'">'+esc(p)+'</option>').join("");
+        if(personal.p.length&&Number(prev)<personal.p.length)trendUI.select.value=prev||"0";
+        const pid=Number(trendUI.select.value||0), chosen=personal.r.filter(r=>r[1]===pid);
+        trendUI.status.textContent=personal.r.length?"本机已载入 "+personal.r.length+" 条真实观测 · "+personal.p.length+" 个产品 · 北京时间":"还没有本机价格观察。打开陈乐发给你的三站观察链接或导入 JSON。";
+        const allTimes=chosen.map(r=>r[2]), allPrices=chosen.map(r=>r[4]);
+        let t0=chosen.length?Math.min(...allTimes):0,t1=chosen.length?Math.max(...allTimes):0;if(t1===t0){t0-=3600;t1+=3600}
+        let lo=chosen.length?Math.min(...allPrices):0,hi=chosen.length?Math.max(...allPrices):1;const pad=Math.max((hi-lo)*.12,hi*.05,.01);lo=Math.max(0,lo-pad);hi+=pad;
+        trendUI.cards.innerHTML=TREND_SOURCES.map((s,i)=>{
+          const rows=chosen.filter(r=>r[0]===i).sort((a,b)=>a[2]-b[2]),last=rows[rows.length-1];
+          const change=rows.length>1?100*(last[4]/rows[0][4]-1):null;
+          const stats=rows.length>1?'最低 ¥'+Math.min(...rows.map(r=>r[4])).toFixed(2)+' · 最高 ¥'+Math.max(...rows.map(r=>r[4])).toFixed(2)+' · 相对首点 '+change.toFixed(1)+'%':'样本不足两点，不推断趋势';
+          return '<article class="trend-card"><h3>'+esc(s.name)+'</h3><p class="trend-meta">'+esc(s.metric)+'</p><div class="trend-price">'+(last?'¥'+last[4].toFixed(2):'暂无')+'</div><p class="trend-meta">'+(last?'源时间 '+esc(bj(last[2]))+' · 观察 '+esc(bj(last[3]))+' · '+rows.length+' 点':'未观测')+'</p>'+chartTrend(rows,t0,t1,lo,hi,s.color)+'<p class="trend-meta">'+esc(stats)+'</p><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">来源 ↗</a></article>';
+        }).join("");
+      }
+      trendUI.select.addEventListener("change",()=>{renderPersonal()});
+      trendUI.file.addEventListener("change",async e=>{
+        const file=e.target.files?.[0];if(!file)return;
+        try{if(file.size>1000000)throw Error("文件过大");const saved=mergeTrend(JSON.parse(await file.text()));renderPersonal();if(!saved)trendUI.status.textContent+=" · 无法长期保存，仅本次显示"}catch(err){trendUI.status.textContent="导入失败："+err.message}finally{e.target.value=""}
+      });
+      trendUI.out.addEventListener("click",()=>{
+        const blob=new Blob([JSON.stringify(personal,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="three-site-prices.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      });
+      try{const old=localStorage.getItem(TREND_KEY);if(old)personal=validatedTrend(JSON.parse(old))}catch{}
+      let importError="";
+      try{
+        const tag=window.location.hash;
+        if(tag.startsWith("#market=")){
+          const raw=tag.slice(8);if(raw.length>950000||!/^[A-Za-z0-9_-]+$/.test(raw))throw Error("链接格式错误");
+          const normal=raw.replace(/-/g,"+").replace(/_/g,"/");
+          const decoded=atob(normal+"=".repeat((4-normal.length%4)%4));
+          const saved=mergeTrend(JSON.parse(new TextDecoder().decode(Uint8Array.from(decoded,c=>c.charCodeAt(0)))));
+          if(saved)history.replaceState(null,"",window.location.pathname+window.location.search);
+          else importError=" · 本机存储不可用，仅本次显示";
+        }
+      }catch(err){importError=" · 快照导入失败："+err.message}
+      renderPersonal();
+      if(importError)trendUI.status.textContent+=importError;
 
       // 事件绑定
       el.refreshBtn.addEventListener('click', () => loadSnapshot(true));
