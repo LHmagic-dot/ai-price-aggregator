@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T01:17:56+08:00",
+  "checked_at": "2026-12-24T01:25:15+08:00",
   "status": "partial",
   "note": "有限直接网页核查。分类低价与同规格低价区分；未见全量同口径最高则为 null，不以首屏或历史样本冒充。官方值为收录地区的12月22日数据及12月23日汇率。不是实时逐笔报价镜像。",
   "rows": {
@@ -16,7 +16,13 @@
         "price_date": "2026-12-22",
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
-        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+        "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_official_source": "https://chatgpt.com/pricing/",
+        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_fx_date": "2026-12-23",
+        "high_checked_at": "2026-12-24T01:25:15+08:00",
+        "high_source_note": "页面显示1天前"
       },
       "sites": {
         "priceai.cc": {
@@ -60,7 +66,13 @@
         "price_date": "2026-12-22",
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
-        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+        "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_official_source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_fx_date": "2026-12-23",
+        "high_checked_at": "2026-12-24T01:25:15+08:00",
+        "high_source_note": "页面显示1天前"
       },
       "sites": {
         "priceai.cc": {
@@ -108,7 +120,13 @@
         "price_date": "2026-12-22",
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
-        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+        "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_official_source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_fx_date": "2026-12-23",
+        "high_checked_at": "2026-12-24T01:25:15+08:00",
+        "high_source_note": "页面显示1天前"
       },
       "sites": {
         "priceai.cc": {
@@ -156,7 +174,13 @@
         "price_date": "2026-12-22",
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/claude__pro-monthly",
-        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+        "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_official_source": "https://claude.com/pricing",
+        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_fx_date": "2026-12-23",
+        "high_checked_at": "2026-12-24T01:25:15+08:00",
+        "high_source_note": "页面显示1天前"
       },
       "sites": {
         "priceai.cc": {
@@ -203,7 +227,13 @@
         "price_date": "2026-12-22",
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
-        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+        "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_official_source": "https://claude.com/pricing",
+        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_fx_date": "2026-12-23",
+        "high_checked_at": "2026-12-24T01:25:15+08:00",
+        "high_source_note": "页面显示1天前"
       },
       "sites": {
         "priceai.cc": {
@@ -250,7 +280,13 @@
         "price_date": "2026-12-22",
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/gemini__ai-pro",
-        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+        "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_official_source": "https://gemini.google/subscriptions/",
+        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_fx_date": "2026-12-23",
+        "high_checked_at": "2026-12-24T01:25:15+08:00",
+        "high_source_note": "页面显示1天前"
       },
       "sites": {
         "priceai.cc": {
@@ -288,16 +324,23 @@
     "gemini-ultra-5x": {
       "official": {
         "low": 434.47,
-        "high": 784.54,
+        "high": 1042.77,
         "us": 671.17,
         "low_region": "孟加拉国网页",
-        "high_region": "以色列 iOS",
+        "high_region": "伊拉克网页",
         "us_dollars": 99.99,
-        "high_age_days": 22,
+        "high_age_days": null,
         "price_date": "2026-12-22",
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
-        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+        "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+        "high_native": "IQD 235,000",
+        "high_checked_at": "2026-12-24T01:25:15+08:00",
+        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_official_source": "https://gemini.google/subscriptions/",
+        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_fx_date": "2026-12-23",
+        "high_source_note": "页面显示1天前"
       },
       "sites": {
         "priceai.cc": {
@@ -332,16 +375,23 @@
     "gemini-ultra-20x": {
       "official": {
         "low": 798.79,
-        "high": 1586.17,
+        "high": 1906.54,
         "us": 1342.41,
         "low_region": "玻利维亚网页",
-        "high_region": "波兰 iOS",
+        "high_region": "肯尼亚网页",
         "us_dollars": 199.99,
-        "high_age_days": 22,
+        "high_age_days": null,
         "price_date": "2026-12-22",
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
-        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+        "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+        "high_native": "KES 37,000",
+        "high_checked_at": "2026-12-24T01:25:15+08:00",
+        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_official_source": "https://gemini.google/subscriptions/",
+        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_fx_date": "2026-12-23",
+        "high_source_note": "页面显示1天前"
       },
       "sites": {
         "priceai.cc": {
@@ -376,16 +426,23 @@
     "grok-plus": {
       "official": {
         "low": 53.7,
-        "high": 97.2,
+        "high": null,
         "us": 53.7,
         "low_region": "美国网页",
-        "high_region": "哥伦比亚 iOS",
+        "high_region": "待核实",
         "us_dollars": 8,
         "high_age_days": null,
         "price_date": "2026-12-22",
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
-        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+        "scope": "当前Grok Plus网页官价$8；地区页说明新Plus没有iOS内购，其他iOS报价是旧SuperGrok Lite，不纳入当前同档最高。美区美元月费直接官网复核；人民币采用12-23汇率。",
+        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_official_source": "https://grok.com/pricing",
+        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_fx_date": "2026-12-23",
+        "legacy_high": 97.2,
+        "legacy_high_region": "哥伦比亚 iOS",
+        "high_checked_at": "2026-12-24T01:25:15+08:00"
       },
       "sites": {
         "priceai.cc": {
@@ -420,16 +477,23 @@
     "grok-premium": {
       "official": {
         "low": 196.45,
-        "high": 268.5,
+        "high": 293.45,
         "us": 201.37,
         "low_region": "加拿大 iOS",
-        "high_region": "乌克兰 iOS",
+        "high_region": "匈牙利 iOS",
         "us_dollars": 30,
-        "high_age_days": 8,
+        "high_age_days": null,
         "price_date": "2026-12-22",
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/grok__supergrok",
-        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+        "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+        "high_native": "HUF14,990",
+        "high_checked_at": "2026-12-24T01:25:15+08:00",
+        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_official_source": "https://grok.com/pricing",
+        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_fx_date": "2026-12-23",
+        "high_source_note": "页面显示1天前"
       },
       "sites": {
         "priceai.cc": {
@@ -473,7 +537,13 @@
         "price_date": "2026-12-22",
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
-        "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。"
+        "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_official_source": "https://grok.com/pricing",
+        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_fx_date": "2026-12-23",
+        "high_checked_at": "2026-12-24T01:25:15+08:00",
+        "high_source_note": "页面显示8天前"
       },
       "sites": {
         "priceai.cc": {
@@ -578,5 +648,6 @@
         }
       }
     }
-  }
+  },
+  "official_checked_at": "2026-12-24T01:25:15+08:00"
 }
