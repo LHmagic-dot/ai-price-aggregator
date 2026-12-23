@@ -438,7 +438,7 @@
     <header class="masthead">
       <div class="brand">
         <h1>AI 订阅与商户比价看板</h1>
-        <p>仅指定三站 · 按产品查看原站商家列表 · 授权汇总每小时计划更新</p>
+        <p>指定三站发现商家 · 自主读取商家原站公开报价 · 每小时计划更新</p>
       </div>
       <div class="status-bar">
         <span class="stat-pill" id="fx-pill">已核查商家：--</span>
@@ -448,7 +448,7 @@
     </header>
 
     <div class="compliance-note">
-      <strong>数据说明：</strong>只关注 PriceAI.cc、AI价网与货名单，不展示官方订阅和不属于三站的独立报价。三站尚未提供可再发布的逐店明细，因此当前导航直达原站分类列表，授权汇总单独展示；来源收录不代表验证可靠。
+      <strong>数据说明：</strong>只关注 PriceAI.cc、AI价网与货名单，不展示官方订阅和不属于三站的独立报价。三站完整名录不镜像：从有限来源发现商家，再直接观察其公开、允许自动读取的原始价格接口。仅显示筛选后的正常套餐标价，不展示高风险购买链接或联系方式号码；收录不代表可靠。
     </div>
 
     <nav class="tabs" id="category-tabs" aria-label="商品分类"></nav>
@@ -500,7 +500,7 @@
       <div class="market-scroll" id="market-rows"></div>
     </section>
     <footer>
-      <span>商家报价：<code>./data/prices.json</code> · 市场采样：<code>./data/market.json</code></span>
+      <span>原站报价：<code>./data/prices.json</code> · 市场采样：<code>./data/market.json</code></span>
       <span>开源参考架构 · 请遵守数据源 robots.txt 与服务条款</span>
     </footer>
   </div>
@@ -686,7 +686,7 @@
         el.resultSummary.textContent='匹配 '+list.length+' 条商家报价/询价入口 · '+new Set(list.map(o=>o.merchant)).size+' 家商家';
         el.riskSummary.textContent=['lower','medium','unknown','high'].map(r=>RISK_LABEL[r]+' '+list.filter(o=>o.risk===r).length).join(' · ');
         if(!visible.length){
-          el.container.textContent='暂无从指定三站取得可再发布授权且经核实的商家明细。上方原站导航可查看原始分类；下方授权汇总不是商家名录。';
+          el.container.textContent='本分类暂无已通过筛选的商家原站记录。上方可看原站比价目录，下方汇总并非逐店明细。';
         } else {
           const groups=new Map();
           visible.forEach(o=>{const key=o.category+' · '+o.product;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(o)});
@@ -695,12 +695,12 @@
               const source=safeUrl(o.source), contact=safeUrl(o.contactUrl), proof=safeUrl(o.proof);
               const price=o.price==null?'询价':(o.currency==='%'?Number(o.price).toFixed(1)+'%':esc(o.currency)+' '+Number(o.price).toFixed(2));
               const isLink=o.contact.includes('表')||o.contact.includes('页面')||o.contact.includes('联系销售');
-              return '<div class="offer-row"><div><div class="offer-title-main">'+esc(o.product)+'</div><div class="offer-sub"><span class="tag">'+esc(o.region)+'</span><span>人工核查</span></div><div class="risk-reason">'+esc(o.terms)+'</div></div>'
+              return '<div class="offer-row"><div><div class="offer-title-main">'+esc(o.product)+'</div><div class="offer-sub"><span class="tag">'+esc(o.region)+'</span><span>'+(o.status==='stale'?'读取失败/保留旧数据':'原站采样')+'</span></div><div class="risk-reason">'+esc(o.terms)+'</div></div>'
                 +'<div class="price-cell"><div class="price-now">'+price+'</div><div class="price-ref">'+esc(o.unit)+'</div></div>'
-                +'<div class="spark-cell">未持续采集<br>'+esc(formatTime(o.observed_at))+'</div>'
+                +'<div class="spark-cell">'+((o.history||[]).length>=2?renderSparkline(o.history.map(p=>Number(p.price)))+' '+o.history.length+' 点':'首次采样')+'<br>'+esc(formatTime(o.observed_at))+'</div>'
                 +'<div><span class="risk-badge risk-'+(o.risk==='lower'?'low':o.risk==='high'?'high':'medium')+'">'+esc(RISK_LABEL[o.risk]||'待核验')+'</span><div class="risk-reason">'+esc(o.riskReason)+'</div>'+(proof?'<a class="source-link" href="'+esc(proof)+'" target="_blank" rel="noopener noreferrer">证据 ↗</a>':'')+'</div>'
-                +'<div><div class="merchant-name">'+esc(o.merchant)+'</div><button class="contact-pill" type="button" data-copy="'+esc(isLink?contact:o.contact)+'">📋 '+esc(o.contact)+'</button>'+(contact?'<br><a class="source-link" href="'+esc(contact)+'" target="_blank" rel="noopener noreferrer">商务联系 ↗</a>':'')+'</div>'
-                +'<div class="actions-cell">'+(source?'<a class="link-btn" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">原始报价 ↗</a>':'')+'</div></div>';
+                +'<div><div class="merchant-name">'+esc(o.merchant)+'</div>'+((contact&&o.risk!=='high')?'<button class="contact-pill" type="button" data-copy="'+esc(isLink?contact:o.contact)+'">📋 '+esc(o.contact)+'</button><br><a class="source-link" href="'+esc(contact)+'" target="_blank" rel="noopener noreferrer">商务联系 ↗</a>':'<div class="risk-reason">'+esc(o.contact)+'</div>')+'</div>'
+                +'<div class="actions-cell">'+(source?'<a class="link-btn" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">原站数据（非购买） ↗</a>':'')+'</div></div>';
             }).join('')+'</div></section>').join('');
           el.container.querySelectorAll('.contact-pill').forEach(btn=>btn.addEventListener('click',async()=>{
             const value=btn.dataset.copy;
@@ -754,12 +754,12 @@
           } else state.feed.market = 'failed';
 
           const data = state.snapshot;
-          el.fxPill.textContent = '授权逐商家：'+new Set((data?.offers||[]).map(o=>o.merchant)).size+' 家';
+          el.fxPill.textContent = '已直接读取商家：'+new Set((data?.offers||[]).map(o=>o.merchant)).size+' 家';
           const flags = [];
           if(state.feed.prices==='failed') flags.push('商家目录读取失败'+(data?'（保留旧数据）':''));
           else if(state.feed.prices==='unchanged') flags.push('商家目录未变');
           else flags.push('商家目录已读取');
-          if(data) flags.push('目录授权检查时间（并非实时价）');
+          if(data) flags.push('原站最近检查（不等于成交价）');
           el.updatedPill.textContent = flags.join(' · ')+' · '+formatTime(data?.generated_at);
           buildTabs();
           populatePlatforms();
@@ -770,7 +770,7 @@
           }
           if(isManual) {
             const failed = state.feed.prices==='failed'||state.feed.market==='failed';
-            const stale = !data||!state.market||isOld(state.market.source_updated_at)||state.market.status!=='ok';
+            const stale = !data||Object.values(data.direct_reports||{}).some(r=>r.status!=='ok')||!state.market||isOld(state.market.source_updated_at)||state.market.status!=='ok';
             showToast(failed?'部分或全部读取失败；保留有效旧数据':stale?'已检查快照，部分数据未刷新或已过期':'已检查发布快照'+(state.feed.prices==='unchanged'&&state.feed.market==='unchanged'?'（未变）':''));
           }
         } finally {

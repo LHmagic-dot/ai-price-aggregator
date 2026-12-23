@@ -42,18 +42,22 @@ jobs:
           if [ "$OFFLINE_MODE" = "true" ]; then
             OFFLINE_FLAG="--offline"
           fi
-          python3 -m py_compile collector/market_watch.py
+          python3 -m py_compile collector/market_watch.py collector/direct_watch.py
+          PYTHONPATH=collector python3 -m unittest discover -s collector/tests -v
           python3 -m json.tool public/data/prices.json > /dev/null
           python3 collector/market_watch.py $OFFLINE_FLAG
+          if [ "$OFFLINE_MODE" != "true" ]; then
+            python3 collector/direct_watch.py
+          fi
 
       - name: 检查市场数据变更并自动提交（触发 Cloudflare Pages / GitHub Pages 部署）
         run: |
-          if test -z "$(git status --porcelain -- public/data/market.json)"; then
+          if test -z "$(git status --porcelain -- public/data/prices.json public/data/market.json)"; then
             echo "价格快照无变更，跳过提交。"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/market.json
+          git add public/data/prices.json public/data/market.json
           git commit -m "chore(data): 自动更新 AI 订阅价格快照 [$(date -u +'%Y-%m-%d %H:%M UTC')]"
           git push
