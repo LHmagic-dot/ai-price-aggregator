@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 商家报价与联系方式</title>
+  <title>AI 市场价格趋势看板</title>
   <style>
     :root {
       --bg: #fafafa;
@@ -432,46 +432,47 @@
     .market-table td:nth-child(3) {font-weight:700}
     .market-panel a {color:#075985;text-decoration:underline}
     .trend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.trend-card{border:1px solid #d4d4d8;border-radius:9px;padding:12px;min-width:0}.trend-card h3{font-size:1rem;margin:0 0 6px}.trend-card svg{width:100%;height:auto;display:block}.trend-price{font-weight:700;font-size:1.25rem}.trend-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0}.trend-meta{font-size:.82rem;color:#52525b}.trend-controls button,.trend-controls select{font:inherit;padding:6px 10px;border:1px solid #a1a1aa;border-radius:6px;background:white}.trend-card p{overflow-wrap:anywhere}
+    [hidden]{display:none!important}.toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,220px)}.market-section-title{font-size:1.05rem;margin:18px 0 10px}.trend-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.trend-controls input{max-width:100%}.trend-controls label{min-width:0;max-width:100%}.trend-controls select{max-width:100%}details.market-panel summary{font-weight:700;cursor:pointer;line-height:1.6}@media(max-width:560px){.toolbar{grid-template-columns:minmax(0,1fr)}.trend-controls{align-items:flex-start}.trend-controls label{display:flex;flex-wrap:wrap;gap:6px}.trend-card{width:100%;box-sizing:border-box}.status-bar{flex-wrap:wrap}.market-panel{padding:12px}.trend-card svg{max-height:230px}}
   </style>
 </head>
 <body>
   <div class="container">
     <header class="masthead">
       <div class="brand">
-        <h1>AI 订阅与商户比价看板</h1>
+        <h1>AI 市场价格趋势看板</h1>
         <p>三站价格观察 · 同口径真实走势图 · 授权公开汇总每小时计划更新</p>
       </div>
       <div class="status-bar">
-        <span class="stat-pill" id="fx-pill">已核查商家：--</span>
-        <span class="stat-pill" id="updated-pill">上次更新: --</span>
+        <span class="stat-pill" id="fx-pill">市场套餐：--</span>
+        <span class="stat-pill" id="updated-pill">市场源时间：--</span>
         <button class="btn-refresh" id="refresh-btn" type="button">↻ 刷新页面数据</button>
       </div>
     </header>
 
     <div class="compliance-note">
-      <strong>数据说明：</strong>重点观察 PriceAI.cc、AI价网与货名单的公开市场价格，不展示官方直订或逐商家购买信息。停止商家原站自动采集。站点采用 AI价网团队开放汇总，其他两站的有限价格观察用于用户个人分析。各站与交付方式的价格口径不同，不应直接混成同一曲线。
+      <strong>数据说明：</strong>三站市场价格分别观察。公开报价汇总由 AI价网同源开放数据每小时计划刷新；三站个人价格快照每 6 小时复查，打开更新链接自动合并。不同充值方式、质保和订阅时长不可混作同一价格口径。第三方价格不是成交保证。
     </div>
 
     <section class="market-panel" id="private-trends" aria-label="三站个人价格曲线"><h2>三站价格曲线 · 个人观察</h2><p>三个来源的价格口径不同，分别记录；同一产品使用相同人民币纵轴。专享快照仅存本浏览器，不写入公开仓库。打开新观察链接即可合并更新，也可导入价格快照 JSON。</p><div class="trend-controls"><label>产品 <select id="trend-product" aria-label="价格曲线产品"></select></label><label>导入 <input id="trend-import" type="file" accept=".json,application/json"></label><button id="trend-export" type="button">导出本机记录</button></div><p id="trend-status" aria-live="polite">正在读取本机快照…</p><div class="trend-grid" id="trend-cards"></div></section>
-    <nav class="tabs" id="category-tabs" aria-label="商品分类"></nav>
+    <h2 class="market-section-title">AI价网开放市场行情</h2><nav class="tabs" id="category-tabs" aria-label="公开套餐分类"></nav>
 
-    <section class="toolbar" aria-label="筛选与排序">
+    <section class="toolbar" aria-label="公开市场行情筛选与排序">
       <input
         id="search-input"
         class="search-input"
         type="search"
-        placeholder="搜索套餐、商户、域名或关键词（如 Plus、Pro、Cursor、质保）..."
+        placeholder="搜索公开行情套餐（如 Plus、Pro、Claude）"
       />
-      <select id="platform-filter" class="select-ctrl" aria-label="来源平台筛选">
+      <select id="platform-filter" hidden aria-hidden="true" aria-label="已停用的商家筛选">
         <option value="ALL">全部商家</option>
       </select>
       <select id="sort-select" class="select-ctrl" aria-label="排序方式">
-        <option value="recommended">推荐排序</option>
-        <option value="price_asc">同产品同币种低到高</option>
-        <option value="price_desc">同产品同币种高到低</option>
-        <option value="platform">按商家</option>
+        <option value="recommended">按产品默认排序</option>
+        <option value="price_asc">混合参考价从低到高</option>
+        <option value="price_desc">混合参考价从高到低</option>
+        
       </select>
-      <label class="risk-toggle">
+      <label class="risk-toggle" hidden aria-hidden="true">
         <input id="hide-high-risk" type="checkbox" />
         隐藏高风险报价
       </label>
@@ -483,8 +484,8 @@
     </div>
 
 
-    <section class="market-panel" aria-label="指定三站分类原站导航"><h2>指定三站 · 按产品查看原始商家目录</h2><p>可在原站查最新店铺、库存及价格；这里不冒充已复制完整商家名单。三站范围可能重合，数量不可相加。</p><div class="market-scroll" id="source-index"></div><p><a href="https://priceai.cc/channels" target="_blank" rel="noopener noreferrer">PriceAI.cc 全部分类</a> · <a href="https://aiprice.club/market" target="_blank" rel="noopener noreferrer">AI价网全部报价</a> · <a href="https://hmd.ngo/shops" target="_blank" rel="noopener noreferrer">货名单全部商家</a> · <a href="https://hmd.ngo/check" target="_blank" rel="noopener noreferrer">货名单风险核查</a></p><p>风险：第三方收录、低价或没有举报均不代表安全；商家主体、付款来源、授权、退款和售后需独立确认。未核实不标为低风险。</p></section>
-    <main id="offers-container"></main>
+
+    <main id="offers-container" hidden></main>
 
     <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
       <button class="btn-load-more" id="load-more-btn" type="button">加载更多报价</button>
@@ -501,8 +502,9 @@
       <p>数据来源：PriceAI（priceai.club），<a href="https://priceai.club/open-data" target="_blank" rel="noopener noreferrer">CC BY 4.0 开放数据</a>；与 aiprice.club 同源，非 priceai.cc。仅统计标准套餐公开报价，不代表实际商家信誉或可购买资格。走势仅来自成功取得的历史采样。代充和长质保是两个不同且可能重叠的指标，分别追踪；不足两个观测点不画曲线。</p>
       <div class="market-scroll" id="market-rows"></div>
     </section>
+    <details class="market-panel" aria-label="指定三站产品导航"><summary>三站原始产品目录与风险查询 ↗</summary><p>可在原站查最新店铺、库存及价格；这里不冒充已复制完整商家名单。三站范围可能重合，数量不可相加。</p><div class="market-scroll" id="source-index"></div><p><a href="https://priceai.cc/channels" target="_blank" rel="noopener noreferrer">PriceAI.cc 全部分类</a> · <a href="https://aiprice.club/market" target="_blank" rel="noopener noreferrer">AI价网全部报价</a> · <a href="https://hmd.ngo/shops" target="_blank" rel="noopener noreferrer">货名单全部商家</a> · <a href="https://hmd.ngo/check" target="_blank" rel="noopener noreferrer">货名单风险核查</a></p><p>风险：第三方收录、低价或没有举报均不代表安全；商家主体、付款来源、授权、退款和售后需独立确认。未核实不标为低风险。</p></details>
     <footer>
-      <span>原站报价：<code>./data/prices.json</code> · 市场采样：<code>./data/market.json</code></span>
+      <span>公开行情快照：<code>./data/market.json</code> · 三站个人历史仅本机保存</span>
       <span>开源参考架构 · 请遵守数据源 robots.txt 与服务条款</span>
     </footer>
   </div>
@@ -573,7 +575,7 @@
         const d = new Date(iso);
         if (Number.isNaN(d.getTime())) return iso;
         return d.toLocaleString('zh-CN', {
-          month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+          timeZone:'Asia/Shanghai', year:'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12:false,
         });
       }
 
@@ -598,7 +600,7 @@
 
       function buildTabs() {
         const cats = state.snapshot?.categories || [];
-        const offers = state.snapshot?.offers || [];
+        const offers = state.market?.rows || [];
         const counts = {};
         offers.forEach(o => { counts[o.category] = (counts[o.category] || 0) + 1; });
 
@@ -691,8 +693,9 @@
         renderSourceIndex();
         renderMarket();
         const list=getFilteredOffers(), visible=list.slice(0,state.visibleCount);
-        el.resultSummary.textContent='匹配 '+list.length+' 条商家报价/询价入口 · '+new Set(list.map(o=>o.merchant)).size+' 家商家';
-        el.riskSummary.textContent=['lower','medium','unknown','high'].map(r=>RISK_LABEL[r]+' '+list.filter(o=>o.risk===r).length).join(' · ');
+        const count=(state.market?.rows||[]).filter(o=>(state.activeCategory==='ALL'||o.category===state.activeCategory)&&(!state.search.trim()||(o.name+' '+o.category).toLowerCase().includes(state.search.trim().toLowerCase()))).length;
+        el.resultSummary.textContent='当前 '+count+' 个公开价格套餐 · 不是商家数量';
+        el.riskSummary.textContent='北京时间 · 同源行情；不保证成交价';
         if(!visible.length){
           el.container.textContent='按用户要求停止逐店爬虫。请查看下方公开市场价格走势。';
         } else {
@@ -762,20 +765,17 @@
           } else state.feed.market = 'failed';
 
           const data = state.snapshot;
-          el.fxPill.textContent = '逐店采集已停止 · 记录：'+new Set((data?.offers||[]).map(o=>o.merchant)).size+' 家';
+          el.fxPill.textContent = '公开市场套餐：'+(state.market?.rows?.length||0)+' 个';
           const flags = [];
           if(state.feed.prices==='failed') flags.push('商家目录读取失败'+(data?'（保留旧数据）':''));
           else if(state.feed.prices==='unchanged') flags.push('商家目录未变');
           else flags.push('商家目录已读取');
           if(data) flags.push('原站最近检查（不等于成交价）');
-          el.updatedPill.textContent = flags.join(' · ')+' · '+formatTime(data?.generated_at);
+          el.updatedPill.textContent = (state.feed.market==='failed'?'市场读取失败 · ':'市场源时间：')+formatTime(state.market?.source_updated_at)+' 北京时间';
           buildTabs();
           populatePlatforms();
           renderOffers();
-          if(!data) {
-            el.container.textContent = '商家目录暂不可用；市场汇总独立显示。';
-            el.resultSummary.textContent = '商家目录加载失败';
-          }
+          if(!state.market) el.resultSummary.textContent='市场汇总暂不可用';
           if(isManual) {
             const failed = state.feed.prices==='failed'||state.feed.market==='failed';
             const stale = !data||Object.values(data.direct_reports||{}).some(r=>r.status!=='ok')||!state.market||isOld(state.market.source_updated_at)||state.market.status!=='ok';
@@ -825,7 +825,7 @@
         trendUI.select.innerHTML=personal.p.map((p,i)=>'<option value="'+i+'">'+esc(p)+'</option>').join("");
         if(personal.p.length&&Number(prev)<personal.p.length)trendUI.select.value=prev||"0";
         const pid=Number(trendUI.select.value||0), chosen=personal.r.filter(r=>r[1]===pid);
-        trendUI.status.textContent=personal.r.length?"本机已载入 "+personal.r.length+" 条真实观测 · "+personal.p.length+" 个产品 · 北京时间":"还没有本机价格观察。打开陈乐发给你的三站观察链接或导入 JSON。";
+        trendUI.status.textContent=personal.r.length?"本机已载入 "+personal.r.length+" 条真实观测 · "+personal.p.length+" 个产品 · 北京时间":"本浏览器尚未载入三站个人快照。请打开聊天中发给你的【三站价格曲线】专享链接；下方公开行情无需导入。";
         const allTimes=chosen.map(r=>r[2]), allPrices=chosen.map(r=>r[4]);
         let t0=chosen.length?Math.min(...allTimes):0,t1=chosen.length?Math.max(...allTimes):0;if(t1===t0){t0-=3600;t1+=3600}
         let lo=chosen.length?Math.min(...allPrices):0,hi=chosen.length?Math.max(...allPrices):1;const pad=Math.max((hi-lo)*.12,hi*.05,.01);lo=Math.max(0,lo-pad);hi+=pad;
@@ -846,6 +846,8 @@
       });
       try{const old=localStorage.getItem(TREND_KEY);if(old)personal=validatedTrend(JSON.parse(old))}catch{}
       let importError="";
+      function importFromHash(){
+      importError='';
       try{
         const tag=window.location.hash;
         if(tag.startsWith("#market=")){
@@ -859,6 +861,9 @@
       }catch(err){importError=" · 快照导入失败："+err.message}
       renderPersonal();
       if(importError)trendUI.status.textContent+=importError;
+      }
+      importFromHash();
+      window.addEventListener('hashchange',importFromHash);
 
       // 事件绑定
       el.refreshBtn.addEventListener('click', () => loadSnapshot(true));
