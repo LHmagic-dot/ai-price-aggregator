@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "source": "https://priceai.club/open-data/plans.json",
+  "attribution": "PriceAI（priceai.club），CC BY 4.0；与 AI价网（aiprice.club）同源",
+  "license_url": "https://priceai.club/open-data",
+  "status": "unavailable",
+  "rows": [],
+  "message": "等待首次成功采集；未展示模拟商家。"
+}

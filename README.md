@@ -86,3 +86,11 @@ wrangler d1 execute ai-prices-db --file=schema.sql
 ```
 
 前端只需把 `fetch('./data/prices.json')` 切换为 `fetch('https://你的域名/api/offers')`，无需改动页面布局与交互。
+
+
+## 真实数据监控（第二次迭代）
+
+- 使用 [PriceAI（priceai.club）的开放汇总](https://priceai.club/open-data)，CC BY 4.0，每小时一次，来源与 aiprice.club 同团队同数据。只展示标准产品报价汇总及实际采样走势，不能推断特定商家风险或联系方式。
+- priceai.cc 与 hmd.ngo 仅提供来源入口；未经授权不复制逐条报价、商家明细及举报信息。不使用原站反爬绕过。
+- 默认关闭演示数据；有明确授权、可核验的安全商户资料后可维护 collector/verified_merchants.csv。风险等级只作参考，不是安全担保。
+- 真实汇率折算的历史从独立 data/prices-live.db 起步，不使用旧示例历史。失败保留最近有效汇总并显式标记；不凭空生成历史。

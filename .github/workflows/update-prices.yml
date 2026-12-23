@@ -35,26 +35,27 @@ jobs:
 
       - name: 运行采集与构建脚本（纯标准库，零额外依赖）
         env:
-          PUBLIC_JSON_ENDPOINT: ${{ vars.PUBLIC_JSON_ENDPOINT }}
+          PUBLIC_JSON_ENDPOINT: ""
           OFFLINE_MODE: ${{ github.event.inputs.offline_mode }}
         run: |
           OFFLINE_FLAG=""
           if [ "$OFFLINE_MODE" = "true" ]; then
             OFFLINE_FLAG="--offline"
           fi
-          python3 -m py_compile collector/collect.py
-          python3 collector/collect.py $OFFLINE_FLAG \
-            --db data/prices.db \
+          python3 -m py_compile collector/collect.py collector/market_watch.py
+          python3 collector/collect.py $OFFLINE_FLAG --no-seed --feed collector/verified_merchants.csv \
+            --db data/prices-live.db \
             --json public/data/prices.json
+          python3 collector/market_watch.py $OFFLINE_FLAG
 
       - name: 检查数据变更并自动提交（触发 Cloudflare Pages / GitHub Pages 部署）
         run: |
-          if git diff --quiet -- public/data/prices.json data/prices.db; then
+          if test -z "$(git status --porcelain -- public/data/prices.json public/data/market.json data/prices-live.db)"; then
             echo "价格快照无变更，跳过提交。"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/prices.json data/prices.db
+          git add public/data/prices.json public/data/market.json data/prices-live.db
           git commit -m "chore(data): 自动更新 AI 订阅价格快照 [$(date -u +'%Y-%m-%d %H:%M UTC')]"
           git push

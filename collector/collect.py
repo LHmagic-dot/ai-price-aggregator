@@ -758,37 +758,22 @@ def save_to_db(conn: sqlite3.Connection, offers: list[RawOffer], usd_cny: float,
         o_row = conn.execute("SELECT id FROM offers WHERE dedup_key = ?", (offer.dedup_key,)).fetchone()
         offer_id = o_row["id"]
 
-        # 3. 写入价格历史（若无足够历史点则补齐演示基线，便于开箱展示 sparkline）
+        # 3. 仅保存真实采样；不补造历史。
         hist_rows = conn.execute(
             "SELECT price_cny FROM price_history WHERE offer_id = ? ORDER BY recorded_at DESC LIMIT 7",
             (offer_id,),
         ).fetchall()
-        if not hist_rows:
-            series, delta_pct = build_demo_sparkline(offer.price_cny, offer.dedup_key)
-            base_dt = datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
-            for idx, val in enumerate(series):
-                ts = (base_dt - timedelta(days=len(series) - 1 - idx)).strftime("%Y-%m-%dT%H:%M:%SZ")
-                conn.execute(
-                    "INSERT INTO price_history (offer_id, dedup_key, price_cny, recorded_at) VALUES (?, ?, ?, ?)",
-                    (offer_id, offer.dedup_key, val, ts),
-                )
-            offer.sparkline = series
-            offer.delta_7d_pct = delta_pct
-        else:
-            conn.execute(
-                "INSERT INTO price_history (offer_id, dedup_key, price_cny, recorded_at) VALUES (?, ?, ?, ?)",
-                (offer_id, offer.dedup_key, offer.price_cny, fetched_at),
-            )
-            latest_hist = conn.execute(
-                "SELECT price_cny FROM price_history WHERE offer_id = ? ORDER BY recorded_at DESC LIMIT 7",
-                (offer_id,),
-            ).fetchall()
-            series = [r["price_cny"] for r in reversed(latest_hist)]
-            offer.sparkline = series
-            if len(series) >= 2 and series[0] > 0:
-                offer.delta_7d_pct = round(((series[-1] - series[0]) / series[0]) * 100.0, 2)
-            else:
-                offer.delta_7d_pct = 0.0
+        conn.execute(
+            "INSERT INTO price_history (offer_id, dedup_key, price_cny, recorded_at) VALUES (?, ?, ?, ?)",
+            (offer_id, offer.dedup_key, offer.price_cny, fetched_at),
+        )
+        latest_hist = conn.execute(
+            "SELECT price_cny FROM price_history WHERE offer_id = ? ORDER BY recorded_at DESC LIMIT 7",
+            (offer_id,),
+        ).fetchall()
+        series = [r["price_cny"] for r in reversed(latest_hist)]
+        offer.sparkline = series
+        offer.delta_7d_pct = round((series[-1] - series[0]) / series[0] * 100, 2) if len(series) >= 2 and series[0] > 0 else None
 
         conn.execute("UPDATE offers SET delta_7d_pct = ? WHERE id = ?", (offer.delta_7d_pct, offer_id))
 
