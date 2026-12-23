@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 订阅与商户比价看板</title>
+  <title>AI 商家报价与联系方式</title>
   <style>
     :root {
       --bg: #fafafa;
@@ -438,17 +438,17 @@
     <header class="masthead">
       <div class="brand">
         <h1>AI 订阅与商户比价看板</h1>
-        <p>GitHub Actions 每小时计划采集 · 打开页面每分钟检查已发布快照 · 无示例报价</p>
+        <p>商家优先 · 公开报价证据 · 市场汇总每小时计划更新</p>
       </div>
       <div class="status-bar">
-        <span class="stat-pill" id="fx-pill">汇率 USD/CNY: --</span>
+        <span class="stat-pill" id="fx-pill">已核查商家：--</span>
         <span class="stat-pill" id="updated-pill">上次更新: --</span>
-        <button class="btn-refresh" id="refresh-btn" type="button">↻ 实时刷新</button>
+        <button class="btn-refresh" id="refresh-btn" type="button">↻ 刷新页面数据</button>
       </div>
     </header>
 
     <div class="compliance-note">
-      <strong>数据说明：</strong>官方订阅为基准价与汇率折算；市场公开汇总单独展示。商家级联系方式仅收录经过授权且可核验的官方经营资料，不使用示例商家、虚构报价或伪造价格走势。第三方渠道不等于官方授权；共享、临时账号、接码及不明凭据等高风险渠道不提供购买或联系方式推荐。
+      <strong>数据说明：</strong>不展示官方订阅报价。优先列出第三方商家公开报价、经营联系方式、原始来源、地区与计费条件。独立商家条目为注明时间的公开页面核查，不表示实时库存或完成交易验证；三站授权汇总另列。风险是有限证据的估计，不是担保。
     </div>
 
     <nav class="tabs" id="category-tabs" aria-label="商品分类"></nav>
@@ -461,13 +461,13 @@
         placeholder="搜索套餐、商户、域名或关键词（如 Plus、Pro、Cursor、质保）..."
       />
       <select id="platform-filter" class="select-ctrl" aria-label="来源平台筛选">
-        <option value="ALL">全部来源平台</option>
+        <option value="ALL">全部商家</option>
       </select>
       <select id="sort-select" class="select-ctrl" aria-label="排序方式">
         <option value="recommended">推荐排序</option>
-        <option value="price_asc">价格从低到高</option>
-        <option value="price_desc">价格从高到低</option>
-        <option value="platform">按来源平台</option>
+        <option value="price_asc">同产品同币种低到高</option>
+        <option value="price_desc">同产品同币种高到低</option>
+        <option value="platform">按商家</option>
       </select>
       <label class="risk-toggle">
         <input id="hide-high-risk" type="checkbox" />
@@ -480,8 +480,15 @@
       <span id="risk-summary"></span>
     </div>
 
+
+    <main id="offers-container"></main>
+
+    <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+      <button class="btn-load-more" id="load-more-btn" type="button">加载更多报价</button>
+    </div>
+
     <section class="market-panel" aria-label="真实市场观察">
-      <h2>真实市场观察 · 每小时采样</h2>
+      <h2>辅助参考 · 市场汇总（非商家明细）</h2>
       <div class="sources-grid">
         <div class="source-card"><strong><a href="https://priceai.cc/" target="_blank" rel="noopener noreferrer">PriceAI · priceai.cc</a></strong><br/>仅来源入口；逐条报价及批量数据需获得书面授权。<a href="https://github.com/dimthink/PriceAI/blob/main/DATA_LICENSE.md" target="_blank" rel="noopener noreferrer">数据政策</a></div>
         <div class="source-card"><strong><a href="https://aiprice.club/" target="_blank" rel="noopener noreferrer">AI价网 · aiprice.club</a></strong><br/>同团队 <a href="https://priceai.club/open-data" target="_blank" rel="noopener noreferrer">PriceAI.club 开放汇总</a>，CC BY 4.0，按小时取样；不提供逐商家联系方式。</div>
@@ -491,14 +498,8 @@
       <p>数据来源：PriceAI（priceai.club），<a href="https://priceai.club/open-data" target="_blank" rel="noopener noreferrer">CC BY 4.0 开放数据</a>；与 aiprice.club 同源，非 priceai.cc。仅统计标准套餐公开报价，不代表实际商家信誉或可购买资格。走势仅来自成功取得的历史采样。</p>
       <div class="market-scroll" id="market-rows"></div>
     </section>
-    <main id="offers-container"></main>
-
-    <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
-      <button class="btn-load-more" id="load-more-btn" type="button">加载更多报价</button>
-    </div>
-
     <footer>
-      <span>数据快照路径：<code>./data/prices.json</code>（支持 GitHub Actions 自动提交）</span>
+      <span>商家报价：<code>./data/prices.json</code> · 市场采样：<code>./data/market.json</code></span>
       <span>开源参考架构 · 请遵守数据源 robots.txt 与服务条款</span>
     </footer>
   </div>
@@ -508,8 +509,8 @@
   <script>
     (() => {
       const PAGE_SIZE = 24;
-      const RISK_LABEL = { low: '低风险', medium: '中风险', high: '高风险' };
-      const RISK_RANK = { low: 0, medium: 1, high: 2 };
+      const RISK_LABEL = { lower: '授权证据较强', medium: '中风险', high: '高风险', unknown: '待核验' };
+      const RISK_RANK = { lower: 0, medium: 1, unknown: 2, high: 3 };
 
       const state = {
         snapshot: null,
@@ -617,43 +618,33 @@
       }
 
       function populatePlatforms() {
-        const platforms = state.snapshot?.stats?.platforms || [];
+        const platforms = [...new Set((state.snapshot?.offers||[]).map(o=>o.merchant))].sort();
         const prev = state.platform;
-        el.platform.innerHTML = `<option value="ALL">全部来源平台</option>` +
+        el.platform.innerHTML = `<option value="ALL">全部商家</option>` +
           platforms.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
         state.platform = platforms.includes(prev) ? prev : 'ALL';
         el.platform.value = state.platform;
       }
 
       function getFilteredOffers() {
-        const offers = state.snapshot?.offers || [];
         const kw = state.search.trim().toLowerCase();
-
-        const filtered = offers.filter(o => {
-          if (state.activeCategory !== 'ALL' && o.category !== state.activeCategory) return false;
-          if (state.platform !== 'ALL' && o.source_platform !== state.platform) return false;
-          if (state.hideHighRisk && o.risk_level === 'high') return false;
-          if (kw) {
-            const hay = `${o.title} ${o.category} ${o.sub_group} ${o.merchant_name} ${o.merchant_domain} ${o.source_platform} ${o.risk_reason}`.toLowerCase();
-            if (!hay.includes(kw)) return false;
+        return (state.snapshot?.offers||[]).filter(o =>
+          (state.activeCategory==='ALL'||o.category===state.activeCategory) &&
+          (state.platform==='ALL'||o.merchant===state.platform) &&
+          (!state.hideHighRisk||o.risk!=='high') &&
+          (!kw||[o.merchant,o.category,o.product,o.region,o.terms,o.riskReason].join(' ').toLowerCase().includes(kw))
+        ).sort((a,b)=>{
+          const group=(a.category+' '+a.product).localeCompare(b.category+' '+b.product);
+          if(group) return group;
+          if(state.sort==='platform') return a.merchant.localeCompare(b.merchant);
+          if(state.sort==='price_asc'||state.sort==='price_desc'){
+            const unit=(a.currency+' '+a.unit).localeCompare(b.currency+' '+b.unit);
+            if(unit) return unit;
+            if(a.price==null||b.price==null) return Number(a.price==null)-Number(b.price==null);
+            return state.sort==='price_asc'?a.price-b.price:b.price-a.price;
           }
-          return true;
+          return (RISK_RANK[a.risk]??3)-(RISK_RANK[b.risk]??3)||a.merchant.localeCompare(b.merchant);
         });
-
-        filtered.sort((a, b) => {
-          if (state.sort === 'price_asc') return a.price_cny - b.price_cny;
-          if (state.sort === 'price_desc') return b.price_cny - a.price_cny;
-          if (state.sort === 'platform') {
-            return a.source_platform.localeCompare(b.source_platform, 'zh-CN') || (a.price_cny - b.price_cny);
-          }
-          // 推荐排序：低风险优先，其次评分高、价格低
-          const rDiff = (RISK_RANK[a.risk_level] ?? 2) - (RISK_RANK[b.risk_level] ?? 2);
-          if (rDiff !== 0) return rDiff;
-          const ratDiff = (b.platform_rating ?? 0) - (a.platform_rating ?? 0);
-          if (Math.abs(ratDiff) > 0.05) return ratDiff;
-          return a.price_cny - b.price_cny;
-        });
-        return filtered;
       }
 
       function renderMarket() {
@@ -681,106 +672,34 @@
 
       function renderOffers() {
         renderMarket();
-        const list = getFilteredOffers();
-        const slice = list.slice(0, state.visibleCount);
-
-        el.resultSummary.textContent = `当前匹配 ${list.length} 条报价（展示前 ${slice.length} 条）`;
-        const low = list.filter(o => o.risk_level === 'low').length;
-        const med = list.filter(o => o.risk_level === 'medium').length;
-        const high = list.filter(o => o.risk_level === 'high').length;
-        el.riskSummary.textContent = `低风险 ${low} · 中风险 ${med} · 高风险 ${high}`;
-
-        if (slice.length === 0) {
-          el.container.innerHTML = `<div class="empty-state">没有找到符合条件的报价，试试清空搜索词或切换分类。</div>`;
-          el.loadMoreWrap.style.display = 'none';
-          return;
-        }
-
-        // 按子分组聚合（严格保持子分组标题）
-        const groups = new Map();
-        slice.forEach(item => {
-          const key = state.activeCategory === 'ALL' ? `${item.category} · ${item.sub_group}` : item.sub_group;
-          if (!groups.has(key)) groups.set(key, []);
-          groups.get(key).push(item);
-        });
-
-        let html = '';
-        groups.forEach((items, groupName) => {
-          const minP = Math.min(...items.map(i => i.price_cny)).toFixed(2);
-          html += `<section class="subgroup">
-            <div class="subgroup-header">
-              <span class="subgroup-title">${esc(groupName)}</span>
-              <span class="subgroup-meta">${items.length} 条 · 最低 ¥${minP}</span>
-            </div>
-            <div class="offer-list">`;
-
-          items.forEach(o => {
-            const delta = Number(o.delta_7d_pct ?? 0);
-            const deltaCls = delta > 0 ? 'delta-up' : delta < 0 ? 'delta-down' : 'delta-flat';
-            const deltaText = (o.sparkline||[]).length < 2 ? '待积累' : delta > 0 ? `↑ ${delta.toFixed(1)}%` : delta < 0 ? `↓ ${Math.abs(delta).toFixed(1)}%` : '持平';
-            const warrantyText = o.warranty_days > 0 ? `质保 ${o.warranty_days} 天` : '无质保';
-            const refText = o.official_ref_cny ? `官价参考 ¥${Number(o.official_ref_cny).toFixed(0)}` : '无官价基准';
-            const isDemo = String(o.merchant_name || '').startsWith('示例') || String(o.source_platform || '').startsWith('示例');
-            const productUrl = isDemo ? '' : safeUrl(o.product_url);
-            const sourceUrl = isDemo ? '' : safeUrl(o.source_url);
-            const contactText = o.contact_value ? `${o.contact_channel}: ${o.contact_value}` : o.merchant_domain;
-
-            html += `<div class="offer-row">
-              <div>
-                <div class="offer-title-main">${esc(o.title)}</div>
-                <div class="offer-sub">
-                  <span class="tag">${esc(o.source_platform)}</span>
-                  <span class="tag">${esc(o.delivery_type)}</span>
-                  <span class="tag">${esc(warrantyText)}</span>
-                  ${o.platform_rating ? `<span>★ ${Number(o.platform_rating).toFixed(1)}</span>` : ''}
-                </div>
-              </div>
-              <div class="price-cell">
-                <div class="price-now">¥${Number(o.price_cny).toFixed(2)}</div>
-                <div class="price-ref">${esc(refText)}</div>
-              </div>
-              <div class="spark-cell">
-                ${renderSparkline(o.sparkline)}
-                <span class="${deltaCls}">${deltaText}</span>
-              </div>
-              <div>
-                <span class="risk-badge risk-${esc(o.risk_level)}">${esc(RISK_LABEL[o.risk_level] || '未知风险')}</span>
-                <div class="risk-reason">${esc(o.risk_reason)}</div>
-              </div>
-              <div>
-                <div class="merchant-name">${esc(o.merchant_name)}</div>
-                <button class="contact-pill" type="button" data-copy="${esc(isDemo ? "示例联系方式（不用于联系）" : (o.contact_value || o.merchant_domain))}" title="点击复制联系方式">
-                  📋 ${esc(isDemo ? "示例联系方式" : contactText)}
-                </button>
-              </div>
-              <div class="actions-cell">
-                ${productUrl ? `<a class="link-btn" href="${esc(productUrl)}" target="_blank" rel="noopener noreferrer">查看直达</a>` : `<span class="source-link">${isDemo ? "示例（不提供购买链接）" : "无有效链接"}</span>`}
-                ${sourceUrl ? `<a class="source-link" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">来源页 ↗</a>` : ''}
-              </div>
-            </div>`;
-          });
-          html += `</div></section>`;
-        });
-
-        el.container.innerHTML = html;
-
-        el.container.querySelectorAll('.contact-pill').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const val = btn.dataset.copy;
-            if (!val) return;
-            navigator.clipboard?.writeText(val).then(
-              () => showToast(`已复制：${val}`),
-              () => showToast(`请手动复制：${val}`)
-            );
-          });
-        });
-
-        if (list.length > state.visibleCount) {
-          el.loadMoreWrap.style.display = 'block';
-          el.loadMoreBtn.textContent = `加载更多报价（剩余 ${list.length - state.visibleCount} 条）`;
+        const list=getFilteredOffers(), visible=list.slice(0,state.visibleCount);
+        el.resultSummary.textContent='匹配 '+list.length+' 条商家报价/询价入口 · '+new Set(list.map(o=>o.merchant)).size+' 家商家';
+        el.riskSummary.textContent=['lower','medium','unknown','high'].map(r=>RISK_LABEL[r]+' '+list.filter(o=>o.risk===r).length).join(' · ');
+        if(!visible.length){
+          el.container.textContent='本分类暂无已核查的独立商家资料。下方市场汇总仅作参考，未公开逐商家联系人。';
         } else {
-          el.loadMoreWrap.style.display = 'none';
+          const groups=new Map();
+          visible.forEach(o=>{const key=o.category+' · '+o.product;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(o)});
+          el.container.innerHTML=[...groups].map(([group,items])=>
+            '<section class="subgroup"><div class="subgroup-header"><span class="subgroup-title">'+esc(group)+'</span><span class="subgroup-meta">'+items.length+' 条</span></div><div class="offer-list">'+items.map(o=>{
+              const source=safeUrl(o.source), contact=safeUrl(o.contactUrl), proof=safeUrl(o.proof);
+              const price=o.price==null?'询价':(o.currency==='%'?Number(o.price).toFixed(1)+'%':esc(o.currency)+' '+Number(o.price).toFixed(2));
+              const isLink=o.contact.includes('表')||o.contact.includes('页面')||o.contact.includes('联系销售');
+              return '<div class="offer-row"><div><div class="offer-title-main">'+esc(o.product)+'</div><div class="offer-sub"><span class="tag">'+esc(o.region)+'</span><span>人工核查</span></div><div class="risk-reason">'+esc(o.terms)+'</div></div>'
+                +'<div class="price-cell"><div class="price-now">'+price+'</div><div class="price-ref">'+esc(o.unit)+'</div></div>'
+                +'<div class="spark-cell">未持续采集<br>'+esc(formatTime(o.observed_at))+'</div>'
+                +'<div><span class="risk-badge risk-'+(o.risk==='lower'?'low':o.risk==='high'?'high':'medium')+'">'+esc(RISK_LABEL[o.risk]||'待核验')+'</span><div class="risk-reason">'+esc(o.riskReason)+'</div>'+(proof?'<a class="source-link" href="'+esc(proof)+'" target="_blank" rel="noopener noreferrer">证据 ↗</a>':'')+'</div>'
+                +'<div><div class="merchant-name">'+esc(o.merchant)+'</div><button class="contact-pill" type="button" data-copy="'+esc(isLink?contact:o.contact)+'">📋 '+esc(o.contact)+'</button>'+(contact?'<br><a class="source-link" href="'+esc(contact)+'" target="_blank" rel="noopener noreferrer">商务联系 ↗</a>':'')+'</div>'
+                +'<div class="actions-cell">'+(source?'<a class="link-btn" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">原始报价 ↗</a>':'')+'</div></div>';
+            }).join('')+'</div></section>').join('');
+          el.container.querySelectorAll('.contact-pill').forEach(btn=>btn.addEventListener('click',async()=>{
+            const value=btn.dataset.copy;
+            try {await navigator.clipboard.writeText(value);showToast('已复制：'+value)}
+            catch{showToast('请手动复制：'+value)}
+          }));
         }
+        el.loadMoreWrap.style.display=list.length>state.visibleCount?'block':'none';
+        el.loadMoreBtn.textContent='加载更多商家（剩余 '+Math.max(0,list.length-state.visibleCount)+' 条）';
       }
 
       const STALE_MS = 130 * 60 * 1000;
@@ -824,24 +743,24 @@
             state.market = next;
           } else state.feed.market = 'failed';
 
-          const data = state.snapshot, fx = data?.exchange_rate;
-          el.fxPill.textContent = fx ? '汇率 USD/CNY: '+fx.rate+' ('+fx.source+')' : '汇率: --';
+          const data = state.snapshot;
+          el.fxPill.textContent = '独立商家：'+new Set((data?.offers||[]).map(o=>o.merchant)).size+' 家';
           const flags = [];
-          if(state.feed.prices==='failed') flags.push('基准读取失败'+(data?'（保留旧数据）':''));
-          else if(state.feed.prices==='unchanged') flags.push('基准快照未变');
-          else flags.push('基准快照已读取');
-          if(data && isOld(data.generated_at)) flags.push('快照超过 130 分钟或时间未知');
+          if(state.feed.prices==='failed') flags.push('商家目录读取失败'+(data?'（保留旧数据）':''));
+          else if(state.feed.prices==='unchanged') flags.push('商家目录未变');
+          else flags.push('商家目录已读取');
+          if(data) flags.push('手动核查时间（并非实时价）');
           el.updatedPill.textContent = flags.join(' · ')+' · '+formatTime(data?.generated_at);
           buildTabs();
           populatePlatforms();
           renderOffers();
           if(!data) {
-            el.container.textContent = '官方基准暂不可用；市场汇总独立显示。';
-            el.resultSummary.textContent = '基准加载失败';
+            el.container.textContent = '商家目录暂不可用；市场汇总独立显示。';
+            el.resultSummary.textContent = '商家目录加载失败';
           }
           if(isManual) {
             const failed = state.feed.prices==='failed'||state.feed.market==='failed';
-            const stale = !data||isOld(data.generated_at)||!state.market||isOld(state.market.source_updated_at)||state.market.status!=='ok';
+            const stale = !data||!state.market||isOld(state.market.source_updated_at)||state.market.status!=='ok';
             showToast(failed?'部分或全部读取失败；保留有效旧数据':stale?'已检查快照，部分数据未刷新或已过期':'已检查发布快照'+(state.feed.prices==='unchanged'&&state.feed.market==='unchanged'?'（未变）':''));
           }
         } finally {
