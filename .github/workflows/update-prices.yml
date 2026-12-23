@@ -1,21 +1,32 @@
-name: Update AI Pricing Data
+name: Update AI Price Snapshot
+
 on:
   schedule:
-    # 北京时间每天09:00 (UTC+08); GitHub 可能延迟实际启动。
-    - cron: '0 1 * * *'
-  workflow_dispatch:
+    - cron: '17 * * * *'
   push:
     branches: [main]
     paths:
-      - 'collector/update_prices.py'
+      - 'public/index.html'
+      - 'collector/market_watch.py'
+      - 'collector/tests/test_market_watch.py'
       - '.github/workflows/update-prices.yml'
+  workflow_dispatch:
+    inputs:
+      offline_mode:
+        description: '仅测试离线回退，不修改线上价格数据'
+        type: boolean
+        required: false
+        default: false
+
 permissions:
   contents: write
+
 concurrency:
   group: price-update-pipeline
   cancel-in-progress: false
+
 jobs:
-  update-prices:
+  collect-and-publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -26,46 +37,70 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - name: Validate collector and truthful history
+          python-version: '3.12'
+
+      - name: 校验采集器并决定本小时是否需要请求数据源
+        id: gate
         run: |
-          python3 -m py_compile collector/update_prices.py collector/market_watch.py
-          PYTHONPATH=collector python3 -m unittest discover -s collector/tests -p test_market_watch.py
-          PYTHONPATH=collector python3 -m unittest discover -s collector/tests -p test_daily_update.py
-      - name: Refresh licensed single-source aggregate only when due
-        run: |
+          python3 -m py_compile collector/market_watch.py
+          PYTHONPATH=collector python3 -m unittest discover -s collector/tests -p 'test_market_watch.py'
           python3 - <<'PY'
-          import json
+          import json, os
           from datetime import datetime, timezone
           from pathlib import Path
-          from collector.market_watch import refresh
-          p = Path("public/data/market.json")
           try:
-              last=datetime.fromisoformat(json.loads(p.read_text())["checked_at"].replace("Z","+00:00"))
-              due=(datetime.now(timezone.utc)-last).total_seconds()>=3600
-          except (OSError,ValueError,KeyError,TypeError): due=True
-          if due: refresh(p)
-          else: print("Retain recent source observation; no duplicate fetch.")
+              last = json.loads(Path("public/data/market.json").read_text())["checked_at"]
+              checked = datetime.fromisoformat(last.replace("Z", "+00:00"))
+              age = (datetime.now(timezone.utc) - checked).total_seconds()
+          except (OSError, ValueError, TypeError, KeyError):
+              age = -1
+          # Serialize all triggers and avoid an additional successful or failed source request
+          # within 60 minutes. If a scheduled job arrives early it waits for the next run.
+          due = not (0 <= age < 3600)
+          if not due:
+              print(f"上次联网检查距今 {age/60:.1f} 分钟；保留原始价格和采集时间。")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("due=" + ("true" if due else "false"), file=f)
           PY
-      - name: Refresh FX and truthful summary
-        env:
-          SKIP_LINK_QA: '1'
-        run: python3 collector/update_prices.py
-      - name: Commit only generated data
+
+      - name: 离线回退测试（不发布）
+        if: inputs.offline_mode == true
         run: |
-          if git diff --quiet -- public/data/prices.json public/data/qa_report.json public/data/market.json; then exit 0; fi
+          cp public/data/market.json "$RUNNER_TEMP/market-offline.json"
+          python3 collector/market_watch.py --offline --json "$RUNNER_TEMP/market-offline.json"
+          python3 -c 'import json,os; assert json.load(open(os.path.join(os.environ["RUNNER_TEMP"],"market-offline.json")))["status"] in ("stale","unavailable")'
+
+      - name: 获取带来源时间戳的公开汇总
+        if: inputs.offline_mode != true && steps.gate.outputs.due == 'true'
+        run: python3 collector/market_watch.py
+
+      - name: 提交快照并安全处理与网页部署的并发更新
+        if: inputs.offline_mode != true && steps.gate.outputs.due == 'true'
+        run: |
+          if test -z "$(git status --porcelain -- public/data/market.json)"; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           BASE="$(git rev-parse HEAD)"
-          git add -- public/data/prices.json public/data/qa_report.json public/data/market.json
-          git commit -m "chore: daily FX and licensed market snapshot $(date -u +'%Y-%m-%d')"
+          git add -- public/data/market.json
+          git commit -m "chore(data): 更新公开市场价格快照 [$(date -u +'%Y-%m-%d %H:%M UTC')]"
           for attempt in 1 2 3; do
             if git push origin HEAD:refs/heads/main; then exit 0; fi
             git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main
-            if ! git diff --quiet "$BASE" origin/main -- public/data/prices.json public/data/qa_report.json public/data/market.json collector/update_prices.py collector/market_watch.py .github/workflows/update-prices.yml; then
-              echo "::error::Concurrent data or collector changes; not overwriting"; exit 1
+            if ! git diff --quiet "$BASE" origin/main -- public/data/market.json collector/market_watch.py .github/workflows/update-prices.yml; then
+              echo "::error::远端已有新快照或采集逻辑更新，为避免覆盖，本次不推送。"; exit 1
             fi
             git rebase origin/main
             BASE="$(git rev-parse HEAD^)"
           done
           exit 1
+
+      - name: 确认快照有效（抓取失败仍保留旧行情并标记陈旧）
+        if: inputs.offline_mode != true && steps.gate.outputs.due == 'true'
+        run: |
+          python3 - <<'PY'
+          import json
+          d = json.load(open("public/data/market.json"))
+          if d.get("status") != "ok" or not d.get("rows"):
+              raise SystemExit("公开汇总未更新；已保留最后可用快照，本次不算采集成功。")
+          print(f"有效产品数：{len(d['rows'])}；源更新时间：{d['source_updated_at']}")
+          PY
