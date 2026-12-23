@@ -3,7 +3,377 @@
   "source": "https://priceai.club/open-data/plans.json",
   "attribution": "PriceAI（priceai.club），CC BY 4.0；与 AI价网（aiprice.club）同源",
   "license_url": "https://priceai.club/open-data",
-  "status": "unavailable",
-  "rows": [],
-  "message": "等待首次成功采集；未展示模拟商家。"
+  "status": "ok",
+  "checked_at": "2026-12-23T04:09:29Z",
+  "source_updated_at": "2026-12-23T03:51:51Z",
+  "rows": [
+    {
+      "id": "gpt-go",
+      "category": "ChatGPT",
+      "name": "ChatGPT Go",
+      "low_cny": 26.88,
+      "shop_count": 464,
+      "source_updated_at": "2026-12-23T03:51:03Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:51:03Z",
+          "low_cny": 26.88
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "gpt-plus",
+      "category": "ChatGPT",
+      "name": "ChatGPT Plus",
+      "low_cny": 11.88,
+      "shop_count": 1245,
+      "source_updated_at": "2026-12-23T03:51:51Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:51:51Z",
+          "low_cny": 11.88
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "gpt-pro",
+      "category": "ChatGPT",
+      "name": "ChatGPT Pro",
+      "low_cny": 337.5,
+      "shop_count": 223,
+      "source_updated_at": "2026-12-23T03:48:17Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:48:17Z",
+          "low_cny": 337.5
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "gpt-team",
+      "category": "ChatGPT",
+      "name": "ChatGPT Team",
+      "low_cny": 8,
+      "shop_count": 340,
+      "source_updated_at": "2026-12-23T03:51:51Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:51:51Z",
+          "low_cny": 8
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "gpt-team-5x",
+      "category": "ChatGPT",
+      "name": "ChatGPT Team 5x",
+      "low_cny": 32.3,
+      "shop_count": 158,
+      "source_updated_at": "2026-12-23T03:51:51Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:51:51Z",
+          "low_cny": 32.3
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "claude-max-20x",
+      "category": "Claude",
+      "name": "Claude Max 20x",
+      "low_cny": 1170,
+      "shop_count": 264,
+      "source_updated_at": "2026-12-23T03:51:03Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:51:03Z",
+          "low_cny": 1170
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "claude-max-5x",
+      "category": "Claude",
+      "name": "Claude Max 5x",
+      "low_cny": 490,
+      "shop_count": 315,
+      "source_updated_at": "2026-12-23T03:51:03Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:51:03Z",
+          "low_cny": 490
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "claude-pro",
+      "category": "Claude",
+      "name": "Claude Pro",
+      "low_cny": 139,
+      "shop_count": 302,
+      "source_updated_at": "2026-12-23T03:45:04Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:45:04Z",
+          "low_cny": 139
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "claude-team",
+      "category": "Claude",
+      "name": "Claude Team",
+      "low_cny": 1230,
+      "shop_count": 14,
+      "source_updated_at": "2026-12-23T03:40:59Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:40:59Z",
+          "low_cny": 1230
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "gemini-plus",
+      "category": "Gemini",
+      "name": "Gemini Plus",
+      "low_cny": 16,
+      "shop_count": 103,
+      "source_updated_at": "2026-12-23T03:51:03Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:51:03Z",
+          "low_cny": 16
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "gemini-pro",
+      "category": "Gemini",
+      "name": "Gemini Pro",
+      "low_cny": 33,
+      "shop_count": 549,
+      "source_updated_at": "2026-12-23T03:51:51Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:51:51Z",
+          "low_cny": 33
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "grok",
+      "category": "Grok",
+      "name": "Grok",
+      "low_cny": 0.04,
+      "shop_count": 41,
+      "source_updated_at": "2026-12-23T03:44:48Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:44:48Z",
+          "low_cny": 0.04
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "grok-plus",
+      "category": "Grok",
+      "name": "Grok Plus",
+      "low_cny": 36.8,
+      "shop_count": 332,
+      "source_updated_at": "2026-12-23T03:51:03Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:51:03Z",
+          "low_cny": 36.8
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "grok-premium",
+      "category": "Grok",
+      "name": "Grok Premium",
+      "low_cny": 128,
+      "shop_count": 285,
+      "source_updated_at": "2026-12-23T03:51:51Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:51:51Z",
+          "low_cny": 128
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "supergrok-heavy",
+      "category": "Grok",
+      "name": "SuperGrok Heavy",
+      "low_cny": 396,
+      "shop_count": 6,
+      "source_updated_at": "2026-12-23T03:44:32Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:44:32Z",
+          "low_cny": 396
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "x-premium",
+      "category": "Grok",
+      "name": "X Premium",
+      "low_cny": 82,
+      "shop_count": 7,
+      "source_updated_at": "2026-12-23T03:44:48Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:44:48Z",
+          "low_cny": 82
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "canva",
+      "category": "编程与创作",
+      "name": "Canva",
+      "low_cny": 51,
+      "shop_count": 36,
+      "source_updated_at": "2026-12-23T03:44:48Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:44:48Z",
+          "low_cny": 51
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "copilot",
+      "category": "编程与创作",
+      "name": "Copilot",
+      "low_cny": 1,
+      "shop_count": 14,
+      "source_updated_at": "2026-12-23T03:44:48Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:44:48Z",
+          "low_cny": 1
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "cursor",
+      "category": "编程与创作",
+      "name": "Cursor",
+      "low_cny": 49.9,
+      "shop_count": 109,
+      "source_updated_at": "2026-12-23T03:51:03Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:51:03Z",
+          "low_cny": 49.9
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "midjourney",
+      "category": "编程与创作",
+      "name": "Midjourney",
+      "low_cny": 80,
+      "shop_count": 2,
+      "source_updated_at": "2026-12-23T03:44:24Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:44:24Z",
+          "low_cny": 80
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "sora",
+      "category": "编程与创作",
+      "name": "Sora",
+      "low_cny": 30,
+      "shop_count": 1,
+      "source_updated_at": "2026-12-23T03:45:04Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:45:04Z",
+          "low_cny": 30
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "suno",
+      "category": "编程与创作",
+      "name": "Suno",
+      "low_cny": 30,
+      "shop_count": 7,
+      "source_updated_at": "2026-12-23T03:44:56Z",
+      "history": [
+        {
+          "at": "2026-12-23T03:44:56Z",
+          "low_cny": 30
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    },
+    {
+      "id": "windsurf",
+      "category": "编程与创作",
+      "name": "Windsurf",
+      "low_cny": 0.15,
+      "shop_count": 1,
+      "source_updated_at": "2026-12-22T17:02:54Z",
+      "history": [
+        {
+          "at": "2026-12-22T17:02:54Z",
+          "low_cny": 0.15
+        }
+      ],
+      "risk": "渠道未核验",
+      "contact": "汇总接口不公开商家明细"
+    }
+  ]
 }

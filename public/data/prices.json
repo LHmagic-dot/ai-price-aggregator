@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-23T03:59:20Z",
+  "generated_at": "2026-12-23T04:09:28Z",
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
@@ -102,8 +102,10 @@
       "risk_level": "low",
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": null,
-      "sparkline": [],
-      "fetched_at": "2026-12-23T03:59:20Z",
+      "sparkline": [
+        1342.48
+      ],
+      "fetched_at": "2026-12-23T04:09:28Z",
       "dedup_key": "3d195bbcac722c1accc1"
     },
     {
@@ -131,8 +133,10 @@
       "risk_level": "low",
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": null,
-      "sparkline": [],
-      "fetched_at": "2026-12-23T03:59:20Z",
+      "sparkline": [
+        134.25
+      ],
+      "fetched_at": "2026-12-23T04:09:28Z",
       "dedup_key": "38163fa45793b17c0698"
     },
     {
@@ -160,8 +164,10 @@
       "risk_level": "low",
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": null,
-      "sparkline": [],
-      "fetched_at": "2026-12-23T03:59:20Z",
+      "sparkline": [
+        671.24
+      ],
+      "fetched_at": "2026-12-23T04:09:28Z",
       "dedup_key": "974290fcc375414f8262"
     },
     {
@@ -189,8 +195,10 @@
       "risk_level": "low",
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": null,
-      "sparkline": [],
-      "fetched_at": "2026-12-23T03:59:20Z",
+      "sparkline": [
+        134.25
+      ],
+      "fetched_at": "2026-12-23T04:09:28Z",
       "dedup_key": "b35cf54ada91cb1f2473"
     },
     {
@@ -218,8 +226,10 @@
       "risk_level": "low",
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": null,
-      "sparkline": [],
-      "fetched_at": "2026-12-23T03:59:20Z",
+      "sparkline": [
+        1678.03
+      ],
+      "fetched_at": "2026-12-23T04:09:28Z",
       "dedup_key": "7ecc2cebf6ffc1db802f"
     },
     {
@@ -247,8 +257,10 @@
       "risk_level": "low",
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": null,
-      "sparkline": [],
-      "fetched_at": "2026-12-23T03:59:20Z",
+      "sparkline": [
+        134.18
+      ],
+      "fetched_at": "2026-12-23T04:09:28Z",
       "dedup_key": "1107a54a4e7eb737d145"
     },
     {
@@ -276,8 +288,10 @@
       "risk_level": "low",
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": null,
-      "sparkline": [],
-      "fetched_at": "2026-12-23T03:59:20Z",
+      "sparkline": [
+        201.37
+      ],
+      "fetched_at": "2026-12-23T04:09:28Z",
       "dedup_key": "970205f69a153c1d0dd9"
     },
     {
@@ -305,8 +319,10 @@
       "risk_level": "low",
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": null,
-      "sparkline": [],
-      "fetched_at": "2026-12-23T03:59:20Z",
+      "sparkline": [
+        67.12
+      ],
+      "fetched_at": "2026-12-23T04:09:28Z",
       "dedup_key": "f347831dd7bf5ce94f85"
     },
     {
@@ -334,8 +350,10 @@
       "risk_level": "low",
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": null,
-      "sparkline": [],
-      "fetched_at": "2026-12-23T03:59:20Z",
+      "sparkline": [
+        134.25
+      ],
+      "fetched_at": "2026-12-23T04:09:28Z",
       "dedup_key": "9f813c5eaa7da4c65771"
     },
     {
@@ -363,8 +381,10 @@
       "risk_level": "low",
       "risk_reason": "官方直订渠道，无第三方代充与封号风险",
       "delta_7d_pct": null,
-      "sparkline": [],
-      "fetched_at": "2026-12-23T03:59:20Z",
+      "sparkline": [
+        201.37
+      ],
+      "fetched_at": "2026-12-23T04:09:28Z",
       "dedup_key": "28192ce7d472be7ffff4"
     }
   ]
