@@ -438,7 +438,7 @@
     <header class="masthead">
       <div class="brand">
         <h1>AI 订阅与商户比价看板</h1>
-        <p>指定三站发现商家 · 自主读取商家原站公开报价 · 每小时计划更新</p>
+        <p>三站价格观察 · 同口径真实走势图 · 授权公开汇总每小时计划更新</p>
       </div>
       <div class="status-bar">
         <span class="stat-pill" id="fx-pill">已核查商家：--</span>
@@ -448,7 +448,7 @@
     </header>
 
     <div class="compliance-note">
-      <strong>数据说明：</strong>只关注 PriceAI.cc、AI价网与货名单，不展示官方订阅和不属于三站的独立报价。三站完整名录不镜像：从有限来源发现商家，再直接观察其公开、允许自动读取的原始价格接口。仅显示筛选后的正常套餐标价，不展示高风险购买链接或联系方式号码；收录不代表可靠。
+      <strong>数据说明：</strong>重点观察 PriceAI.cc、AI价网与货名单的公开市场价格，不展示官方直订或逐商家购买信息。停止商家原站自动采集。站点采用 AI价网团队开放汇总，其他两站的有限价格观察用于用户个人分析。各站与交付方式的价格口径不同，不应直接混成同一曲线。
     </div>
 
     <nav class="tabs" id="category-tabs" aria-label="商品分类"></nav>
@@ -489,14 +489,14 @@
     </div>
 
     <section class="market-panel" aria-label="真实市场观察">
-      <h2>已授权的 AI价网市场汇总（非逐商家报价）</h2>
+      <h2>授权公开市场价格走势 · AI价网同源数据</h2>
       <div class="sources-grid">
         <div class="source-card"><strong><a href="https://priceai.cc/" target="_blank" rel="noopener noreferrer">PriceAI · priceai.cc</a></strong><br/>仅来源入口；逐条报价及批量数据需获得书面授权。<a href="https://github.com/dimthink/PriceAI/blob/main/DATA_LICENSE.md" target="_blank" rel="noopener noreferrer">数据政策</a></div>
         <div class="source-card"><strong><a href="https://aiprice.club/" target="_blank" rel="noopener noreferrer">AI价网 · aiprice.club</a></strong><br/>同团队 <a href="https://priceai.club/open-data" target="_blank" rel="noopener noreferrer">PriceAI.club 开放汇总</a>，CC BY 4.0，按小时取样；不提供逐商家联系方式。</div>
         <div class="source-card"><strong><a href="https://hmd.ngo/" target="_blank" rel="noopener noreferrer">货名单 · hmd.ngo</a></strong><br/>仅来源入口；风险报告供独立核查，整站转载受限，联系方式号码不公开。<a href="https://hmd.ngo/about" target="_blank" rel="noopener noreferrer">说明</a></div>
       </div>
       <p id="market-status">正在读取授权公开汇总…</p>
-      <p>数据来源：PriceAI（priceai.club），<a href="https://priceai.club/open-data" target="_blank" rel="noopener noreferrer">CC BY 4.0 开放数据</a>；与 aiprice.club 同源，非 priceai.cc。仅统计标准套餐公开报价，不代表实际商家信誉或可购买资格。走势仅来自成功取得的历史采样。</p>
+      <p>数据来源：PriceAI（priceai.club），<a href="https://priceai.club/open-data" target="_blank" rel="noopener noreferrer">CC BY 4.0 开放数据</a>；与 aiprice.club 同源，非 priceai.cc。仅统计标准套餐公开报价，不代表实际商家信誉或可购买资格。走势仅来自成功取得的历史采样。代充和长质保是两个不同且可能重叠的指标，分别追踪；不足两个观测点不画曲线。</p>
       <div class="market-scroll" id="market-rows"></div>
     </section>
     <footer>
@@ -664,10 +664,16 @@
         if(state.sort==='price_asc') rows.sort((a,b)=>a.low_cny-b.low_cny);
         else if(state.sort==='price_desc') rows.sort((a,b)=>b.low_cny-a.low_cny);
         if(!rows.length) { box.textContent='此分类暂无可授权接入的有效市场汇总；不使用演示报价或虚构联系人。'; return; }
-        box.innerHTML='<table class="market-table"><thead><tr><th>分类</th><th>标准产品</th><th>公开最低参考价</th><th>有货店数</th><th>真实观测走势</th><th>商家风险/联系方式</th></tr></thead><tbody>'+rows.map(r=>{
+        box.innerHTML='<table class="market-table"><thead><tr><th>分类</th><th>标准产品</th><th>代充最低 / 实测走势</th><th>长质保最低 / 实测走势</th><th>混合公开参考价（不同比较口径）</th><th>数据来源</th></tr></thead><tbody>'+rows.map(r=>{
+          function seriesCell(method){
+            if(!method) return '等待同口径采样';
+            const points=(method.history||[]).map(x=>Number(x.low_cny)).filter(Number.isFinite);
+            const move=points.length>1&&points[0]>0?(100*(points[points.length-1]-points[0])/points[0]).toFixed(1)+'%':'待积累';
+            return '¥'+Number(method.low_cny).toFixed(2)+'<br>'+esc(method.shops)+' 家有货 · '+(points.length>=2?renderSparkline(points)+' '+move+' · '+points.length+' 点':'首次采样');
+          }
           const history=(r.history||[]).map(x=>Number(x.low_cny)).filter(Number.isFinite);
           const trend=history.length>=2?renderSparkline(history)+' ('+history.length+' 点)':'待积累';
-          return '<tr><td>'+esc(r.category)+'</td><td>'+esc(r.name)+'</td><td>¥'+Number(r.low_cny).toFixed(2)+'</td><td>'+esc(r.shop_count)+'</td><td>'+trend+'</td><td>未核验 / 汇总不公开'+(safeUrl(r.source_page)?'<br><a href="'+esc(safeUrl(r.source_page))+'" target="_blank" rel="noopener noreferrer">同源产品目录 ↗</a>':'')+'</td></tr>'
+          return '<tr><td>'+esc(r.category)+'</td><td>'+esc(r.name)+'</td><td>'+seriesCell(r.methods?.topup)+'</td><td>'+seriesCell(r.methods?.warranty)+'</td><td>¥'+Number(r.low_cny).toFixed(2)+' · '+esc(r.shop_count)+' 家<br>'+trend+'</td><td>仅市场汇总'+(safeUrl(r.source_page)?'<br><a href="'+esc(safeUrl(r.source_page))+'" target="_blank" rel="noopener noreferrer">同源产品目录 ↗</a>':'')+'</td></tr>'
         }).join('')+'</tbody></table>';
       }
 
@@ -686,7 +692,7 @@
         el.resultSummary.textContent='匹配 '+list.length+' 条商家报价/询价入口 · '+new Set(list.map(o=>o.merchant)).size+' 家商家';
         el.riskSummary.textContent=['lower','medium','unknown','high'].map(r=>RISK_LABEL[r]+' '+list.filter(o=>o.risk===r).length).join(' · ');
         if(!visible.length){
-          el.container.textContent='本分类暂无已通过筛选的商家原站记录。上方可看原站比价目录，下方汇总并非逐店明细。';
+          el.container.textContent='按用户要求停止逐店爬虫。请查看下方公开市场价格走势。';
         } else {
           const groups=new Map();
           visible.forEach(o=>{const key=o.category+' · '+o.product;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(o)});
@@ -754,7 +760,7 @@
           } else state.feed.market = 'failed';
 
           const data = state.snapshot;
-          el.fxPill.textContent = '已直接读取商家：'+new Set((data?.offers||[]).map(o=>o.merchant)).size+' 家';
+          el.fxPill.textContent = '逐店采集已停止 · 记录：'+new Set((data?.offers||[]).map(o=>o.merchant)).size+' 家';
           const flags = [];
           if(state.feed.prices==='failed') flags.push('商家目录读取失败'+(data?'（保留旧数据）':''));
           else if(state.feed.prices==='unchanged') flags.push('商家目录未变');

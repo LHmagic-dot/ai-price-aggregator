@@ -17,10 +17,10 @@ CATEGORIES = ["ChatGPT", "Claude", "Gemini", "Grok", "编程与创作", "邮箱�
 # Only named product tiers; not listings for accounts, shared slots, SMS,
 # identity, verification credentials, or reverse-engineered relays.
 RULES = [
-    ("ChatGPT", r"^(gpt|chatgpt)[-_](plus|pro|team|business|go)(?:[-_]\d+x)?$"),
+    ("ChatGPT", r"^(gpt|chatgpt)[-_](plus|pro|team|business|go)(?:[-_](?:\d+x|100|200|500))?$"),
     ("Claude", r"^claude[-_](pro|max|team)(?:[-_]?(?:5x|20x))?$"),
-    ("Gemini", r"^(gemini|google-ai)[-_](pro|ultra|plus|advanced)$"),
-    ("Grok", r"^(grok|supergrok|x-premium)(?:[-_](pro|plus|premium|heavy))?$"),
+    ("Gemini", r"^(gemini|google-ai)[-_](pro|ultra|plus|advanced)(?:[-_](?:5x|20x))?$"),
+    ("Grok", r"^(grok|supergrok|x-premium)(?:[-_](pro|plus|premium|heavy|super|ultra))?$"),
     ("编程与创作", r"^(cursor|copilot|github-copilot|midjourney|windsurf|suno|canva|sora|replit)(?:[-_](pro|plus|basic|standard|premium|ultra|team|business))?$"),
 ]
 def now():
@@ -57,6 +57,26 @@ def normalize(feed, old):
         row = {"id":pid,"category":cat,"name":str(r.get("name") or pid)[:100],"low_cny":round(p,2),"shop_count":n,"source_updated_at":observed,"history":hist,"risk":"渠道未核验","contact":"汇总接口不公开商家明细"}
         if page == expected_page:
             row["source_page"] = page
+        # Separately track comparable upstream methods; these groups may overlap,
+        # and neither is a guarantee of merchant authorization or actual purchase price.
+        methods = {}
+        delivery = r.get("byDelivery") or {}
+        previous = prior.get(pid,{}).get("methods",{})
+        if isinstance(delivery,dict):
+            for key in ("topup","warranty"):
+                value = delivery.get(key)
+                if not isinstance(value,dict): continue
+                price=value.get("lowest")
+                shops=value.get("shops")
+                if not isinstance(price,(int,float)) or isinstance(price,bool) or not math.isfinite(price) or price<=0:
+                    continue
+                if not isinstance(shops,int) or isinstance(shops,bool) or shops<1:
+                    continue
+                past=previous.get(key,{}).get("history",[])
+                if not past or past[-1].get("at")!=observed:
+                    past=[*past,{"at":observed,"low_cny":round(price,2)}][-168:]
+                methods[key]={"low_cny":round(price,2),"shops":shops,"source_updated_at":observed,"history":past}
+        row["methods"]=methods
         rows.append(row)
     if not rows:
         raise ValueError("no eligible standard products in feed")
