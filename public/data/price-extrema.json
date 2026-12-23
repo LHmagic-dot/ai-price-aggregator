@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T01:14:16+08:00",
+  "checked_at": "2026-12-24T01:17:56+08:00",
   "status": "partial",
   "note": "有限直接网页核查。分类低价与同规格低价区分；未见全量同口径最高则为 null，不以首屏或历史样本冒充。官方值为收录地区的12月22日数据及12月23日汇率。不是实时逐笔报价镜像。",
   "rows": {
@@ -516,6 +516,65 @@
           "source_at": "2026-12-23T17:15:00+08:00",
           "checked_at": "2026-12-24T01:12:04+08:00",
           "url": "https://hmd.ngo/p/acct-chatgpt-plus"
+        }
+      }
+    },
+    "cursor-monthly": {
+      "official": null,
+      "sites": {
+        "aiprice.club": {
+          "low": 49.9,
+          "high": null,
+          "scope": "Cursor全分类在售最低，包含共用号/插件等不同交付，不是独享同档月卡的最低",
+          "comparable": false,
+          "source_at": "2026-12-24T00:13:00+08:00",
+          "checked_at": "2026-12-24T01:17:56+08:00",
+          "url": "https://aiprice.club/market/category/cursor"
+        }
+      }
+    },
+    "github-copilot-pro": {
+      "official": null,
+      "official_reference": {
+        "amount": 10,
+        "currency": "USD",
+        "period": "month",
+        "checked_at": "2026-12-24T01:17:56+08:00",
+        "url": "https://github.com/features/copilot/plans",
+        "scope": "Pro 单用户美国官网月价；没有可验证地区全表或当日汇率，不能声称人民币全球低/高"
+      },
+      "sites": {
+        "aiprice.club": {
+          "low": 74,
+          "high": null,
+          "scope": "Pro官网会员代充分组低价，商品标题未注明月数；混合权益¥1及100美元套餐不计为同档",
+          "comparable": false,
+          "source_at": "2026-12-24T00:10:00+08:00",
+          "checked_at": "2026-12-24T01:17:56+08:00",
+          "url": "https://aiprice.club/market/category/copilot"
+        }
+      }
+    },
+    "muse-acct": {
+      "official": null,
+      "sites": {
+        "aiprice.club": {
+          "low": 0.09,
+          "high": null,
+          "scope": "网页成品号分类最低，最低标题实际含邀请，不证明同额度独享账号价格",
+          "comparable": false,
+          "source_at": "2026-12-24T00:19:00+08:00",
+          "checked_at": "2026-12-24T01:17:56+08:00",
+          "url": "https://aiprice.club/market/category/muse"
+        },
+        "hmd.ngo": {
+          "low": 7.5,
+          "high": null,
+          "scope": "成品号分类在售最低；10亿至310亿额度及质保不同，不同规格不可作严格极值",
+          "comparable": false,
+          "source_at": "2026-12-23T23:02:00+08:00",
+          "checked_at": "2026-12-24T01:17:56+08:00",
+          "url": "https://hmd.ngo/p/muse-acct"
         }
       }
     }
