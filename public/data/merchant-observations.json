@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T00:44:41+08:00",
+  "checked_at": "2026-12-24T00:51:52+08:00",
   "note": "有限人工引用；商家标价非实付或品质证明。不含联系信息；源页面显示相对更新时间时不推算绝对时间。不得与分组观测或上游覆盖量合并。",
   "quotes": [
     {
@@ -56,6 +56,96 @@
       "source_at": "2026-12-24T00:06:00+08:00",
       "url": "https://hmd.ngo/p/claude-pro",
       "scope": "Claude Pro 直充月卡（iOS）"
+    },
+    {
+      "source": "priceai.cc",
+      "sku": "gpt-pro-5x",
+      "merchant": "小鸟 AI",
+      "cny": 601.25,
+      "source_recency": "35分钟前",
+      "url": "https://priceai.cc/products/chatgpt-pro-5x",
+      "scope": "Pro100 月卡直充，标称30天质保",
+      "checked_at": "2026-12-24T00:51:52+08:00"
+    },
+    {
+      "source": "aiprice.club",
+      "sku": "gpt-pro-5x",
+      "merchant": "Ai二向箔",
+      "cny": 660,
+      "source_recency": "6小时前",
+      "url": "https://aiprice.club/market/category/gpt-pro-100",
+      "scope": "Pro100 智利卡充月卡，标称30天质保",
+      "checked_at": "2026-12-24T00:51:52+08:00"
+    },
+    {
+      "source": "hmd.ngo",
+      "sku": "gpt-pro-5x",
+      "merchant": "JZ",
+      "cny": 580,
+      "source_at": "2026-12-23T23:20:00+08:00",
+      "url": "https://hmd.ngo/p/chatgpt-pro-5x",
+      "scope": "Pro100 瑞典卡充，标称订阅质保，期限未明",
+      "checked_at": "2026-12-24T00:51:52+08:00"
+    },
+    {
+      "source": "priceai.cc",
+      "sku": "gpt-pro-20x",
+      "merchant": "奥特曼 ai",
+      "cny": 992.01,
+      "source_recency": "26分钟前",
+      "url": "https://priceai.cc/products/chatgpt-pro-20x",
+      "scope": "Pro200 30天直充自己账号，标称质保30天",
+      "checked_at": "2026-12-24T00:51:52+08:00"
+    },
+    {
+      "source": "aiprice.club",
+      "sku": "gpt-pro-20x",
+      "merchant": "杰哥Ai铺",
+      "cny": 1111,
+      "source_recency": "11分钟前",
+      "url": "https://aiprice.club/market/category/gpt-pro-200",
+      "scope": "Pro200 月卡直充自己账号，标称质保30天",
+      "checked_at": "2026-12-24T00:51:52+08:00"
+    },
+    {
+      "source": "hmd.ngo",
+      "sku": "gpt-pro-20x",
+      "merchant": "HuaBF AI软件商城",
+      "cny": 960,
+      "source_at": "2026-12-24T00:20:00+08:00",
+      "url": "https://hmd.ngo/p/chatgpt-pro-20x",
+      "scope": "Pro200 自助卡充30天，标称质保30天",
+      "checked_at": "2026-12-24T00:51:52+08:00"
+    },
+    {
+      "source": "priceai.cc",
+      "sku": "claude-pro",
+      "merchant": "AI代充(全能王)",
+      "cny": 145.98,
+      "source_recency": "26分钟前",
+      "url": "https://priceai.cc/products/claude-pro-month",
+      "scope": "Claude Pro 一个月谷歌渠道充值，质保未明",
+      "checked_at": "2026-12-24T00:51:52+08:00"
+    },
+    {
+      "source": "aiprice.club",
+      "sku": "claude-pro",
+      "merchant": "AI源头小铺",
+      "cny": 140,
+      "source_recency": "1小时前",
+      "url": "https://aiprice.club/market/category/claude-pro",
+      "scope": "Claude Pro iOS充值，标称30天订阅质保",
+      "checked_at": "2026-12-24T00:51:52+08:00"
+    },
+    {
+      "source": "hmd.ngo",
+      "sku": "claude-pro",
+      "merchant": "数维AI",
+      "cny": 130,
+      "source_at": "2026-12-23T23:53:00+08:00",
+      "url": "https://hmd.ngo/p/claude-pro",
+      "scope": "Claude Pro 官方直充月卡，质保期限未明",
+      "checked_at": "2026-12-24T00:51:52+08:00"
     }
   ],
   "targets": {
