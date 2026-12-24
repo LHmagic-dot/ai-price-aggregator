@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T16:45:00+08:00",
+  "checked_at": "2026-12-24T17:15:00+08:00",
   "status": "partial",
-  "note": "本轮复核官方地区价和汇率未变；AI价网新增ChatGPT Plus与Claude Pro月付高价样本，不当作全站最高；货名单访问冷却，保留其已核报价。",
+  "note": "官方地区价/汇率与美区月费复核无变化；新增Grok Plus同档月付报价样本；货名单冷却，保留其已核报价。",
   "rows": {
     "gpt-plus-recharge": {
       "official": {
@@ -587,13 +587,16 @@
           "high": null,
           "scope": "分类代充低价；另核同价在售$8档直充，注明30天订阅质保",
           "comparable": true,
-          "source_at": "2026-12-24T11:01:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "source_at": "2026-12-24T15:55:00+08:00",
+          "checked_at": "2026-12-24T17:15:00+08:00",
           "url": "https://aiprice.club/market/category/grok-plus",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
-          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
+          "high_sample": 86,
+          "high_sample_checked_at": "2026-12-24T17:15:00+08:00",
+          "high_note": "AI价网15:55公开页；明示新版Grok/X/Cursor三合一Plus月卡充值、保订阅，报价行28分钟前。另见¥81.25新版月卡30天质保。仅作同档较高样本，非已核全站最高。"
         },
         "hmd.ngo": {
           "low": 48,
@@ -611,7 +614,7 @@
           "high_note": "只看有货、降序、全部展开；排除¥170未注明时长且有未解决举报；¥116明确8美元Plus月卡，是此站当前可见正常组最高挂牌，非三站整体极值。"
         }
       },
-      "audit_checked_at": "2026-12-24T14:45:00+08:00",
+      "audit_checked_at": "2026-12-24T17:15:00+08:00",
       "audit_status": "货名单同规格低和可见正常组高已核，三站最高未齐"
     },
     "grok-premium": {
