@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T17:15:00+08:00",
+  "checked_at": "2026-12-24T17:45:00+08:00",
   "status": "partial",
-  "note": "官方地区价/汇率与美区月费复核无变化；新增Grok Plus同档月付报价样本；货名单冷却，保留其已核报价。",
+  "note": "官方地区价格/汇率及美区月费无变化；新增Gemini Ultra 5x月付高价样本，货名单访问限制期间保留最后核实报价。",
   "rows": {
     "gpt-plus-recharge": {
       "official": {
@@ -452,10 +452,10 @@
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
           "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
-          "high_sample": 750,
-          "high_sample_checked_at": "2026-12-24T14:15:00+08:00",
-          "high_note": "AI价网页面14:09；有货5x一个月美区官方直充，订阅质保30天；商家行2小时前。已见较高样本，不是完整全站最高。",
-          "high_sample_page_at": "2026-12-24T14:09:00+08:00"
+          "high_sample": 825,
+          "high_sample_checked_at": "2026-12-24T17:45:00+08:00",
+          "high_note": "AI价网17:28公开分类页；有货Ultra 5x 100刀iOS月卡代充，订阅质保30天，商家行1小时前。已见较高同档样本，非全站最高；分类代充低¥480仅保到账，不纳入同条件极值。",
+          "high_sample_page_at": "2026-12-24T17:28:00+08:00"
         },
         "hmd.ngo": {
           "low": 480,
@@ -1337,7 +1337,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-24T14:45:00+08:00",
+  "official_checked_at": "2026-12-24T17:45:00+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 11,
