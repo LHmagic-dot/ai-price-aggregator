@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T16:15:00+08:00",
+  "checked_at": "2026-12-24T16:45:00+08:00",
   "status": "partial",
-  "note": "本轮复核官方价格概览12/22及汇率12/24未变；Gemini Pro新增已见同档月付高价样本，未证实全站最高；Grok新旧订阅口径复核。货名单访问限制，暂保留上次已核报价。",
+  "note": "本轮复核官方地区价和汇率未变；AI价网新增ChatGPT Plus与Claude Pro月付高价样本，不当作全站最高；货名单访问冷却，保留其已核报价。",
   "rows": {
     "gpt-plus-recharge": {
       "official": {
@@ -41,13 +41,16 @@
           "high": null,
           "scope": "条件/优惠环境报价，普通月付不可比",
           "comparable": false,
-          "source_at": "2026-12-24T10:40:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "source_at": "2026-12-24T16:30:00+08:00",
+          "checked_at": "2026-12-24T16:45:00+08:00",
           "url": "https://aiprice.club/market/category/gpt-plus",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "相关分类，非精确商品",
-          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
+          "high_sample": 134,
+          "high_sample_checked_at": "2026-12-24T16:45:00+08:00",
+          "high_note": "AI价网16:30公开类别；明确菲律宾版Plus月卡直充自己的账号、订阅质保一个月；报价行30分钟前。已见月付高价样本，来源页未穷尽全部同规格挂牌，不代表该站最高。"
         },
         "hmd.ngo": {
           "low": 104,
@@ -65,7 +68,7 @@
           "high_note": "降序有货及展开后可见月付直充30天质保样本；更高混入其他档或时长不明，非真实最高"
         }
       },
-      "audit_checked_at": "2026-12-24T14:45:00+08:00",
+      "audit_checked_at": "2026-12-24T16:45:00+08:00",
       "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "gpt-pro-5x": {
@@ -240,13 +243,16 @@
           "high": null,
           "scope": "代充分组低价；月卡已核，未承诺全月售后",
           "comparable": true,
-          "source_at": "2026-12-24T12:11:00+08:00",
-          "checked_at": "2026-12-24T12:15:37+08:00",
+          "source_at": "2026-12-24T16:28:00+08:00",
+          "checked_at": "2026-12-24T16:45:00+08:00",
           "url": "https://aiprice.club/market/category/claude-pro",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
-          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
+          "high_sample": 187,
+          "high_sample_checked_at": "2026-12-24T16:45:00+08:00",
+          "high_note": "AI价网16:28公开类别；美区官方卡付代充月卡、商家描述质保订阅不保封号；页面标签无质保，与描述冲突；报价行21小时前。已见月付高价样本，来源页未穷尽全部同规格挂牌，不代表该站最高。"
         },
         "hmd.ngo": {
           "low": 128,
@@ -264,7 +270,7 @@
           "high_sample_checked_at": "2026-12-24T12:15:37+08:00"
         }
       },
-      "audit_checked_at": "2026-12-24T14:45:00+08:00",
+      "audit_checked_at": "2026-12-24T16:45:00+08:00",
       "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "claude-max-5x": {
