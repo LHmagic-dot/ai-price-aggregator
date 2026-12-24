@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T01:25:15+08:00",
+  "checked_at": "2026-12-24T11:15:57+08:00",
   "status": "partial",
-  "note": "有限直接网页核查。分类低价与同规格低价区分；未见全量同口径最高则为 null，不以首屏或历史样本冒充。官方值为收录地区的12月22日数据及12月23日汇率。不是实时逐笔报价镜像。",
+  "note": "逐项审查25款及三站链接/价格口径。仅同规格直接可核的源站报价入曲线；分类价、历史报价、异常条件价不当作当前极值。官方地区样本日期12月22日，汇率12月23日，美国美元月费11款已复核。25款已审查不等于25款完整验证，三站最高仍缺。",
   "rows": {
     "gpt-plus-recharge": {
       "official": {
@@ -17,9 +17,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
-        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_verified_at": "2026-12-24T11:15:57+08:00",
         "us_official_source": "https://chatgpt.com/pricing/",
-        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_checked_at": "2026-12-24T11:15:57+08:00",
         "overview_fx_date": "2026-12-23",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
         "high_source_note": "页面显示1天前"
@@ -28,20 +28,26 @@
         "priceai.cc": {
           "low": 108.95,
           "high": null,
-          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径；此前分类观察时间见 checked_at；本轮未确认新的同规格报价，不冒充实时",
           "comparable": false,
           "source_recency": "1–3分钟前（页面显示）",
           "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://priceai.cc/products/chatgpt-plus-recharge"
+          "url": "https://priceai.cc/products/chatgpt-plus-recharge",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
           "low": 21.37,
           "high": null,
-          "scope": "网站代充分组最低，期限/条件未完全核实",
+          "scope": "条件/优惠环境报价，普通月付不可比",
           "comparable": false,
-          "source_at": "2026-12-24T00:41:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://aiprice.club/market/category/gpt-plus"
+          "source_at": "2026-12-24T10:40:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://aiprice.club/market/category/gpt-plus",
+          "high_comparable": false,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品",
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
         },
         "hmd.ngo": {
           "low": 78,
@@ -49,10 +55,14 @@
           "scope": "商品页有货最低；该套餐分类；最高未公示",
           "comparable": true,
           "source_at": "2026-12-23T11:29:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://hmd.ngo/p/chatgpt-plus"
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://hmd.ngo/p/chatgpt-plus",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         }
-      }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "gpt-pro-5x": {
       "official": {
@@ -67,9 +77,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
-        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_verified_at": "2026-12-24T11:15:57+08:00",
         "us_official_source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_checked_at": "2026-12-24T11:15:57+08:00",
         "overview_fx_date": "2026-12-23",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
         "high_source_note": "页面显示1天前"
@@ -78,35 +88,45 @@
         "priceai.cc": {
           "low": 601.25,
           "high": null,
-          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径；此前分类观察时间见 checked_at；本轮未确认新的同规格报价，不冒充实时",
           "comparable": false,
           "source_recency": "1–3分钟前（页面显示）",
           "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://priceai.cc/products/chatgpt-pro-5x"
+          "url": "https://priceai.cc/products/chatgpt-pro-5x",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
           "low": 580,
           "high": null,
-          "scope": "网站代充分组最低，期限/条件未完全核实",
-          "comparable": false,
-          "source_at": "2026-12-24T00:41:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://aiprice.club/market/category/gpt-pro-100"
+          "scope": "该站代充分组低价；有货Pro100智利直充月卡，同SKU，售后规则另核",
+          "comparable": true,
+          "source_at": "2026-12-24T10:40:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://aiprice.club/market/category/gpt-pro-100",
+          "high_comparable": false,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
         },
         "hmd.ngo": {
           "low": 575,
           "high": 9000,
           "scope": "同套餐商品页有货最低与常规有货组降序最高挂牌",
           "comparable": true,
-          "source_at": "2026-12-24T00:30:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
+          "source_at": "2026-12-24T10:39:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
           "url": "https://hmd.ngo/p/chatgpt-pro-5x",
           "high_comparable": false,
           "high_risk": true,
           "high_note": "公开网页价格从高到低、只看有货、全部展开后的常规组最高挂牌；少量，转引AI价网，异常高，非成交价；次高为1116.50，不当最高。 不纳入同口径常规曲线。",
-          "high_source_at": "2026-12-23T15:21:00+08:00"
+          "high_source_at": "2026-12-23T15:21:00+08:00",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         }
-      }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "gpt-pro-20x": {
       "official": {
@@ -121,9 +141,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
-        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_verified_at": "2026-12-24T11:15:57+08:00",
         "us_official_source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_checked_at": "2026-12-24T11:15:57+08:00",
         "overview_fx_date": "2026-12-23",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
         "high_source_note": "页面显示1天前"
@@ -132,35 +152,45 @@
         "priceai.cc": {
           "low": 992.01,
           "high": null,
-          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径；此前分类观察时间见 checked_at；本轮未确认新的同规格报价，不冒充实时",
           "comparable": false,
           "source_recency": "1–3分钟前（页面显示）",
           "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://priceai.cc/products/chatgpt-pro-20x"
+          "url": "https://priceai.cc/products/chatgpt-pro-20x",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
           "low": 590,
           "high": null,
-          "scope": "网站代充分组最低，期限/条件未完全核实",
+          "scope": "分类低价混入Codex Pro 10x等错档",
           "comparable": false,
-          "source_at": "2026-12-24T00:41:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://aiprice.club/market/category/gpt-pro-200"
+          "source_at": "2026-12-24T10:40:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://aiprice.club/market/category/gpt-pro-200",
+          "high_comparable": false,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
         },
         "hmd.ngo": {
           "low": 950,
           "high": 2260,
           "scope": "同套餐有货最低与普通有货组最高挂牌",
           "comparable": true,
-          "source_at": "2026-12-24T00:30:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
+          "source_at": "2026-12-24T10:39:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
           "url": "https://hmd.ngo/p/chatgpt-pro-20x",
           "high_comparable": true,
           "high_risk": false,
-          "high_note": "普通有货组降序全部展开，标题明确Pro20x CDK、30天订阅质保",
-          "high_source_at": "2026-12-24T00:03:00+08:00"
+          "high_note": "此前最高挂牌样本，12月24日00:03核实；本次未确认仍为真最高，非三站完整范围",
+          "high_source_at": "2026-12-24T00:03:00+08:00",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         }
-      }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "claude-pro": {
       "official": {
@@ -175,9 +205,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/claude__pro-monthly",
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
-        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_verified_at": "2026-12-24T11:15:57+08:00",
         "us_official_source": "https://claude.com/pricing",
-        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_checked_at": "2026-12-24T11:15:57+08:00",
         "overview_fx_date": "2026-12-23",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
         "high_source_note": "页面显示1天前"
@@ -186,34 +216,44 @@
         "priceai.cc": {
           "low": 138.76,
           "high": null,
-          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径；此前分类观察时间见 checked_at；本轮未确认新的同规格报价，不冒充实时",
           "comparable": false,
           "source_recency": "1–3分钟前（页面显示）",
           "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://priceai.cc/products/claude-pro-month"
+          "url": "https://priceai.cc/products/claude-pro-month",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
           "low": 139,
           "high": null,
-          "scope": "网站代充最低且核对到同价月卡",
+          "scope": "代充分组低价；月卡已核，未承诺全月售后",
           "comparable": true,
-          "source_at": "2026-12-24T00:41:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://aiprice.club/market/category/claude-pro"
+          "source_at": "2026-12-24T10:40:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://aiprice.club/market/category/claude-pro",
+          "high_comparable": false,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
         },
         "hmd.ngo": {
           "low": 128,
           "high": null,
           "scope": "商品页有货最低；该套餐分类；最高未公示",
           "comparable": true,
-          "source_at": "2026-12-24T00:14:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
+          "source_at": "2026-12-24T10:00:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
           "url": "https://hmd.ngo/p/claude-pro",
           "high_note": "降序首条为Mac mini搭配其他套餐，不合规格；292.10是已见明示月付的高价候选，不代表真正最高。",
           "high_sample": 292.1,
-          "high_source_at": "2026-12-24T00:22:00+08:00"
+          "high_source_at": "2026-12-24T00:22:00+08:00",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         }
-      }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "claude-max-5x": {
       "official": {
@@ -228,9 +268,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
-        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_verified_at": "2026-12-24T11:15:57+08:00",
         "us_official_source": "https://claude.com/pricing",
-        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_checked_at": "2026-12-24T11:15:57+08:00",
         "overview_fx_date": "2026-12-23",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
         "high_source_note": "页面显示1天前"
@@ -239,34 +279,44 @@
         "priceai.cc": {
           "low": 740.16,
           "high": null,
-          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径；此前分类观察时间见 checked_at；本轮未确认新的同规格报价，不冒充实时",
           "comparable": false,
           "source_recency": "1–3分钟前（页面显示）",
           "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://priceai.cc/products/claude-max-5x"
+          "url": "https://priceai.cc/products/claude-max-5x",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
           "low": 720,
           "high": null,
-          "scope": "网站代充最低且核对到同价月卡",
+          "scope": "代充分组低价；Max 5x月卡已核",
           "comparable": true,
-          "source_at": "2026-12-24T00:41:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://aiprice.club/market/category/claude-max-5x"
+          "source_at": "2026-12-24T10:40:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://aiprice.club/market/category/claude-max-5x",
+          "high_comparable": false,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
         },
         "hmd.ngo": {
           "low": 720,
           "high": null,
           "scope": "商品页有货最低；该套餐分类；最高未公示",
           "comparable": true,
-          "source_at": "2026-12-24T00:28:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
+          "source_at": "2026-12-24T10:38:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
           "url": "https://hmd.ngo/p/claude-max-5x",
           "high_sample": 1500,
           "high_note": "¥2625为Mac服务组合，排除；1500为已见明示月付高价，非全市场最高",
-          "high_source_at": "2026-12-24T00:43:00+08:00"
+          "high_source_at": "2026-12-24T00:43:00+08:00",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         }
-      }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "gemini-pro": {
       "official": {
@@ -281,9 +331,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/gemini__ai-pro",
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
-        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_verified_at": "2026-12-24T11:15:57+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_checked_at": "2026-12-24T11:15:57+08:00",
         "overview_fx_date": "2026-12-23",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
         "high_source_note": "页面显示1天前"
@@ -292,34 +342,44 @@
         "priceai.cc": {
           "low": 60,
           "high": null,
-          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径；此前分类观察时间见 checked_at；本轮未确认新的同规格报价，不冒充实时",
           "comparable": false,
           "source_recency": "1–3分钟前（页面显示）",
           "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://priceai.cc/products/gemini-pro-recharge"
+          "url": "https://priceai.cc/products/gemini-pro-recharge",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
           "low": 38,
           "high": null,
-          "scope": "网站代充分组最低，期限/条件未完全核实",
+          "scope": "分类代充含学生认证及不同期限，未核标准月付",
           "comparable": false,
-          "source_at": "2026-12-24T00:41:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://aiprice.club/market/category/gemini-pro"
+          "source_at": "2026-12-24T10:40:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://aiprice.club/market/category/gemini-pro",
+          "high_comparable": false,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
         },
         "hmd.ngo": {
           "low": 88.5,
           "high": null,
           "scope": "商品页有货最低；该套餐分类；最高未公示",
           "comparable": true,
-          "source_at": "2026-12-24T01:00:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
+          "source_at": "2026-12-24T09:16:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
           "url": "https://hmd.ngo/p/gemini-pro",
           "high_sample": 193.75,
           "high_note": "¥1420/720均为Ultra档不匹配；193.75为已见明示Pro月卡30天高价，非全市场最高",
-          "high_source_at": "2026-12-24T00:00:00+08:00"
+          "high_source_at": "2026-12-24T00:00:00+08:00",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         }
-      }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "gemini-ultra-5x": {
       "official": {
@@ -336,9 +396,9 @@
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
         "high_native": "IQD 235,000",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
-        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_verified_at": "2026-12-24T11:15:57+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_checked_at": "2026-12-24T11:15:57+08:00",
         "overview_fx_date": "2026-12-23",
         "high_source_note": "页面显示1天前"
       },
@@ -346,31 +406,41 @@
         "priceai.cc": {
           "low": 493.44,
           "high": null,
-          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径；此前分类观察时间见 checked_at；本轮未确认新的同规格报价，不冒充实时",
           "comparable": false,
           "source_recency": "1–3分钟前（页面显示）",
           "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://priceai.cc/products/gemini-ultra-5x"
+          "url": "https://priceai.cc/products/gemini-ultra-5x",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
           "low": 480,
           "high": null,
-          "scope": "网站代充分组最低，期限/条件未完全核实",
+          "scope": "分类代充仅保到账，部分未注明期限，不作严格月付最低",
           "comparable": false,
-          "source_at": "2026-12-24T00:14:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://aiprice.club/market/category/gemini-ultra-5x"
+          "source_at": "2026-12-24T10:40:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://aiprice.club/market/category/gemini-ultra-5x",
+          "high_comparable": false,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
         },
         "hmd.ngo": {
           "low": 480,
           "high": null,
           "scope": "商品页有货最低；该套餐分类；最高未公示",
           "comparable": true,
-          "source_at": "2026-12-23T23:58:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://hmd.ngo/p/gemini-ultra-5x"
+          "source_at": "2026-12-24T09:11:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://hmd.ngo/p/gemini-ultra-5x",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         }
-      }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "gemini-ultra-20x": {
       "official": {
@@ -387,9 +457,9 @@
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
         "high_native": "KES 37,000",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
-        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_verified_at": "2026-12-24T11:15:57+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_checked_at": "2026-12-24T11:15:57+08:00",
         "overview_fx_date": "2026-12-23",
         "high_source_note": "页面显示1天前"
       },
@@ -397,31 +467,43 @@
         "priceai.cc": {
           "low": 142.14,
           "high": null,
-          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径；此前分类观察时间见 checked_at；本轮未确认新的同规格报价，不冒充实时",
           "comparable": false,
           "source_recency": "1–3分钟前（页面显示）",
           "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://priceai.cc/products/gemini-ultra"
+          "url": "https://priceai.cc/products/gemini-ultra",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
           "low": 770,
           "high": null,
-          "scope": "网站代充分组最低，期限/条件未完全核实",
+          "scope": "仅保首登，期限不明，不作标准月付最低",
           "comparable": false,
-          "source_at": "2026-12-24T00:13:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://aiprice.club/market/category/gemini-ultra-20x"
+          "source_at": "2026-12-24T10:40:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://aiprice.club/market/category/gemini-ultra-20x",
+          "high_comparable": false,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
         },
         "hmd.ngo": {
-          "low": 1100,
+          "low": 998,
           "high": null,
-          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "scope": "有货最低；$200档月卡代充，仅质保到账，不保证完整30天售后",
           "comparable": true,
-          "source_at": "2026-12-23T23:58:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://hmd.ngo/p/gemini-ultra-20x"
+          "source_at": "2026-12-24T09:15:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://hmd.ngo/p/gemini-ultra-20x",
+          "low_condition": "仅保到账",
+          "previous_low": 1100,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         }
-      }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "grok-plus": {
       "official": {
@@ -436,9 +518,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
         "scope": "当前Grok Plus网页官价$8；地区页说明新Plus没有iOS内购，其他iOS报价是旧SuperGrok Lite，不纳入当前同档最高。美区美元月费直接官网复核；人民币采用12-23汇率。",
-        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_verified_at": "2026-12-24T11:15:57+08:00",
         "us_official_source": "https://grok.com/pricing",
-        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_checked_at": "2026-12-24T11:15:57+08:00",
         "overview_fx_date": "2026-12-23",
         "legacy_high": 97.2,
         "legacy_high_region": "哥伦比亚 iOS",
@@ -448,31 +530,41 @@
         "priceai.cc": {
           "low": 35.93,
           "high": null,
-          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径；此前分类观察时间见 checked_at；本轮未确认新的同规格报价，不冒充实时",
           "comparable": false,
           "source_recency": "1–3分钟前（页面显示）",
           "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://priceai.cc/products/super-grok-lite"
+          "url": "https://priceai.cc/products/super-grok-lite",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
           "low": 51,
           "high": null,
-          "scope": "网站代充分组最低，期限/条件未完全核实",
-          "comparable": false,
-          "source_at": "2026-12-24T00:13:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://aiprice.club/market/category/grok-plus"
+          "scope": "分类代充低价；另核同价在售$8档直充，注明30天订阅质保",
+          "comparable": true,
+          "source_at": "2026-12-24T11:01:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://aiprice.club/market/category/grok-plus",
+          "high_comparable": false,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
         },
         "hmd.ngo": {
           "low": 48,
           "high": null,
           "scope": "商品页有货最低；该套餐分类；最高未公示",
           "comparable": true,
-          "source_at": "2026-12-24T00:14:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://hmd.ngo/p/grok-plus"
+          "source_at": "2026-12-24T10:00:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://hmd.ngo/p/grok-plus",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         }
-      }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "grok-premium": {
       "official": {
@@ -489,9 +581,9 @@
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
         "high_native": "HUF14,990",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
-        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_verified_at": "2026-12-24T11:15:57+08:00",
         "us_official_source": "https://grok.com/pricing",
-        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_checked_at": "2026-12-24T11:15:57+08:00",
         "overview_fx_date": "2026-12-23",
         "high_source_note": "页面显示1天前"
       },
@@ -499,31 +591,41 @@
         "priceai.cc": {
           "low": 40.09,
           "high": null,
-          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径；此前分类观察时间见 checked_at；本轮未确认新的同规格报价，不冒充实时",
           "comparable": false,
           "source_recency": "1–3分钟前（页面显示）",
           "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://priceai.cc/products/super-grok"
+          "url": "https://priceai.cc/products/super-grok",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
           "low": 128,
           "high": null,
-          "scope": "网站代充最低且核对到同价月卡",
+          "scope": "代充分组最低，Premium月卡已核",
           "comparable": true,
-          "source_at": "2026-12-24T00:12:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://aiprice.club/market/category/grok-premium"
+          "source_at": "2026-12-24T10:40:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://aiprice.club/market/category/grok-premium",
+          "high_comparable": false,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
         },
         "hmd.ngo": {
           "low": 139,
           "high": null,
           "scope": "商品页有货最低；该套餐分类；最高未公示",
           "comparable": true,
-          "source_at": "2026-12-24T00:22:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://hmd.ngo/p/grok-premium"
+          "source_at": "2026-12-24T10:26:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://hmd.ngo/p/grok-premium",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         }
-      }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "grok-super": {
       "official": {
@@ -538,9 +640,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
-        "us_verified_at": "2026-12-24T01:24:45+08:00",
+        "us_verified_at": "2026-12-24T11:15:57+08:00",
         "us_official_source": "https://grok.com/pricing",
-        "overview_checked_at": "2026-12-24T01:24:45+08:00",
+        "overview_checked_at": "2026-12-24T11:15:57+08:00",
         "overview_fx_date": "2026-12-23",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
         "high_source_note": "页面显示8天前"
@@ -549,45 +651,82 @@
         "priceai.cc": {
           "low": 678.48,
           "high": null,
-          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径",
+          "scope": "在售分类起价；可能混期限、优惠或交付方式，未确认严格同口径；此前分类观察时间见 checked_at；本轮未确认新的同规格报价，不冒充实时",
           "comparable": false,
           "source_recency": "1–3分钟前（页面显示）",
           "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://priceai.cc/products/grok-super"
+          "url": "https://priceai.cc/products/grok-super",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
           "low": 404,
           "high": null,
-          "scope": "网站代充分组最低，期限/条件未完全核实",
-          "comparable": false,
-          "source_at": "2026-12-24T00:13:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://aiprice.club/market/category/grok-super"
+          "scope": "新版Super $100 月卡代充，有货且标30天质保",
+          "comparable": true,
+          "source_at": "2026-12-24T11:01:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://aiprice.club/market/category/grok-super",
+          "high_comparable": false,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
         },
         "hmd.ngo": {
           "low": 486.25,
           "high": null,
           "scope": "商品页有货最低；该套餐分类；最高未公示",
           "comparable": true,
-          "source_at": "2026-12-24T00:00:00+08:00",
-          "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://hmd.ngo/p/supergrok"
+          "source_at": "2026-12-24T10:16:00+08:00",
+          "checked_at": "2026-12-24T11:15:57+08:00",
+          "url": "https://hmd.ngo/p/supergrok",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         }
-      }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "gpt-plus-acct": {
       "official": null,
       "sites": {
         "hmd.ngo": {
-          "low": 29.8,
+          "low": null,
           "high": null,
-          "scope": "成品号分类的在售最低，时长各异",
-          "comparable": true,
+          "scope": "账号交付分类混入不同期限、权益与售后，不能用于同规格价格曲线",
+          "comparable": false,
           "source_at": "2026-12-23T17:15:00+08:00",
           "checked_at": "2026-12-24T01:12:04+08:00",
-          "url": "https://hmd.ngo/p/acct-chatgpt-plus"
+          "url": "https://hmd.ngo/p/acct-chatgpt-plus",
+          "previous_classification_low": 29.8,
+          "high_comparable": false,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
+        },
+        "priceai.cc": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "成品号非统一的官方月付自号订阅，期限与权限不统一",
+          "url": "https://priceai.cc/products/chatgpt-plus",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "aiprice.club": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "成品号非统一的官方月付自号订阅，期限与权限不统一",
+          "url": "https://aiprice.club/market/category/gpt-plus",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
         }
-      }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "official_status": "成品号非统一的官方月付自号订阅，期限与权限不统一"
     },
     "cursor-monthly": {
       "official": null,
@@ -599,9 +738,34 @@
           "comparable": false,
           "source_at": "2026-12-24T00:13:00+08:00",
           "checked_at": "2026-12-24T01:17:56+08:00",
-          "url": "https://aiprice.club/market/category/cursor"
+          "url": "https://aiprice.club/market/category/cursor",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "priceai.cc": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "Cursor月卡混多个档位及账户/插件权益，没有同一可比SKU",
+          "url": "https://priceai.cc/products/cursor-account",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "hmd.ngo": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "Cursor月卡混多个档位及账户/插件权益，没有同一可比SKU",
+          "url": null,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "无对应链接"
         }
-      }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "official_status": "Cursor月卡混多个档位及账户/插件权益，没有同一可比SKU"
     },
     "github-copilot-pro": {
       "official": null,
@@ -621,33 +785,466 @@
           "comparable": false,
           "source_at": "2026-12-24T00:10:00+08:00",
           "checked_at": "2026-12-24T01:17:56+08:00",
-          "url": "https://aiprice.club/market/category/copilot"
+          "url": "https://aiprice.club/market/category/copilot",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "priceai.cc": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "官网单用户Pro $10/月为美国参考价；缺全球地区极值",
+          "url": null,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "无对应链接"
+        },
+        "hmd.ngo": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "官网单用户Pro $10/月为美国参考价；缺全球地区极值",
+          "url": null,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "无对应链接"
         }
-      }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "official_status": "官网单用户Pro $10/月为美国参考价；缺全球地区极值"
     },
     "muse-acct": {
       "official": null,
       "sites": {
         "aiprice.club": {
-          "low": 0.09,
+          "low": null,
           "high": null,
-          "scope": "网页成品号分类最低，最低标题实际含邀请，不证明同额度独享账号价格",
+          "scope": "账号交付分类混入不同期限、权益与售后，不能用于同规格价格曲线",
           "comparable": false,
           "source_at": "2026-12-24T00:19:00+08:00",
           "checked_at": "2026-12-24T01:17:56+08:00",
-          "url": "https://aiprice.club/market/category/muse"
+          "url": "https://aiprice.club/market/category/muse",
+          "previous_classification_low": 0.09,
+          "high_comparable": false,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
         },
         "hmd.ngo": {
-          "low": 7.5,
+          "low": null,
           "high": null,
-          "scope": "成品号分类在售最低；10亿至310亿额度及质保不同，不同规格不可作严格极值",
+          "scope": "账号交付分类混入不同期限、权益与售后，不能用于同规格价格曲线",
           "comparable": false,
           "source_at": "2026-12-23T23:02:00+08:00",
           "checked_at": "2026-12-24T01:17:56+08:00",
-          "url": "https://hmd.ngo/p/muse-acct"
+          "url": "https://hmd.ngo/p/muse-acct",
+          "previous_classification_low": 7.5,
+          "high_comparable": false,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
+        },
+        "priceai.cc": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "成品号权益期限不一致，无可靠同规格价格",
+          "url": "https://priceai.cc/products/muse-ai-account",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
         }
-      }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "official_status": "成品号权益期限不一致，无可靠同规格价格"
+    },
+    "gmail-2fa": {
+      "official": null,
+      "sites": {
+        "priceai.cc": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "邮箱账号交付/权限不同，无同规格和官方付费SKU，不能比较",
+          "url": "https://priceai.cc/products/gmail-account",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "aiprice.club": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "邮箱账号交付/权限不同，无同规格和官方付费SKU，不能比较",
+          "url": "https://aiprice.club/market/category/gmail",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "hmd.ngo": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "邮箱账号交付/权限不同，无同规格和官方付费SKU，不能比较",
+          "url": "https://hmd.ngo/p/gmail",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "official_status": "邮箱账号交付/权限不同，无同规格和官方付费SKU，不能比较"
+    },
+    "email-clearance": {
+      "official": null,
+      "sites": {
+        "priceai.cc": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "清仓邮箱与正常订阅不可比，无明确同规格",
+          "url": "https://priceai.cc/products/gmail-account",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "aiprice.club": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "清仓邮箱与正常订阅不可比，无明确同规格",
+          "url": "https://aiprice.club/market/category/gmail",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "hmd.ngo": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "清仓邮箱与正常订阅不可比，无明确同规格",
+          "url": null,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "无对应链接"
+        }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "official_status": "清仓邮箱与正常订阅不可比，无明确同规格"
+    },
+    "apple-id-us": {
+      "official": null,
+      "sites": {
+        "priceai.cc": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "Apple ID非统一付费订阅商品，无可靠可比价",
+          "url": "https://priceai.cc/products/apple-id-account",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "aiprice.club": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "Apple ID非统一付费订阅商品，无可靠可比价",
+          "url": "https://aiprice.club/market/category/apple-id",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "hmd.ngo": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "Apple ID非统一付费订阅商品，无可靠可比价",
+          "url": null,
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "无对应链接"
+        }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "official_status": "Apple ID非统一付费订阅商品，无可靠可比价"
+    },
+    "sms-short-otp": {
+      "official": null,
+      "sites": {
+        "priceai.cc": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "验证码服务用途和规格不统一，无可核同规格价格",
+          "url": "https://priceai.cc/products/openai-phone-verification",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "aiprice.club": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "验证码服务用途和规格不统一，无可核同规格价格",
+          "url": "https://aiprice.club/market/category/phone-verification",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "hmd.ngo": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "验证码服务用途和规格不统一，无可核同规格价格",
+          "url": "https://hmd.ngo/p/sms",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "official_status": "验证码服务用途和规格不统一，无可核同规格价格"
+    },
+    "sms-us-real": {
+      "official": null,
+      "sites": {
+        "priceai.cc": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "接码服务种类/期限不同，无可核同规格区间",
+          "url": "https://priceai.cc/products/openai-phone-verification",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "aiprice.club": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "接码服务种类/期限不同，无可核同规格区间",
+          "url": "https://aiprice.club/market/category/phone-verification",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "hmd.ngo": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "接码服务种类/期限不同，无可核同规格区间",
+          "url": "https://hmd.ngo/p/sms",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "official_status": "接码服务种类/期限不同，无可核同规格区间"
+    },
+    "team-seat": {
+      "official": null,
+      "sites": {
+        "priceai.cc": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "团队席位、拼车非相同的个人订阅，时长权益不一",
+          "url": "https://priceai.cc/products/chatgpt-team-business",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "aiprice.club": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "团队席位、拼车非相同的个人订阅，时长权益不一",
+          "url": "https://aiprice.club/market/category/gpt-team",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "hmd.ngo": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "团队席位、拼车非相同的个人订阅，时长权益不一",
+          "url": "https://hmd.ngo/p/pool",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "official_status": "团队席位、拼车非相同的个人订阅，时长权益不一"
+    },
+    "gpt-plus-daily": {
+      "official": null,
+      "sites": {
+        "priceai.cc": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "日抛号与整月订阅非同SKU，时长和权限不统一",
+          "url": "https://priceai.cc/products/chatgpt-plus",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "aiprice.club": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "日抛号与整月订阅非同SKU，时长和权限不统一",
+          "url": "https://aiprice.club/market/category/gpt-plus",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "hmd.ngo": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "日抛号与整月订阅非同SKU，时长和权限不统一",
+          "url": "https://hmd.ngo/p/daily",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "official_status": "日抛号与整月订阅非同SKU，时长和权限不统一"
+    },
+    "gpt-plus-mirror": {
+      "official": null,
+      "sites": {
+        "priceai.cc": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "镜像站非原厂官方订阅，规格不同",
+          "url": "https://priceai.cc/products/chatgpt-plus",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "aiprice.club": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "镜像站非原厂官方订阅，规格不同",
+          "url": "https://aiprice.club/market/category/gpt-plus",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "hmd.ngo": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "镜像站非原厂官方订阅，规格不同",
+          "url": "https://hmd.ngo/p/mirror",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "official_status": "镜像站非原厂官方订阅，规格不同"
+    },
+    "api-coding-plan": {
+      "official": null,
+      "sites": {
+        "priceai.cc": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "多厂商多规格Coding Plan和API用量不统一，不能计算同SKU全局低高",
+          "url": "https://priceai.cc/official-api",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "aiprice.club": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "多厂商多规格Coding Plan和API用量不统一，不能计算同SKU全局低高",
+          "url": "https://aiprice.club/market/category/api-gateway",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "hmd.ngo": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "多厂商多规格Coding Plan和API用量不统一，不能计算同SKU全局低高",
+          "url": "https://hmd.ngo/p/api",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "official_status": "多厂商多规格Coding Plan和API用量不统一，不能计算同SKU全局低高"
+    },
+    "api-transit-ratio": {
+      "official": null,
+      "sites": {
+        "priceai.cc": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "各模型、计费方式与倍率口径不同，无法同规格比较",
+          "url": "https://priceai.cc/api-transit",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "商品分类链接（不等于同规格报价）"
+        },
+        "aiprice.club": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "各模型、计费方式与倍率口径不同，无法同规格比较",
+          "url": "https://aiprice.club/llm-gateway",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        },
+        "hmd.ngo": {
+          "low": null,
+          "high": null,
+          "comparable": false,
+          "high_comparable": false,
+          "scope": "各模型、计费方式与倍率口径不同，无法同规格比较",
+          "url": "https://hmd.ngo/p/api",
+          "link_reviewed_at": "2026-12-24T11:15:57+08:00",
+          "link_status": "相关分类，非精确商品"
+        }
+      },
+      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-24T01:25:15+08:00"
+  "official_checked_at": "2026-12-24T11:15:57+08:00",
+  "audit": {
+    "audited_products": 25,
+    "valid_merchant_low_products": 11,
+    "merchant_high_observed_products": 1,
+    "official_low_high_us_products": 10,
+    "all_three_sources_complete": 0
+  }
 }
