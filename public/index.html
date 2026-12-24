@@ -3259,7 +3259,7 @@
       }
       render();
       loadExtrema();
-      window.setInterval(function(){if(!document.hidden)loadExtrema();},5*60*1000);
+      window.setInterval(function(){if(!document.hidden)loadExtrema();},60*1000);
       document.addEventListener('visibilitychange',function(){if(!document.hidden)loadExtrema();});
     })();
   </script>
