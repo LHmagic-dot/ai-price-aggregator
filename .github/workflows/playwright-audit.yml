@@ -23,7 +23,7 @@ jobs:
   audit:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     outputs:
       changed: ${{ steps.candidate.outputs.changed }}
     env:
@@ -46,9 +46,9 @@ jobs:
       - name: Observe bounded public pages
         run: |
           if [[ "$APPLY" == 'true' ]]; then
-            python collector/playwright_audit.py --per-site 5 --noncommercial --apply
+            python collector/playwright_audit.py --per-site 11 --noncommercial --apply
           else
-            python collector/playwright_audit.py --per-site 5 --noncommercial
+            python collector/playwright_audit.py --per-site 11 --noncommercial
           fi
       - uses: actions/upload-artifact@v4
         if: always()

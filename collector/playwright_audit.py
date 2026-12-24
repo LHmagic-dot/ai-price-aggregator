@@ -103,7 +103,7 @@ def published_counts(lines,site):
     return found
 
 def apply_low(node,price,stamp,at,site):
-    if node.get("high") is not None or node.get("low")==price: return False
+    if (node.get("high") is not None and price>node["high"]) or node.get("low")==price: return False
     try:
         old=datetime.fromisoformat(node["source_at"].replace("Z","+00:00"))
         if old.tzinfo is None or stamp<=old: return False
@@ -111,6 +111,19 @@ def apply_low(node,price,stamp,at,site):
     node.update(low=price,comparable=True,source_at=iso(stamp),checked_at=iso(at),
                 source_time_kind="分类网页更新时间，非商户逐笔读取" if site=="aiprice.club" else "源页挂牌读取时刻",
                 scope=f"{NAMES[site]}公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高")
+    return True
+
+def apply_high(node,entry,at,site):
+    value=entry.get("verified_explicit_high")
+    raw=entry.get("source_at")
+    if not isinstance(value,(int,float)) or not raw or node.get("high")==value:return False
+    try:
+        stamp=datetime.fromisoformat(raw)
+        old=datetime.fromisoformat(node.get("high_source_at") or node.get("source_at") or "1970-01-01T00:00:00+00:00")
+        if stamp.tzinfo is None or old.tzinfo is None or stamp<=old:return False
+    except (ValueError,TypeError):return False
+    if node.get("comparable") is True and isinstance(node.get("low"),(int,float)) and value<node["low"]:return False
+    node.update(high=value,high_comparable=True,high_source_at=raw,high_checked_at=iso(at),high_note=f"{NAMES[site]}公开同档有货月付代充最高价摘要，与可见同价行相符；非成交价")
     return True
 
 def robots(ctx,url,site):
@@ -129,6 +142,26 @@ def robots(ctx,url,site):
         if delay>20: return False
         time.sleep(max(2,delay)); return True
     except Exception: return False
+
+def candidate_rows(page):
+    # Prefer product, availability and price cells; merchant metadata must not affect SKU matching.
+    return page.locator("table").evaluate_all("""ts=>{const out=[];for(const t of ts){const hdr=[...(t.querySelector('thead tr')||t.querySelector('tr'))?.querySelectorAll('th')||[]].map(x=>x.innerText.trim());const pi=hdr.findIndex(x=>/商品名|原始商品|^商品$|^产品$/.test(x)),pr=hdr.findIndex(x=>/价格|报价/.test(x)),si=hdr.findIndex(x=>/状态|库存/.test(x));for(const tr of t.querySelectorAll('tr')){if(!tr.getClientRects().length)continue;const cells=[...tr.querySelectorAll('td')];if(!cells.length)continue;if(pi>=0&&pr>=0&&cells.length===hdr.length){out.push([cells[pi]?.innerText,cells[pr]?.innerText,si>=0?cells[si]?.innerText:''].join(' '));}else{out.push(tr.innerText||'');}if(out.length>=30)return out;}}return out;}""")
+
+def descending_sample(page,sku):
+    # Use an existing, visible high-to-low sort if present. Its first-page sample is not a true global maximum.
+    try:
+        selects=page.locator("select").evaluate_all("""es=>es.map((e,i)=>({i,visible:!!e.getClientRects().length,options:[...e.options].map(o=>({label:o.textContent.trim(),value:o.value}))}))""")
+        for select in selects:
+            if not select["visible"]:continue
+            for option in select["options"]:
+                if re.search(r"价格从高到低|价格降序|高价优先|价格由高到低",option["label"]):
+                    el=page.locator("select").nth(select["i"])
+                    el.select_option(value=option["value"])
+                    if el.input_value()!=option["value"]:return []
+                    page.locator("table tr").first.wait_for(state="visible",timeout=6000)
+                    return strict_prices(candidate_rows(page),sku)
+    except Exception:pass
+    return []
 
 def examine(browser,site,url,sku,at,noncommercial):
     out={"site":site,"attribution":NAMES[site],"sku":sku,"url":url,"checked_at":iso(at),"status":"unverified"}
@@ -159,7 +192,7 @@ def examine(browser,site,url,sku,at,noncommercial):
         floor=results.get("topup_low") if site=="aiprice.club" else results.get("category_low")
         out["source_published_counts"]=published_counts(lines,site)
         # A bounded initial-page sample; no paging through, merchant IDs, or raw row retention.
-        rows=p.locator("tr").evaluate_all("es=>es.filter(e=>e.getClientRects().length&&e.querySelector('td')).slice(0,30).map(e=>e.innerText||'')")
+        rows=candidate_rows(p)
         amounts=strict_prices(rows,sku)
         out["visible_rows_reviewed"]=len(rows)
         out["matching_monthly_observations"]=len(amounts)
@@ -167,6 +200,14 @@ def examine(browser,site,url,sku,at,noncommercial):
             out["observed_sample_low"]=min(amounts)
             out["observed_sample_high"]=max(amounts)
             out["observed_sample_scope"]="Only the bounded visible qualifying rows; not the source-wide extrema or unique merchants"
+        descending=[]
+        if site=="hmd.ngo":
+            descending=descending_sample(p,sku)
+            if descending:out["descending_visible_sample_high"]=max(descending);out["descending_sample_observations"]=len(descending)
+        # A higher visible sample is not a true maximum. Accept only an explicit comparable published extreme.
+        hi=results.get("explicit_high")
+        if hi is not None and stamp and hi in amounts+descending and any(scoped(sku,line) and MONTH.search(line) and re.search(r"有货|在售",line) and re.search(r"代充|直充|充值",line) and re.search(r"最高(?:挂牌)?价",line) and not REJECT.search(line) for line in lines):
+            out["verified_explicit_high"]=hi
         if floor is not None and stamp and floor in amounts:
             out["verified_low"]=floor
             return out,(floor,stamp)
@@ -195,17 +236,19 @@ def self_test():
     n={"low":500,"high":None,"source_at":"2026-12-24T09:00:00+08:00","comparable":False}
     assert apply_low(n,580,t,at,"aiprice.club") and n["low"]==580 and n["comparable"]
     assert not apply_low(n,580,t,at,"aiprice.club")
-    assert not apply_low({"low":500,"high":900,"source_at":"2026-12-24T09:00:00+08:00"},580,t,at,"aiprice.club")
+    assert not apply_low({"low":500,"high":900,"source_at":"2026-12-24T09:00:00+08:00"},950,t,at,"aiprice.club")
+    assert not apply_high({"high":None},{"descending_visible_sample_high":999,"source_at":iso(t)},at,"hmd.ngo")
+    assert apply_high({"high":None},{"verified_explicit_high":999,"source_at":iso(t)},at,"hmd.ngo")
     assert strict_prices(["有货 ChatGPT Pro 100刀 直充月卡 ¥580","缺货 ChatGPT Pro 100刀 直充月卡 ¥500"],"gpt-pro-5x")==[580]
     assert published_counts(["1315 条报价"],"aiprice.club")=={"published_quote_count":1315}
     print("PASS: price and sample-count fixtures")
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--apply",action="store_true");ap.add_argument("--noncommercial",action="store_true");ap.add_argument("--self-test",action="store_true");ap.add_argument("--per-site",type=int,choices=(1,2,3,4,5),default=5);args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--apply",action="store_true");ap.add_argument("--noncommercial",action="store_true");ap.add_argument("--self-test",action="store_true");ap.add_argument("--per-site",type=int,choices=range(1,12),default=11);args=ap.parse_args()
     if args.self_test:self_test();return 0
     from playwright.sync_api import sync_playwright
     db=json.loads(DB.read_text(encoding="utf-8"));rows=db["rows"];at=datetime.now(CN)
-    report={"checked_at":iso(at),"selection":"bounded rotating ordinary subscription links; PriceAI link only","mode":"apply" if args.apply else "dry_run","sources":[],"coverage":{}}
+    report={"checked_at":iso(at),"selection":"all 11 ordinary subscription source categories (where available); PriceAI link only; no source API or merchant catalog","mode":"apply" if args.apply else "dry_run","sources":[],"coverage":{}}
     changed=[]
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE") or None)
@@ -213,13 +256,15 @@ def main():
             for i,site in enumerate(HOSTS):
                 ids=[k for k in TIERS if k in rows and valid((rows[k].get("sites",{}).get(site) or {}).get("url") or "",site)]
                 if not ids:continue
-                n=1 if site=="priceai.cc" else args.per_site
+                n=args.per_site
                 start=(at.date().toordinal()*n+i)%len(ids);seq=ids[start:]+ids[:start];seen=set();outcomes=[]
                 for k in seq:
                     node=rows[k]["sites"][site];url=node["url"]
                     if url in seen:continue
                     seen.add(url);entry,ev=examine(browser,site,url,k,at,args.noncommercial);outcomes.append(entry["status"]);report["sources"].append(entry)
-                    if args.apply and ev and apply_low(node,*ev,at,site):changed.append([k,site])
+                    low_changed=bool(args.apply and ev and apply_low(node,*ev,at,site))
+                    high_changed=bool(args.apply and apply_high(node,entry,at,site))
+                    if low_changed or high_changed:changed.append([k,site])
                     if len(seen)>=n or entry.get("http") in (403,429) or entry["status"] in ("robots_or_access_unavailable","challenge_or_error","request_or_render_failed"):break
                 report["coverage"][site]={"all_slots":len(rows),"attempted":len(outcomes),"verified":sum(x in ("summary_observed","link_verified_only","link_verified_no_summary") for x in outcomes),"not_verified":len(rows)-sum(x in ("summary_observed","link_verified_only","link_verified_no_summary") for x in outcomes)}
         finally:browser.close()
