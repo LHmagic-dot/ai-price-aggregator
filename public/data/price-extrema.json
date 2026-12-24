@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T21:45:00+08:00",
+  "checked_at": "2026-12-24T22:15:00+08:00",
   "status": "partial",
-  "note": "官价来源日期、汇率及美区月费未变；更新Gemini Pro代充分组起价（学生认证，非可比月付），Claude Pro复核同档低价与较高样本；HMD限频保留已核记录。",
+  "note": "官价来源及汇率未改变；核实Grok Plus同档月卡卡密低价，Grok Super较高月付样本；HMD访问受限保留上次记录。",
   "rows": {
     "gpt-plus-recharge": {
       "official": {
@@ -587,12 +587,12 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 51,
+          "low": 50,
           "high": null,
-          "scope": "分类代充低价；另核同价在售$8档直充，注明30天订阅质保",
+          "scope": "卡密分组最低¥50；有货行明确新版Grok Plus CDK充值一个月、保订阅；代充分组¥51，同档8美元30天订阅质保。成品号¥46.80仅首登保障，排除。",
           "comparable": true,
-          "source_at": "2026-12-24T15:55:00+08:00",
-          "checked_at": "2026-12-24T17:15:00+08:00",
+          "source_at": "2026-12-24T22:02:00+08:00",
+          "checked_at": "2026-12-24T22:15:00+08:00",
           "url": "https://aiprice.club/market/category/grok-plus",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -600,7 +600,8 @@
           "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
           "high_sample": 86,
           "high_sample_checked_at": "2026-12-24T17:15:00+08:00",
-          "high_note": "AI价网15:55公开页；明示新版Grok/X/Cursor三合一Plus月卡充值、保订阅，报价行28分钟前。另见¥81.25新版月卡30天质保。仅作同档较高样本，非已核全站最高。"
+          "high_note": "AI价网15:55公开页；明示新版Grok/X/Cursor三合一Plus月卡充值、保订阅，报价行28分钟前。另见¥81.25新版月卡30天质保。仅作同档较高样本，非已核全站最高。",
+          "previous_low": 51
         },
         "hmd.ngo": {
           "low": 48,
@@ -618,7 +619,7 @@
           "high_note": "只看有货、降序、全部展开；排除¥170未注明时长且有未解决举报；¥116明确8美元Plus月卡，是此站当前可见正常组最高挂牌，非三站整体极值。"
         }
       },
-      "audit_checked_at": "2026-12-24T17:15:00+08:00",
+      "audit_checked_at": "2026-12-24T22:15:00+08:00",
       "audit_status": "货名单同规格低和可见正常组高已核，三站最高未齐"
     },
     "grok-premium": {
@@ -732,16 +733,17 @@
           "high": null,
           "scope": "新版Super $100 月卡代充，有货且标30天质保",
           "comparable": true,
-          "source_at": "2026-12-24T11:01:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "source_at": "2026-12-24T22:09:00+08:00",
+          "checked_at": "2026-12-24T22:15:00+08:00",
           "url": "https://aiprice.club/market/category/grok-super",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
           "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
-          "high_sample": 825,
-          "high_sample_checked_at": "2026-12-24T11:55:00+08:00",
-          "high_note": "源网页快照12月24日11:44（北京时间）；Super 15x $100月卡代充质保30天；6分钟前；已见同规格高价样本，页面按店铺低价升序且部分报价隐藏，不代表全站最高"
+          "high_sample": 938,
+          "high_sample_checked_at": "2026-12-24T22:15:00+08:00",
+          "high_note": "AI价网22:09公开页，明确100美元15x Super月卡代充，订阅质保30天，报价行1小时前；仅已见较高同档样本，非全站最高。",
+          "high_sample_page_at": "2026-12-24T22:09:00+08:00"
         },
         "hmd.ngo": {
           "low": 486.25,
@@ -759,7 +761,7 @@
           "high_note": "只看有货、价格降序及全部展开，排除¥980需优惠或拍2份、期限不明；¥937.50为当前可见明确100刀15x月卡30天质保最高"
         }
       },
-      "audit_checked_at": "2026-12-24T16:15:00+08:00",
+      "audit_checked_at": "2026-12-24T22:15:00+08:00",
       "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "gpt-plus-acct": {
