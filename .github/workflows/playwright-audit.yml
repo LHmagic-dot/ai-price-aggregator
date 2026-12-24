@@ -1,0 +1,99 @@
+name: Three-site Playwright audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/playwright-audit.yml'
+      - 'collector/playwright_audit.py'
+      - 'collector/check_price_ui.py'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish only newly verified same-tier monthly observations'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 1 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: three-site-browser-audit-main
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      changed: ${{ steps.candidate.outputs.changed }}
+    env:
+      APPLY: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish) || github.event_name == 'schedule' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test positive and rejected price fixtures
+        run: python collector/playwright_audit.py --self-test
+      - name: Install Chromium
+        run: |
+          python -m pip install 'playwright==1.55.0'
+          python -m playwright install --with-deps chromium
+      - name: Verify local app, mobile layout and 75 source positions
+        run: python collector/check_price_ui.py
+      - name: Observe bounded public pages
+        run: |
+          if [[ "$APPLY" == 'true' ]]; then
+            python collector/playwright_audit.py --per-site 2 --noncommercial --apply
+          else
+            python collector/playwright_audit.py --per-site 2 --noncommercial
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: three-site-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/*.json
+          if-no-files-found: warn
+          retention-days: 21
+      - id: candidate
+        if: env.APPLY == 'true'
+        run: |
+          if ! git diff --quiet HEAD -- public/data/price-extrema.json; then
+            python -m json.tool public/data/price-extrema.json >/dev/null
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.candidate.outputs.changed == 'true'
+        with:
+          name: verified-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: public/data/price-extrema.json
+          retention-days: 1
+  publish:
+    needs: audit
+    if: github.ref == 'refs/heads/main' && needs.audit.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/candidate
+      - name: Commit only verified price data; never force push
+        run: |
+          set -euo pipefail
+          f=public/data/price-extrema.json
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          cp "$RUNNER_TEMP/candidate/price-extrema.json" "$f"
+          python -m json.tool "$f" >/dev/null
+          git add -- "$f"
+          test "$(git diff --cached --name-only)" = "$f"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data: refresh verified monthly price observations'
+          git push origin HEAD:refs/heads/main

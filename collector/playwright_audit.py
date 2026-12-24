@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Bounded, attributed public-page observations; no direct data APIs."""
+import argparse
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.robotparser import RobotFileParser
+
+CN = timezone(timedelta(hours=8))
+UA = "AIPriceAggregatorAudit/1.0 (+https://github.com/LHmagic-dot/ai-price-aggregator)"
+ROOT = Path(__file__).resolve().parents[1]
+DB = ROOT / "public/data/price-extrema.json"
+OUT = ROOT / "artifacts/playwright-audit.json"
+HOSTS = ("priceai.cc", "aiprice.club", "hmd.ngo")
+NAMES = dict(zip(HOSTS, ("PriceAI", "AI价网", "货名单")))
+TIERS = {
+    "gpt-plus-recharge": r"(?:chat\s*)?gpt\s*plus",
+    "gpt-pro-5x": r"(?:chat\s*)?gpt\s*pro\s*(?:5\s*[x×]|100\s*(?:刀|美元|\$)?)",
+    "gpt-pro-20x": r"(?:chat\s*)?gpt\s*pro\s*(?:20\s*[x×]|200\s*(?:刀|美元|\$)?)",
+    "claude-pro": r"claude\s*pro",
+    "claude-max-5x": r"claude\s*max\s*5\s*[x×]",
+    "gemini-pro": r"(?:gemini|google\s*ai)\s*pro",
+    "gemini-ultra-5x": r"(?:gemini|google\s*ai)\s*ultra\s*5\s*[x×]",
+    "gemini-ultra-20x": r"(?:gemini|google\s*ai)\s*ultra\s*20\s*[x×]",
+    "grok-plus": r"grok\s*plus",
+    "grok-premium": r"grok\s*premium",
+    "grok-super": r"(?:grok\s*super|super\s*grok)",
+}
+MONEY = r"[¥￥]\s*(\d{1,6}(?:,\d{3})*(?:\.\d{1,2})?)(?![\d.,])"
+FULLSTAMP = re.compile(r"(20\d{2})[年/-](\d{1,2})[月/-](\d{1,2})日?\s+(\d{1,2}):(\d{2})\s*(?:[（(]?北京时间|UTC\+0?8|\+08:00)")
+HMDSTAMP = re.compile(r"(\d{1,2})月(\d{1,2})日\s*(\d{1,2}):(\d{2})\s*读取")
+MONTH = re.compile(r"月卡|月付|一个月|1\s*个?月|单月|30\s*天(?:订阅|月卡)")
+REJECT = re.compile(r"首月|优惠券|半价|试用|学生|教育|拼车|共享|车位|成品号|镜像|团队|企业|年卡|年付|季付|日抛|首登|保到账|仅保|不保|新人|首充|返现|补差|多档|缺货|售罄|\d\s*起|起价|约合|估算|\d\s*[-~～至]\s*\d|(?:[2-9]|\d{2,})\s*个?月",re.I)
+
+def iso(dt): return dt.isoformat(timespec="seconds")
+def number(s): return float(s.replace(",",""))
+def valid(url, site):
+    try:
+        p=urlsplit(url)
+        return p.scheme=="https" and p.hostname==site and not(p.port or p.username or p.password or p.query or p.fragment)
+    except (TypeError,ValueError): return False
+
+def scoped(sku,text):
+    pat=TIERS[sku]
+    if not re.search(pat+r"(?![a-z0-9])",text,re.I): return False
+    if sku=="grok-super" and re.search(r"heavy|ultra",text,re.I): return False
+    return True
+
+def timestamp(text, at, site):
+    m=FULLSTAMP.search(text)
+    try:
+        if m:
+            t=datetime(*map(int,m.groups()),tzinfo=CN)
+        elif site=="hmd.ngo" and (m:=HMDSTAMP.search(text)):
+            t=datetime(at.year,*map(int,m.groups()),tzinfo=CN)
+            if t>at+timedelta(minutes=2) and at.month==1 and t.month==12:
+                t=t.replace(year=at.year-1)
+        else: return None
+        return t if timedelta(0)<=at-t<=timedelta(hours=24) else None
+    except ValueError: return None
+
+def summary(lines,site,at):
+    text="\n".join(lines)
+    t=timestamp(text,at,site)
+    result={}
+    patterns={
+        "category_low":r"有货(?:的)?最低(?:价)?\s*"+MONEY,
+        "topup_low":r"代充最低(?:价)?\s*"+MONEY,
+        "warranty_28d_floor":r"(?:质保\s*[≥>=]\s*28\s*天[^\n，。；]{0,12}最低(?:价)?|质保\s*28\s*天以上(?:的)?最低(?:价)?)\s*"+MONEY,
+        "explicit_high":r"(?:最高价|最高挂牌价)\s*"+MONEY
+    }
+    for k,pat in patterns.items():
+        vals={number(x) for x in re.findall(pat,text)}
+        if len(vals)==1 and min(vals)>0: result[k]=next(iter(vals))
+    return result,t
+
+def strict_row(rows,sku,price):
+    # Never infer scope from the category alone; one visible row must match the price and month tier.
+    for row in rows:
+        t=" ".join(row.split())
+        if len(t)>900 or REJECT.search(t) or not scoped(sku,t) or not MONTH.search(t): continue
+        if not re.search(r"有货|在售",t) or not re.search(r"代充|直充|充值",t): continue
+        vals={number(x) for x in re.findall(MONEY,t)}
+        if vals=={price}: return True
+    return False
+
+def apply_low(node,price,stamp,at,site):
+    if node.get("high") is not None or node.get("low")==price: return False
+    try:
+        old=datetime.fromisoformat(node["source_at"].replace("Z","+00:00"))
+        if old.tzinfo is None or stamp<=old: return False
+    except (KeyError,AttributeError,ValueError): return False
+    node.update(low=price,comparable=True,source_at=iso(stamp),checked_at=iso(at),
+                source_time_kind="分类网页更新时间，非商户逐笔读取" if site=="aiprice.club" else "源页挂牌读取时刻",
+                scope=f"{NAMES[site]}公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高")
+    return True
+
+def robots(ctx,url,site):
+    try:
+        r=ctx.request.get("https://"+site+"/robots.txt",timeout=8000,max_redirects=0)
+        if r.status in (404,410): time.sleep(2); return True
+        if r.status!=200: return False
+        body=r.text()
+        if len(body)>500000 or "<html" in body.lower(): return False
+        rp=RobotFileParser();rp.parse(body.splitlines())
+        agent=UA.split("/")[0]
+        if not rp.can_fetch(agent,url): return False
+        delay=rp.crawl_delay(agent) or rp.crawl_delay("*") or 0
+        rate=rp.request_rate(agent) or rp.request_rate("*")
+        if rate and rate.requests: delay=max(delay,rate.seconds/rate.requests)
+        if delay>20: return False
+        time.sleep(max(2,delay)); return True
+    except Exception: return False
+
+def examine(browser,site,url,sku,at,noncommercial):
+    out={"site":site,"attribution":NAMES[site],"sku":sku,"url":url,"checked_at":iso(at),"status":"unverified"}
+    if not valid(url,site): return dict(out,status="missing_or_invalid_link"),None
+    ctx=browser.new_context(user_agent=UA,locale="zh-CN",service_workers="block")
+    try:
+        if not robots(ctx,url,site): return dict(out,status="robots_or_access_unavailable"),None
+        ctx.set_default_timeout(10000);p=ctx.new_page()
+        def guard(route):
+            r=route.request
+            if r.resource_type=="document" and (r.url!=url or not valid(r.url,site)): return route.abort()
+            if r.resource_type in ("image","media","font"): return route.abort()
+            return route.continue_()
+        p.route("**/*",guard)
+        resp=p.goto(url,wait_until="domcontentloaded",timeout=18000)
+        if not resp or resp.status!=200 or p.url!=url: return dict(out,status="http_or_redirect",http=resp.status if resp else None),None
+        h=p.locator("h1").first
+        title=p.title()+(" "+h.inner_text(timeout=3000) if h.count() else "")
+        if re.search(r"captcha|just a moment|人机验证|访问受限|安全验证|稍候|页面不存在|404 not found",title,re.I): return dict(out,status="challenge_or_error"),None
+        if not scoped(sku,title): return dict(out,status="sku_unconfirmed"),None
+        if site=="priceai.cc" or (site=="hmd.ngo" and not noncommercial): return dict(out,status="link_verified_only"),None
+        try:p.get_by_text(re.compile(r"最低|地板价|最高价")).first.wait_for(state="visible",timeout=7000)
+        except Exception:return dict(out,status="link_verified_no_summary"),None
+        # Only compact visible summary elements, excluding tables. No storing raw page rows or contacts.
+        lines=p.locator("main p,main li,main dt,main dd,main div,main h2,main h3,article p,[class*=summary]").evaluate_all("""es=>es.filter(e=>e.getClientRects().length&&!e.closest('table')).map(e=>(e.innerText||'').trim()).filter(s=>s.length<=360&&/最低|地板价|最高价|北京时间|读取/.test(s)).slice(0,70)""")
+        results,stamp=summary(lines,site,at)
+        out.update(status="summary_observed" if results else "link_verified_no_summary",summary=results,source_at=iso(stamp) if stamp else None)
+        floor=results.get("topup_low") if site=="aiprice.club" else results.get("category_low")
+        if floor is not None and stamp:
+            # Bounded visible rows only; never copy merchant names, links or product lists to report.
+            rows=p.locator("tr").evaluate_all("es=>es.filter(e=>e.getClientRects().length).slice(0,20).map(e=>e.innerText||'')")
+            if strict_row(rows,sku,floor):
+                out["verified_low"]=floor
+                return out,(floor,stamp)
+        return out,None
+    except Exception as exc:return dict(out,status="request_or_render_failed",error_type=type(exc).__name__),None
+    finally:ctx.close()
+
+def stats(db):
+    rows=list(db["rows"].values());db["audit"]={
+        "audited_products":len(rows),
+        "valid_merchant_low_products":sum(any(v.get("comparable") is True and isinstance(v.get("low"),(int,float)) for v in r["sites"].values()) for r in rows),
+        "merchant_high_observed_products":sum(any(v.get("high_comparable") is True and isinstance(v.get("high"),(int,float)) for v in r["sites"].values()) for r in rows),
+        "official_low_high_us_products":sum(all(isinstance((r.get("official") or {}).get(k),(int,float)) for k in ("low","high","us")) for r in rows),
+        "all_three_sources_complete":sum(len(r["sites"])==3 and all(v.get("comparable") is True and v.get("high_comparable") is True and isinstance(v.get("low"),(int,float)) and isinstance(v.get("high"),(int,float)) for v in r["sites"].values()) for r in rows)
+    }
+
+def self_test():
+    at=datetime(2026,12,24,11,tzinfo=CN)
+    results,t=summary(["截至 2026年12月24日 10:40（北京时间）","按交付方式：成品号最低 ¥30，代充最低 ¥580，质保 28 天以上的最低 ¥600。"],"aiprice.club",at)
+    assert results["topup_low"]==580 and results["warranty_28d_floor"]==600 and t.hour==10
+    assert strict_row(["有货 ChatGPT Pro 100刀 直充月卡 ¥580"],"gpt-pro-5x",580)
+    for row in ("有货 ChatGPT Pro 200刀 直充月卡 ¥580","有货 ChatGPT Pro 100刀 首月 直充月卡 ¥580","缺货 ChatGPT Pro 100刀 直充月卡 ¥580","有货 ChatGPT Pro 100刀 代充 年付 ¥580","有货 ChatGPT Pro 100刀 代充月卡 ¥580起","有货 ChatGPT Pro 100刀 代充月卡 ¥580 仅保到账"):
+        assert not strict_row([row],"gpt-pro-5x",580),row
+    res,stamp=summary(["有货的最低价 ¥998 12月24日 09:15 读取"],"hmd.ngo",at);assert res["category_low"]==998 and stamp.hour==9
+    assert not valid("https://hmd.ngo.example/p/x","hmd.ngo") and valid("https://hmd.ngo/p/x","hmd.ngo")
+    n={"low":500,"high":None,"source_at":"2026-12-24T09:00:00+08:00","comparable":False}
+    assert apply_low(n,580,t,at,"aiprice.club") and n["low"]==580 and n["comparable"]
+    assert not apply_low(n,580,t,at,"aiprice.club")
+    assert not apply_low({"low":500,"high":900,"source_at":"2026-12-24T09:00:00+08:00"},580,t,at,"aiprice.club")
+    print("PASS: 14 fixture assertions/fail-closed cases")
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument("--apply",action="store_true");ap.add_argument("--noncommercial",action="store_true");ap.add_argument("--self-test",action="store_true");ap.add_argument("--per-site",type=int,choices=(1,2,3),default=2);args=ap.parse_args()
+    if args.self_test:self_test();return 0
+    from playwright.sync_api import sync_playwright
+    db=json.loads(DB.read_text(encoding="utf-8"));rows=db["rows"];at=datetime.now(CN)
+    report={"checked_at":iso(at),"selection":"bounded rotating ordinary subscription links; PriceAI link only","mode":"apply" if args.apply else "dry_run","sources":[],"coverage":{}}
+    changed=[]
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE") or None)
+        try:
+            for i,site in enumerate(HOSTS):
+                ids=[k for k in TIERS if k in rows and valid((rows[k].get("sites",{}).get(site) or {}).get("url") or "",site)]
+                if not ids:continue
+                n=1 if site=="priceai.cc" else args.per_site
+                start=(at.date().toordinal()*n+i)%len(ids);seq=ids[start:]+ids[:start];seen=set();outcomes=[]
+                for k in seq:
+                    node=rows[k]["sites"][site];url=node["url"]
+                    if url in seen:continue
+                    seen.add(url);entry,ev=examine(browser,site,url,k,at,args.noncommercial);outcomes.append(entry["status"]);report["sources"].append(entry)
+                    if args.apply and ev and apply_low(node,*ev,at,site):changed.append([k,site])
+                    if len(seen)>=n or entry.get("http") in (403,429) or entry["status"] in ("robots_or_access_unavailable","challenge_or_error","request_or_render_failed"):break
+                report["coverage"][site]={"all_slots":len(rows),"attempted":len(outcomes),"verified":sum(x in ("summary_observed","link_verified_only","link_verified_no_summary") for x in outcomes),"not_verified":len(rows)-sum(x in ("summary_observed","link_verified_only","link_verified_no_summary") for x in outcomes)}
+        finally:browser.close()
+    report["changed"]=changed;OUT.parent.mkdir(parents=True,exist_ok=True);OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    if changed:
+        db["checked_at"]=iso(at);stats(db);p=DB.with_suffix(".tmp");p.write_text(json.dumps(db,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");p.replace(DB)
+    print(json.dumps(report["coverage"],ensure_ascii=False))
+    return 0 if any(e["status"] in ("summary_observed","link_verified_only","link_verified_no_summary") for e in report["sources"]) else 2
+
+if __name__=="__main__":sys.exit(main())
