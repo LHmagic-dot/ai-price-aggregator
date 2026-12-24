@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T17:45:00+08:00",
+  "checked_at": "2026-12-24T18:45:00+08:00",
   "status": "partial",
-  "note": "官方地区价格/汇率及美区月费无变化；新增Gemini Ultra 5x月付高价样本，货名单访问限制期间保留最后核实报价。",
+  "note": "官价/汇率及美区月费无变化；Gemini Pro分类起价更新，排除非标准月付，补充直充样本；HMD访问受限保留已核值。",
   "rows": {
     "gpt-plus-recharge": {
       "official": {
@@ -373,20 +373,21 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 38,
+          "low": 50,
           "high": null,
-          "scope": "分类代充含学生认证及不同期限，未核标准月付",
+          "scope": "网页代充分组起价¥50；同额可见成品为3个月且缺反重力，未证实¥50标准独享月付。另见独享正价月卡代充¥87、30天质保；仍不当全站最低。",
           "comparable": false,
-          "source_at": "2026-12-24T15:59:00+08:00",
-          "checked_at": "2026-12-24T16:15:00+08:00",
+          "source_at": "2026-12-24T18:14:00+08:00",
+          "checked_at": "2026-12-24T18:45:00+08:00",
           "url": "https://aiprice.club/market/category/gemini-pro",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
           "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
-          "high_sample": 140,
-          "high_sample_checked_at": "2026-12-24T16:15:00+08:00",
-          "high_note": "AI价网15:59公开页面；美区Google AI Pro 5TB月付，CDK自助代充、订阅质保30天，报价行9分钟前。另见独享直充月卡¥95.70。均不代表完整分类极值；直充与卡密交付条件有别。"
+          "high_sample": 141,
+          "high_sample_checked_at": "2026-12-24T18:45:00+08:00",
+          "high_note": "AI价网18:14公开页；5TB正规卡付自助直充，质保一个月订阅，报价行29分钟前。仅较高同档样本，非全站最高。",
+          "high_sample_page_at": "2026-12-24T18:14:00+08:00"
         },
         "hmd.ngo": {
           "low": 87,
@@ -1337,7 +1338,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-24T17:45:00+08:00",
+  "official_checked_at": "2026-12-24T18:45:00+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 11,
