@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T21:15:00+08:00",
+  "checked_at": "2026-12-24T21:45:00+08:00",
   "status": "partial",
-  "note": "官价/汇率及美区月费无变化；Gemini Pro分类起价更新，排除非标准月付，补充直充样本；HMD访问受限保留已核值。",
+  "note": "官价来源日期、汇率及美区月费未变；更新Gemini Pro代充分组起价（学生认证，非可比月付），Claude Pro复核同档低价与较高样本；HMD限频保留已核记录。",
   "rows": {
     "gpt-plus-recharge": {
       "official": {
@@ -241,18 +241,19 @@
         "aiprice.club": {
           "low": 139,
           "high": null,
-          "scope": "代充分组低价；月卡已核，未承诺全月售后",
+          "scope": "代充组最低¥139，可见同档标准月卡直接充值，未承诺全月售后",
           "comparable": true,
-          "source_at": "2026-12-24T16:28:00+08:00",
-          "checked_at": "2026-12-24T16:45:00+08:00",
+          "source_at": "2026-12-24T21:41:00+08:00",
+          "checked_at": "2026-12-24T21:45:00+08:00",
           "url": "https://aiprice.club/market/category/claude-pro",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
           "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
-          "high_sample": 187,
-          "high_sample_checked_at": "2026-12-24T16:45:00+08:00",
-          "high_note": "AI价网16:28公开类别；美区官方卡付代充月卡、商家描述质保订阅不保封号；页面标签无质保，与描述冲突；报价行21小时前。已见月付高价样本，来源页未穷尽全部同规格挂牌，不代表该站最高。"
+          "high_sample": 198,
+          "high_sample_checked_at": "2026-12-24T21:45:00+08:00",
+          "high_note": "21:41 AI价网页可见正价Claude Pro卡充、描述保订阅30天不保封号但标签无质保，报价行2小时前；仅较高同档样本，未证实完整最高。",
+          "high_sample_page_at": "2026-12-24T21:41:00+08:00"
         },
         "hmd.ngo": {
           "low": 128,
@@ -270,7 +271,7 @@
           "high_sample_checked_at": "2026-12-24T12:15:37+08:00"
         }
       },
-      "audit_checked_at": "2026-12-24T16:45:00+08:00",
+      "audit_checked_at": "2026-12-24T21:45:00+08:00",
       "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "claude-max-5x": {
@@ -373,12 +374,12 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 50,
+          "low": 65.98,
           "high": null,
-          "scope": "网页代充分组起价¥50；同额可见成品为3个月且缺反重力，未证实¥50标准独享月付。另见独享正价月卡代充¥87、30天质保；仍不当全站最低。",
+          "scope": "代充分组起价¥65.98，实际为学生资格认证服务（通过率条件），不是标准独享月付；成品号分组¥53.90（可见三个月成品）；均不入同规格曲线。另见¥90.83独享月卡代充30天质保；未证明为最低。",
           "comparable": false,
-          "source_at": "2026-12-24T18:14:00+08:00",
-          "checked_at": "2026-12-24T18:45:00+08:00",
+          "source_at": "2026-12-24T21:43:00+08:00",
+          "checked_at": "2026-12-24T21:45:00+08:00",
           "url": "https://aiprice.club/market/category/gemini-pro",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -387,7 +388,8 @@
           "high_sample": 143,
           "high_sample_checked_at": "2026-12-24T21:15:00+08:00",
           "high_note": "AI价网20:10公开页；Gemini Pro独享代充、30天订阅质保含Antigravity，报价行33分钟前。较高同档样本，非全站最高。",
-          "high_sample_page_at": "2026-12-24T18:14:00+08:00"
+          "high_sample_page_at": "2026-12-24T20:10:00+08:00",
+          "previous_low": 50
         },
         "hmd.ngo": {
           "low": 87,
@@ -405,7 +407,7 @@
           "previous_low": 88.5
         }
       },
-      "audit_checked_at": "2026-12-24T21:15:00+08:00",
+      "audit_checked_at": "2026-12-24T21:45:00+08:00",
       "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "gemini-ultra-5x": {
