@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T14:45:00+08:00",
+  "checked_at": "2026-12-24T16:15:00+08:00",
   "status": "partial",
-  "note": "本轮复核官价（地区来源12/22、汇率12/23，未变）和三项货名单降序报价；Grok Plus新增正常可见组最高，Pro200最高2260重新核实，Claude Max 5x高价仍仅可证月付样本。",
+  "note": "本轮复核官方价格概览12/22及汇率12/24未变；Gemini Pro新增已见同档月付高价样本，未证实全站最高；Grok新旧订阅口径复核。货名单访问限制，暂保留上次已核报价。",
   "rows": {
     "gpt-plus-recharge": {
       "official": {
@@ -371,13 +371,16 @@
           "high": null,
           "scope": "分类代充含学生认证及不同期限，未核标准月付",
           "comparable": false,
-          "source_at": "2026-12-24T10:40:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "source_at": "2026-12-24T15:59:00+08:00",
+          "checked_at": "2026-12-24T16:15:00+08:00",
           "url": "https://aiprice.club/market/category/gemini-pro",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
-          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
+          "high_sample": 140,
+          "high_sample_checked_at": "2026-12-24T16:15:00+08:00",
+          "high_note": "AI价网15:59公开页面；美区Google AI Pro 5TB月付，CDK自助代充、订阅质保30天，报价行9分钟前。另见独享直充月卡¥95.70。均不代表完整分类极值；直充与卡密交付条件有别。"
         },
         "hmd.ngo": {
           "low": 87,
@@ -395,7 +398,7 @@
           "previous_low": 88.5
         }
       },
-      "audit_checked_at": "2026-12-24T14:45:00+08:00",
+      "audit_checked_at": "2026-12-24T16:15:00+08:00",
       "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "gemini-ultra-5x": {
@@ -617,14 +620,16 @@
         "price_date": "2026-12-22",
         "fx_date": "2026-12-24",
         "url": "https://priceai.cc/official-prices/grok__supergrok",
-        "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月24日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+        "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月24日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。 当前为新 The X Subscription；PriceAI地区iOS取Cursor内购。AI价网较低地区值来自Grok旧版SuperGrok系列内购，官网确认旧档保留而新客户只能选新整合档，不直接混入新档极值。",
         "high_native": "HUF14,990",
         "high_checked_at": "2026-12-24T14:45:00+08:00",
         "us_verified_at": "2026-12-24T14:45:00+08:00",
         "us_official_source": "https://grok.com/pricing",
         "overview_checked_at": "2026-12-24T14:45:00+08:00",
         "overview_fx_date": "2026-12-24",
-        "high_source_note": "页面显示2天前；12月24日汇率重算"
+        "high_source_note": "页面显示2天前；12月24日汇率重算",
+        "tier_mapping_source": "https://docs.grok.com/x-subscription/pricing",
+        "scope_checked_at": "2026-12-24T16:15:00+08:00"
       },
       "sites": {
         "priceai.cc": {
@@ -670,7 +675,7 @@
           "high_note": "只看有货、价格降序、全部展开，最高301为页面转自AI价网12/23 15:31的4x月卡iOS直充一个月质保；货名单12/24 11:39自主读取同规格高价300。非独立来源或三站全局最高。"
         }
       },
-      "audit_checked_at": "2026-12-24T14:45:00+08:00",
+      "audit_checked_at": "2026-12-24T16:15:00+08:00",
       "audit_status": "货名单低及可见正常组高已核，三站最高未齐"
     },
     "grok-super": {
@@ -685,14 +690,16 @@
         "price_date": "2026-12-22",
         "fx_date": "2026-12-24",
         "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
-        "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月24日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+        "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月24日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。 当前为新 The X Subscription；PriceAI地区iOS取Cursor内购。AI价网较低地区值来自Grok旧版SuperGrok系列内购，官网确认旧档保留而新客户只能选新整合档，不直接混入新档极值。",
         "us_verified_at": "2026-12-24T14:45:00+08:00",
         "us_official_source": "https://grok.com/pricing",
         "overview_checked_at": "2026-12-24T14:45:00+08:00",
         "overview_fx_date": "2026-12-24",
         "high_checked_at": "2026-12-24T14:45:00+08:00",
         "high_source_note": "页面显示9天前；旧地区原币价格，使用12月24日汇率重算",
-        "low_source_note": "总览美国基准原记录显示10/13；当前美国$100已直接官网核实。"
+        "low_source_note": "总览美国基准原记录显示10/13；当前美国$100已直接官网核实。",
+        "tier_mapping_source": "https://docs.grok.com/x-subscription/pricing",
+        "scope_checked_at": "2026-12-24T16:15:00+08:00"
       },
       "sites": {
         "priceai.cc": {
@@ -738,7 +745,7 @@
           "high_note": "只看有货、价格降序及全部展开，排除¥980需优惠或拍2份、期限不明；¥937.50为当前可见明确100刀15x月卡30天质保最高"
         }
       },
-      "audit_checked_at": "2026-12-24T14:45:00+08:00",
+      "audit_checked_at": "2026-12-24T16:15:00+08:00",
       "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "gpt-plus-acct": {
