@@ -1,7 +1,7 @@
 name: Five-minute price rotation
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '2-59/5 * * * *'
   workflow_dispatch:
     inputs:
       publish:
@@ -14,6 +14,7 @@ on:
       - '.github/workflows/price-tick.yml'
       - 'collector/price_tick.py'
       - 'collector/verify_live.py'
+      - 'collector/verify_open_tab.py'
       - 'public/index.html'
 permissions:
   contents: read
@@ -56,18 +57,22 @@ jobs:
           node --check /tmp/price-audit-script.js
           python collector/price_tick.py --plan >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
-        if: steps.plan.outputs.needs_browser == 'true'
+        if: steps.plan.outputs.needs_browser == 'true' || github.event_name == 'push'
         with:
           path: ~/.cache/ms-playwright
           key: chromium-ubuntu-24.04-playwright-1.55.0
-      - name: Install Chromium only for a due source page
-        if: steps.plan.outputs.needs_browser == 'true'
+      - name: Install Chromium for a due page or regression
+        if: steps.plan.outputs.needs_browser == 'true' || github.event_name == 'push'
         run: |
           python -m pip install 'playwright==1.55.0'
           python -m playwright install --with-deps chromium
+      - name: Verify one-minute refresh, failure retention and visibility recovery in an isolated tab
+        if: github.event_name == 'push'
+        run: python collector/verify_open_tab.py
       - name: Check this rotating product/source slot
         run: |
           SECONDS=0
+          echo "Trigger: ${{ github.event_name }}; UTC start: $(date -u +%FT%TZ)"
           if [[ "$APPLY" == 'true' ]]; then
             python collector/price_tick.py --tick-id "${{ steps.plan.outputs.tick_id }}" --apply
           else
