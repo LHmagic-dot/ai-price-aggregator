@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T11:15:57+08:00",
+  "checked_at": "2026-12-24T11:55:00+08:00",
   "status": "partial",
-  "note": "逐项审查25款及三站链接/价格口径。仅同规格直接可核的源站报价入曲线；分类价、历史报价、异常条件价不当作当前极值。官方地区样本日期12月22日，汇率12月23日，美国美元月费11款已复核。25款已审查不等于25款完整验证，三站最高仍缺。",
+  "note": "逐项核对商品规格、来源时间及可核价格。新增两项货名单同规格最高和两项变动商家低价；已见高价样本不作真实最高。官方地区价仍基于12/22、汇率12/23；新增Copilot及Business标准席官方美区独立参考，不是地区上下限或拼车价格。",
   "rows": {
     "gpt-plus-recharge": {
       "official": {
@@ -50,15 +50,19 @@
           "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
         },
         "hmd.ngo": {
-          "low": 78,
+          "low": 104,
           "high": null,
-          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "scope": "源页有货最低，给自己的账号充一个月Plus；菲律宾CDK，质保未明",
           "comparable": true,
-          "source_at": "2026-12-23T11:29:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "source_at": "2026-12-24T10:39:00+08:00",
+          "checked_at": "2026-12-24T11:55:00+08:00",
           "url": "https://hmd.ngo/p/chatgpt-plus",
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
-          "link_status": "商品分类链接（不等于同规格报价）"
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "previous_low": 78,
+          "high_sample": 239,
+          "high_source_at": "2026-12-24T10:49:00+08:00",
+          "high_note": "降序有货及展开后可见月付直充30天质保样本；更高混入其他档或时长不明，非真实最高"
         }
       },
       "audit_checked_at": "2026-12-24T11:15:57+08:00",
@@ -107,7 +111,10 @@
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
-          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
+          "high_sample": 750,
+          "high_sample_checked_at": "2026-12-24T11:55:00+08:00",
+          "high_note": "源网页快照12月24日11:44（北京时间）；美区Pro100直充月卡；商家行16小时前；已见同规格高价样本，页面按店铺低价升序且部分报价隐藏，不代表全站最高"
         },
         "hmd.ngo": {
           "low": 575,
@@ -171,7 +178,10 @@
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
-          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
+          "high_sample": 1111,
+          "high_sample_checked_at": "2026-12-24T11:55:00+08:00",
+          "high_note": "源网页快照12月24日11:44（北京时间）；20X直充自身账号月卡，质保30天；1小时前；已见同规格高价样本，页面按店铺低价升序且部分报价隐藏，不代表全站最高"
         },
         "hmd.ngo": {
           "low": 950,
@@ -298,7 +308,10 @@
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
-          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
+          "high_sample": 1056,
+          "high_sample_checked_at": "2026-12-24T11:55:00+08:00",
+          "high_note": "源网页快照12月24日11:44（北京时间）；Max5x iOS正价直充，约30天订阅质保；9分钟前；已见同规格高价样本，页面按店铺低价升序且部分报价隐藏，不代表全站最高"
         },
         "hmd.ngo": {
           "low": 720,
@@ -364,18 +377,19 @@
           "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
         },
         "hmd.ngo": {
-          "low": 88.5,
+          "low": 87,
           "high": null,
-          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "scope": "源页有货最低；独享、月卡代充、订阅质保30天",
           "comparable": true,
-          "source_at": "2026-12-24T09:16:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "source_at": "2026-12-24T11:38:00+08:00",
+          "checked_at": "2026-12-24T11:55:00+08:00",
           "url": "https://hmd.ngo/p/gemini-pro",
           "high_sample": 193.75,
           "high_note": "¥1420/720均为Ultra档不匹配；193.75为已见明示Pro月卡30天高价，非全市场最高",
           "high_source_at": "2026-12-24T00:00:00+08:00",
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
-          "link_status": "商品分类链接（不等于同规格报价）"
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "previous_low": 88.5
         }
       },
       "audit_checked_at": "2026-12-24T11:15:57+08:00",
@@ -490,16 +504,20 @@
         },
         "hmd.ngo": {
           "low": 998,
-          "high": null,
-          "scope": "有货最低；$200档月卡代充，仅质保到账，不保证完整30天售后",
+          "high": 1875,
+          "scope": "有货最低$200档月卡代充，仅保到账；与30天质保高价条件不同",
           "comparable": true,
-          "source_at": "2026-12-24T09:15:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "source_at": "2026-12-24T11:28:00+08:00",
+          "checked_at": "2026-12-24T11:55:00+08:00",
           "url": "https://hmd.ngo/p/gemini-ultra-20x",
           "low_condition": "仅保到账",
           "previous_low": 1100,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
-          "link_status": "商品分类链接（不等于同规格报价）"
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "high_source_at": "2026-12-24T11:39:00+08:00",
+          "high_checked_at": "2026-12-24T11:55:00+08:00",
+          "high_comparable": true,
+          "high_note": "只看有货、价格降序及全部展开，排除¥1900时长不明；¥1875为明确200刀官网直充一个月、非家庭组（30天质保）的在售最高样本范围：货名单当前可见分类"
         }
       },
       "audit_checked_at": "2026-12-24T11:15:57+08:00",
@@ -610,7 +628,10 @@
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
-          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
+          "high_sample": 264,
+          "high_sample_checked_at": "2026-12-24T11:55:00+08:00",
+          "high_note": "源网页快照12月24日11:44（北京时间）；Premium $30代充，一个月质保；5分钟前；已见同规格高价样本，页面按店铺低价升序且部分报价隐藏，不代表全站最高"
         },
         "hmd.ngo": {
           "low": 139,
@@ -670,18 +691,25 @@
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
-          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间"
+          "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
+          "high_sample": 825,
+          "high_sample_checked_at": "2026-12-24T11:55:00+08:00",
+          "high_note": "源网页快照12月24日11:44（北京时间）；Super 15x $100月卡代充质保30天；6分钟前；已见同规格高价样本，页面按店铺低价升序且部分报价隐藏，不代表全站最高"
         },
         "hmd.ngo": {
           "low": 486.25,
-          "high": null,
-          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "high": 937.5,
+          "scope": "100刀/15x新版Super月卡，订阅质保30天",
           "comparable": true,
-          "source_at": "2026-12-24T10:16:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "source_at": "2026-12-24T11:39:00+08:00",
+          "checked_at": "2026-12-24T11:55:00+08:00",
           "url": "https://hmd.ngo/p/supergrok",
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
-          "link_status": "商品分类链接（不等于同规格报价）"
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "high_source_at": "2026-12-24T11:39:00+08:00",
+          "high_checked_at": "2026-12-24T11:55:00+08:00",
+          "high_comparable": true,
+          "high_note": "只看有货、价格降序及全部展开，排除¥980需优惠或拍2份、期限不明；¥937.50为当前可见明确100刀15x月卡30天质保最高"
         }
       },
       "audit_checked_at": "2026-12-24T11:15:57+08:00",
@@ -765,17 +793,26 @@
       },
       "audit_checked_at": "2026-12-24T11:15:57+08:00",
       "audit_status": "已审查分类与链接；同规格价格或官价未核全",
-      "official_status": "Cursor月卡混多个档位及账户/插件权益，没有同一可比SKU"
+      "official_status": "Cursor月卡混多个档位及账户/插件权益，没有同一可比SKU",
+      "official_reference": {
+        "amount": null,
+        "checked_at": "2026-12-24T11:55:00+08:00",
+        "url": "https://docs.grok.com/build/agents-window/help/account-and-billing/pricing",
+        "scope": "新客户为X Subscription四档，$8/$30/$100/$200每月，非单一Cursor月卡；旧档不同，不填同SKU官价"
+      }
     },
     "github-copilot-pro": {
       "official": null,
       "official_reference": {
         "amount": 10,
+        "us_cny": 67.12,
         "currency": "USD",
         "period": "month",
-        "checked_at": "2026-12-24T01:17:56+08:00",
+        "checked_at": "2026-12-24T11:55:00+08:00",
+        "fx_date": "2026-12-23",
         "url": "https://github.com/features/copilot/plans",
-        "scope": "Pro 单用户美国官网月价；没有可验证地区全表或当日汇率，不能声称人民币全球低/高"
+        "scope": "GitHub官方Copilot Pro $10/人/月；用12月23日美元约6.7124折算；无同档全球地区上下限",
+        "us_note": "$10/人/月"
       },
       "sites": {
         "aiprice.club": {
@@ -1084,7 +1121,18 @@
       },
       "audit_checked_at": "2026-12-24T11:15:57+08:00",
       "audit_status": "已审查分类与链接；同规格价格或官价未核全",
-      "official_status": "团队席位、拼车非相同的个人订阅，时长权益不一"
+      "official_status": "团队席位、拼车非相同的个人订阅，时长权益不一",
+      "official_reference": {
+        "amount": 25,
+        "us_cny": 167.81,
+        "currency": "USD",
+        "period": "month",
+        "checked_at": "2026-12-24T11:55:00+08:00",
+        "fx_date": "2026-12-23",
+        "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
+        "scope": "OpenAI官方Business标准席位按月25美元/人；非共享拼车价格；用12月23日美元约6.7124折算；无跨地区极值",
+        "us_note": "$25 标准席/月"
+      }
     },
     "gpt-plus-daily": {
       "official": null,
@@ -1198,7 +1246,15 @@
       },
       "audit_checked_at": "2026-12-24T11:15:57+08:00",
       "audit_status": "已审查分类与链接；同规格价格或官价未核全",
-      "official_status": "多厂商多规格Coding Plan和API用量不统一，不能计算同SKU全局低高"
+      "official_status": "多厂商多规格Coding Plan和API用量不统一，不能计算同SKU全局低高",
+      "official_reference": {
+        "amount": 50,
+        "currency": "USD",
+        "period": "month",
+        "checked_at": "2026-12-24T11:55:00+08:00",
+        "url": "https://www.alibabacloud.com/help/en/model-studio/coding-plan",
+        "scope": "阿里云国际站官方Pro $50/月仅单一厂商参考，不是美国独立价，也不是跨厂商极值"
+      }
     },
     "api-transit-ratio": {
       "official": null,
@@ -1243,8 +1299,9 @@
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 11,
-    "merchant_high_observed_products": 1,
+    "merchant_high_observed_products": 3,
     "official_low_high_us_products": 10,
-    "all_three_sources_complete": 0
+    "all_three_sources_complete": 0,
+    "official_us_reference_products": 2
   }
 }

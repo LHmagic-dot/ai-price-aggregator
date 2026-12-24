@@ -13,6 +13,7 @@ on:
     paths:
       - '.github/workflows/price-tick.yml'
       - 'collector/price_tick.py'
+      - 'collector/verify_live.py'
 permissions:
   contents: read
 concurrency:
@@ -57,16 +58,25 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Check this rotating product/source slot
         run: |
+          SECONDS=0
           if [[ "$APPLY" == 'true' ]]; then
             python collector/price_tick.py --tick-id "${{ steps.plan.outputs.tick_id }}" --apply
           else
             python collector/price_tick.py --tick-id "${{ steps.plan.outputs.tick_id }}"
           fi
+          echo "Source rotation elapsed: ${SECONDS}s"
+      - name: Verify live page and actual current data
+        run: |
+          if [[ "${{ steps.plan.outputs.needs_browser }}" == 'true' ]]; then
+            python collector/verify_live.py --browser
+          else
+            python collector/verify_live.py
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: price-tick-${{ github.run_id }}-${{ github.run_attempt }}
-          path: artifacts/price-tick.json
+          path: artifacts/*.json
           if-no-files-found: warn
           retention-days: 7
       - id: candidate
@@ -88,6 +98,8 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+    outputs:
+      sha: ${{ steps.push.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -97,6 +109,7 @@ jobs:
           name: tick-candidate-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/candidate
       - name: Publish verified data only
+        id: push
         run: |
           set -euo pipefail
           f=public/data/price-extrema.json
@@ -109,3 +122,32 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'data: update verified rotating price observation'
           git push origin HEAD:refs/heads/main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  verify-published:
+    needs: publish
+    if: needs.publish.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-ubuntu-24.04-playwright-1.55.0
+      - run: |
+          python -m pip install 'playwright==1.55.0'
+          python -m playwright install --with-deps chromium
+      - name: Wait for Pages and verify all rendered numbers and curve labels
+        run: python collector/verify_live.py --expect-local --browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: published-effect-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/live-effect.json
+          retention-days: 7

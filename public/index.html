@@ -3224,7 +3224,7 @@
           if(priceNum(v.high)&&v.high_comparable===true)high.push({source:source,value:v.high,obs:v});
         });
         low.sort(function(a,b){return a.value-b.value;});high.sort(function(a,b){return b.value-a.value;});
-        var l=low[0],hh=high[0],o=row.official||{},officialOk=safeUrl(o.url,'priceai.cc'),pts=[];
+        var l=low[0],hh=high[0],o=row.official||{},officialOk=safeUrl(o.url,'priceai.cc'),ref=row.official_reference||{},referenceOk=(base.id==='github-copilot-pro'&&ref.url==='https://github.com/features/copilot/plans')||(base.id==='team-seat'&&ref.url==='https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq'),pts=[];
         function pt(value,label,short,risk,source,url,scope,reason){
           if(priceNum(value))pts.push({label:label,short:short,value:value,risk:risk,platform:source,url:url,delivery:scope||'',reason:reason||''});
         }
@@ -3234,6 +3234,7 @@
           pt(o.us,'美国官方','美区','us','美国',o.url,stamp,o.scope);
           pt(o.high,'官方最高','官高','ref',o.high_region,o.url,stamp,o.scope+(o.high_age_days?'；该记录'+o.high_age_days+'天前':''));
         }
+        if(!officialOk&&referenceOk&&priceNum(ref.us_cny))pt(ref.us_cny,'美国官方参考','美区','us','美国官方',ref.url,'汇率'+ref.fx_date,ref.scope);
         if(l)pt(l.value,'同口径已核低价','商低','mid',l.source,l.obs.url,l.obs.scope,'已核'+low.length+'/3站');
         if(hh)pt(hh.value,'已核挂牌最高','商高',hh.obs.high_risk?'high':'mid',hh.source,hh.obs.url,hh.obs.scope,hh.obs.high_note||('已核'+high.length+'/3站'));
         var shortSource={'priceai.cc':'P','aiprice.club':'A','hmd.ngo':'H'};
@@ -3241,8 +3242,31 @@
           platLow:l?l.value:null,platHigh:hh?hh.value:null,
           platLowSite:l?shortSource[l.source]+' · '+low.length+'/3':'待核实',
           platHighSite:hh?shortSource[hh.source]+' · '+high.length+'/3'+(hh.obs.high_risk?'*':''):'待核实',highRisk:!!(hh&&hh.obs.high_risk),
-          offLow:officialOk&&priceNum(o.low)?o.low:null,offHigh:officialOk&&priceNum(o.high)?o.high:null,usOff:officialOk&&priceNum(o.us)?o.us:null,
-          offLowNote:officialOk?o.low_region:'',offHighNote:officialOk?o.high_region+(o.high_age_days?' · 旧':''):'',usOffNote:officialOk?'$'+o.us_dollars:''});
+          offLow:officialOk&&priceNum(o.low)?o.low:null,offHigh:officialOk&&priceNum(o.high)?o.high:null,usOff:officialOk&&priceNum(o.us)?o.us:referenceOk&&priceNum(ref.us_cny)?ref.us_cny:null,
+          offLowNote:officialOk?o.low_region:'',offHighNote:officialOk?o.high_region+(o.high_age_days?' · 旧':''):'',usOffNote:officialOk?'});
+      }
+      function updateExtremaHeader(){
+        var e=document.getElementById('source-coverage');if(!e)return;
+        e.textContent=extremaData?'巡检 '+localTime(extremaData.checked_at)+' · '+Object.keys(extremaData.rows).length+'/25款'+(extremaFailed?'（读取失败）':''):'巡检数据未加载';
+      }
+      function loadExtrema(){
+        if(extremaPending||!window.location||!/^https?:/.test(window.location.protocol)||typeof window.fetch!=='function')return;
+        extremaPending=true;
+        window.fetch('./data/price-extrema.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(function(d){
+          if(!d||d.schema!==1||!d.rows||!Number.isFinite(Date.parse(d.checked_at)))throw Error('invalid');
+          if(extremaData&&Date.parse(d.checked_at)<Date.parse(extremaData.checked_at))throw Error('older snapshot');
+          var changed=JSON.stringify(extremaData)!==JSON.stringify(d);extremaData=d;extremaFailed=false;updateExtremaHeader();if(changed)render();
+        }).catch(function(){extremaFailed=true;updateExtremaHeader();}).finally(function(){extremaPending=false;});
+      }
+      render();
+      loadExtrema();
+      window.setInterval(function(){if(!document.hidden)loadExtrema();},60*1000);
+      document.addEventListener('visibilitychange',function(){if(!document.hidden)loadExtrema();});
+    })();
+  </script>
+</body>
+</html>
++o.us_dollars:referenceOk?ref.us_note:''});
       }
       function updateExtremaHeader(){
         var e=document.getElementById('source-coverage');if(!e)return;
