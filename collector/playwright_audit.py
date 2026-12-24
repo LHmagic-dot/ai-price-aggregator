@@ -79,15 +79,28 @@ def summary(lines,site,at):
         if len(vals)==1 and min(vals)>0: result[k]=next(iter(vals))
     return result,t
 
-def strict_row(rows,sku,price):
-    # Never infer scope from the category alone; one visible row must match the price and month tier.
+def strict_prices(rows,sku):
+    # Qualifying observations only; retain no merchant names or raw rows.
+    amounts=[]
     for row in rows:
         t=" ".join(row.split())
         if len(t)>900 or REJECT.search(t) or not scoped(sku,t) or not MONTH.search(t): continue
         if not re.search(r"有货|在售",t) or not re.search(r"代充|直充|充值",t): continue
         vals={number(x) for x in re.findall(MONEY,t)}
-        if vals=={price}: return True
-    return False
+        if len(vals)==1 and next(iter(vals))>0: amounts.append(next(iter(vals)))
+    return amounts
+
+def strict_row(rows,sku,price):
+    return price in strict_prices(rows,sku)
+
+def published_counts(lines,site):
+    # These are counts published by a source, not observations independently collected here.
+    text="\n".join(lines); found={}
+    patterns={"published_quote_count":r"([\d,]+)\s*条报价","published_in_stock_shop_count":r"([\d,]+)\s*家在售"}
+    for name,pattern in patterns.items():
+        vals={int(n.replace(",","")) for n in re.findall(pattern,text)}
+        if len(vals)==1:found[name]=next(iter(vals))
+    return found
 
 def apply_low(node,price,stamp,at,site):
     if node.get("high") is not None or node.get("low")==price: return False
@@ -144,12 +157,19 @@ def examine(browser,site,url,sku,at,noncommercial):
         results,stamp=summary(lines,site,at)
         out.update(status="summary_observed" if results else "link_verified_no_summary",summary=results,source_at=iso(stamp) if stamp else None)
         floor=results.get("topup_low") if site=="aiprice.club" else results.get("category_low")
-        if floor is not None and stamp:
-            # Bounded visible rows only; never copy merchant names, links or product lists to report.
-            rows=p.locator("tr").evaluate_all("es=>es.filter(e=>e.getClientRects().length).slice(0,20).map(e=>e.innerText||'')")
-            if strict_row(rows,sku,floor):
-                out["verified_low"]=floor
-                return out,(floor,stamp)
+        out["source_published_counts"]=published_counts(lines,site)
+        # A bounded initial-page sample; no paging through, merchant IDs, or raw row retention.
+        rows=p.locator("tr").evaluate_all("es=>es.filter(e=>e.getClientRects().length&&e.querySelector('td')).slice(0,30).map(e=>e.innerText||'')")
+        amounts=strict_prices(rows,sku)
+        out["visible_rows_reviewed"]=len(rows)
+        out["matching_monthly_observations"]=len(amounts)
+        if amounts:
+            out["observed_sample_low"]=min(amounts)
+            out["observed_sample_high"]=max(amounts)
+            out["observed_sample_scope"]="Only the bounded visible qualifying rows; not the source-wide extrema or unique merchants"
+        if floor is not None and stamp and floor in amounts:
+            out["verified_low"]=floor
+            return out,(floor,stamp)
         return out,None
     except Exception as exc:return dict(out,status="request_or_render_failed",error_type=type(exc).__name__),None
     finally:ctx.close()
@@ -176,10 +196,12 @@ def self_test():
     assert apply_low(n,580,t,at,"aiprice.club") and n["low"]==580 and n["comparable"]
     assert not apply_low(n,580,t,at,"aiprice.club")
     assert not apply_low({"low":500,"high":900,"source_at":"2026-12-24T09:00:00+08:00"},580,t,at,"aiprice.club")
-    print("PASS: 14 fixture assertions/fail-closed cases")
+    assert strict_prices(["有货 ChatGPT Pro 100刀 直充月卡 ¥580","缺货 ChatGPT Pro 100刀 直充月卡 ¥500"],"gpt-pro-5x")==[580]
+    assert published_counts(["1315 条报价"],"aiprice.club")=={"published_quote_count":1315}
+    print("PASS: price and sample-count fixtures")
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--apply",action="store_true");ap.add_argument("--noncommercial",action="store_true");ap.add_argument("--self-test",action="store_true");ap.add_argument("--per-site",type=int,choices=(1,2,3),default=2);args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--apply",action="store_true");ap.add_argument("--noncommercial",action="store_true");ap.add_argument("--self-test",action="store_true");ap.add_argument("--per-site",type=int,choices=(1,2,3,4,5),default=5);args=ap.parse_args()
     if args.self_test:self_test();return 0
     from playwright.sync_api import sync_playwright
     db=json.loads(DB.read_text(encoding="utf-8"));rows=db["rows"];at=datetime.now(CN)
@@ -201,10 +223,10 @@ def main():
                     if len(seen)>=n or entry.get("http") in (403,429) or entry["status"] in ("robots_or_access_unavailable","challenge_or_error","request_or_render_failed"):break
                 report["coverage"][site]={"all_slots":len(rows),"attempted":len(outcomes),"verified":sum(x in ("summary_observed","link_verified_only","link_verified_no_summary") for x in outcomes),"not_verified":len(rows)-sum(x in ("summary_observed","link_verified_only","link_verified_no_summary") for x in outcomes)}
         finally:browser.close()
-    report["changed"]=changed;OUT.parent.mkdir(parents=True,exist_ok=True);OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    report["changed"]=changed;report["sample_totals"]={site:{"visible_rows_reviewed":sum(x.get("visible_rows_reviewed",0) for x in report["sources"] if x["site"]==site),"matching_monthly_observations":sum(x.get("matching_monthly_observations",0) for x in report["sources"] if x["site"]==site)} for site in HOSTS};OUT.parent.mkdir(parents=True,exist_ok=True);OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if changed:
         db["checked_at"]=iso(at);stats(db);p=DB.with_suffix(".tmp");p.write_text(json.dumps(db,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");p.replace(DB)
-    print(json.dumps(report["coverage"],ensure_ascii=False))
+    print(json.dumps({"coverage":report["coverage"],"sample_totals":report["sample_totals"]},ensure_ascii=False))
     return 0 if any(e["status"] in ("summary_observed","link_verified_only","link_verified_no_summary") for e in report["sources"]) else 2
 
 if __name__=="__main__":sys.exit(main())

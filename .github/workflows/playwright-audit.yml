@@ -46,9 +46,9 @@ jobs:
       - name: Observe bounded public pages
         run: |
           if [[ "$APPLY" == 'true' ]]; then
-            python collector/playwright_audit.py --per-site 2 --noncommercial --apply
+            python collector/playwright_audit.py --per-site 5 --noncommercial --apply
           else
-            python collector/playwright_audit.py --per-site 2 --noncommercial
+            python collector/playwright_audit.py --per-site 5 --noncommercial
           fi
       - uses: actions/upload-artifact@v4
         if: always()
