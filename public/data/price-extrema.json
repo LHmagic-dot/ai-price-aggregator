@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T11:55:00+08:00",
+  "checked_at": "2026-12-24T12:15:37+08:00",
   "status": "partial",
-  "note": "逐项核对商品规格、来源时间及可核价格。新增两项货名单同规格最高和两项变动商家低价；已见高价样本不作真实最高。官方地区价仍基于12/22、汇率12/23；新增Copilot及Business标准席官方美区独立参考，不是地区上下限或拼车价格。",
+  "note": "本轮核对官方地区表/美国月费：地区来源仍为12/22、汇率12/23；两项新核对的货名单同规格在售高价加入五项图，Claude Pro仅保留明确月付高价样本，三站完整上下限仍待证。",
   "rows": {
     "gpt-plus-recharge": {
       "official": {
@@ -17,9 +17,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
-        "us_verified_at": "2026-12-24T11:15:57+08:00",
+        "us_verified_at": "2026-12-24T12:15:37+08:00",
         "us_official_source": "https://chatgpt.com/pricing/",
-        "overview_checked_at": "2026-12-24T11:15:57+08:00",
+        "overview_checked_at": "2026-12-24T12:15:37+08:00",
         "overview_fx_date": "2026-12-23",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
         "high_source_note": "页面显示1天前"
@@ -81,9 +81,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
-        "us_verified_at": "2026-12-24T11:15:57+08:00",
+        "us_verified_at": "2026-12-24T12:15:37+08:00",
         "us_official_source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-        "overview_checked_at": "2026-12-24T11:15:57+08:00",
+        "overview_checked_at": "2026-12-24T12:15:37+08:00",
         "overview_fx_date": "2026-12-23",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
         "high_source_note": "页面显示1天前"
@@ -148,9 +148,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
-        "us_verified_at": "2026-12-24T11:15:57+08:00",
+        "us_verified_at": "2026-12-24T12:15:37+08:00",
         "us_official_source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-        "overview_checked_at": "2026-12-24T11:15:57+08:00",
+        "overview_checked_at": "2026-12-24T12:15:37+08:00",
         "overview_fx_date": "2026-12-23",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
         "high_source_note": "页面显示1天前"
@@ -215,9 +215,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/claude__pro-monthly",
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
-        "us_verified_at": "2026-12-24T11:15:57+08:00",
+        "us_verified_at": "2026-12-24T12:15:37+08:00",
         "us_official_source": "https://claude.com/pricing",
-        "overview_checked_at": "2026-12-24T11:15:57+08:00",
+        "overview_checked_at": "2026-12-24T12:15:37+08:00",
         "overview_fx_date": "2026-12-23",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
         "high_source_note": "页面显示1天前"
@@ -239,8 +239,8 @@
           "high": null,
           "scope": "代充分组低价；月卡已核，未承诺全月售后",
           "comparable": true,
-          "source_at": "2026-12-24T10:40:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "source_at": "2026-12-24T12:11:00+08:00",
+          "checked_at": "2026-12-24T12:15:37+08:00",
           "url": "https://aiprice.club/market/category/claude-pro",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -252,17 +252,18 @@
           "high": null,
           "scope": "商品页有货最低；该套餐分类；最高未公示",
           "comparable": true,
-          "source_at": "2026-12-24T10:00:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "source_at": "2026-12-24T11:13:00+08:00",
+          "checked_at": "2026-12-24T12:15:37+08:00",
           "url": "https://hmd.ngo/p/claude-pro",
-          "high_note": "降序首条为Mac mini搭配其他套餐，不合规格；292.10是已见明示月付的高价候选，不代表真正最高。",
+          "high_note": "降序包含不合规格的硬件、环境托管、成品号及期限不明高价；292.10是明示月付的高价候选，不代表真正最高。",
           "high_sample": 292.1,
-          "high_source_at": "2026-12-24T00:22:00+08:00",
+          "high_source_at": "2026-12-24T11:41:00+08:00",
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
-          "link_status": "商品分类链接（不等于同规格报价）"
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "high_sample_checked_at": "2026-12-24T12:15:37+08:00"
         }
       },
-      "audit_checked_at": "2026-12-24T11:15:57+08:00",
+      "audit_checked_at": "2026-12-24T12:15:37+08:00",
       "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "claude-max-5x": {
@@ -278,9 +279,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
-        "us_verified_at": "2026-12-24T11:15:57+08:00",
+        "us_verified_at": "2026-12-24T12:15:37+08:00",
         "us_official_source": "https://claude.com/pricing",
-        "overview_checked_at": "2026-12-24T11:15:57+08:00",
+        "overview_checked_at": "2026-12-24T12:15:37+08:00",
         "overview_fx_date": "2026-12-23",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
         "high_source_note": "页面显示1天前"
@@ -344,9 +345,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/gemini__ai-pro",
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
-        "us_verified_at": "2026-12-24T11:15:57+08:00",
+        "us_verified_at": "2026-12-24T12:15:37+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-24T11:15:57+08:00",
+        "overview_checked_at": "2026-12-24T12:15:37+08:00",
         "overview_fx_date": "2026-12-23",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
         "high_source_note": "页面显示1天前"
@@ -410,9 +411,9 @@
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
         "high_native": "IQD 235,000",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
-        "us_verified_at": "2026-12-24T11:15:57+08:00",
+        "us_verified_at": "2026-12-24T12:15:37+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-24T11:15:57+08:00",
+        "overview_checked_at": "2026-12-24T12:15:37+08:00",
         "overview_fx_date": "2026-12-23",
         "high_source_note": "页面显示1天前"
       },
@@ -433,8 +434,8 @@
           "high": null,
           "scope": "分类代充仅保到账，部分未注明期限，不作严格月付最低",
           "comparable": false,
-          "source_at": "2026-12-24T10:40:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "source_at": "2026-12-24T12:02:00+08:00",
+          "checked_at": "2026-12-24T12:15:37+08:00",
           "url": "https://aiprice.club/market/category/gemini-ultra-5x",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -443,18 +444,22 @@
         },
         "hmd.ngo": {
           "low": 480,
-          "high": null,
-          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "high": 937.5,
+          "scope": "100美元档一个月代充；480仅保到账，937.50为明确同档30天订阅质保，条件不同",
           "comparable": true,
-          "source_at": "2026-12-24T09:11:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "source_at": "2026-12-24T11:22:00+08:00",
+          "checked_at": "2026-12-24T12:15:37+08:00",
           "url": "https://hmd.ngo/p/gemini-ultra-5x",
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
-          "link_status": "商品分类链接（不等于同规格报价）"
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "high_source_at": "2026-12-24T11:39:00+08:00",
+          "high_checked_at": "2026-12-24T12:15:37+08:00",
+          "high_comparable": true,
+          "high_note": "只看有货，价格从高到低、全部展开；正常可见组最高937.50，明确100刀5x月卡，独享直充非家庭组且30天质保，非三站全局最高。"
         }
       },
-      "audit_checked_at": "2026-12-24T11:15:57+08:00",
-      "audit_status": "部分同规格低价已核，三站最高未齐"
+      "audit_checked_at": "2026-12-24T12:15:37+08:00",
+      "audit_status": "货名单低及可见正常组高已核，三站最高未齐"
     },
     "gemini-ultra-20x": {
       "official": {
@@ -471,9 +476,9 @@
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
         "high_native": "KES 37,000",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
-        "us_verified_at": "2026-12-24T11:15:57+08:00",
+        "us_verified_at": "2026-12-24T12:15:37+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-24T11:15:57+08:00",
+        "overview_checked_at": "2026-12-24T12:15:37+08:00",
         "overview_fx_date": "2026-12-23",
         "high_source_note": "页面显示1天前"
       },
@@ -536,9 +541,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
         "scope": "当前Grok Plus网页官价$8；地区页说明新Plus没有iOS内购，其他iOS报价是旧SuperGrok Lite，不纳入当前同档最高。美区美元月费直接官网复核；人民币采用12-23汇率。",
-        "us_verified_at": "2026-12-24T11:15:57+08:00",
+        "us_verified_at": "2026-12-24T12:15:37+08:00",
         "us_official_source": "https://grok.com/pricing",
-        "overview_checked_at": "2026-12-24T11:15:57+08:00",
+        "overview_checked_at": "2026-12-24T12:15:37+08:00",
         "overview_fx_date": "2026-12-23",
         "legacy_high": 97.2,
         "legacy_high_region": "哥伦比亚 iOS",
@@ -599,9 +604,9 @@
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
         "high_native": "HUF14,990",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
-        "us_verified_at": "2026-12-24T11:15:57+08:00",
+        "us_verified_at": "2026-12-24T12:15:37+08:00",
         "us_official_source": "https://grok.com/pricing",
-        "overview_checked_at": "2026-12-24T11:15:57+08:00",
+        "overview_checked_at": "2026-12-24T12:15:37+08:00",
         "overview_fx_date": "2026-12-23",
         "high_source_note": "页面显示1天前"
       },
@@ -635,18 +640,22 @@
         },
         "hmd.ngo": {
           "low": 139,
-          "high": null,
-          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "high": 301,
+          "scope": "30美元档Premium月卡；139为标注减免33%优惠，301为30天质保月卡，条件不同",
           "comparable": true,
-          "source_at": "2026-12-24T10:26:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "source_at": "2026-12-24T11:41:00+08:00",
+          "checked_at": "2026-12-24T12:15:37+08:00",
           "url": "https://hmd.ngo/p/grok-premium",
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
-          "link_status": "商品分类链接（不等于同规格报价）"
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "high_source_at": "2026-12-23T15:31:00+08:00",
+          "high_checked_at": "2026-12-24T12:15:37+08:00",
+          "high_comparable": true,
+          "high_note": "只看有货、价格降序、全部展开，最高301为页面转自AI价网12/23 15:31的4x月卡iOS直充一个月质保；货名单12/24 11:39自主读取同规格高价300。非独立来源或三站全局最高。"
         }
       },
-      "audit_checked_at": "2026-12-24T11:15:57+08:00",
-      "audit_status": "部分同规格低价已核，三站最高未齐"
+      "audit_checked_at": "2026-12-24T12:15:37+08:00",
+      "audit_status": "货名单低及可见正常组高已核，三站最高未齐"
     },
     "grok-super": {
       "official": {
@@ -661,9 +670,9 @@
         "fx_date": "2026-12-23",
         "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
         "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
-        "us_verified_at": "2026-12-24T11:15:57+08:00",
+        "us_verified_at": "2026-12-24T12:15:37+08:00",
         "us_official_source": "https://grok.com/pricing",
-        "overview_checked_at": "2026-12-24T11:15:57+08:00",
+        "overview_checked_at": "2026-12-24T12:15:37+08:00",
         "overview_fx_date": "2026-12-23",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
         "high_source_note": "页面显示8天前"
@@ -1295,11 +1304,11 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-24T11:15:57+08:00",
+  "official_checked_at": "2026-12-24T12:15:37+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 11,
-    "merchant_high_observed_products": 3,
+    "merchant_high_observed_products": 5,
     "official_low_high_us_products": 10,
     "all_three_sources_complete": 0,
     "official_us_reference_products": 2
