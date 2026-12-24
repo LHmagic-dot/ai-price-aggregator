@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T20:45:00+08:00",
+  "checked_at": "2026-12-24T21:15:00+08:00",
   "status": "partial",
   "note": "官价/汇率及美区月费无变化；Gemini Pro分类起价更新，排除非标准月付，补充直充样本；HMD访问受限保留已核值。",
   "rows": {
@@ -384,9 +384,9 @@
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
           "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
-          "high_sample": 141,
-          "high_sample_checked_at": "2026-12-24T18:45:00+08:00",
-          "high_note": "AI价网18:14公开页；5TB正规卡付自助直充，质保一个月订阅，报价行29分钟前。仅较高同档样本，非全站最高。",
+          "high_sample": 143,
+          "high_sample_checked_at": "2026-12-24T21:15:00+08:00",
+          "high_note": "AI价网20:10公开页；Gemini Pro独享代充、30天订阅质保含Antigravity，报价行33分钟前。较高同档样本，非全站最高。",
           "high_sample_page_at": "2026-12-24T18:14:00+08:00"
         },
         "hmd.ngo": {
@@ -405,7 +405,7 @@
           "previous_low": 88.5
         }
       },
-      "audit_checked_at": "2026-12-24T16:15:00+08:00",
+      "audit_checked_at": "2026-12-24T21:15:00+08:00",
       "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "gemini-ultra-5x": {
@@ -444,10 +444,10 @@
         "aiprice.club": {
           "low": 480,
           "high": null,
-          "scope": "分类代充仅保到账，部分未注明期限，不作严格月付最低",
-          "comparable": false,
-          "source_at": "2026-12-24T12:02:00+08:00",
-          "checked_at": "2026-12-24T12:15:37+08:00",
+          "scope": "AI价网代充分组最低480，与可见100刀iOS月卡代充有货行对应；仅保到账，不等于30天售后。另见卡密低608，给自己账号充值、30天订阅质保。",
+          "comparable": true,
+          "source_at": "2026-12-24T21:12:00+08:00",
+          "checked_at": "2026-12-24T21:15:00+08:00",
           "url": "https://aiprice.club/market/category/gemini-ultra-5x",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -474,7 +474,7 @@
           "high_note": "只看有货，价格从高到低、全部展开；正常可见组最高937.50，明确100刀5x月卡，独享直充非家庭组且30天质保，非三站全局最高。"
         }
       },
-      "audit_checked_at": "2026-12-24T14:45:00+08:00",
+      "audit_checked_at": "2026-12-24T21:15:00+08:00",
       "audit_status": "货名单低及可见正常组高已核，三站最高未齐"
     },
     "gemini-ultra-20x": {
@@ -655,12 +655,12 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 128,
+          "low": 123,
           "high": null,
-          "scope": "代充分组最低，Premium月卡已核",
+          "scope": "AI价网代充分组低价；可见有货新版30刀Premium正规充值一个月，安卓/iOS通用，订阅质保30天；非旧Super或成品号。",
           "comparable": true,
-          "source_at": "2026-12-24T10:40:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "source_at": "2026-12-24T20:10:00+08:00",
+          "checked_at": "2026-12-24T21:15:00+08:00",
           "url": "https://aiprice.club/market/category/grok-premium",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -668,7 +668,8 @@
           "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
           "high_sample": 264,
           "high_sample_checked_at": "2026-12-24T11:55:00+08:00",
-          "high_note": "源网页快照12月24日11:44（北京时间）；Premium $30代充，一个月质保；5分钟前；已见同规格高价样本，页面按店铺低价升序且部分报价隐藏，不代表全站最高"
+          "high_note": "源网页快照12月24日11:44（北京时间）；Premium $30代充，一个月质保；5分钟前；已见同规格高价样本，页面按店铺低价升序且部分报价隐藏，不代表全站最高",
+          "previous_low": 128
         },
         "hmd.ngo": {
           "low": 139,
@@ -686,7 +687,7 @@
           "high_note": "只看有货、价格降序、全部展开，最高301为页面转自AI价网12/23 15:31的4x月卡iOS直充一个月质保；货名单12/24 11:39自主读取同规格高价300。非独立来源或三站全局最高。"
         }
       },
-      "audit_checked_at": "2026-12-24T16:15:00+08:00",
+      "audit_checked_at": "2026-12-24T21:15:00+08:00",
       "audit_status": "货名单低及可见正常组高已核，三站最高未齐"
     },
     "grok-super": {
