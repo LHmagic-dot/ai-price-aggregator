@@ -3243,30 +3243,7 @@
           platLowSite:l?shortSource[l.source]+' · '+low.length+'/3':'待核实',
           platHighSite:hh?shortSource[hh.source]+' · '+high.length+'/3'+(hh.obs.high_risk?'*':''):'待核实',highRisk:!!(hh&&hh.obs.high_risk),
           offLow:officialOk&&priceNum(o.low)?o.low:null,offHigh:officialOk&&priceNum(o.high)?o.high:null,usOff:officialOk&&priceNum(o.us)?o.us:referenceOk&&priceNum(ref.us_cny)?ref.us_cny:null,
-          offLowNote:officialOk?o.low_region:'',offHighNote:officialOk?o.high_region+(o.high_age_days?' · 旧':''):'',usOffNote:officialOk?'});
-      }
-      function updateExtremaHeader(){
-        var e=document.getElementById('source-coverage');if(!e)return;
-        e.textContent=extremaData?'巡检 '+localTime(extremaData.checked_at)+' · '+Object.keys(extremaData.rows).length+'/25款'+(extremaFailed?'（读取失败）':''):'巡检数据未加载';
-      }
-      function loadExtrema(){
-        if(extremaPending||!window.location||!/^https?:/.test(window.location.protocol)||typeof window.fetch!=='function')return;
-        extremaPending=true;
-        window.fetch('./data/price-extrema.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(function(d){
-          if(!d||d.schema!==1||!d.rows||!Number.isFinite(Date.parse(d.checked_at)))throw Error('invalid');
-          if(extremaData&&Date.parse(d.checked_at)<Date.parse(extremaData.checked_at))throw Error('older snapshot');
-          var changed=JSON.stringify(extremaData)!==JSON.stringify(d);extremaData=d;extremaFailed=false;updateExtremaHeader();if(changed)render();
-        }).catch(function(){extremaFailed=true;updateExtremaHeader();}).finally(function(){extremaPending=false;});
-      }
-      render();
-      loadExtrema();
-      window.setInterval(function(){if(!document.hidden)loadExtrema();},60*1000);
-      document.addEventListener('visibilitychange',function(){if(!document.hidden)loadExtrema();});
-    })();
-  </script>
-</body>
-</html>
-+o.us_dollars:referenceOk?ref.us_note:''});
+          offLowNote:officialOk?o.low_region:'',offHighNote:officialOk?o.high_region+(o.high_age_days?' · 旧':''):'',usOffNote:officialOk?'$'+o.us_dollars:referenceOk?ref.us_note:''});
       }
       function updateExtremaHeader(){
         var e=document.getElementById('source-coverage');if(!e)return;
