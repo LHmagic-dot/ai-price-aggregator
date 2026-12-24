@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-24T19:45:00+08:00",
+  "checked_at": "2026-12-24T20:45:00+08:00",
   "status": "partial",
   "note": "官价/汇率及美区月费无变化；Gemini Pro分类起价更新，排除非标准月付，补充直充样本；HMD访问受限保留已核值。",
   "rows": {
@@ -511,12 +511,12 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 770,
+          "low": 1200,
           "high": null,
-          "scope": "仅保首登，期限不明，不作标准月付最低",
-          "comparable": false,
-          "source_at": "2026-12-24T10:40:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "scope": "AI价网卡密分组最低¥1200，与可见有货自助CDK、iOS给自己的账号充一个月Ultra20x相符，售后期限未注明；代充分组¥1219，另见明确独享月卡、30天订阅质保。成品号¥799与家庭组¥970不计。",
+          "comparable": true,
+          "source_at": "2026-12-24T20:09:00+08:00",
+          "checked_at": "2026-12-24T20:45:00+08:00",
           "url": "https://aiprice.club/market/category/gemini-ultra-20x",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -525,7 +525,8 @@
           "high_sample": 1768,
           "high_sample_checked_at": "2026-12-24T14:15:00+08:00",
           "high_note": "AI价网页面13:42；有货 Ultra 30TB一个月CDK，质保订阅；商家行38分钟前。卡密交付，与人工直充条件不同；已见较高样本，不代表全站最高。",
-          "high_sample_page_at": "2026-12-24T13:42:00+08:00"
+          "high_sample_page_at": "2026-12-24T13:42:00+08:00",
+          "previous_low": 770
         },
         "hmd.ngo": {
           "low": 998,
@@ -545,7 +546,7 @@
           "high_note": "只看有货、价格降序及全部展开，排除¥1900时长不明；¥1875为明确200刀官网直充一个月、非家庭组（30天质保）的在售最高样本范围：货名单当前可见分类"
         }
       },
-      "audit_checked_at": "2026-12-24T14:45:00+08:00",
+      "audit_checked_at": "2026-12-24T20:45:00+08:00",
       "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "grok-plus": {
