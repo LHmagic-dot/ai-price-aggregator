@@ -74,9 +74,9 @@ jobs:
           SECONDS=0
           echo "Trigger: ${{ github.event_name }}; UTC start: $(date -u +%FT%TZ)"
           if [[ "$APPLY" == 'true' ]]; then
-            python collector/price_tick.py --tick-id "${{ steps.plan.outputs.tick_id }}" --apply
+            python collector/price_tick.py --tick-id "${{ steps.plan.outputs.tick_id }}" --slot-index "${{ steps.plan.outputs.slot_index }}" --apply
           else
-            python collector/price_tick.py --tick-id "${{ steps.plan.outputs.tick_id }}"
+            python collector/price_tick.py --tick-id "${{ steps.plan.outputs.tick_id }}" --slot-index "${{ steps.plan.outputs.slot_index }}"
           fi
           echo "Source rotation elapsed: ${SECONDS}s"
       - name: Verify live page and actual current data
