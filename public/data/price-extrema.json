@@ -2,7 +2,7 @@
   "schema": 1,
   "checked_at": "2026-12-25T19:15:00+08:00",
   "status": "partial",
-  "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。",
+  "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。",
   "rows": {
     "gpt-plus-recharge": {
       "official": {
@@ -841,14 +841,35 @@
           "link_status": "无对应链接"
         }
       },
-      "audit_checked_at": "2026-12-24T11:15:57+08:00",
-      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "audit_checked_at": "2026-12-25T23:58:00+08:00",
+      "audit_status": "已核旧订阅官方档位及当前新购限制；商家混插件、多账号、成品号及不同档位，未核实同规格极值",
       "official_status": "Cursor月卡混多个档位及账户/插件权益，没有同一可比SKU",
       "official_reference": {
         "amount": null,
-        "checked_at": "2026-12-24T11:55:00+08:00",
+        "checked_at": "2026-12-25T23:58:00+08:00",
         "url": "https://docs.grok.com/build/agents-window/help/account-and-billing/pricing",
-        "scope": "新客户为X Subscription四档，$8/$30/$100/$200每月，非单一Cursor月卡；旧档不同，不填同SKU官价"
+        "scope": "旧Cursor/Grok Build订阅仅现有订阅者可以保留；新客转为X Subscription，不再有独立旧Pro新购价；档位混杂，不计算统一官价极值。",
+        "legacy_plans": [
+          {
+            "plan": "Pro",
+            "amount": 20,
+            "currency": "USD",
+            "period": "month"
+          },
+          {
+            "plan": "Pro+",
+            "amount": 60,
+            "currency": "USD",
+            "period": "month"
+          },
+          {
+            "plan": "Ultra",
+            "amount": 200,
+            "currency": "USD",
+            "period": "month"
+          }
+        ],
+        "legacy_url": "https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans"
       }
     },
     "github-copilot-pro": {
@@ -858,7 +879,7 @@
         "us_cny": 66.89,
         "currency": "USD",
         "period": "month",
-        "checked_at": "2026-12-25T16:17:00+08:00",
+        "checked_at": "2026-12-25T23:58:00+08:00",
         "fx_date": "2026-12-25",
         "url": "https://github.com/features/copilot/plans",
         "scope": "GitHub官方Copilot Pro $10/人/月；用12月25日美元约6.6887折算；无同档全球地区上下限",
@@ -897,8 +918,8 @@
           "link_status": "无对应链接"
         }
       },
-      "audit_checked_at": "2026-12-24T11:15:57+08:00",
-      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "audit_checked_at": "2026-12-25T23:58:00+08:00",
+      "audit_status": "已再次核实官网Pro $10/人/月；商家公开报价未说明订阅期间，不能认定月费极值",
       "official_status": "官网单用户Pro $10/月为美国参考价；缺全球地区极值"
     },
     "muse-acct": {
@@ -941,9 +962,29 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         }
       },
-      "audit_checked_at": "2026-12-24T11:15:57+08:00",
-      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
-      "official_status": "成品号权益期限不一致，无可靠同规格价格"
+      "audit_checked_at": "2026-12-25T23:58:00+08:00",
+      "audit_status": "已核实Meta正式订阅参考，成品号规格不统一，极值仍未核",
+      "official_status": "Meta官方Power $20/月、Maximum $100/月为不同订阅档位；成品号不等于官方订阅，地区极值未核",
+      "official_reference": {
+        "amount": null,
+        "currency": "USD",
+        "period": "month",
+        "checked_at": "2026-12-25T23:58:00+08:00",
+        "url": "https://www.meta.com/help/subscriptions/1021145227643680/",
+        "plans": [
+          {
+            "plan": "Power",
+            "amount": 20,
+            "weekly_tokens": 500000000
+          },
+          {
+            "plan": "Maximum",
+            "amount": 100,
+            "weekly_tokens": 3000000000
+          }
+        ],
+        "scope": "Meta官方两个不同订阅档位，部分地区及账号测试开放；不等于成品号价格，不能作为同档地区最低和最高。"
+      }
     },
     "gmail-2fa": {
       "official": null,
