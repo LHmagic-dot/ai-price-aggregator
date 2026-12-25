@@ -17,6 +17,16 @@ ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "public/data/price-extrema.json"
 OUT = ROOT / "artifacts/playwright-audit.json"
 HOSTS = ("priceai.cc", "aiprice.club", "hmd.ngo")
+# Shared operator hold: both workers skip this source before robots.txt or page requests.
+# Only remove this hold after an ordinary access recheck by the operator, no earlier than
+# 2026-12-25 15:45 Beijing (07:45 UTC). No automatic retry or alternate route.
+SOURCE_HOLDS = {
+    "hmd.ngo": "access_frequency_challenge; operator recheck required after 2026-12-25T07:45:00Z",
+}
+
+def source_hold(site):
+    return SOURCE_HOLDS.get(site)
+
 NAMES = dict(zip(HOSTS, ("PriceAI", "AI价网", "货名单")))
 TIERS = {
     "gpt-plus-recharge": r"(?:chat\s*)?gpt\s*plus",
@@ -127,6 +137,7 @@ def apply_high(node,entry,at,site):
     return True
 
 def robots(ctx,url,site):
+    if source_hold(site): return False
     try:
         r=ctx.request.get("https://"+site+"/robots.txt",timeout=8000,max_redirects=0)
         if r.status in (404,410): time.sleep(2); return True
@@ -165,6 +176,7 @@ def descending_sample(page,sku):
 
 def examine(browser,site,url,sku,at,noncommercial):
     out={"site":site,"attribution":NAMES[site],"sku":sku,"url":url,"checked_at":iso(at),"status":"unverified"}
+    if source_hold(site): return dict(out,status="operator_hold",hold_reason=source_hold(site)),None
     if not valid(url,site): return dict(out,status="missing_or_invalid_link"),None
     ctx=browser.new_context(user_agent=UA,locale="zh-CN",service_workers="block")
     try:
@@ -241,7 +253,16 @@ def self_test():
     assert apply_high({"high":None},{"verified_explicit_high":999,"source_at":iso(t)},at,"hmd.ngo")
     assert strict_prices(["有货 ChatGPT Pro 100刀 直充月卡 ¥580","缺货 ChatGPT Pro 100刀 直充月卡 ¥500"],"gpt-pro-5x")==[580]
     assert published_counts(["1315 条报价"],"aiprice.club")=={"published_quote_count":1315}
-    print("PASS: price and sample-count fixtures")
+    previous=SOURCE_HOLDS.copy()
+    try:
+        SOURCE_HOLDS["hmd.ngo"]="test_hold"
+        # None context/browser would immediately fail if a network entry point were reached.
+        assert not robots(None,"https://hmd.ngo/p/chatgpt-plus","hmd.ngo")
+        held,ev=examine(None,"hmd.ngo","https://hmd.ngo/p/chatgpt-plus","gpt-plus-recharge",at,True)
+        assert held["status"]=="operator_hold" and held["hold_reason"]=="test_hold" and ev is None
+    finally:
+        SOURCE_HOLDS.clear();SOURCE_HOLDS.update(previous)
+    print("PASS: price, sample-count, and pre-request operator-hold fixtures")
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--apply",action="store_true");ap.add_argument("--noncommercial",action="store_true");ap.add_argument("--self-test",action="store_true");ap.add_argument("--per-site",type=int,choices=range(1,12),default=11);args=ap.parse_args()
@@ -254,6 +275,9 @@ def main():
         browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE") or None)
         try:
             for i,site in enumerate(HOSTS):
+                if source_hold(site):
+                    report["coverage"][site]={"all_slots":len(rows),"attempted":0,"verified":0,"not_verified":len(rows),"status":"operator_hold","hold_reason":source_hold(site)}
+                    continue
                 ids=[k for k in TIERS if k in rows and valid((rows[k].get("sites",{}).get(site) or {}).get("url") or "",site)]
                 if not ids:continue
                 n=args.per_site

@@ -7,7 +7,7 @@ import re
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
-from playwright_audit import (ROOT, DB, HOSTS, CN, UA, TIERS, NAMES, iso, valid, robots, examine, apply_low, apply_high, stats)
+from playwright_audit import (ROOT, DB, HOSTS, CN, UA, TIERS, NAMES, iso, valid, robots, examine, apply_low, apply_high, stats, source_hold, SOURCE_HOLDS)
 STATE=ROOT/".price-tick-state.json"
 OUT=ROOT/"artifacts/price-tick.json"
 
@@ -25,6 +25,7 @@ def choose(rows,now,tick_id=None):
     return tick, tick%len(slots), len(slots), slots[tick%len(slots)]
 
 def eligible(s,site,tick,now):
+    if source_hold(site):return False,"operator_hold"
     st=s.get("sites",{}).get(site,{})
     if s.get("last_slot")==tick:return False,"already_checked_tick"
     if st.get("until",0)>now.timestamp():return False,"site_cooldown"
@@ -34,6 +35,7 @@ def eligible(s,site,tick,now):
 def broad_link(browser,site,url,sku,now):
     """Inspect the destination title only, not risky/mixed-category offers."""
     out={"site":site,"sku":sku,"url":url,"checked_at":iso(now)}
+    if source_hold(site):return dict(out,status="operator_hold",hold_reason=source_hold(site))
     ctx=browser.new_context(user_agent=UA,locale="zh-CN",service_workers="block")
     try:
         if not robots(ctx,url,site):return dict(out,status="robots_or_access_unavailable")
@@ -59,7 +61,16 @@ def test():
     assert all(sum(site==s for _,site in positions)==25 for s in HOSTS)
     assert not eligible({"sites":{"hmd.ngo":{"until":at.timestamp()+3600}}},"hmd.ngo",1,at)[0]
     assert not eligible({"last_slot":1},"aiprice.club",1,at)[0]
-    print("PASS 75 rotating positions, duplicate and cooldown gates")
+    previous=SOURCE_HOLDS.copy()
+    try:
+        SOURCE_HOLDS["hmd.ngo"]="test_hold"
+        assert eligible({},"hmd.ngo",2,at)==(False,"operator_hold")
+        assert broad_link(None,"hmd.ngo","https://hmd.ngo/p/api","api-coding-plan",at)["status"]=="operator_hold"
+        assert eligible({},"aiprice.club",2,at)==(True,"ready")
+        assert eligible({},"priceai.cc",2,at)==(True,"ready")
+    finally:
+        SOURCE_HOLDS.clear();SOURCE_HOLDS.update(previous)
+    print("PASS 75 rotating positions, duplicate, cooldown, and operator-hold gates")
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--plan",action="store_true");ap.add_argument("--tick-id",type=int);ap.add_argument("--apply",action="store_true");ap.add_argument("--self-test",action="store_true");args=ap.parse_args()
@@ -75,6 +86,7 @@ def main():
         return 0
     entry={"tick":tick,"slot":idx+1,"slots":count,"sku":sku,"site":site,"checked_at":iso(now),"status":why,
            "interval_minutes":5,"changed":False}
+    if why=="operator_hold":entry["hold_reason"]=source_hold(site)
     if ok:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as pw:
