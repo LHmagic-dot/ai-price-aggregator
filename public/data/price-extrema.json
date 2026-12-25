@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-25T16:17:00+08:00",
+  "checked_at": "2026-12-25T17:15:00+08:00",
   "status": "partial",
-  "note": "12月25日汇率已更新；11款官价低/高或美国价按已核地区记录重算，原币地区价格仍为12月22日及更早记录；官网美元月费独立复核。货名单已恢复访问，Pro100可比价格未变。",
+  "note": "Claude Pro AI价网可见较高月付样本更新为¥200；货名单同档低¥128和高样本¥292.10不变。官价采用12月25日汇率，原币价格仍为12月22日及更早记录。",
   "rows": {
     "gpt-plus-recharge": {
       "official": {
@@ -243,35 +243,35 @@
           "high": null,
           "scope": "代充组最低¥139，可见同档标准月卡直接充值，未承诺全月售后",
           "comparable": true,
-          "source_at": "2026-12-24T21:41:00+08:00",
-          "checked_at": "2026-12-24T21:45:00+08:00",
+          "source_at": "2026-12-25T17:00:00+08:00",
+          "checked_at": "2026-12-25T17:15:00+08:00",
           "url": "https://aiprice.club/market/category/claude-pro",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
           "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
-          "high_sample": 198,
-          "high_sample_checked_at": "2026-12-24T21:45:00+08:00",
-          "high_note": "21:41 AI价网页可见正价Claude Pro卡充、描述保订阅30天不保封号但标签无质保，报价行2小时前；仅较高同档样本，未证实完整最高。",
-          "high_sample_page_at": "2026-12-24T21:41:00+08:00"
+          "high_sample": 200,
+          "high_sample_checked_at": "2026-12-25T17:15:00+08:00",
+          "high_note": "12月25日17:00公开页，有货Claude Pro正价卡付代充，标题明确订阅质保30天但不保封号且标签无质保；报价行43分钟前。同档较高样本，非全站最高；更高行未明确月付或是成品号。",
+          "high_sample_page_at": "2026-12-25T17:00:00+08:00"
         },
         "hmd.ngo": {
           "low": 128,
           "high": null,
           "scope": "商品页有货最低；该套餐分类；最高未公示",
           "comparable": true,
-          "source_at": "2026-12-24T11:13:00+08:00",
-          "checked_at": "2026-12-24T12:15:37+08:00",
+          "source_at": "2026-12-25T15:26:00+08:00",
+          "checked_at": "2026-12-25T17:15:00+08:00",
           "url": "https://hmd.ngo/p/claude-pro",
-          "high_note": "降序包含不合规格的硬件、环境托管、成品号及期限不明高价；292.10是明示月付的高价候选，不代表真正最高。",
+          "high_note": "降序、只看有货、全部展开后，¥292.10明示Pro直充月卡；更高行混入设备、其他权益、成品号或期限不明，仍仅样本、不当真实最高。",
           "high_sample": 292.1,
-          "high_source_at": "2026-12-24T11:41:00+08:00",
+          "high_source_at": "2026-12-25T15:39:00+08:00",
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
           "high_sample_checked_at": "2026-12-24T12:15:37+08:00"
         }
       },
-      "audit_checked_at": "2026-12-24T21:45:00+08:00",
+      "audit_checked_at": "2026-12-25T17:15:00+08:00",
       "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "claude-max-5x": {
