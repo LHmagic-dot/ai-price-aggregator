@@ -1,5 +1,7 @@
 const ROOT = 'https://api.github.com/repos/LHmagic-dot/ai-price-aggregator/actions';
 const PERIOD_MS = 5 * 60 * 1000;
+// Allow small dispatch timestamp/cron jitter; active-job and source cooldown gates still apply.
+const TRIGGER_GRACE_MS = 30 * 1000;
 const PRICE = 'price-tick.yml';
 const DAILY = 'playwright-audit.yml';
 
@@ -28,7 +30,7 @@ export async function tick(env, now = Date.now(), request = fetch) {
   const recent = runs.filter(r => relevant(r, PRICE) && ['schedule', 'workflow_dispatch'].includes(r.event));
   const timestamps = recent.map(r => Date.parse(r.created_at));
   if (timestamps.some(t => !Number.isFinite(t))) throw new Error('GitHub run timestamp malformed');
-  if (timestamps.length && now - Math.max(...timestamps) < PERIOD_MS)
+  if (timestamps.length && now - Math.max(...timestamps) < PERIOD_MS - TRIGGER_GRACE_MS)
     return { action: 'skip', reason: 'recent price trigger' };
   await call('/workflows/' + PRICE + '/dispatches', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },

@@ -39,3 +39,11 @@ test('missing token fails before network; no HTTP trigger',async()=>{
   let m=mock([]);await assert.rejects(tick({},now,m.request),/Missing/);assert.equal(m.calls.length,0);
   assert.equal(worker.fetch().status,404);
 });
+
+test('next cron event is not skipped for a one-second dispatch timestamp skew',async()=>{
+  let m=mock([run('price-tick.yml','completed',299/60)]);
+  assert.equal((await tick(env,now,m.request)).action,'dispatched');
+  assert.equal(m.calls.length,2);
+  m=mock([run('price-tick.yml','completed',4)]);
+  assert.equal((await tick(env,now,m.request)).reason,'recent price trigger');
+});
