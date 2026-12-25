@@ -17,15 +17,21 @@ ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "public/data/price-extrema.json"
 OUT = ROOT / "artifacts/playwright-audit.json"
 HOSTS = ("priceai.cc", "aiprice.club", "hmd.ngo")
-# Shared operator hold: both workers skip this source before robots.txt or page requests.
-# Only remove this hold after an ordinary access recheck by the operator, no earlier than
-# 2026-12-25 15:45 Beijing (07:45 UTC). No automatic retry or alternate route.
-SOURCE_HOLDS = {
-    "hmd.ngo": "access_frequency_challenge; operator recheck required after 2026-12-25T07:45:00Z",
-}
+# Shared operator holds: both workers skip held sources before any network request.
+# HMD public page access was rechecked successfully on 2026-12-25 at 15:45 Beijing.
+# Avoid burst requests on code pushes; scheduled HMD audit rotates one page per day,
+# in addition to bounded rotating checks. Stop on any renewed access challenge.
+SOURCE_HOLDS = {}
 
 def source_hold(site):
-    return SOURCE_HOLDS.get(site)
+    if site in SOURCE_HOLDS:
+        return SOURCE_HOLDS[site]
+    if site == "hmd.ngo" and os.environ.get("GITHUB_EVENT_NAME") == "push":
+        return "hmd_skipped_on_code_push"
+    return None
+
+def daily_limit(site, requested):
+    return min(requested, 1) if site == "hmd.ngo" else requested
 
 NAMES = dict(zip(HOSTS, ("PriceAI", "AI价网", "货名单")))
 TIERS = {
@@ -253,6 +259,16 @@ def self_test():
     assert apply_high({"high":None},{"verified_explicit_high":999,"source_at":iso(t)},at,"hmd.ngo")
     assert strict_prices(["有货 ChatGPT Pro 100刀 直充月卡 ¥580","缺货 ChatGPT Pro 100刀 直充月卡 ¥500"],"gpt-pro-5x")==[580]
     assert published_counts(["1315 条报价"],"aiprice.club")=={"published_quote_count":1315}
+    assert daily_limit("hmd.ngo",11)==1 and daily_limit("aiprice.club",11)==11 and daily_limit("priceai.cc",11)==11
+    previous_event=os.environ.get("GITHUB_EVENT_NAME")
+    try:
+        os.environ["GITHUB_EVENT_NAME"]="push"
+        assert source_hold("hmd.ngo")=="hmd_skipped_on_code_push"
+        os.environ["GITHUB_EVENT_NAME"]="schedule"
+        if "hmd.ngo" not in SOURCE_HOLDS: assert source_hold("hmd.ngo") is None
+    finally:
+        if previous_event is None:os.environ.pop("GITHUB_EVENT_NAME",None)
+        else:os.environ["GITHUB_EVENT_NAME"]=previous_event
     previous=SOURCE_HOLDS.copy()
     try:
         SOURCE_HOLDS["hmd.ngo"]="test_hold"
@@ -280,7 +296,7 @@ def main():
                     continue
                 ids=[k for k in TIERS if k in rows and valid((rows[k].get("sites",{}).get(site) or {}).get("url") or "",site)]
                 if not ids:continue
-                n=args.per_site
+                n=daily_limit(site,args.per_site)
                 start=(at.date().toordinal()*n+i)%len(ids);seq=ids[start:]+ids[:start];seen=set();outcomes=[]
                 for k in seq:
                     node=rows[k]["sites"][site];url=node["url"]
