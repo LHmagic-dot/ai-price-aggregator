@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-25T19:15:00+08:00",
+  "checked_at": "2026-12-26T07:45:00+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。",
   "rows": {
@@ -516,20 +516,24 @@
         "aiprice.club": {
           "low": 1200,
           "high": null,
-          "scope": "AI价网卡密分组最低¥1200，与可见有货自助CDK、iOS给自己的账号充一个月Ultra20x相符，售后期限未注明；代充分组¥1219，另见明确独享月卡、30天订阅质保。成品号¥799与家庭组¥970不计。",
+          "scope": "明确月付自助CDK可见¥1200，售后期限未注明；卡密分类低¥950未注明月数，仅保到账，不能纳入。另核同档一月人工代充分组低¥1049（仅保到账），交付和质保不同，单列不混入CDK低高。成品号及家庭组不计。",
           "comparable": true,
-          "source_at": "2026-12-24T20:09:00+08:00",
-          "checked_at": "2026-12-24T20:45:00+08:00",
+          "source_at": "2026-12-26T06:22:00+08:00",
+          "checked_at": "2026-12-26T07:45:00+08:00",
           "url": "https://aiprice.club/market/category/gemini-ultra-20x",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
           "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
           "high_sample": 1768,
-          "high_sample_checked_at": "2026-12-24T14:15:00+08:00",
-          "high_note": "AI价网页面13:42；有货 Ultra 30TB一个月CDK，质保订阅；商家行38分钟前。卡密交付，与人工直充条件不同；已见较高样本，不代表全站最高。",
-          "high_sample_page_at": "2026-12-24T13:42:00+08:00",
-          "previous_low": 770
+          "high_sample_checked_at": "2026-12-26T07:45:00+08:00",
+          "high_note": "公开卡密分组中可见¥1768的同档30TB一个月CDK，质保订阅；仅为可见高价样本，未证明全站最高。",
+          "high_sample_page_at": "2026-12-26T06:22:00+08:00",
+          "previous_low": 770,
+          "direct_low": 1049,
+          "direct_low_condition": "200美元档一个月人工代充，仅保到账；有货分组最低",
+          "direct_low_source_at": "2026-12-26T07:20:00+08:00",
+          "direct_low_checked_at": "2026-12-26T07:45:00+08:00"
         },
         "hmd.ngo": {
           "low": 1049,
