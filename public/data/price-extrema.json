@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T21:46:30+08:00",
+  "checked_at": "2026-12-26T22:15:00+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -116,7 +116,7 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 580.0,
+          "low": 580,
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高",
           "comparable": true,
@@ -878,15 +878,19 @@
       "official": null,
       "sites": {
         "aiprice.club": {
-          "low": 49.9,
+          "low": null,
           "high": null,
-          "scope": "Cursor全分类在售最低，包含共用号/插件等不同交付，不是独享同档月卡的最低",
+          "scope": "全分类起价31.97元对应明确不支持Cursor的xAI成品号；旧Pro插件、多账号、首登质保与新的三合一订阅混列，无同规格独立月卡最低或最高。分类价不进入曲线。",
           "comparable": false,
-          "source_at": "2026-12-24T00:13:00+08:00",
-          "checked_at": "2026-12-24T01:17:56+08:00",
+          "source_at": "2026-12-25T23:56:00+08:00",
+          "checked_at": "2026-12-26T22:15:00+08:00",
           "url": "https://aiprice.club/market/category/cursor",
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
-          "link_status": "相关分类，非精确商品"
+          "link_status": "相关分类，非精确商品",
+          "previous_low": 49.9,
+          "high_comparable": false,
+          "category_floor": 31.97,
+          "source_time_kind": "分类网页快照时间，非报价逐笔核验时间"
         },
         "priceai.cc": {
           "low": null,
@@ -909,8 +913,8 @@
           "link_status": "无对应链接"
         }
       },
-      "audit_checked_at": "2026-12-25T23:58:00+08:00",
-      "audit_status": "已核旧订阅官方档位及当前新购限制；商家混插件、多账号、成品号及不同档位，未核实同规格极值",
+      "audit_checked_at": "2026-12-26T22:15:00+08:00",
+      "audit_status": "新快照核实分类底价不是Cursor权益；旧Pro首登与插件、新三合一订阅不同规格，未核实可比极值。",
       "official_status": "Cursor月卡混多个档位及账户/插件权益，没有同一可比SKU",
       "official_reference": {
         "amount": null,
