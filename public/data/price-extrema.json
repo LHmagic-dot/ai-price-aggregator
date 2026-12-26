@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T11:45:00+08:00",
+  "checked_at": "2026-12-26T13:15:00+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -525,24 +525,27 @@
         "aiprice.club": {
           "low": 1200,
           "high": null,
-          "scope": "明确月付自助CDK可见¥1200，售后期限未注明；卡密分类低¥950未注明月数，仅保到账，不能纳入。另核同档一月人工代充分组低¥1049（仅保到账），交付和质保不同，单列不混入CDK低高。成品号及家庭组不计。",
+          "scope": "卡密分组：明确1个月、充自己账号可见1200元，质保不明；950元仅保到账且月数未写，排除。明确30天订阅质保的同档iOS CDK可见1300元，另核1049元一月人工代充仅保到账（12月26日07:20页面）。各条件分开，不混成极值。",
           "comparable": true,
-          "source_at": "2026-12-26T06:22:00+08:00",
-          "checked_at": "2026-12-26T07:45:00+08:00",
+          "source_at": "2026-12-26T08:23:00+08:00",
+          "checked_at": "2026-12-26T13:15:00+08:00",
           "url": "https://aiprice.club/market/category/gemini-ultra-20x",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
           "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
           "high_sample": 1768,
-          "high_sample_checked_at": "2026-12-26T07:45:00+08:00",
-          "high_note": "公开卡密分组中可见¥1768的同档30TB一个月CDK，质保订阅；仅为可见高价样本，未证明全站最高。",
-          "high_sample_page_at": "2026-12-26T06:22:00+08:00",
+          "high_sample_checked_at": "2026-12-26T13:15:00+08:00",
+          "high_note": "12月26日08:23卡密分组同档30TB一个月CDK、订阅质保可见1768元，报价行1小时前；只为高价样本，非全站最高。",
+          "high_sample_page_at": "2026-12-26T08:23:00+08:00",
           "previous_low": 770,
           "direct_low": 1049,
           "direct_low_condition": "200美元档一个月人工代充，仅保到账；有货分组最低",
           "direct_low_source_at": "2026-12-26T07:20:00+08:00",
-          "direct_low_checked_at": "2026-12-26T07:45:00+08:00"
+          "direct_low_checked_at": "2026-12-26T07:45:00+08:00",
+          "warranty_low_sample": 1300,
+          "warranty_low_sample_checked_at": "2026-12-26T13:15:00+08:00",
+          "warranty_low_sample_note": "卡密分组可见同档iOS正价CDK、30天订阅质保，报价行12小时前；仅为可见低价样本，不是全站该质保条件最低。"
         },
         "hmd.ngo": {
           "low": 1049,
@@ -564,7 +567,7 @@
           "high_sample_checked_at": "2026-12-25T19:15:00+08:00"
         }
       },
-      "audit_checked_at": "2026-12-25T19:15:00+08:00",
+      "audit_checked_at": "2026-12-26T13:15:00+08:00",
       "audit_status": "同档低价及不同质保高价样本已留存；同质保高价端点未核实"
     },
     "grok-plus": {
