@@ -42,16 +42,28 @@ def inspect_browser():
             with page.expect_response(lambda r:r.url.startswith(URL+"data/price-extrema.json")) as resp:
                 page.goto(URL+"?health="+str(int(time.time())),wait_until="domcontentloaded",timeout=20000)
             d=resp.value.json()
-            page.wait_for_function("document.querySelector('#source-coverage')?.textContent.includes('25/25款')",timeout=15000)
+            page.wait_for_function("/^(?:数据 |巡检 )/.test(document.querySelector('#source-coverage')?.textContent||'')",timeout=15000)
             actual=page.locator("article.sku-card").evaluate_all("""cs=>cs.map(c=>({id:c.dataset.id,anchors:[...c.querySelectorAll('.anchor-val')].map(n=>n.textContent.trim()),chart:[...c.querySelectorAll('[data-price]')].map(n=>n.getAttribute('data-price')),links:c.querySelectorAll('.card-links .site-link').length}))""")
             assert len(actual)==25 and sum(x["links"] for x in actual)==75
             for c in actual:
                 vals=expected(d["rows"][c["id"]],c["id"])
                 assert c["anchors"]==vals,(c["id"],c["anchors"],vals)
                 assert set(v for v in vals if v!="—").issubset(set(c["chart"])),(c["id"],vals,c["chart"])
+            history_checked=False
+            if d.get("price_history"):
+                first=page.locator('article.sku-card button[data-mode-val="h7"]').first
+                if first.count():
+                    first.click()
+                    card=first.locator("xpath=ancestor::article")
+                    assert card.locator("svg").get_attribute("aria-label").endswith("真实历史价格曲线")
+                    assert card.locator("svg [data-price]").count()>0
+                    card.locator('button[data-mode-val="h30"]').click()
+                    assert card.locator("svg [data-price]").count()>0
+                    card.locator('button[data-mode-val="dist"]').click()
+                    history_checked=True
             assert not errors,errors
             assert page.evaluate("! (document.documentElement.scrollWidth > innerWidth)"),"horizontal overflow"
-            return {"browser_cards":len(actual),"browser_positions":sum(x["links"] for x in actual),"all_visible_anchors_match_json":True,"all_price_curve_labels_match_json":True,"rendered_checked_at":d["checked_at"]}
+            return {"browser_cards":len(actual),"browser_positions":sum(x["links"] for x in actual),"all_visible_anchors_match_json":True,"all_price_curve_labels_match_json":True,"rendered_checked_at":d["checked_at"],"history_toggle_checked":history_checked}
         finally:browser.close()
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--browser",action="store_true");ap.add_argument("--expect-local",action="store_true");args=ap.parse_args()

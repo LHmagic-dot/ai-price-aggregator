@@ -8,6 +8,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from price_history import record_history
 from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 
@@ -46,6 +47,7 @@ TIERS = {
     "grok-plus": r"grok\s*plus",
     "grok-premium": r"grok\s*premium",
     "grok-super": r"(?:grok\s*super|super\s*grok)",
+    "github-copilot-pro": r"(?:github\s*)?copilot\s*pro",
 }
 MONEY = r"[¥￥]\s*(\d{1,6}(?:,\d{3})*(?:\.\d{1,2})?)(?![\d.,])"
 FULLSTAMP = re.compile(r"(20\d{2})[年/-](\d{1,2})[月/-](\d{1,2})日?\s+(\d{1,2}):(\d{2})\s*(?:[（(]?北京时间|UTC\+0?8|\+08:00)")
@@ -65,6 +67,7 @@ def scoped(sku,text):
     pat=TIERS[sku]
     if not re.search(pat+r"(?![a-z0-9])",text,re.I): return False
     if sku=="grok-super" and re.search(r"heavy|ultra",text,re.I): return False
+    if sku=="github-copilot-pro" and re.search(r"pro\s*\+|pro\s*plus|business|enterprise|standalone|max|100\s*(?:刀|美元)|39\s*(?:刀|美元)",text,re.I): return False
     return True
 
 def timestamp(text, at, site):
@@ -118,12 +121,27 @@ def published_counts(lines,site):
         if len(vals)==1:found[name]=next(iter(vals))
     return found
 
-def apply_low(node,price,stamp,at,site):
-    if (node.get("high") is not None and price>node["high"]) or node.get("low")==price: return False
+def verified_stamp(raw,at):
     try:
-        old=datetime.fromisoformat(node["source_at"].replace("Z","+00:00"))
-        if old.tzinfo is None or stamp<=old: return False
-    except (KeyError,AttributeError,ValueError): return False
+        stamp=raw if isinstance(raw,datetime) else datetime.fromisoformat(raw.replace("Z","+00:00"))
+        if stamp.tzinfo is None or not timedelta(0)<=at-stamp<=timedelta(hours=24): return None
+        return stamp
+    except (AttributeError,TypeError,ValueError):
+        return None
+
+def previous_stamp(raw):
+    try:
+        stamp=datetime.fromisoformat(raw.replace("Z","+00:00"))
+        return stamp if stamp.tzinfo is not None else None
+    except (AttributeError,TypeError,ValueError):
+        return None
+
+def apply_low(node,price,stamp,at,site):
+    stamp=verified_stamp(stamp,at)
+    if not stamp or not isinstance(price,(int,float)) or isinstance(price,bool) or price<=0:return False
+    if isinstance(node.get("high"),(int,float)) and node.get("high_comparable") is not False and price>node["high"]:return False
+    old=previous_stamp(node.get("source_at"))
+    if old and (stamp<old or (stamp==old and node.get("comparable") is True)):return False
     node.update(low=price,comparable=True,source_at=iso(stamp),checked_at=iso(at),
                 source_time_kind="分类网页更新时间，非商户逐笔读取" if site=="aiprice.club" else "源页挂牌读取时刻",
                 scope=f"{NAMES[site]}公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高")
@@ -131,15 +149,12 @@ def apply_low(node,price,stamp,at,site):
 
 def apply_high(node,entry,at,site):
     value=entry.get("verified_explicit_high")
-    raw=entry.get("source_at")
-    if not isinstance(value,(int,float)) or not raw or node.get("high")==value:return False
-    try:
-        stamp=datetime.fromisoformat(raw)
-        old=datetime.fromisoformat(node.get("high_source_at") or node.get("source_at") or "1970-01-01T00:00:00+00:00")
-        if stamp.tzinfo is None or old.tzinfo is None or stamp<=old:return False
-    except (ValueError,TypeError):return False
+    stamp=verified_stamp(entry.get("source_at"),at)
+    if not stamp or not isinstance(value,(int,float)) or isinstance(value,bool) or value<=0:return False
+    old=previous_stamp(node.get("high_source_at"))
+    if old and (stamp<old or (stamp==old and node.get("high_comparable") is True)): return False
     if node.get("comparable") is True and isinstance(node.get("low"),(int,float)) and value<node["low"]:return False
-    node.update(high=value,high_comparable=True,high_source_at=raw,high_checked_at=iso(at),high_note=f"{NAMES[site]}公开同档有货月付代充最高价摘要，与可见同价行相符；非成交价")
+    node.update(high=value,high_comparable=True,high_source_at=iso(stamp),high_checked_at=iso(at),high_note=f"{NAMES[site]}公开同档有货月付代充最高价摘要，与可见同价行相符；非成交价")
     return True
 
 def robots(ctx,url,site):
@@ -199,7 +214,7 @@ def examine(browser,site,url,sku,at,noncommercial):
         h=p.locator("h1").first
         title=p.title()+(" "+h.inner_text(timeout=3000) if h.count() else "")
         if re.search(r"captcha|just a moment|人机验证|访问受限|安全验证|稍候|页面不存在|404 not found",title,re.I): return dict(out,status="challenge_or_error"),None
-        if not scoped(sku,title): return dict(out,status="sku_unconfirmed"),None
+        if not scoped(sku,title) and not (sku=="github-copilot-pro" and site=="aiprice.club" and re.search(r"copilot",title,re.I)): return dict(out,status="sku_unconfirmed"),None
         if site=="priceai.cc" or (site=="hmd.ngo" and not noncommercial): return dict(out,status="link_verified_only"),None
         try:p.get_by_text(re.compile(r"最低|地板价|最高价")).first.wait_for(state="visible",timeout=7000)
         except Exception:return dict(out,status="link_verified_no_summary"),None
@@ -234,12 +249,16 @@ def examine(browser,site,url,sku,at,noncommercial):
     finally:ctx.close()
 
 def stats(db):
-    rows=list(db["rows"].values());db["audit"]={
+    rows=list(db["rows"].values());db["audit"]={**db.get("audit",{}),
         "audited_products":len(rows),
         "valid_merchant_low_products":sum(any(v.get("comparable") is True and isinstance(v.get("low"),(int,float)) for v in r["sites"].values()) for r in rows),
         "merchant_high_observed_products":sum(any(v.get("high_comparable") is True and isinstance(v.get("high"),(int,float)) for v in r["sites"].values()) for r in rows),
         "official_low_high_us_products":sum(all(isinstance((r.get("official") or {}).get(k),(int,float)) for k in ("low","high","us")) for r in rows),
-        "all_three_sources_complete":sum(len(r["sites"])==3 and all(v.get("comparable") is True and v.get("high_comparable") is True and isinstance(v.get("low"),(int,float)) and isinstance(v.get("high"),(int,float)) for v in r["sites"].values()) for r in rows)
+        "all_three_sources_complete":sum(len(r["sites"])==3 and all(v.get("comparable") is True and v.get("high_comparable") is True and isinstance(v.get("low"),(int,float)) and isinstance(v.get("high"),(int,float)) for v in r["sites"].values()) for r in rows),
+        "official_us_reference_products":sum(isinstance((r.get("official_reference") or {}).get("us_cny"),(int,float)) for r in rows),
+        "by_source":{site:{"linked":sum(bool((r.get("sites",{}).get(site) or {}).get("url")) for r in rows),
+                           "comparable_low":sum(v.get("comparable") is True and isinstance(v.get("low"),(int,float)) for r in rows for v in [r.get("sites",{}).get(site) or {}]),
+                           "comparable_high":sum(v.get("high_comparable") is True and isinstance(v.get("high"),(int,float)) for r in rows for v in [r.get("sites",{}).get(site) or {}])} for site in HOSTS}
     }
 
 def self_test():
@@ -254,6 +273,21 @@ def self_test():
     n={"low":500,"high":None,"source_at":"2026-12-24T09:00:00+08:00","comparable":False}
     assert apply_low(n,580,t,at,"aiprice.club") and n["low"]==580 and n["comparable"]
     assert not apply_low(n,580,t,at,"aiprice.club")
+    later=t+timedelta(minutes=5)
+    assert apply_low(n,580,later,at,"aiprice.club") and n["source_at"]==iso(later)
+    assert not apply_low(n,590,t,at,"aiprice.club")
+    first={"low":None,"high":None}
+    assert apply_low(first,99,t,at,"aiprice.club") and first["low"]==99
+    assert not apply_low(first,100,at+timedelta(minutes=1),at,"aiprice.club")
+    assert not apply_low(first,100,at-timedelta(days=2),at,"aiprice.club")
+    assert strict_row(["有货 GitHub Copilot Pro 直充月卡 ¥75"],"github-copilot-pro",75)
+    assert not strict_row(["有货 GitHub Copilot Pro+ 直充月卡 ¥75"],"github-copilot-pro",75)
+    assert not strict_row(["有货 GitHub Copilot Pro 代充 ¥75"],"github-copilot-pro",75)
+    first_high={"high":None}
+    assert apply_high(first_high,{"verified_explicit_high":100,"source_at":iso(t)},at,"hmd.ngo")
+    assert apply_high(first_high,{"verified_explicit_high":100,"source_at":iso(later)},at,"hmd.ngo")
+    assert not apply_high(first_high,{"verified_explicit_high":100,"source_at":iso(t)},at,"hmd.ngo")
+
     assert not apply_low({"low":500,"high":900,"source_at":"2026-12-24T09:00:00+08:00"},950,t,at,"aiprice.club")
     assert not apply_high({"high":None},{"descending_visible_sample_high":999,"source_at":iso(t)},at,"hmd.ngo")
     assert apply_high({"high":None},{"verified_explicit_high":999,"source_at":iso(t)},at,"hmd.ngo")
@@ -285,19 +319,21 @@ def main():
     if args.self_test:self_test();return 0
     from playwright.sync_api import sync_playwright
     db=json.loads(DB.read_text(encoding="utf-8"));rows=db["rows"];at=datetime.now(CN)
-    report={"checked_at":iso(at),"selection":"all 11 ordinary subscription source categories (where available); PriceAI link only; no source API or merchant catalog","mode":"apply" if args.apply else "dry_run","sources":[],"coverage":{}}
+    report={"checked_at":iso(at),"selection":"ordinary exact subscription categories (where available); PriceAI link only; no source API or merchant catalog","mode":"apply" if args.apply else "dry_run","sources":[],"coverage":{}}
     changed=[]
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE") or None)
         try:
             for i,site in enumerate(HOSTS):
                 if source_hold(site):
-                    report["coverage"][site]={"all_slots":len(rows),"attempted":0,"verified":0,"not_verified":len(rows),"status":"operator_hold","hold_reason":source_hold(site)}
+                    report["coverage"][site]={"all_slots":len(rows),"attempted":0,"link_reachable":0,"price_low_verified":0,"price_high_verified":0,"not_verified":len(rows),"status":"operator_hold","hold_reason":source_hold(site)}
                     continue
                 ids=[k for k in TIERS if k in rows and valid((rows[k].get("sites",{}).get(site) or {}).get("url") or "",site)]
                 if not ids:continue
                 n=daily_limit(site,args.per_site)
                 start=(at.date().toordinal()*n+i)%len(ids);seq=ids[start:]+ids[:start];seen=set();outcomes=[]
+                if site=="aiprice.club" and "github-copilot-pro" in seq and not rows["github-copilot-pro"]["sites"][site].get("comparable"):
+                    seq.remove("github-copilot-pro");seq.insert(0,"github-copilot-pro")
                 for k in seq:
                     node=rows[k]["sites"][site];url=node["url"]
                     if url in seen:continue
@@ -306,11 +342,13 @@ def main():
                     high_changed=bool(args.apply and apply_high(node,entry,at,site))
                     if low_changed or high_changed:changed.append([k,site])
                     if len(seen)>=n or entry.get("http") in (403,429) or entry["status"] in ("robots_or_access_unavailable","challenge_or_error","request_or_render_failed"):break
-                report["coverage"][site]={"all_slots":len(rows),"attempted":len(outcomes),"verified":sum(x in ("summary_observed","link_verified_only","link_verified_no_summary") for x in outcomes),"not_verified":len(rows)-sum(x in ("summary_observed","link_verified_only","link_verified_no_summary") for x in outcomes)}
+                reachable=sum(x in ("summary_observed","link_verified_only","link_verified_no_summary") for x in outcomes)
+                matching=[x for x in report["sources"] if x["site"]==site]
+                report["coverage"][site]={"all_slots":len(rows),"attempted":len(outcomes),"link_reachable":reachable,"price_low_verified":sum("verified_low" in x for x in matching),"price_high_verified":sum("verified_explicit_high" in x for x in matching),"not_verified":len(rows)-sum("verified_low" in x or "verified_explicit_high" in x for x in matching)}
         finally:browser.close()
     report["changed"]=changed;report["sample_totals"]={site:{"visible_rows_reviewed":sum(x.get("visible_rows_reviewed",0) for x in report["sources"] if x["site"]==site),"matching_monthly_observations":sum(x.get("matching_monthly_observations",0) for x in report["sources"] if x["site"]==site)} for site in HOSTS};OUT.parent.mkdir(parents=True,exist_ok=True);OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if changed:
-        db["checked_at"]=iso(at);stats(db);p=DB.with_suffix(".tmp");p.write_text(json.dumps(db,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");p.replace(DB)
+        db["checked_at"]=iso(at);stats(db);record_history(db);p=DB.with_suffix(".tmp");p.write_text(json.dumps(db,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");p.replace(DB)
     print(json.dumps({"coverage":report["coverage"],"sample_totals":report["sample_totals"]},ensure_ascii=False))
     return 0 if any(e["status"] in ("summary_observed","link_verified_only","link_verified_no_summary") for e in report["sources"]) else 2
 

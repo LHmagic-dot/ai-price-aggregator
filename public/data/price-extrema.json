@@ -22,7 +22,11 @@
         "overview_checked_at": "2026-12-25T16:17:00+08:00",
         "overview_fx_date": "2026-12-25",
         "high_checked_at": "2026-12-25T16:17:00+08:00",
-        "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点"
+        "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点",
+        "low_fx_date": "2026-12-25",
+        "high_fx_date": "2026-12-25",
+        "us_fx_date": "2026-12-26",
+        "us_fx_reference": "2026-12-26已公开美元折算基准约6.6886；原币月费保留独立核实日期"
       },
       "sites": {
         "priceai.cc": {
@@ -79,7 +83,7 @@
       "official": {
         "low": 570.02,
         "high": 800.07,
-        "us": 668.87,
+        "us": 668.86,
         "low_region": "智利网页",
         "high_region": "挪威 iOS",
         "us_dollars": 100,
@@ -93,7 +97,11 @@
         "overview_checked_at": "2026-12-25T16:17:00+08:00",
         "overview_fx_date": "2026-12-25",
         "high_checked_at": "2026-12-25T16:17:00+08:00",
-        "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点"
+        "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点",
+        "low_fx_date": "2026-12-25",
+        "high_fx_date": "2026-12-25",
+        "us_fx_date": "2026-12-26",
+        "us_fx_reference": "2026-12-26已公开美元折算基准约6.6886；原币月费保留独立核实日期"
       },
       "sites": {
         "priceai.cc": {
@@ -146,7 +154,7 @@
       "official": {
         "low": 930.55,
         "high": 1953.49,
-        "us": 1337.74,
+        "us": 1337.72,
         "low_region": "菲律宾网页",
         "high_region": "哥伦比亚",
         "us_dollars": 200,
@@ -160,7 +168,11 @@
         "overview_checked_at": "2026-12-25T16:17:00+08:00",
         "overview_fx_date": "2026-12-25",
         "high_checked_at": "2026-12-25T16:17:00+08:00",
-        "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点"
+        "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点",
+        "low_fx_date": "2026-12-25",
+        "high_fx_date": "2026-12-25",
+        "us_fx_date": "2026-12-26",
+        "us_fx_reference": "2026-12-26已公开美元折算基准约6.6886；原币月费保留独立核实日期"
       },
       "sites": {
         "priceai.cc": {
@@ -231,7 +243,11 @@
         "overview_checked_at": "2026-12-25T16:17:00+08:00",
         "overview_fx_date": "2026-12-25",
         "high_checked_at": "2026-12-25T16:17:00+08:00",
-        "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点"
+        "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点",
+        "low_fx_date": "2026-12-25",
+        "high_fx_date": "2026-12-25",
+        "us_fx_date": "2026-12-26",
+        "us_fx_reference": "2026-12-26已公开美元折算基准约6.6886；原币月费保留独立核实日期"
       },
       "sites": {
         "priceai.cc": {
@@ -285,7 +301,7 @@
       "official": {
         "low": 627.11,
         "high": 1173.6,
-        "us": 668.87,
+        "us": 668.86,
         "low_region": "新西兰网页",
         "high_region": "匈牙利 iOS",
         "us_dollars": 100,
@@ -299,7 +315,11 @@
         "overview_checked_at": "2026-12-25T16:17:00+08:00",
         "overview_fx_date": "2026-12-25",
         "high_checked_at": "2026-12-25T16:17:00+08:00",
-        "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点"
+        "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点",
+        "low_fx_date": "2026-12-25",
+        "high_fx_date": "2026-12-25",
+        "us_fx_date": "2026-12-26",
+        "us_fx_reference": "2026-12-26已公开美元折算基准约6.6886；原币月费保留独立核实日期"
       },
       "sites": {
         "priceai.cc": {
@@ -366,7 +386,11 @@
         "overview_checked_at": "2026-12-25T16:17:00+08:00",
         "overview_fx_date": "2026-12-25",
         "high_checked_at": "2026-12-25T16:17:00+08:00",
-        "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点"
+        "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点",
+        "low_fx_date": "2026-12-25",
+        "high_fx_date": "2026-12-25",
+        "us_fx_date": "2026-12-26",
+        "us_fx_reference": "2026-12-26已公开美元折算基准约6.6886；原币月费保留独立核实日期"
       },
       "sites": {
         "priceai.cc": {
@@ -422,7 +446,7 @@
       "official": {
         "low": 433.55,
         "high": 1038.32,
-        "us": 668.8,
+        "us": 668.79,
         "low_region": "孟加拉国网页",
         "high_region": "伊拉克网页",
         "us_dollars": 99.99,
@@ -437,7 +461,11 @@
         "us_official_source": "https://gemini.google/subscriptions/",
         "overview_checked_at": "2026-12-25T16:17:00+08:00",
         "overview_fx_date": "2026-12-25",
-        "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点"
+        "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点",
+        "low_fx_date": "2026-12-25",
+        "high_fx_date": "2026-12-25",
+        "us_fx_date": "2026-12-26",
+        "us_fx_reference": "2026-12-26已公开美元折算基准约6.6886；原币月费保留独立核实日期"
       },
       "sites": {
         "priceai.cc": {
@@ -513,7 +541,11 @@
         "us_official_source": "https://gemini.google/subscriptions/",
         "overview_checked_at": "2026-12-26T21:15:00+08:00",
         "overview_fx_date": "2026-12-26",
-        "high_source_note": "最高挂牌原币记录12月22日，KES 37,000；12月26日仅汇率重新换算，非新官价。"
+        "high_source_note": "最高挂牌原币记录12月22日，KES 37,000；12月26日仅汇率重新换算，非新官价。",
+        "low_fx_date": "2026-12-26",
+        "high_fx_date": "2026-12-26",
+        "us_fx_date": "2026-12-26",
+        "us_fx_reference": "2026-12-26已公开美元折算基准约6.6886；原币月费保留独立核实日期"
       },
       "sites": {
         "priceai.cc": {
@@ -596,7 +628,10 @@
         "legacy_high_region": "哥伦比亚 iOS",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
         "low_source_note": "地区总览该档记录10/13；美国$8月费现已官网复核；旧iOS价未重算。",
-        "legacy_high_fx_date": "2026-12-23"
+        "legacy_high_fx_date": "2026-12-23",
+        "low_fx_date": "2026-12-25",
+        "us_fx_date": "2026-12-26",
+        "us_fx_reference": "2026-12-26已公开美元折算基准约6.6886；原币月费保留独立核实日期"
       },
       "sites": {
         "priceai.cc": {
@@ -667,7 +702,11 @@
         "overview_fx_date": "2026-12-25",
         "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点",
         "tier_mapping_source": "https://docs.grok.com/x-subscription/pricing",
-        "scope_checked_at": "2026-12-24T16:15:00+08:00"
+        "scope_checked_at": "2026-12-24T16:15:00+08:00",
+        "low_fx_date": "2026-12-25",
+        "high_fx_date": "2026-12-25",
+        "us_fx_date": "2026-12-26",
+        "us_fx_reference": "2026-12-26已公开美元折算基准约6.6886；原币月费保留独立核实日期"
       },
       "sites": {
         "priceai.cc": {
@@ -723,7 +762,7 @@
       "official": {
         "low": 668.87,
         "high": 976.65,
-        "us": 668.87,
+        "us": 668.86,
         "low_region": "美国网页",
         "high_region": "哥伦比亚 iOS",
         "us_dollars": 100,
@@ -740,7 +779,11 @@
         "high_source_note": "最高挂牌原币记录10天前；12月25日汇率重算，不是今日新官价",
         "low_source_note": "总览美国基准原记录显示10/13；当前美国$100已直接官网核实。",
         "tier_mapping_source": "https://docs.grok.com/x-subscription/pricing",
-        "scope_checked_at": "2026-12-24T16:15:00+08:00"
+        "scope_checked_at": "2026-12-24T16:15:00+08:00",
+        "low_fx_date": "2026-12-25",
+        "high_fx_date": "2026-12-25",
+        "us_fx_date": "2026-12-26",
+        "us_fx_reference": "2026-12-26已公开美元折算基准约6.6886；原币月费保留独立核实日期"
       },
       "sites": {
         "priceai.cc": {
@@ -905,9 +948,9 @@
         "currency": "USD",
         "period": "month",
         "checked_at": "2026-12-25T23:58:00+08:00",
-        "fx_date": "2026-12-25",
+        "fx_date": "2026-12-26",
         "url": "https://github.com/features/copilot/plans",
-        "scope": "GitHub官方Copilot Pro $10/人/月；用12月25日美元约6.6887折算；无同档全球地区上下限",
+        "scope": "GitHub官方Copilot Pro $10/人/月；用12月25日美元约6.6887折算；无同档全球地区上下限；12月26日美元折算约6.6886，原币月费未变。",
         "us_note": "$10/人/月"
       },
       "sites": {
@@ -1244,9 +1287,9 @@
         "currency": "USD",
         "period": "month",
         "checked_at": "2026-12-25T16:17:00+08:00",
-        "fx_date": "2026-12-25",
+        "fx_date": "2026-12-26",
         "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
-        "scope": "OpenAI官方Business标准席位按月25美元/人；非共享拼车价格；用12月25日美元约6.6887折算；无跨地区极值",
+        "scope": "OpenAI官方Business标准席位按月25美元/人；非共享拼车价格；用12月25日美元约6.6887折算；无跨地区极值；12月26日美元折算约6.6886，原币月费未变。",
         "us_note": "$25 标准席/月"
       }
     },
@@ -1418,7 +1461,1173 @@
     "merchant_high_observed_products": 4,
     "official_low_high_us_products": 10,
     "all_three_sources_complete": 0,
-    "official_us_reference_products": 2
+    "official_us_reference_products": 2,
+    "by_source": {
+      "priceai.cc": {
+        "linked": 24,
+        "comparable_low": 0,
+        "comparable_high": 0
+      },
+      "aiprice.club": {
+        "linked": 25,
+        "comparable_low": 8,
+        "comparable_high": 0
+      },
+      "hmd.ngo": {
+        "linked": 21,
+        "comparable_low": 11,
+        "comparable_high": 4
+      }
+    }
   },
-  "data_quality_review_at": "2026-12-26T12:17:00+08:00"
+  "data_quality_review_at": "2026-12-26T12:17:00+08:00",
+  "price_history": {
+    "gpt-plus-recharge": {
+      "official_low": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 102.57,
+          "source": "菲律宾网页",
+          "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 102.46,
+          "source": "菲律宾网页",
+          "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "official_us": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 134.25,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 133.77,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        },
+        {
+          "at": "2026-12-26T00:00:00+08:00",
+          "value": 133.77,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-26"
+        }
+      ],
+      "official_high": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 194.59,
+          "source": "哥伦比亚",
+          "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 195.17,
+          "source": "哥伦比亚",
+          "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "merchant_low": [
+        {
+          "at": "2026-12-23T11:29:00+08:00",
+          "value": 78,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/chatgpt-plus",
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "price_at": "2026-12-23T11:29:00+08:00",
+          "fx_date": null
+        },
+        {
+          "at": "2026-12-24T10:39:00+08:00",
+          "value": 104,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/chatgpt-plus",
+          "scope": "源页有货最低，给自己的账号充一个月Plus；菲律宾CDK，质保未明",
+          "price_at": "2026-12-24T10:39:00+08:00",
+          "fx_date": null
+        }
+      ]
+    },
+    "gpt-pro-5x": {
+      "official_low": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 571.57,
+          "source": "墨西哥网页",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 570.02,
+          "source": "智利网页",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "official_us": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 671.24,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 668.87,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        },
+        {
+          "at": "2026-12-26T00:00:00+08:00",
+          "value": 668.86,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-26"
+        }
+      ],
+      "official_high": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 804.83,
+          "source": "挪威 iOS",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 800.07,
+          "source": "挪威 iOS",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "merchant_low": [
+        {
+          "at": "2026-12-24T10:39:00+08:00",
+          "value": 575,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/chatgpt-pro-5x",
+          "scope": "同套餐商品页有货最低与常规有货组降序最高挂牌",
+          "price_at": "2026-12-24T10:39:00+08:00",
+          "fx_date": null
+        }
+      ]
+    },
+    "gpt-pro-20x": {
+      "official_low": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 931.53,
+          "source": "菲律宾网页",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 930.55,
+          "source": "菲律宾网页",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "official_us": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 1342.48,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 1337.74,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        },
+        {
+          "at": "2026-12-26T00:00:00+08:00",
+          "value": 1337.72,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-26"
+        }
+      ],
+      "official_high": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 1947.64,
+          "source": "哥伦比亚",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 1953.49,
+          "source": "哥伦比亚",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "merchant_low": [
+        {
+          "at": "2026-12-24T11:49:00+08:00",
+          "value": 950,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/chatgpt-pro-20x",
+          "scope": "同套餐有货最低与普通有货组最高挂牌",
+          "price_at": "2026-12-24T11:49:00+08:00",
+          "fx_date": null
+        },
+        {
+          "at": "2026-12-25T22:12:00+08:00",
+          "value": 950,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/chatgpt-pro-20x",
+          "scope": "同套餐页面有货最低950元，明确$200档菲律宾CDK；质保未明确。高价保留此前已核挂牌及其独立日期。",
+          "price_at": "2026-12-25T22:12:00+08:00",
+          "fx_date": null
+        }
+      ],
+      "merchant_high": [
+        {
+          "at": "2026-12-24T12:27:00+08:00",
+          "value": 2260,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/chatgpt-pro-20x",
+          "scope": "同套餐页面有货最低950元，明确$200档菲律宾CDK；质保未明确。高价保留此前已核挂牌及其独立日期。",
+          "price_at": "2026-12-24T12:27:00+08:00",
+          "fx_date": null
+        }
+      ]
+    },
+    "claude-pro": {
+      "official_low": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 118.94,
+          "source": "巴基斯坦 iOS",
+          "url": "https://priceai.cc/official-prices/claude__pro-monthly",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 118.52,
+          "source": "巴基斯坦 iOS",
+          "url": "https://priceai.cc/official-prices/claude__pro-monthly",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "official_us": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 134.25,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/claude__pro-monthly",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 133.77,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/claude__pro-monthly",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        },
+        {
+          "at": "2026-12-26T00:00:00+08:00",
+          "value": 133.77,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/claude__pro-monthly",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-26"
+        }
+      ],
+      "official_high": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 194.59,
+          "source": "哥伦比亚 iOS",
+          "url": "https://priceai.cc/official-prices/claude__pro-monthly",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 195.17,
+          "source": "哥伦比亚 iOS",
+          "url": "https://priceai.cc/official-prices/claude__pro-monthly",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "merchant_low": [
+        {
+          "at": "2026-12-24T11:13:00+08:00",
+          "value": 128,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/claude-pro",
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "price_at": "2026-12-24T11:13:00+08:00",
+          "fx_date": null
+        },
+        {
+          "at": "2026-12-25T15:26:00+08:00",
+          "value": 128,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/claude-pro",
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "price_at": "2026-12-25T15:26:00+08:00",
+          "fx_date": null
+        }
+      ]
+    },
+    "claude-max-5x": {
+      "official_low": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 628.72,
+          "source": "新西兰网页",
+          "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 627.11,
+          "source": "新西兰网页",
+          "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "official_us": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 671.24,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 668.87,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        },
+        {
+          "at": "2026-12-26T00:00:00+08:00",
+          "value": 668.86,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-26"
+        }
+      ],
+      "official_high": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 1174.4,
+          "source": "匈牙利 iOS",
+          "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 1173.6,
+          "source": "匈牙利 iOS",
+          "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "merchant_low": [
+        {
+          "at": "2026-12-24T11:44:00+08:00",
+          "value": 720,
+          "source": "aiprice.club",
+          "url": "https://aiprice.club/market/category/claude-max-5x",
+          "scope": "代充分组低价；Max 5x月卡已核",
+          "price_at": "2026-12-24T11:44:00+08:00",
+          "fx_date": null
+        }
+      ]
+    },
+    "gemini-pro": {
+      "official_low": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 79.87,
+          "source": "玻利维亚网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-pro",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 80.21,
+          "source": "玻利维亚网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-pro",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "official_us": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 134.18,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/gemini__ai-pro",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 133.71,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/gemini__ai-pro",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        },
+        {
+          "at": "2026-12-26T00:00:00+08:00",
+          "value": 133.71,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/gemini__ai-pro",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-26"
+        }
+      ],
+      "official_high": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 190.65,
+          "source": "肯尼亚网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-pro",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 190.43,
+          "source": "肯尼亚网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-pro",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "merchant_low": [
+        {
+          "at": "2026-12-24T01:00:00+08:00",
+          "value": 88.5,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/gemini-pro",
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "price_at": "2026-12-24T01:00:00+08:00",
+          "fx_date": null
+        },
+        {
+          "at": "2026-12-24T11:38:00+08:00",
+          "value": 87,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/gemini-pro",
+          "scope": "源页有货最低；独享、月卡代充、订阅质保30天",
+          "price_at": "2026-12-24T11:38:00+08:00",
+          "fx_date": null
+        },
+        {
+          "at": "2026-12-25T16:22:00+08:00",
+          "value": 86,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/gemini-pro",
+          "scope": "源页有货最低；独享（非家庭组）iOS月卡CDK直充、订阅质保30天；同档代充值另见¥87。",
+          "price_at": "2026-12-25T16:22:00+08:00",
+          "fx_date": null
+        }
+      ]
+    },
+    "gemini-ultra-5x": {
+      "official_low": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 434.47,
+          "source": "孟加拉国网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 433.55,
+          "source": "孟加拉国网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "official_us": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 671.17,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 668.8,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        },
+        {
+          "at": "2026-12-26T00:00:00+08:00",
+          "value": 668.79,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-26"
+        }
+      ],
+      "official_high": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 784.54,
+          "source": "以色列 iOS",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
+          "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 1042.77,
+          "source": "伊拉克网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 1038.32,
+          "source": "伊拉克网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "merchant_low": [
+        {
+          "at": "2026-12-23T23:58:00+08:00",
+          "value": 480,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/gemini-ultra-5x",
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "price_at": "2026-12-23T23:58:00+08:00",
+          "fx_date": null
+        },
+        {
+          "at": "2026-12-24T21:12:00+08:00",
+          "value": 480,
+          "source": "aiprice.club",
+          "url": "https://aiprice.club/market/category/gemini-ultra-5x",
+          "scope": "AI价网代充分组最低480，与可见100刀iOS月卡代充有货行对应；仅保到账，不等于30天售后。另见卡密低608，给自己账号充值、30天订阅质保。 另核12月26日00:01卡密旧快照，明确订阅质保样本630–823元；到账低价480不同条件，暂不合并。",
+          "price_at": "2026-12-24T21:12:00+08:00",
+          "fx_date": null
+        }
+      ]
+    },
+    "gemini-ultra-20x": {
+      "official_low": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 798.79,
+          "source": "玻利维亚网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 802.18,
+          "source": "玻利维亚网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        },
+        {
+          "at": "2026-12-26T00:00:00+08:00",
+          "value": 801.81,
+          "source": "玻利维亚网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+          "scope": "来源公开地区价参考，最低玻利维亚网页 BOB 1399.99、最高肯尼亚网页 KES 37000；排除未确认 Google Play 推测端点。原币标价仍为12月22日记录；12月26日更新汇率折算，非新订阅价格。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-26"
+        }
+      ],
+      "official_us": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 1342.41,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 1337.67,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        },
+        {
+          "at": "2026-12-26T00:00:00+08:00",
+          "value": 1337.65,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+          "scope": "来源公开地区价参考，最低玻利维亚网页 BOB 1399.99、最高肯尼亚网页 KES 37000；排除未确认 Google Play 推测端点。原币标价仍为12月22日记录；12月26日更新汇率折算，非新订阅价格。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-26"
+        }
+      ],
+      "official_high": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 1586.17,
+          "source": "波兰 iOS",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+          "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 1906.54,
+          "source": "肯尼亚网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 1904.34,
+          "source": "肯尼亚网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        },
+        {
+          "at": "2026-12-26T00:00:00+08:00",
+          "value": 1903.88,
+          "source": "肯尼亚网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+          "scope": "来源公开地区价参考，最低玻利维亚网页 BOB 1399.99、最高肯尼亚网页 KES 37000；排除未确认 Google Play 推测端点。原币标价仍为12月22日记录；12月26日更新汇率折算，非新订阅价格。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-26"
+        }
+      ],
+      "merchant_low": [
+        {
+          "at": "2026-12-23T23:58:00+08:00",
+          "value": 1100,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/gemini-ultra-20x",
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "price_at": "2026-12-23T23:58:00+08:00",
+          "fx_date": null
+        },
+        {
+          "at": "2026-12-24T11:28:00+08:00",
+          "value": 998,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/gemini-ultra-20x",
+          "scope": "有货最低$200档月卡代充，仅保到账；与30天质保高价条件不同",
+          "price_at": "2026-12-24T11:28:00+08:00",
+          "fx_date": null
+        },
+        {
+          "at": "2026-12-25T17:18:00+08:00",
+          "value": 1049,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/gemini-ultra-20x",
+          "scope": "当前可见明确200刀月卡代充挂牌低价¥1049（仅保到账）；原¥998同一报价已调至¥1049。分类页¥942为24小时质保且台子专用、¥1000为混合5x/20x无质保代开，均不作为此前同口径月卡挂牌低价；≥28天质保分类起价¥1198，具体月付条件另核。",
+          "price_at": "2026-12-25T17:18:00+08:00",
+          "fx_date": null
+        }
+      ]
+    },
+    "grok-plus": {
+      "official_low": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 53.7,
+          "source": "美国网页",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
+          "scope": "当前Grok Plus网页官价$8；地区页说明新Plus没有iOS内购，其他iOS报价是旧SuperGrok Lite，不纳入当前同档最高。美区美元月费直接官网复核；人民币采用12-23汇率。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 53.51,
+          "source": "美国网页",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
+          "scope": "当前Grok Plus网页官价$8；地区总览仍列美国最低，原地区记录10/13，当前官网月费已直接核实；旧SuperGrok Lite的iOS报价不纳入新版最高。人民币采用12月25日汇率。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "official_us": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 53.7,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
+          "scope": "当前Grok Plus网页官价$8；地区页说明新Plus没有iOS内购，其他iOS报价是旧SuperGrok Lite，不纳入当前同档最高。美区美元月费直接官网复核；人民币采用12-23汇率。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 53.51,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
+          "scope": "当前Grok Plus网页官价$8；地区总览仍列美国最低，原地区记录10/13，当前官网月费已直接核实；旧SuperGrok Lite的iOS报价不纳入新版最高。人民币采用12月25日汇率。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        },
+        {
+          "at": "2026-12-26T00:00:00+08:00",
+          "value": 53.51,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
+          "scope": "当前Grok Plus网页官价$8；地区总览仍列美国最低，原地区记录10/13，当前官网月费已直接核实；旧SuperGrok Lite的iOS报价不纳入新版最高。人民币采用12月25日汇率。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-26"
+        }
+      ],
+      "official_high": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 97.2,
+          "source": "哥伦比亚 iOS",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
+          "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        }
+      ],
+      "merchant_low": [
+        {
+          "at": "2026-12-24T12:18:00+08:00",
+          "value": 48,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/grok-plus",
+          "scope": "新版8美元档一个月会员订阅；低价48为同档月卡，质保不明",
+          "price_at": "2026-12-24T12:18:00+08:00",
+          "fx_date": null
+        }
+      ],
+      "merchant_high": [
+        {
+          "at": "2026-12-24T12:30:00+08:00",
+          "value": 116,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/grok-plus",
+          "scope": "新版8美元档一个月会员订阅；低价48为同档月卡，质保不明",
+          "price_at": "2026-12-24T12:30:00+08:00",
+          "fx_date": null
+        }
+      ]
+    },
+    "grok-premium": {
+      "official_low": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 196.45,
+          "source": "加拿大 iOS",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 195.72,
+          "source": "加拿大 iOS",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。 当前为新 The X Subscription；PriceAI地区iOS取Cursor内购。AI价网较低地区值来自Grok旧版SuperGrok系列内购，官网确认旧档保留而新客户只能选新整合档，不直接混入新档极值。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "official_us": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 201.37,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 200.66,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。 当前为新 The X Subscription；PriceAI地区iOS取Cursor内购。AI价网较低地区值来自Grok旧版SuperGrok系列内购，官网确认旧档保留而新客户只能选新整合档，不直接混入新档极值。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        },
+        {
+          "at": "2026-12-26T00:00:00+08:00",
+          "value": 200.66,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。 当前为新 The X Subscription；PriceAI地区iOS取Cursor内购。AI价网较低地区值来自Grok旧版SuperGrok系列内购，官网确认旧档保留而新客户只能选新整合档，不直接混入新档极值。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-26"
+        }
+      ],
+      "official_high": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 268.5,
+          "source": "乌克兰 iOS",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 293.45,
+          "source": "匈牙利 iOS",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 293.25,
+          "source": "匈牙利 iOS",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。 当前为新 The X Subscription；PriceAI地区iOS取Cursor内购。AI价网较低地区值来自Grok旧版SuperGrok系列内购，官网确认旧档保留而新客户只能选新整合档，不直接混入新档极值。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "merchant_low": [
+        {
+          "at": "2026-12-24T00:12:00+08:00",
+          "value": 128,
+          "source": "aiprice.club",
+          "url": "https://aiprice.club/market/category/grok-premium",
+          "scope": "网站代充最低且核对到同价月卡",
+          "price_at": "2026-12-24T00:12:00+08:00",
+          "fx_date": null
+        },
+        {
+          "at": "2026-12-24T20:10:00+08:00",
+          "value": 123,
+          "source": "aiprice.club",
+          "url": "https://aiprice.club/market/category/grok-premium",
+          "scope": "AI价网代充分组低价；可见有货新版30刀Premium正规充值一个月，安卓/iOS通用，订阅质保30天；非旧Super或成品号。",
+          "price_at": "2026-12-24T20:10:00+08:00",
+          "fx_date": null
+        }
+      ],
+      "merchant_high": [
+        {
+          "at": "2026-12-24T11:39:00+08:00",
+          "value": 300,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/grok-premium",
+          "scope": "30美元档Premium月卡；139元为33%优惠挂牌，300元为独立读取的30天质保高价；不可视为同优惠条件区间。",
+          "price_at": "2026-12-24T11:39:00+08:00",
+          "fx_date": null
+        }
+      ]
+    },
+    "grok-super": {
+      "official_low": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 671.24,
+          "source": "美国网页",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 668.87,
+          "source": "美国网页",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。 当前为新 The X Subscription；PriceAI地区iOS取Cursor内购。AI价网较低地区值来自Grok旧版SuperGrok系列内购，官网确认旧档保留而新客户只能选新整合档，不直接混入新档极值。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "official_us": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 671.24,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 668.87,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。 当前为新 The X Subscription；PriceAI地区iOS取Cursor内购。AI价网较低地区值来自Grok旧版SuperGrok系列内购，官网确认旧档保留而新客户只能选新整合档，不直接混入新档极值。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        },
+        {
+          "at": "2026-12-26T00:00:00+08:00",
+          "value": 668.86,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。 当前为新 The X Subscription；PriceAI地区iOS取Cursor内购。AI价网较低地区值来自Grok旧版SuperGrok系列内购，官网确认旧档保留而新客户只能选新整合档，不直接混入新档极值。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-26"
+        }
+      ],
+      "official_high": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 973.72,
+          "source": "哥伦比亚 iOS",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+          "scope": "来源收录的官网与iOS地区公开标价折算；按全部可比行中最大/最小核算，排除仅推测的端点；源官价日期/汇率未变。美国美元月费已在各品牌官网复核。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 976.65,
+          "source": "哥伦比亚 iOS",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+          "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。 当前为新 The X Subscription；PriceAI地区iOS取Cursor内购。AI价网较低地区值来自Grok旧版SuperGrok系列内购，官网确认旧档保留而新客户只能选新整合档，不直接混入新档极值。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-25"
+        }
+      ],
+      "merchant_low": [
+        {
+          "at": "2026-12-24T00:00:00+08:00",
+          "value": 486.25,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/supergrok",
+          "scope": "商品页有货最低；该套餐分类；最高未公示",
+          "price_at": "2026-12-24T00:00:00+08:00",
+          "fx_date": null
+        },
+        {
+          "at": "2026-12-24T11:01:00+08:00",
+          "value": 404,
+          "source": "aiprice.club",
+          "url": "https://aiprice.club/market/category/grok-super",
+          "scope": "新版Super $100 月卡代充，有货且标30天质保",
+          "price_at": "2026-12-24T11:01:00+08:00",
+          "fx_date": null
+        }
+      ],
+      "merchant_high": [
+        {
+          "at": "2026-12-24T11:39:00+08:00",
+          "value": 937.5,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/supergrok",
+          "scope": "100刀/15x新版Super月卡，订阅质保30天",
+          "price_at": "2026-12-24T11:39:00+08:00",
+          "fx_date": null
+        }
+      ]
+    },
+    "gpt-plus-acct": {
+      "merchant_low": [
+        {
+          "at": "2026-12-23T17:15:00+08:00",
+          "value": 29.8,
+          "source": "hmd.ngo",
+          "url": "https://hmd.ngo/p/acct-chatgpt-plus",
+          "scope": "成品号分类的在售最低，时长各异",
+          "price_at": "2026-12-23T17:15:00+08:00",
+          "fx_date": null
+        }
+      ]
+    },
+    "github-copilot-pro": {
+      "official_us": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 67.12,
+          "source": "美国官方",
+          "url": "https://github.com/features/copilot/plans",
+          "scope": "GitHub官方Copilot Pro $10/人/月；用12月23日美元约6.7124折算；无同档全球地区上下限",
+          "price_at": "2026-12-24T11:55:00+08:00",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 66.89,
+          "source": "美国官方",
+          "url": "https://github.com/features/copilot/plans",
+          "scope": "GitHub官方Copilot Pro $10/人/月；用12月25日美元约6.6887折算；无同档全球地区上下限",
+          "price_at": "2026-12-25T23:58:00+08:00",
+          "fx_date": "2026-12-25"
+        },
+        {
+          "at": "2026-12-26T00:00:00+08:00",
+          "value": 66.89,
+          "source": "美国官方",
+          "url": "https://github.com/features/copilot/plans",
+          "scope": "GitHub官方Copilot Pro $10/人/月；用12月25日美元约6.6887折算；无同档全球地区上下限；12月26日美元折算约6.6886，原币月费未变。",
+          "price_at": "2026-12-25T23:58:00+08:00",
+          "fx_date": "2026-12-26"
+        }
+      ]
+    },
+    "team-seat": {
+      "official_us": [
+        {
+          "at": "2026-12-23T00:00:00+08:00",
+          "value": 167.81,
+          "source": "美国官方",
+          "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
+          "scope": "OpenAI官方Business标准席位按月25美元/人；非共享拼车价格；用12月23日美元约6.7124折算；无跨地区极值",
+          "price_at": "2026-12-24T11:55:00+08:00",
+          "fx_date": "2026-12-23"
+        },
+        {
+          "at": "2026-12-25T00:00:00+08:00",
+          "value": 167.22,
+          "source": "美国官方",
+          "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
+          "scope": "OpenAI官方Business标准席位按月25美元/人；非共享拼车价格；用12月25日美元约6.6887折算；无跨地区极值",
+          "price_at": "2026-12-25T16:17:00+08:00",
+          "fx_date": "2026-12-25"
+        },
+        {
+          "at": "2026-12-26T00:00:00+08:00",
+          "value": 167.22,
+          "source": "美国官方",
+          "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
+          "scope": "OpenAI官方Business标准席位按月25美元/人；非共享拼车价格；用12月25日美元约6.6887折算；无跨地区极值；12月26日美元折算约6.6886，原币月费未变。",
+          "price_at": "2026-12-25T16:17:00+08:00",
+          "fx_date": "2026-12-26"
+        }
+      ]
+    }
+  }
 }

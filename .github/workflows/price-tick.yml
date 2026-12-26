@@ -13,8 +13,11 @@ on:
     paths:
       - '.github/workflows/price-tick.yml'
       - 'collector/price_tick.py'
+      - 'collector/playwright_audit.py'
+      - 'collector/price_history.py'
       - 'collector/verify_live.py'
       - 'collector/verify_open_tab.py'
+      - 'collector/verify_dom.cjs'
       - 'public/index.html'
 permissions:
   contents: read
@@ -47,6 +50,7 @@ jobs:
         id: plan
         run: |
           python collector/price_tick.py --self-test
+          python collector/price_history.py
           python -m py_compile collector/verify_live.py collector/playwright_audit.py
           python - <<'PY'
           import re
@@ -55,6 +59,7 @@ jobs:
           Path('/tmp/price-audit-script.js').write_text(script,encoding='utf-8')
           PY
           node --check /tmp/price-audit-script.js
+          node collector/verify_dom.cjs
           python collector/price_tick.py --plan >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
         if: steps.plan.outputs.needs_browser == 'true' || github.event_name == 'push'

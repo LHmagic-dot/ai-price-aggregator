@@ -2783,7 +2783,8 @@
         var padL = 52, padR = 20, padT = 22, padB = 26;
         var plotW = W - padL - padR, plotH = H - padT - padB;
         var baseY = H - padB;
-        var isHistory = (mode === 'history' && sku.history && sku.history.length > 0);
+        var selectedHistory=mode==='h30'?sku.history30:mode==='h7'?sku.history7:null;
+        var isHistory=!!(selectedHistory&&selectedHistory.length);
         var gradId = 'grad-' + sku.id + '-' + (isHistory ? 'h' : 'd');
 
         // Special clean horizontal range-marker bar for genuine unique single-point non-official SKU (美区 Apple ID)
@@ -2808,13 +2809,15 @@
         // Gather all numeric values
         var vals = [];
         if (isHistory) {
-          sku.history.forEach(function (s) { s.points.forEach(function (pt) { vals.push(pt.value); }); });
+          selectedHistory.forEach(function (s) { s.points.forEach(function (pt) { vals.push(pt.value); }); });
         } else {
           sku.points.forEach(function (pt) { vals.push(pt.value); });
         }
-        if (typeof sku.offLow === 'number') vals.push(sku.offLow);
-        if (typeof sku.usOff === 'number') vals.push(sku.usOff);
-        if (typeof sku.offHigh === 'number') vals.push(sku.offHigh);
+        if(!isHistory){
+          if (typeof sku.offLow === 'number') vals.push(sku.offLow);
+          if (typeof sku.usOff === 'number') vals.push(sku.usOff);
+          if (typeof sku.offHigh === 'number') vals.push(sku.offHigh);
+        }
 
         if(!vals.length)return '<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img"><text x="210" y="74" text-anchor="middle" fill="#8A867D" font-size="11">待核实</text></svg>';
         var rawMin = Math.min.apply(null, vals);
@@ -2850,7 +2853,7 @@
         });
 
         // Subtle official range band (offLow..offHigh) + US official dashed line
-        if (typeof sku.offLow === 'number' && typeof sku.offHigh === 'number') {
+        if (!isHistory && typeof sku.offLow === 'number' && typeof sku.offHigh === 'number') {
           var yOH = yOf(sku.offHigh);
           var yOL = yOf(sku.offLow);
           if (sku.offHigh !== sku.offLow) {
@@ -2861,30 +2864,32 @@
             svg += '<line x1="' + padL + '" y1="' + yOH.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yOH.toFixed(1) + '" stroke="#78746B" stroke-width="1.0" stroke-dasharray="4 3.5" stroke-opacity="0.65" />';
           }
         }
-        if (typeof sku.usOff === 'number') {
+        if (!isHistory && typeof sku.usOff === 'number') {
           var yUS = yOf(sku.usOff);
           svg += '<line x1="' + padL + '" y1="' + yUS.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yUS.toFixed(1) + '" stroke="#3B5BDB" stroke-width="1.0" stroke-dasharray="3 3" stroke-opacity="0.58" />';
         }
 
         if (isHistory) {
-          var maxS = sku.history[0];
-          sku.history.forEach(function (s) { if (s.points.length > maxS.points.length) maxS = s; });
-          maxS.points.forEach(function (p, i) {
-            svg += '<text class="x-axis-text" x="' + xOf(i, maxS.points.length).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + esc(p.date) + '</text>';
-          });
-          sku.history.forEach(function (s) {
-            var ptsH = s.points.map(function (p, i) { return { x: xOf(i, s.points.length), y: yOf(p.value), date: p.date, value: p.value }; });
-            var lD = buildMonotonePath(ptsH);
-            if (sku.history.length === 1 && ptsH.length >= 2) {
-              svg += '<path d="' + lD + ' L ' + ptsH[ptsH.length - 1].x.toFixed(2) + ' ' + baseY + ' L ' + ptsH[0].x.toFixed(2) + ' ' + baseY + ' Z" fill="url(#' + gradId + ')" />';
+          var endTime=Date.parse(extremaData.checked_at);
+          var startTime=endTime-(mode==='h30'?30:7)*86400000;
+          function hx(t){return padL+(Math.min(endTime,Math.max(startTime,t))-startTime)/(endTime-startTime)*plotW;}
+          for(var g=0;g<3;g++){
+            var xt=startTime+(endTime-startTime)*g/2;
+            var dt=new Date(xt).toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai',month:'numeric',day:'numeric'});
+            svg += '<text class="x-axis-text" x="' + hx(xt).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + esc(dt) + '</text>';
+          }
+          selectedHistory.forEach(function (s) {
+            var ptsH=s.points.map(function(p){return Object.assign({},p,{x:hx(Date.parse(p.at)),y:yOf(p.value)});});
+            // Straight connections between actual evidence points, no invented daily observations.
+            if(ptsH.length>1){
+              var lD=ptsH.map(function(p,i){return (i?'L':'M')+' '+p.x.toFixed(2)+' '+p.y.toFixed(2);}).join(' ');
+              svg += '<path d="'+lD+'" fill="none" stroke="'+s.color+'" stroke-width="1.7" stroke-linecap="round" />';
             }
-            svg += '<path d="' + lD + '" fill="none" stroke="' + s.color + '" stroke-width="2.2" stroke-linecap="round" />';
-            ptsH.forEach(function (pt) {
-              svg += '<g class="node-group" data-label="' + esc(s.name + ' · ' + pt.date) + '" data-price="' + esc(fmtVal(pt.value, sku)) + '" data-platform="hmd.ngo" data-risk="' + esc(s.risk) + '" data-delivery="7日实测走势" data-reason="点击查看详情" data-url="' + esc(sku.links.hmd.url) + '">' +
-                '<circle class="node-halo" cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="8" fill="' + s.color + '" />' +
-                '<circle class="node-core" cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="4.1" fill="' + s.color + '" stroke="#FFFFFF" stroke-width="2" />' +
-                '<circle cx="' + pt.x.toFixed(2) + '" cy="' + pt.y.toFixed(2) + '" r="14" fill="transparent" />' +
-              '</g>';
+            ptsH.forEach(function(pt){
+              svg += '<g class="node-group" data-label="'+esc(s.name+' · '+localTime(pt.at))+'" data-price="'+esc(fmtVal(pt.value,sku))+'" data-platform="'+esc(pt.source)+'" data-risk="'+esc(s.risk)+'" data-delivery="'+esc(pt.price_at?'原价/源时 '+pt.price_at:'实测来源时间')+'" data-reason="'+esc((pt.fx_date?'汇率 '+pt.fx_date+'；':'')+(pt.scope||''))+'" data-url="'+esc(pt.url)+'">'+
+                '<circle class="node-halo" cx="'+pt.x.toFixed(2)+'" cy="'+pt.y.toFixed(2)+'" r="6" fill="'+s.color+'"/>'+
+                '<circle class="node-core" cx="'+pt.x.toFixed(2)+'" cy="'+pt.y.toFixed(2)+'" r="3.5" fill="'+s.color+'" stroke="#FFFFFF" stroke-width="1.5"/>'+
+                '<circle cx="'+pt.x.toFixed(2)+'" cy="'+pt.y.toFixed(2)+'" r="10" fill="transparent"/></g>';
             });
           });
         } else {
@@ -2953,7 +2958,7 @@
           svg += labelMarkup;
         }
 
-        return '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(sku.name) + ' 五锚点价格曲线">' + svg + '</svg>';
+        return '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(sku.name) + (isHistory?' 真实历史价格曲线':' 五锚点价格曲线') + '">' + svg + '</svg>';
       }
 
       function renderAnchorStrip(sku) {
@@ -2996,7 +3001,7 @@
       function renderSiteLink(label,obj,sku){
         if(!obj||!obj.url)return '<span class="site-link is-unavailable" title="暂无核实的对应商品页">'+esc(label)+' · 暂无</span>';
         var o=sku.extremaSites&&sku.extremaSites[label],low=o&&priceNum(o.low)?fmtVal(o.low,sku):'—',high=o&&priceNum(o.high)?fmtVal(o.high,sku)+(o.high_risk?'*':''):(o&&priceNum(o.high_sample)?fmtVal(o.high_sample,sku)+'样':'—');
-        var detail='低 / 高：'+low+' / '+high+'；'+(o?(o.scope||'')+'；'+(o.source_at?localTime(o.source_at):(o.source_recency||'源时间未显示'))+(o.high_note?'；最高：'+o.high_note:'')+(o.high_source_at?'；最高报价时间 '+localTime(o.high_source_at):''):'暂未核实同产品低/高');
+        var detail='低 / 高：'+low+' / '+high+'；'+(o?(o.scope||'')+'；'+(o.source_at?localTime(o.source_at):(o.source_recency||'源时间未显示'))+(o.checked_at?'；低价核实 '+localTime(o.checked_at):'')+(o.high_checked_at?'；高价核实 '+localTime(o.high_checked_at):'')+(o.high_note?'；最高：'+o.high_note:'')+(o.high_source_at?'；最高报价时间 '+localTime(o.high_source_at):''):'暂未核实同产品低/高');
         var href=o&&safeUrl(o.url,label)?o.url:obj.url;
         var cls='site-link'+(obj.broad?' is-broad':'');
         return '<a class="'+cls+'" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" title="'+esc(detail)+'" aria-label="'+esc(label+' '+detail)+'"><span>'+esc(label+(obj.broad?' · 分类':''))+'</span><span class="arrow">↗</span></a>';
@@ -3035,12 +3040,13 @@
 
           items.forEach(function (sku) {
             var mode = state.chartMode[sku.id] || 'dist';
-            var hasHistory = Boolean(sku.history && sku.history.length > 0);
+            var hasHistory = !!((sku.history7&&sku.history7.length)||(sku.history30&&sku.history30.length));
+            if((mode==='h7'&&!sku.history7?.length)||(mode==='h30'&&!sku.history30?.length))mode='dist';
             var badgeHtml = sku.badge ? '<span class="tag-pill tag-' + sku.badge.tone + '">' + esc(sku.badge.text) + '</span>' : '';
-            var switchHtml = hasHistory ? '<div class="mode-switch"><button type="button" class="mode-btn' + (mode === 'dist' ? ' active' : '') + '" data-mode-sku="' + esc(sku.id) + '" data-mode-val="dist">五锚点 / 分布</button><button type="button" class="mode-btn' + (mode === 'history' ? ' active' : '') + '" data-mode-sku="' + esc(sku.id) + '" data-mode-val="history">7日走势</button></div>' : '';
-            var sampleLabel = (mode === 'history' && hasHistory)
-              ? 'hmd.ngo 实测 7 日走势'
-              : (sku.singleMarkerOnly ? '无官方对应档 · 唯一实采值' : '五锚点价格分布曲线');
+            var switchHtml = hasHistory ? '<div class="mode-switch"><button type="button" class="mode-btn' + (mode === 'dist' ? ' active' : '') + '" data-mode-sku="' + esc(sku.id) + '" data-mode-val="dist">五锚点</button>' +
+              (sku.history7?.length?'<button type="button" class="mode-btn'+(mode==='h7'?' active':'')+'" data-mode-sku="'+esc(sku.id)+'" data-mode-val="h7">7日</button>':'')+
+              (sku.history30?.length?'<button type="button" class="mode-btn'+(mode==='h30'?' active':'')+'" data-mode-sku="'+esc(sku.id)+'" data-mode-val="h30">30日</button>':'')+'</div>' : '';
+            var sampleLabel = mode==='h7'||mode==='h30' ? '已核记录 · 无补点' : (sku.singleMarkerOnly ? '无官方对应档 · 唯一实采值' : '五锚点价格分布曲线');
 
             html += '<article class="sku-card" data-id="' + esc(sku.id) + '">' +
               '<div class="card-head"><div class="card-identity"><div class="sku-title-row"><h3 class="sku-name">' + esc(sku.name) + '</h3>' + badgeHtml + renderExtremaBadge(sku) + '</div></div></div>' +
@@ -3214,6 +3220,18 @@
       function priceNum(v){return typeof v==='number'&&Number.isFinite(v)&&v>0;}
       function safeUrl(u,domain){return typeof u==='string'&&u.startsWith('https://'+domain+'/')&&!/[\s\\]/.test(u);}
       function renderExtremaBadge(sku){return sku.extremaReady?'':'<span class="tag-pill tag-amber" title="旧原稿价格，未经本次核验">原稿</span>';}
+      function historySeries(id,days){
+        var raw=extremaData&&extremaData.price_history&&extremaData.price_history[id]||{};
+        var now=Date.parse(extremaData&&extremaData.checked_at);
+        var cut=now-days*86400000;
+        var defs={official_low:['官方最低','#78746B','ref'],official_us:['美国官方','#3B5BDB','us'],official_high:['官方最高','#59564E','ref'],merchant_low:['已核商低','#0F6E56','mid'],merchant_high:['已核商高','#C46A2B','mid']};
+        return Object.keys(defs).map(function(key){
+          var z=defs[key],pts=(Array.isArray(raw[key])?raw[key]:[]).filter(function(p){
+            return p&&priceNum(p.value)&&Number.isFinite(Date.parse(p.at))&&Date.parse(p.at)>=cut&&Date.parse(p.at)<=now&&typeof p.url==='string'&&/^https:\/\//.test(p.url);
+          }).sort(function(a,b){return Date.parse(a.at)-Date.parse(b.at);});
+          return {name:z[0],color:z[1],risk:z[2],points:pts};
+        }).filter(function(s){return s.points.length;});
+      }
       function applyExtrema(base){
         var row=extremaData&&extremaData.rows&&extremaData.rows[base.id];
         if(!row)return Object.assign({},base,{extremaReady:false,badge:null,platLowSite:'原稿',platHighSite:'原稿',offLowNote:priceNum(base.offLow)?'原稿':'',offHighNote:priceNum(base.offHigh)?'原稿':'',usOffNote:priceNum(base.usOff)?'原稿':''});
@@ -3229,25 +3247,42 @@
           if(priceNum(value))pts.push({label:label,short:short,value:value,risk:risk,platform:source,url:url,delivery:scope||'',reason:reason||''});
         }
         if(officialOk){
-          var stamp='官价'+(o.price_date||'未注明')+' / 汇率'+(o.fx_date||'未注明');
-          pt(o.low,'官方最低','官低','ref',o.low_region,o.url,stamp,o.scope);
-          pt(o.us,'美国官方','美区','us','美国',o.url,stamp,o.scope);
-          pt(o.high,'官方最高','官高','ref',o.high_region,o.url,stamp,o.scope+(o.high_age_days?'；该记录'+o.high_age_days+'天前':''));
+          function officialStamp(field){return '官价'+(o.price_date||'未注明')+' / 汇率'+(o[field+'_fx_date']||o.fx_date||'未注明');}
+          pt(o.low,'官方最低','官低','ref',o.low_region,o.url,officialStamp('low'),o.scope);
+          pt(o.us,'美国官方','美区','us','美国',o.url,officialStamp('us'),(o.us_dollars?'美元月费 $'+o.us_dollars+'；原币价未随汇率变化。':'')+o.scope);
+          pt(o.high,'官方最高','官高','ref',o.high_region,o.url,officialStamp('high'),o.scope+(o.high_age_days?'；该记录'+o.high_age_days+'天前':''));
         }
         if(!officialOk&&referenceOk&&priceNum(ref.us_cny))pt(ref.us_cny,'美国官方参考','美区','us','美国官方',ref.url,'汇率'+ref.fx_date,ref.scope);
         if(l)pt(l.value,'同口径已核低价','商低','mid',l.source,l.obs.url,l.obs.scope,'已核'+low.length+'/3站');
         if(hh)pt(hh.value,'已核挂牌最高','商高',hh.obs.high_risk?'high':'mid',hh.source,hh.obs.url,hh.obs.scope,hh.obs.high_note||('已核'+high.length+'/3站'));
         var shortSource={'priceai.cc':'P','aiprice.club':'A','hmd.ngo':'H'};
-        return Object.assign({},base,{extremaReady:true,extremaSites:sites,badge:null,history:null,singleMarkerOnly:false,points:pts,
+        return Object.assign({},base,{extremaReady:true,extremaSites:sites,badge:null,history:null,history7:historySeries(base.id,7),history30:historySeries(base.id,30),singleMarkerOnly:false,points:pts,
           platLow:l?l.value:null,platHigh:hh?hh.value:null,
           platLowSite:l?shortSource[l.source]+' · '+low.length+'/3':'待核实',
           platHighSite:hh?shortSource[hh.source]+' · '+high.length+'/3'+(hh.obs.high_risk?'*':''):'待核实',highRisk:!!(hh&&hh.obs.high_risk),
           offLow:officialOk&&priceNum(o.low)?o.low:null,offHigh:officialOk&&priceNum(o.high)?o.high:null,usOff:officialOk&&priceNum(o.us)?o.us:referenceOk&&priceNum(ref.us_cny)?ref.us_cny:null,
           offLowNote:officialOk?o.low_region:'',offHighNote:officialOk?o.high_region+(o.high_age_days?' · 旧':''):'',usOffNote:officialOk?'$'+o.us_dollars:referenceOk?ref.us_note:''});
       }
+      var latestTask=null,lastTaskRequest=0;
+      function compactTime(t){return new Date(t).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});}
       function updateExtremaHeader(){
         var e=document.getElementById('source-coverage');if(!e)return;
-        e.textContent=extremaData?'巡检 '+localTime(extremaData.checked_at)+' · '+Object.keys(extremaData.rows).length+'/25款'+(extremaFailed?'（读取失败）':''):'巡检数据未加载';
+        if(!extremaData){e.textContent='巡检数据未加载';return;}
+        var count=extremaData.audit?.valid_merchant_low_products;
+        e.textContent='数据 '+compactTime(extremaData.checked_at)+(extremaFailed?'（读取失败）':'');
+        if(latestTask)e.textContent+=' · 任务 '+new Date(latestTask.updated_at).toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',hour12:false})+(latestTask.conclusion==='success'?'':'异常');
+        e.title='已核商家低价 '+(Number.isFinite(count)?count:'—')+'/25；价格数据发布时间：'+localTime(extremaData.checked_at)+'；任务检查时间：'+(latestTask?localTime(latestTask.updated_at)+'（'+latestTask.conclusion+'，不代表全部报价已核实）':'暂未取得')+'；实际来源报价时间请查看各卡片链接或曲线提示。';
+      }
+      function loadTaskStatus(){
+        // Only own public repository execution metadata; never a merchant-source API.
+        if(location.hostname!=='ai-price-aggregator-dg6.pages.dev'||Date.now()-lastTaskRequest<295000)return;
+        lastTaskRequest=Date.now();
+        fetch('https://api.github.com/repos/LHmagic-dot/ai-price-aggregator/actions/workflows/price-tick.yml/runs?status=completed&per_page=5',{credentials:'omit',cache:'no-store'}).then(function(r){
+          if(!r.ok)throw Error('status');return r.json();
+        }).then(function(d){
+          var runs=(d.workflow_runs||[]).filter(function(x){return (x.event==='schedule'||x.event==='workflow_dispatch')&&Number.isFinite(Date.parse(x.updated_at));});
+          if(runs.length){latestTask=runs[0];updateExtremaHeader();}
+        }).catch(function(){updateExtremaHeader();});
       }
       function loadExtrema(){
         if(extremaPending||!window.location||!/^https?:/.test(window.location.protocol)||typeof window.fetch!=='function')return;
@@ -3260,7 +3295,8 @@
       }
       render();
       loadExtrema();
-      window.setInterval(function(){if(!document.hidden)loadExtrema();},60*1000);
+      loadTaskStatus();
+      window.setInterval(function(){if(!document.hidden){loadExtrema();loadTaskStatus();}},60*1000);
       document.addEventListener('visibilitychange',function(){if(!document.hidden)loadExtrema();});
     })();
   </script>

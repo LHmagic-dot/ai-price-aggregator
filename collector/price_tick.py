@@ -7,6 +7,7 @@ import re
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
+from price_history import record_history
 from playwright_audit import (ROOT, DB, HOSTS, CN, UA, TIERS, NAMES, iso, valid, robots, examine, apply_low, apply_high, stats, source_hold, SOURCE_HOLDS)
 STATE=ROOT/".price-tick-state.json"
 OUT=ROOT/"artifacts/price-tick.json"
@@ -45,8 +46,12 @@ def choose(rows,now,s,tick_id=None,slot_index=None):
         if not eligible(s,site,tick,now)[0]:continue
         prior=s.get("last_attempt_by_slot",{}).get(slot_key(sku,site),{})
         last=prior.get("at",0)
-        # Initial ties: core merchant comparisons, then core reference links, then other links.
-        priority=(0 if sku in TIERS and site!="priceai.cc" else 1 if sku in TIERS else 2)
+        price_candidate=sku in TIERS and site!="priceai.cc"
+        # Link-only checks cannot prove prices; inspect them at most once daily.
+        # Price-bearing slots remain oldest-first, with never-verified fields ahead on ties.
+        if not price_candidate and last and now.timestamp()-last<86400:continue
+        missing=not(node.get("comparable") is True and node.get("high_comparable") is True)
+        priority=0 if price_candidate and missing else 1 if price_candidate else 2
         candidates.append((last,priority,idx,sku,site))
     if not candidates:return tick,-1,len(slots),None
     _,_,idx,sku,site=min(candidates)
@@ -154,7 +159,7 @@ def main():
             entry["cooldown_hours"]=24
     s["last_slot"]=max(tick,s.get("last_slot",-1));write_state(s)
     if entry["changed"]:
-        db["checked_at"]=iso(now);stats(db);temp=DB.with_suffix(".tmp")
+        db["checked_at"]=iso(now);stats(db);record_history(db);temp=DB.with_suffix(".tmp")
         temp.write_text(json.dumps(db,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");temp.replace(DB)
     OUT.parent.mkdir(exist_ok=True);OUT.write_text(json.dumps(entry,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(entry,ensure_ascii=False));return 0

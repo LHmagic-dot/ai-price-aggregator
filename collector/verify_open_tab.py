@@ -50,6 +50,17 @@ def main():
                 assert matched(v)
             await_price("¥123.45")
             assert stage["documents"]==1
+            if a.get("price_history",{}).get(sku):
+                def verify_history(mode,days):
+                    card.locator(f'button[data-mode-val="{mode}"]').click()
+                    assert card.locator("svg").get_attribute("aria-label").endswith("真实历史价格曲线")
+                    end=datetime.fromisoformat(a["checked_at"])
+                    expected=sum(end-timedelta(days=days)<=datetime.fromisoformat(pt["at"])<=end for pts in a["price_history"][sku].values() for pt in pts)
+                    assert card.locator("svg [data-price]").count()==expected
+                    assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
+                verify_history("h7",7);verify_history("h30",30)
+                card.locator('button[data-mode-val="dist"]').click()
+                assert matched("¥123.45")
             stage["value"]=b
             before=stage["fetches"];page.clock.fast_forward(61000)
             await_price("¥124.56")

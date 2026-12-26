@@ -23,7 +23,7 @@ def main():
                 with page.expect_response(lambda r:r.url==origin+"/data/price-extrema.json") as resp:
                     page.goto(origin,wait_until="domcontentloaded")
                 assert resp.value.ok,"price JSON request failed"
-                page.wait_for_function("document.querySelector('#source-coverage')?.textContent.includes('25/25款')",timeout=15000)
+                page.wait_for_function("/^(?:数据 |巡检 )/.test(document.querySelector('#source-coverage')?.textContent||'')",timeout=15000)
                 cards=page.locator("article.sku-card").evaluate_all("""cs=>cs.map(c=>({id:c.dataset.id,name:c.querySelector('h3.sku-name')?.textContent,chart:!!c.querySelector('.chart-frame'),svg:!!c.querySelector('.chart-frame svg'),links:[...c.querySelectorAll('.card-links .site-link')].map(l=>({tag:l.tagName,label:l.textContent.trim(),url:l.getAttribute('href'),missing:l.classList.contains('is-unavailable'),broad:l.classList.contains('is-broad')}))}))""")
                 assert len(cards)==25 and len({c["id"] for c in cards})==25
                 counts={s:{"linked":0,"unavailable":0,"broad":0} for s in SITES}
