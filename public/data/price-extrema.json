@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T13:45:00+08:00",
+  "checked_at": "2026-12-26T21:15:00+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -496,24 +496,24 @@
     },
     "gemini-ultra-20x": {
       "official": {
-        "low": 802.18,
-        "high": 1904.34,
-        "us": 1337.67,
+        "low": 801.81,
+        "high": 1903.88,
+        "us": 1337.65,
         "low_region": "玻利维亚网页",
         "high_region": "肯尼亚网页",
         "us_dollars": 199.99,
         "high_age_days": null,
         "price_date": "2026-12-22",
-        "fx_date": "2026-12-25",
+        "fx_date": "2026-12-26",
         "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
-        "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
+        "scope": "来源公开地区价参考，最低玻利维亚网页 BOB 1399.99、最高肯尼亚网页 KES 37000；排除未确认 Google Play 推测端点。原币标价仍为12月22日记录；12月26日更新汇率折算，非新订阅价格。",
         "high_native": "KES 37,000",
-        "high_checked_at": "2026-12-25T16:17:00+08:00",
+        "high_checked_at": "2026-12-26T21:15:00+08:00",
         "us_verified_at": "2026-12-25T16:17:00+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-25T16:17:00+08:00",
-        "overview_fx_date": "2026-12-25",
-        "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点"
+        "overview_checked_at": "2026-12-26T21:15:00+08:00",
+        "overview_fx_date": "2026-12-26",
+        "high_source_note": "最高挂牌原币记录12月22日，KES 37,000；12月26日仅汇率重新换算，非新官价。"
       },
       "sites": {
         "priceai.cc": {
@@ -1411,7 +1411,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-25T16:17:00+08:00",
+  "official_checked_at": "2026-12-26T21:15:00+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 11,
