@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T09:45:00+08:00",
+  "checked_at": "2026-12-26T10:45:00+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。",
   "rows": {
@@ -17,7 +17,7 @@
         "fx_date": "2026-12-25",
         "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
         "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
-        "us_verified_at": "2026-12-25T16:17:00+08:00",
+        "us_verified_at": "2026-12-26T10:45:00+08:00",
         "us_official_source": "https://chatgpt.com/pricing/",
         "overview_checked_at": "2026-12-25T16:17:00+08:00",
         "overview_fx_date": "2026-12-25",
@@ -37,20 +37,24 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 21.37,
+          "low": 37.5,
           "high": null,
-          "scope": "条件/优惠环境报价，普通月付不可比",
+          "scope": "10:14分类代充分组起价37.50元，混入Go、轻享和优惠/不明档，非已核实普通Plus同规格月卡最低；明确菲律宾区30天订阅质保的自助CDK可见107元，另有106元起的挂牌。",
           "comparable": false,
-          "source_at": "2026-12-24T16:30:00+08:00",
-          "checked_at": "2026-12-24T16:45:00+08:00",
+          "source_at": "2026-12-26T10:14:00+08:00",
+          "checked_at": "2026-12-26T10:45:00+08:00",
           "url": "https://aiprice.club/market/category/gpt-plus",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "相关分类，非精确商品",
           "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
           "high_sample": 150,
-          "high_sample_checked_at": "2026-12-24T19:45:00+08:00",
-          "high_note": "AI价网12月24日19:43网页：美区$20档，代充/CDK，30天订阅质保，报价行42分钟前。同规格可见高价样本，不代表全站最高。"
+          "high_sample_checked_at": "2026-12-26T10:45:00+08:00",
+          "high_note": "AI价网12月26日10:14网页：美区$20档，30天订阅质保，自助CDK150元，报价行13分钟前，仅同规格可见高价样本。",
+          "previous_low": 21.37,
+          "low_sample": 107,
+          "low_sample_checked_at": "2026-12-26T10:45:00+08:00",
+          "low_sample_note": "菲律宾区Plus自助CDK，30天订阅质保，行13分钟前；可见样本非全站最低。"
         },
         "hmd.ngo": {
           "low": 104,
@@ -68,7 +72,7 @@
           "high_note": "降序有货及展开后可见月付直充30天质保样本；更高混入其他档或时长不明，非真实最高"
         }
       },
-      "audit_checked_at": "2026-12-24T19:45:00+08:00",
+      "audit_checked_at": "2026-12-26T10:45:00+08:00",
       "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "gpt-pro-5x": {
