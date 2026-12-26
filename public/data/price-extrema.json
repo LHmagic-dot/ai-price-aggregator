@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T23:41:35+08:00",
+  "checked_at": "2026-12-27T00:11:40+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -968,7 +968,7 @@
         "us_cny": 66.89,
         "currency": "USD",
         "period": "month",
-        "checked_at": "2026-12-25T23:58:00+08:00",
+        "checked_at": "2026-12-27T00:15:00+08:00",
         "fx_date": "2026-12-26",
         "url": "https://github.com/features/copilot/plans",
         "scope": "GitHub官方Copilot Pro $10/人/月；用12月25日美元约6.6887折算；无同档全球地区上下限；12月26日美元折算约6.6886，原币月费未变。",
@@ -976,16 +976,18 @@
       },
       "sites": {
         "aiprice.club": {
-          "low": 74,
+          "low": 86,
           "high": null,
-          "scope": "12月26日16:20网页：Copilot分类有货最低74元；两条Pro官网会员代充为74元起/86元，标题仍未说明订阅月数。100美元Max、成品号排除；不纳入标准Pro月费极值。",
+          "scope": "12月26日23:48分类网页刷新：有货及代充分组起价86元，定时巡检9条可见行未找到标准Pro明确按月的报价；此前74元仅是较旧的分类起价。非同规格月付极值，不进入曲线。",
           "comparable": false,
-          "source_at": "2026-12-26T16:20:00+08:00",
-          "checked_at": "2026-12-26T21:23:00+08:00",
+          "source_at": "2026-12-26T23:48:00+08:00",
+          "checked_at": "2026-12-27T00:11:40+08:00",
           "url": "https://aiprice.club/market/category/copilot",
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "相关分类，非精确商品",
-          "high_comparable": false
+          "high_comparable": false,
+          "previous_low": 74,
+          "audit_run": "https://github.com/LHmagic-dot/ai-price-aggregator/actions/runs/51973272349"
         },
         "priceai.cc": {
           "low": null,
@@ -1008,8 +1010,8 @@
           "link_status": "无对应链接"
         }
       },
-      "audit_checked_at": "2026-12-26T21:23:00+08:00",
-      "audit_status": "已复核源页面16:20快照，仍无普通Pro明确月付代充；官网$10/月单独参考",
+      "audit_checked_at": "2026-12-27T00:11:40+08:00",
+      "audit_status": "23:48分类新快照仍无标准Pro明确月付；官方$10/人/月复核一致。",
       "official_status": "官网单用户Pro $10/月为美国参考价；缺全球地区极值"
     },
     "muse-acct": {
