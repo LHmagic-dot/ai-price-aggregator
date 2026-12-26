@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T22:15:00+08:00",
+  "checked_at": "2026-12-26T22:44:00+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -381,10 +381,10 @@
         "fx_date": "2026-12-25",
         "url": "https://priceai.cc/official-prices/gemini__ai-pro",
         "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
-        "us_verified_at": "2026-12-25T16:17:00+08:00",
+        "us_verified_at": "2026-12-26T22:44:00+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-25T16:17:00+08:00",
-        "overview_fx_date": "2026-12-25",
+        "overview_checked_at": "2026-12-26T22:44:00+08:00",
+        "overview_fx_date": "2026-12-26",
         "high_checked_at": "2026-12-25T16:17:00+08:00",
         "high_source_note": "最高挂牌原币记录12月22日；12月25日汇率重新换算，排除推测端点",
         "low_fx_date": "2026-12-25",
@@ -405,12 +405,12 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 50,
+          "low": 65.98,
           "high": null,
-          "scope": "代充分组起价¥50，一条为账号验证相关服务，另一条未明确月付规格，不是已核实的标准独享月付最低。另见¥87独享月卡代充30天订阅质保；未证明为该站最低。分类低不入同规格曲线。",
+          "scope": "代充分组起价65.98元，尚未证明为当前标准5TB独享月卡的真实最低；新页面明确标示现行5TB一月直充且质保订阅的可见样本141及145元。不同交付及不明容量不混入曲线。",
           "comparable": false,
-          "source_at": "2026-12-25T00:01:00+08:00",
-          "checked_at": "2026-12-25T00:15:00+08:00",
+          "source_at": "2026-12-26T22:41:00+08:00",
+          "checked_at": "2026-12-26T22:44:00+08:00",
           "url": "https://aiprice.club/market/category/gemini-pro",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -420,7 +420,14 @@
           "high_sample_checked_at": "2026-12-25T00:15:00+08:00",
           "high_note": "AI价网00:01公开页：Gemini Pro独享代充、30天订阅质保含Antigravity，报价行页面显示23分钟前；较高同档样本，非全站最高。",
           "high_sample_page_at": "2026-12-25T00:01:00+08:00",
-          "previous_low": 65.98
+          "previous_low": 50,
+          "monthly_5tb_direct_samples": {
+            "low_sample": 141,
+            "high_sample": 145,
+            "source_at": "2026-12-26T22:41:00+08:00",
+            "checked_at": "2026-12-26T22:44:00+08:00",
+            "scope": "5TB个人Pro正规卡充，月度订阅质保，页面可见两笔；非全站极值"
+          }
         },
         "hmd.ngo": {
           "low": 86,
@@ -439,8 +446,8 @@
           "high_sample_checked_at": "2026-12-25T18:15:00+08:00"
         }
       },
-      "audit_checked_at": "2026-12-25T18:15:00+08:00",
-      "audit_status": "部分同规格低价已核，三站最高未齐"
+      "audit_checked_at": "2026-12-26T22:44:00+08:00",
+      "audit_status": "现行官方Pro为19.99美元/月、5TB；新核两笔同规格5TB月付质保样本，三站极值仍未齐。"
     },
     "gemini-ultra-5x": {
       "official": {
