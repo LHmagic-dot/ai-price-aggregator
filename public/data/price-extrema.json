@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-27T00:11:40+08:00",
+  "checked_at": "2026-12-27T00:41:26+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -116,12 +116,12 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 580,
+          "low": 580.0,
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高",
           "comparable": true,
-          "source_at": "2026-12-26T21:39:00+08:00",
-          "checked_at": "2026-12-26T21:46:30+08:00",
+          "source_at": "2026-12-27T00:35:00+08:00",
+          "checked_at": "2026-12-27T00:41:26+08:00",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -2633,7 +2633,7 @@
           "source": "美国官方",
           "url": "https://github.com/features/copilot/plans",
           "scope": "GitHub官方Copilot Pro $10/人/月；用12月25日美元约6.6887折算；无同档全球地区上下限；12月26日美元折算约6.6886，原币月费未变。",
-          "price_at": "2026-12-25T23:58:00+08:00",
+          "price_at": "2026-12-27T00:15:00+08:00",
           "fx_date": "2026-12-26"
         }
       ]
