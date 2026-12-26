@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T21:23:00+08:00",
+  "checked_at": "2026-12-26T21:45:00+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -1263,10 +1263,26 @@
           "high": null,
           "comparable": false,
           "high_comparable": false,
-          "scope": "团队席位、拼车非相同的个人订阅，时长权益不一",
+          "scope": "12月26日21:39分类页面：明确标为车位的1x标准席位一月25天质保样本¥71.50（不支持原空间续费）、一月全程质保续费样本¥88（原空间）。交付与质保不同，均未证明是独立官方工作区，也不是同口径极值。",
           "url": "https://aiprice.club/market/category/gpt-team",
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
-          "link_status": "相关分类，非精确商品"
+          "link_status": "相关分类，非精确商品",
+          "source_at": "2026-12-26T21:39:00+08:00",
+          "checked_at": "2026-12-26T21:45:00+08:00",
+          "one_month_seat_samples": [
+            {
+              "amount": 71.5,
+              "term": "月",
+              "warranty": "25天",
+              "delivery": "车位；单月不可原空间续费"
+            },
+            {
+              "amount": 88,
+              "term": "月",
+              "warranty": "全程",
+              "delivery": "车位；原空间续费"
+            }
+          ]
         },
         "hmd.ngo": {
           "low": null,
@@ -1279,8 +1295,8 @@
           "link_status": "相关分类，非精确商品"
         }
       },
-      "audit_checked_at": "2026-12-24T11:15:57+08:00",
-      "audit_status": "已审查分类与链接；同规格价格或官价未核全",
+      "audit_checked_at": "2026-12-26T21:45:00+08:00",
+      "audit_status": "已核21:39在售一月标准席位的不同交付/售后样本，仍无独立工作区同规格极值",
       "official_status": "团队席位、拼车非相同的个人订阅，时长权益不一",
       "official_reference": {
         "amount": 25,
