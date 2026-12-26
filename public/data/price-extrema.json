@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T22:44:00+08:00",
+  "checked_at": "2026-12-26T23:41:35+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -742,7 +742,17 @@
           "high_sample": 264,
           "high_sample_checked_at": "2026-12-24T11:55:00+08:00",
           "high_note": "源网页快照12月24日11:44（北京时间）；Premium $30代充，一个月质保；5分钟前；已见同规格高价样本，页面按店铺低价升序且部分报价隐藏，不代表全站最高",
-          "previous_low": 128
+          "previous_low": 128,
+          "latest_bounded_observation": {
+            "source_at": "2026-12-26T23:33:00+08:00",
+            "checked_at": "2026-12-26T23:41:35+08:00",
+            "topup_category_floor": 148,
+            "observed_sample_low": 215,
+            "observed_sample_high": 216,
+            "matching_monthly_observations": 2,
+            "scope": "定时普通网页巡检30条可见行中的两个同档月卡候选；不能证明全站真实低高。旧123元是12月24日独立核实的历史低价，不视为当前报价。",
+            "audit_run": "https://github.com/LHmagic-dot/ai-price-aggregator/actions/runs/51969711415"
+          }
         },
         "hmd.ngo": {
           "low": 139,
@@ -762,8 +772,8 @@
           "relayed_high_source_at": "2026-12-23T15:31:00+08:00"
         }
       },
-      "audit_checked_at": "2026-12-24T21:15:00+08:00",
-      "audit_status": "货名单低及可见正常组高已核，三站最高未齐"
+      "audit_checked_at": "2026-12-26T23:41:35+08:00",
+      "audit_status": "12月26日23:33新快照只核到两条月卡样本215/216元，无法确认新极值；旧同规格低价和旧高价保持各自源时刻。"
     },
     "grok-super": {
       "official": {
