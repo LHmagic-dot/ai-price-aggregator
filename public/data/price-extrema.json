@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T07:45:00+08:00",
+  "checked_at": "2026-12-26T09:45:00+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。",
   "rows": {
@@ -151,7 +151,7 @@
         "fx_date": "2026-12-25",
         "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
         "scope": "根据来源网页直接核对其公开地区标价范围，排除仅Google Play推测端点；原币价来源日期保留12月22日或更旧，12月25日汇率新公布后重新核对低/高与美区折算价；美区美元月费已直接官网核实。",
-        "us_verified_at": "2026-12-25T16:17:00+08:00",
+        "us_verified_at": "2026-12-26T09:45:00+08:00",
         "us_official_source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
         "overview_checked_at": "2026-12-25T16:17:00+08:00",
         "overview_fx_date": "2026-12-25",
@@ -175,24 +175,27 @@
           "high": null,
           "scope": "分类低价混入Codex Pro 10x等错档",
           "comparable": false,
-          "source_at": "2026-12-24T10:40:00+08:00",
-          "checked_at": "2026-12-24T11:15:57+08:00",
+          "source_at": "2026-12-26T08:54:00+08:00",
+          "checked_at": "2026-12-26T09:45:00+08:00",
           "url": "https://aiprice.club/market/category/gpt-pro-200",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
           "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
           "high_sample": 1500,
-          "high_sample_checked_at": "2026-12-24T19:45:00+08:00",
-          "high_note": "AI价网12月24日19:31网页：美区$200档Pro20X，代充/CDK，30天订阅质保，报价行35分钟前。同规格可见高价样本，不代表全站最高。"
+          "high_sample_checked_at": "2026-12-26T09:45:00+08:00",
+          "high_note": "AI价网12月26日08:54网页：美区$200档、30天订阅质保CDK，可见高价样本1500元；报价行55分钟前，不代表全站最高。",
+          "low_sample": 969,
+          "low_sample_checked_at": "2026-12-26T09:45:00+08:00",
+          "low_sample_note": "同档$200、菲律宾、30天订阅质保自助卡密，可见低价样本，非全站最低；报价行55分钟前。分类590元混入旧10x/不明档，不能作为明确$200档低价。"
         },
         "hmd.ngo": {
           "low": 950,
           "high": 2260,
-          "scope": "同套餐有货最低与普通有货组最高挂牌",
+          "scope": "同套餐页面有货最低950元，明确$200档菲律宾CDK；质保未明确。高价保留此前已核挂牌及其独立日期。",
           "comparable": true,
-          "source_at": "2026-12-24T11:49:00+08:00",
-          "checked_at": "2026-12-24T12:46:00+08:00",
+          "source_at": "2026-12-25T22:12:00+08:00",
+          "checked_at": "2026-12-26T09:45:00+08:00",
           "url": "https://hmd.ngo/p/chatgpt-pro-20x",
           "high_comparable": true,
           "high_risk": false,
@@ -203,7 +206,7 @@
           "high_checked_at": "2026-12-24T12:46:00+08:00"
         }
       },
-      "audit_checked_at": "2026-12-24T19:45:00+08:00",
+      "audit_checked_at": "2026-12-26T09:45:00+08:00",
       "audit_status": "部分同规格低价已核，三站最高未齐"
     },
     "claude-pro": {
