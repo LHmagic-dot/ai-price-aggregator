@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-27T17:06:44+08:00",
+  "checked_at": "2026-12-27T18:15:00+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -120,7 +120,7 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 580.0,
+          "low": 580,
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高",
           "comparable": true,
@@ -156,27 +156,27 @@
     },
     "gpt-pro-20x": {
       "official": {
-        "low": 930.63,
-        "high": 1951.07,
-        "us": 1337.72,
+        "low": 930.79,
+        "high": 1951.94,
+        "us": 1338.07,
         "low_region": "菲律宾网页",
         "high_region": "哥伦比亚",
         "us_dollars": 200,
         "high_age_days": null,
         "price_date": "2026-12-22",
-        "fx_date": "2026-12-26",
+        "fx_date": "2026-12-27",
         "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
-        "scope": "有限直接核对来源的Pro 200同档月付公开地区标价范围；12月22日原币记录，12月26日汇率折算，并非当日新增官价；美国$200月费已直接官网确认。",
+        "scope": "有限直接核对Pro 200同档月付公开地区参考价，原币记录仍为12月22日；12月27日仅重新折算菲律宾PHP8919.64、哥伦比亚COP999900及美国$200，非新原币标价。",
         "us_verified_at": "2026-12-27T13:14:13+08:00",
         "us_official_source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-        "overview_checked_at": "2026-12-27T13:14:13+08:00",
-        "overview_fx_date": "2026-12-26",
-        "high_checked_at": "2026-12-27T13:14:13+08:00",
-        "high_source_note": "12月22日公布的COP原币挂牌；12月26日汇率折算，排除仅Google Play推测端点。",
-        "low_fx_date": "2026-12-26",
-        "high_fx_date": "2026-12-26",
-        "us_fx_date": "2026-12-26",
-        "us_fx_reference": "2026-12-26已公开美元折算基准约6.6886；原币月费保留独立核实日期",
+        "overview_checked_at": "2026-12-27T18:15:00+08:00",
+        "overview_fx_date": "2026-12-27",
+        "high_checked_at": "2026-12-27T18:15:00+08:00",
+        "high_source_note": "哥伦比亚12月22日同档网页及iOS记录COP999900，12月27日折算1951.94元；未使用推测端点。",
+        "low_fx_date": "2026-12-27",
+        "high_fx_date": "2026-12-27",
+        "us_fx_date": "2026-12-27",
+        "us_fx_reference": "2026-12-27来源公开$200折算1338.07元，独立官网核实日期保留。",
         "low_native": "PHP8919.64",
         "high_native": "COP999900"
       },
@@ -1508,7 +1508,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-27T15:45:00+08:00",
+  "official_checked_at": "2026-12-27T18:15:00+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 11,
@@ -1827,6 +1827,15 @@
           "scope": "有限直接核对来源的Pro 200同档月付公开地区标价范围；12月22日原币记录，12月26日汇率折算，并非当日新增官价；美国$200月费已直接官网确认。",
           "price_at": "2026-12-22",
           "fx_date": "2026-12-26"
+        },
+        {
+          "at": "2026-12-27T00:00:00+08:00",
+          "value": 930.79,
+          "source": "菲律宾网页",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
+          "scope": "有限直接核对Pro 200同档月付公开地区参考价，原币记录仍为12月22日；12月27日仅重新折算菲律宾PHP8919.64、哥伦比亚COP999900及美国$200，非新原币标价。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-27"
         }
       ],
       "official_us": [
@@ -1856,6 +1865,15 @@
           "scope": "有限直接核对来源的Pro 200同档月付公开地区标价范围；12月22日原币记录，12月26日汇率折算，并非当日新增官价；美国$200月费已直接官网确认。",
           "price_at": "2026-12-22",
           "fx_date": "2026-12-26"
+        },
+        {
+          "at": "2026-12-27T00:00:00+08:00",
+          "value": 1338.07,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
+          "scope": "有限直接核对Pro 200同档月付公开地区参考价，原币记录仍为12月22日；12月27日仅重新折算菲律宾PHP8919.64、哥伦比亚COP999900及美国$200，非新原币标价。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-27"
         }
       ],
       "official_high": [
@@ -1885,6 +1903,15 @@
           "scope": "有限直接核对来源的Pro 200同档月付公开地区标价范围；12月22日原币记录，12月26日汇率折算，并非当日新增官价；美国$200月费已直接官网确认。",
           "price_at": "2026-12-22",
           "fx_date": "2026-12-26"
+        },
+        {
+          "at": "2026-12-27T00:00:00+08:00",
+          "value": 1951.94,
+          "source": "哥伦比亚",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
+          "scope": "有限直接核对Pro 200同档月付公开地区参考价，原币记录仍为12月22日；12月27日仅重新折算菲律宾PHP8919.64、哥伦比亚COP999900及美国$200，非新原币标价。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-27"
         }
       ],
       "merchant_low": [
