@@ -52,6 +52,7 @@ jobs:
           python collector/price_tick.py --self-test
           python collector/price_history.py
           python -m py_compile collector/verify_live.py collector/playwright_audit.py
+          python collector/verify_live.py --self-test
           python - <<'PY'
           import re
           from pathlib import Path

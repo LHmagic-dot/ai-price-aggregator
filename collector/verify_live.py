@@ -32,7 +32,10 @@ def expected(row,sku):
         if s.get("comparable") is True and valid_number(s.get("low")):lows.append(s["low"])
         if s.get("high_comparable") is True and valid_number(s.get("high")):highs.append(s["high"])
     return [price(o.get("low") if valid else None,sku),price(us,sku),price(o.get("high") if valid else None,sku),price(min(lows) if lows else None,sku),price(max(highs) if highs else None,sku)]
-def inspect_browser():
+class SnapshotPending(RuntimeError):
+    """Pages has not propagated the exact expected data to the browser yet."""
+
+def inspect_browser(local=None):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         browser=p.chromium.launch()
@@ -42,6 +45,8 @@ def inspect_browser():
             with page.expect_response(lambda r:r.url.startswith(URL+"data/price-extrema.json")) as resp:
                 page.goto(URL+"?health="+str(int(time.time())),wait_until="domcontentloaded",timeout=20000)
             d=resp.value.json()
+            if local is not None and d != local:
+                raise SnapshotPending(f"Browser snapshot {d.get('checked_at')} != expected {local.get('checked_at')}")
             page.wait_for_function("/^(?:数据 |巡检 )/.test(document.querySelector('#source-coverage')?.textContent||'')",timeout=15000)
             actual=page.locator("article.sku-card").evaluate_all("""cs=>cs.map(c=>({id:c.dataset.id,anchors:[...c.querySelectorAll('.anchor-val')].map(n=>n.textContent.trim()),chart:[...c.querySelectorAll('[data-price]')].map(n=>n.getAttribute('data-price')),links:c.querySelectorAll('.card-links .site-link').length}))""")
             assert len(actual)==25 and sum(x["links"] for x in actual)==75
@@ -65,22 +70,63 @@ def inspect_browser():
             assert page.evaluate("! (document.documentElement.scrollWidth > innerWidth)"),"horizontal overflow"
             return {"browser_cards":len(actual),"browser_positions":sum(x["links"] for x in actual),"all_visible_anchors_match_json":True,"all_price_curve_labels_match_json":True,"rendered_checked_at":d["checked_at"],"history_toggle_checked":history_checked}
         finally:browser.close()
-def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--browser",action="store_true");ap.add_argument("--expect-local",action="store_true");args=ap.parse_args()
-    start=time.monotonic();local=json.loads(DB.read_text(encoding="utf-8")) if args.expect_local else None
-    attempts=12 if local else 1
+def verify_snapshot(local, browser, *, attempts=None, pause=time.sleep, read_page=read, inspect=inspect_browser):
+    attempts = attempts if attempts is not None else (12 if local is not None else 1)
     for i in range(attempts):
-        html=read("");data=json.loads(read("data/price-extrema.json?health="+str(int(time.time()))))
+        html=read_page("")
+        data=json.loads(read_page("data/price-extrema.json?health="+str(time.time_ns())))
         assert data.get("schema")==1 and len(data.get("rows",{}))==25,"live data schema/card count"
         assert "},60*1000);" in html and "visibilitychange" in html,"live page missing one-minute refresh"
-        if local is None or data==local:break
-        if i==attempts-1:raise RuntimeError("Pages did not publish this exact checked snapshot within polling window")
-        time.sleep(10)
-    report={"live_url":URL,"schema_ok":True,"product_rows":len(data["rows"]),"refresh_seconds":60,"price_data_checked_at":data["checked_at"],"expected_snapshot_matches":True if local else None}
-    if args.browser:
-        v=inspect_browser()
-        if local and v["rendered_checked_at"]!=local["checked_at"]:raise RuntimeError("Browser loaded a different snapshot")
-        report.update(v)
+        try:
+            if local is not None and data != local:
+                raise SnapshotPending(f"HTTP snapshot {data.get('checked_at')} != expected {local.get('checked_at')}")
+            report={"live_url":URL,"schema_ok":True,"product_rows":len(data["rows"]),"refresh_seconds":60,"price_data_checked_at":data["checked_at"],"expected_snapshot_matches":True if local is not None else None}
+            if browser:
+                report.update(inspect(local))
+            return report
+        except SnapshotPending as exc:
+            if i==attempts-1:
+                raise RuntimeError(f"Pages did not publish the exact snapshot to HTTP and browser within polling window: {exc}") from exc
+            print(f"Waiting for Pages propagation ({i+1}/{attempts}): {exc}",flush=True)
+            pause(10)
+
+def self_test():
+    rows={str(i):{} for i in range(25)}
+    current={"schema":1,"rows":rows,"checked_at":"new"}
+    stale={**current,"checked_at":"old"}
+    calls=[]
+    def fake_read(path):
+        return "},60*1000); visibilitychange" if not path else json.dumps(current)
+    def delayed_browser(local):
+        assert local==current
+        calls.append(1)
+        if len(calls)==1: raise SnapshotPending("browser edge still old")
+        return {"rendered_checked_at":"new","browser_cards":25,"all_price_curve_labels_match_json":True}
+    report=verify_snapshot(current,True,attempts=3,pause=lambda _:None,read_page=fake_read,inspect=delayed_browser)
+    assert len(calls)==2 and report["rendered_checked_at"]=="new"
+    def always_old(local): raise SnapshotPending("unchanged edge")
+    try: verify_snapshot(current,True,attempts=2,pause=lambda _:None,read_page=fake_read,inspect=always_old)
+    except RuntimeError as exc: assert "within polling window" in str(exc)
+    else: raise AssertionError("stale browser accepted")
+    def broken_curve(local): raise AssertionError("curve mismatch")
+    try: verify_snapshot(current,True,attempts=2,pause=lambda _:None,read_page=fake_read,inspect=broken_curve)
+    except AssertionError as exc: assert str(exc)=="curve mismatch"
+    else: raise AssertionError("broken curve accepted")
+    hits=[]
+    def delayed_http(path):
+        if not path: return "},60*1000); visibilitychange"
+        hits.append(1)
+        return json.dumps(stale if len(hits)==1 else current)
+    report=verify_snapshot(current,False,attempts=3,pause=lambda _:None,read_page=delayed_http)
+    assert len(hits)==2 and report["price_data_checked_at"]=="new"
+    print("PASS: stale browser retry, persistent mismatch rejection, broken curve rejection, HTTP propagation retry")
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument("--browser",action="store_true");ap.add_argument("--expect-local",action="store_true");ap.add_argument("--self-test",action="store_true");args=ap.parse_args()
+    if args.self_test:
+        self_test();return
+    start=time.monotonic();local=json.loads(DB.read_text(encoding="utf-8")) if args.expect_local else None
+    report=verify_snapshot(local,args.browser)
     report["elapsed_seconds"]=round(time.monotonic()-start,2)
     out=ROOT/"artifacts/live-effect.json";out.parent.mkdir(exist_ok=True);out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False))
 if __name__=="__main__":main()
