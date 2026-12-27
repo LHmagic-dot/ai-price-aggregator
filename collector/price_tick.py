@@ -14,6 +14,8 @@ STATE=ROOT/".price-tick-state.json"
 OUT=ROOT/"artifacts/price-tick.json"
 LOOKAHEAD_SECONDS=60
 SOURCE_MIN_INTERVAL=600
+LINK_RECHECK_SECONDS=86400
+REACHABLE_STATUSES={"broad_link_opened","link_verified_only","link_verified_no_summary","summary_observed"}
 
 def read_state():
     try:return json.loads(STATE.read_text(encoding="utf-8"))
@@ -48,11 +50,17 @@ def choose(rows,now,s,tick_id=None,slot_index=None):
         if not valid(node.get("url") or "",site):continue
         if not eligible(s,site,tick,now)[0]:continue
         prior=s.get("last_attempt_by_slot",{}).get(slot_key(sku,site),{})
-        last=prior.get("at",0)
+        url=node["url"]
+        last=prior.get("at",0) if prior.get("url",url)==url else 0
         price_candidate=sku in TIERS and site!="priceai.cc"
         # Link-only checks cannot close a price gap. Rotate those at most daily.
         # A finite priority bonus (not a permanent fixed tier) avoids starving old slots.
-        if not price_candidate and last and now.timestamp()-last<86400:continue
+        if not price_candidate:
+            if last and now.timestamp()-last<LINK_RECHECK_SECONDS:continue
+            # Reuse reachability only for the exact URL and site. It is not SKU
+            # validation, and never suppresses a real price candidate.
+            reached=s.get("last_reachable_by_url",{}).get(site+"|"+url,0)
+            if reached and now.timestamp()-reached<LINK_RECHECK_SECONDS:continue
         product_low=any(v.get("comparable") is True and isinstance(v.get("low"),(int,float))
                         for v in rows[sku].get("sites",{}).values() if isinstance(v,dict))
         low=node.get("comparable") is True and isinstance(node.get("low"),(int,float))
@@ -88,9 +96,13 @@ def choose_plan(rows,now,s,tick_id=None,slot_index=None):
     if not future[3]:return current,0
     return future,LOOKAHEAD_SECONDS
 
-def record_attempt(s,sku,site,now,status):
-    s.setdefault("last_attempt_by_slot",{})[slot_key(sku,site)]={"at":now.timestamp(),"status":status}
+def record_attempt(s,sku,site,now,status,url=None):
+    rec={"at":now.timestamp(),"status":status}
+    if url:rec["url"]=url
+    s.setdefault("last_attempt_by_slot",{})[slot_key(sku,site)]=rec
     s.setdefault("sites",{}).setdefault(site,{})["last"]=now.timestamp()
+    if url and valid(url,site) and status in REACHABLE_STATUSES:
+        s.setdefault("last_reachable_by_url",{})[site+"|"+url]=now.timestamp()
 
 def broad_link(browser,site,url,sku,now):
     """Inspect the destination title only, not risky/mixed-category offers."""
@@ -161,6 +173,24 @@ def test():
     assert choose(gaprows,at,st)[3]==(b,"aiprice.club")
     st["last_attempt_by_slot"][slot_key(a,"aiprice.club")]["at"]=at.timestamp()-20000
     assert choose(gaprows,at,st)[3]==(a,"aiprice.club")
+    # Exact URL reuse saves broad-link visits without inventing sibling prices.
+    site="aiprice.club";shared="https://aiprice.club/p/shared";other="https://aiprice.club/p/other"
+    linkrows={"broad-1":{"sites":{site:{"url":shared}}},"broad-2":{"sites":{site:{"url":shared}}},
+              "broad-3":{"sites":{site:{"url":other}}}}
+    st={"sites":{}}
+    record_attempt(st,"broad-1",site,at-timedelta(seconds=601),"broad_link_opened",shared)
+    assert choose(linkrows,at,st)[3]==("broad-3",site)
+    assert choose({"broad-2":linkrows["broad-2"]},at,st)[3] is None
+    assert choose({b:{"sites":{site:{"url":shared}}}},at,st)[3]==(b,site)
+    assert choose({"broad-2":linkrows["broad-2"]},at+timedelta(days=1),st)[3]==("broad-2",site)
+    bad={"sites":{}}
+    record_attempt(bad,"broad-1",site,at-timedelta(seconds=601),"http_or_redirect",shared)
+    assert choose({"broad-2":linkrows["broad-2"]},at,bad)[3]==("broad-2",site)
+    assert choose({"broad-1":{"sites":{site:{"url":other}}}},at,st)[3]==("broad-1",site)
+    assert choose({"broad-2":linkrows["broad-2"]},at,json.loads(json.dumps(st)))[3] is None
+    # Historic state without URL provenance cannot certify another slot.
+    legacy={"last_attempt_by_slot":{slot_key("broad-1",site):{"at":at.timestamp()-601,"status":"broad_link_opened"}}}
+    assert choose({"broad-2":linkrows["broad-2"]},at,legacy)[3]==("broad-2",site)
     # A page request at :36 of the last eligible window is not ready at :01,
     # but can be planned; the actual request still waits to reach 600s.
     only={b:gaprows[b]}
@@ -196,7 +226,7 @@ def test():
     if not source_hold("hmd.ngo"):
         assert run(False)==(24,35) and run(True)==(36,24), (run(False),run(True))
     if event_name is not None:os.environ["GITHUB_EVENT_NAME"]=event_name
-    print("PASS fair gap-priority, 70 linked positions, near-due plan without early access, pinned plan, duplicate, state reload, cooldown and operator holds")
+    print("PASS fair gap-priority, 70 linked positions, near-due plan without early access, pinned plan, duplicate, exact-URL reachability dedupe, state reload, cooldown and operator holds")
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--plan",action="store_true");ap.add_argument("--tick-id",type=int);ap.add_argument("--slot-index",type=int);ap.add_argument("--apply",action="store_true");ap.add_argument("--self-test",action="store_true");args=ap.parse_args()
@@ -242,7 +272,7 @@ def main():
                 else:
                     entry.update(broad_link(browser,site,url,sku,now))
             finally:browser.close()
-        record_attempt(s,sku,site,now,entry["status"])
+        record_attempt(s,sku,site,now,entry["status"],url)
         rec=s["sites"][site]
         if entry.get("http") in (403,429) or entry["status"] in ("robots_or_access_unavailable","challenge_or_error"):
             rec["until"]=(now+timedelta(hours=24)).timestamp()
