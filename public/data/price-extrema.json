@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-28T06:44:07+08:00",
+  "checked_at": "2026-12-28T07:44:08+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -307,27 +307,27 @@
     },
     "claude-max-5x": {
       "official": {
-        "low": 626.92,
-        "high": 1173.29,
-        "us": 668.86,
+        "low": 627.26,
+        "high": 1174.24,
+        "us": 669.03,
         "low_region": "新西兰网页",
         "high_region": "匈牙利 iOS",
         "us_dollars": 100,
         "high_age_days": null,
         "price_date": "2026-12-22",
-        "fx_date": "2026-12-26",
+        "fx_date": "2026-12-27",
         "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
-        "scope": "有限直接核对来源Max 5x同档月付公开地区价，12月22日原币记录、12月26日汇率折算，非当日新官价；美国$100月费已直接官网确认。",
-        "us_verified_at": "2026-12-27T13:45:00+08:00",
+        "scope": "有限直接核对来源Max 5x同档月付公开地区价，12月22日原币记录、12月27日汇率折算，非当日新官价；美国$100月费12月28日直接官网确认。",
+        "us_verified_at": "2026-12-28T07:44:08+08:00",
         "us_official_source": "https://claude.com/pricing",
-        "overview_checked_at": "2026-12-27T13:45:00+08:00",
-        "overview_fx_date": "2026-12-26",
-        "high_checked_at": "2026-12-27T13:45:00+08:00",
-        "high_source_note": "12月22日匈牙利同档iOS原币挂牌HUF59990；12月26日汇率折算。",
-        "low_fx_date": "2026-12-26",
-        "high_fx_date": "2026-12-26",
-        "us_fx_date": "2026-12-26",
-        "us_fx_reference": "2026-12-26已公开美元折算基准约6.6886；原币月费保留独立核实日期",
+        "overview_checked_at": "2026-12-28T07:44:08+08:00",
+        "overview_fx_date": "2026-12-27",
+        "high_checked_at": "2026-12-28T07:44:08+08:00",
+        "high_source_note": "12月22日匈牙利同档iOS原币挂牌HUF59990；12月27日汇率折算1174.24元。",
+        "low_fx_date": "2026-12-27",
+        "high_fx_date": "2026-12-27",
+        "us_fx_date": "2026-12-27",
+        "us_fx_reference": "2026-12-27公开美元折算基准约6.6903；原币月费独立核实。",
         "low_native": "NZD173.91",
         "high_native": "HUF59990"
       },
@@ -1508,7 +1508,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-28T06:44:07+08:00",
+  "official_checked_at": "2026-12-28T07:44:08+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 11,
@@ -2110,6 +2110,15 @@
           "scope": "有限直接核对来源Max 5x同档月付公开地区价，12月22日原币记录、12月26日汇率折算，非当日新官价；美国$100月费已直接官网确认。",
           "price_at": "2026-12-22",
           "fx_date": "2026-12-26"
+        },
+        {
+          "at": "2026-12-27T00:00:00+08:00",
+          "value": 627.26,
+          "source": "新西兰网页",
+          "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
+          "scope": "有限直接核对来源Max 5x同档月付公开地区价，12月22日原币记录、12月27日汇率折算，非当日新官价；美国$100月费12月28日直接官网确认。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-27"
         }
       ],
       "official_us": [
@@ -2139,6 +2148,15 @@
           "scope": "有限直接核对来源Max 5x同档月付公开地区价，12月22日原币记录、12月26日汇率折算，非当日新官价；美国$100月费已直接官网确认。",
           "price_at": "2026-12-22",
           "fx_date": "2026-12-26"
+        },
+        {
+          "at": "2026-12-27T00:00:00+08:00",
+          "value": 669.03,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
+          "scope": "有限直接核对来源Max 5x同档月付公开地区价，12月22日原币记录、12月27日汇率折算，非当日新官价；美国$100月费12月28日直接官网确认。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-27"
         }
       ],
       "official_high": [
@@ -2168,6 +2186,15 @@
           "scope": "有限直接核对来源Max 5x同档月付公开地区价，12月22日原币记录、12月26日汇率折算，非当日新官价；美国$100月费已直接官网确认。",
           "price_at": "2026-12-22",
           "fx_date": "2026-12-26"
+        },
+        {
+          "at": "2026-12-27T00:00:00+08:00",
+          "value": 1174.24,
+          "source": "匈牙利 iOS",
+          "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
+          "scope": "有限直接核对来源Max 5x同档月付公开地区价，12月22日原币记录、12月27日汇率折算，非当日新官价；美国$100月费12月28日直接官网确认。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-27"
         }
       ],
       "merchant_low": [
