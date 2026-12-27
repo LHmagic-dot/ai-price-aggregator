@@ -52,7 +52,9 @@ TIERS = {
 MONEY = r"[¥￥]\s*(\d{1,6}(?:,\d{3})*(?:\.\d{1,2})?)(?![\d.,])"
 FULLSTAMP = re.compile(r"(20\d{2})[年/-](\d{1,2})[月/-](\d{1,2})日?\s+(\d{1,2}):(\d{2})\s*(?:[（(]?北京时间|UTC\+0?8|\+08:00)")
 HMDSTAMP = re.compile(r"(\d{1,2})月(\d{1,2})日\s*(\d{1,2}):(\d{2})\s*读取")
-MONTH = re.compile(r"月卡|月付|一个月|1\s*个?月|单月|30\s*天(?:订阅|月卡)")
+MONTH = re.compile(r"月卡|月付|月度订阅|月订阅|每月|/\s*月|一个月|1\s*个?月|单月|30\s*天(?:订阅|月卡|会员)")
+WARRANTY_DURATION = re.compile(r"(?:质保|保修|售后|保障)\s*[:：]?\s*(?:全程|一个月|\d+\s*个?月|\d+\s*天)")
+ROW_AGE = re.compile(r"(\d+)\s*(秒|分钟|小时|天)前")
 REJECT = re.compile(r"首月|优惠券|半价|试用|学生|教育|拼车|共享|车位|成品号|镜像|团队|企业|年卡|年付|季付|日抛|首登|保到账|仅保|不保|新人|首充|返现|补差|多档|缺货|售罄|\d\s*起|起价|约合|估算|\d\s*[-~～至]\s*\d|(?:[2-9]|\d{2,})\s*个?月",re.I)
 
 def iso(dt): return dt.isoformat(timespec="seconds")
@@ -67,6 +69,11 @@ def scoped(sku,text):
     pat=TIERS[sku]
     if not re.search(pat+r"(?![a-z0-9])",text,re.I): return False
     if sku=="grok-super" and re.search(r"heavy|ultra",text,re.I): return False
+    if sku=="gpt-pro-5x" and re.search(r"20\s*[x×]|200\s*(?:刀|美元|USD)|\$\s*200",text,re.I): return False
+    if sku=="gpt-pro-20x" and re.search(r"(?<![0-9])5\s*[x×]|100\s*(?:刀|美元|USD)|\$\s*100",text,re.I): return False
+    if sku=="gemini-pro" and re.search(r"(?<![0-9])2\s*TB|ultra",text,re.I): return False
+    if sku=="gemini-ultra-5x" and re.search(r"20\s*[x×]",text,re.I): return False
+    if sku=="gemini-ultra-20x" and re.search(r"(?<![0-9])5\s*[x×]",text,re.I): return False
     if sku=="github-copilot-pro" and re.search(r"pro\s*\+|pro\s*plus|business|enterprise|standalone|max|100\s*(?:刀|美元)|39\s*(?:刀|美元)",text,re.I): return False
     return True
 
@@ -98,12 +105,20 @@ def summary(lines,site,at):
         if len(vals)==1 and min(vals)>0: result[k]=next(iter(vals))
     return result,t
 
-def strict_prices(rows,sku):
+def monthly(text):
+    return bool(MONTH.search(WARRANTY_DURATION.sub("",text)))
+
+def fresh_row(text,required=False):
+    ages=[int(n)*{"秒":1,"分钟":60,"小时":3600,"天":86400}[unit] for n,unit in ROW_AGE.findall(text)]
+    if ages:return max(ages)<86400
+    return not required or bool(re.search(r"刚刚|片刻前",text))
+
+def strict_prices(rows,sku,require_row_time=False):
     # Qualifying observations only; retain no merchant names or raw rows.
     amounts=[]
     for row in rows:
         t=" ".join(row.split())
-        if len(t)>900 or REJECT.search(t) or not scoped(sku,t) or not MONTH.search(t): continue
+        if len(t)>900 or REJECT.search(t) or not scoped(sku,t) or not monthly(t) or not fresh_row(t,require_row_time): continue
         if not re.search(r"有货|在售",t) or not re.search(r"代充|直充|充值",t): continue
         vals={number(x) for x in re.findall(MONEY,t)}
         if len(vals)==1 and next(iter(vals))>0: amounts.append(next(iter(vals)))
@@ -175,9 +190,24 @@ def robots(ctx,url,site):
         time.sleep(max(2,delay)); return True
     except Exception: return False
 
-def candidate_rows(page):
-    # Prefer product, availability and price cells; merchant metadata must not affect SKU matching.
-    return page.locator("table").evaluate_all("""ts=>{const out=[];for(const t of ts){const hdr=[...(t.querySelector('thead tr')||t.querySelector('tr'))?.querySelectorAll('th')||[]].map(x=>x.innerText.trim());const pi=hdr.findIndex(x=>/商品名|原始商品|^商品$|^产品$/.test(x)),pr=hdr.findIndex(x=>/价格|报价/.test(x)),si=hdr.findIndex(x=>/状态|库存/.test(x));for(const tr of t.querySelectorAll('tr')){if(!tr.getClientRects().length)continue;const cells=[...tr.querySelectorAll('td')];if(!cells.length)continue;if(pi>=0&&pr>=0&&cells.length===hdr.length){out.push([cells[pi]?.innerText,cells[pr]?.innerText,si>=0?cells[si]?.innerText:''].join(' '));}else{out.push(tr.innerText||'');}if(out.length>=30)return out;}}return out;}""")
+# Filter only the already rendered public page. No pagination, source API, or hidden data.
+# At most 30 ordinary rows and 8 exact-summary-price rows are returned per observation.
+CANDIDATE_ROWS_JS = r"""(ts,opts)=>{const out=[];const visible=e=>!!e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
+for(const t of ts){const hdr=[...(t.querySelector('thead tr')||t.querySelector('tr'))?.querySelectorAll('th')||[]].map(x=>x.innerText.trim());const pi=hdr.findIndex(x=>/商品名|原始商品|^商品$|^产品$/.test(x)),pr=hdr.findIndex(x=>/价格|报价/.test(x)),si=hdr.findIndex(x=>/状态|库存/.test(x)),ti=hdr.findIndex(x=>/更新时间|报价时间|读取时间/.test(x));
+for(const tr of t.querySelectorAll('tr')){
+if(!visible(tr))continue;const cells=[...tr.querySelectorAll('td')];if(!cells.length)continue;
+if(pi>=0&&pr>=0&&cells.length===hdr.length){
+const price=(cells[pr]?.innerText||'').trim();
+if(opts.targets.length){const m=price.match(/^[¥￥]\s*(\d{1,6}(?:,\d{3})*(?:\.\d{1,2})?)$/);if(!m||!opts.targets.includes(Number(m[1].replace(/,/g,''))))continue;}
+out.push([cells[pi]?.innerText,price,si>=0?cells[si]?.innerText:'',ti>=0?cells[ti]?.innerText:''].join(' '));
+}else if(!opts.targets.length){out.push(tr.innerText||'');}
+if(out.length>=opts.limit)return out;
+}}
+return out;}"""
+
+def candidate_rows(page,targets=()):
+    return page.locator("table").evaluate_all(CANDIDATE_ROWS_JS,
+        {"targets":list(targets),"limit":8 if targets else 30})
 
 def descending_sample(page,sku):
     # Use an existing, visible high-to-low sort if present. Its first-page sample is not a true global maximum.
@@ -226,8 +256,15 @@ def examine(browser,site,url,sku,at,noncommercial):
         out["source_published_counts"]=published_counts(lines,site)
         # A bounded initial-page sample; no paging through, merchant IDs, or raw row retention.
         rows=candidate_rows(p)
-        amounts=strict_prices(rows,sku)
-        out["visible_rows_reviewed"]=len(rows)
+        # If the same exact summary price is lower down the visible table, do not
+        # miss it merely because the first 30 rows are sponsored or grouped.
+        # Target at most the published floor/high on the current rendered page.
+        targets=tuple(sorted({v for v in (floor,results.get("explicit_high")) if stamp and isinstance(v,(int,float)) and v>0}))
+        exact=candidate_rows(p,targets) if targets else []
+        combined=rows+list(dict.fromkeys(x for x in exact if x not in rows))
+        amounts=strict_prices(combined,sku,require_row_time=(site=="aiprice.club"))
+        out["visible_rows_reviewed"]=len(combined)
+        out["exact_summary_rows_reviewed"]=len(exact)
         out["matching_monthly_observations"]=len(amounts)
         if amounts:
             out["observed_sample_low"]=min(amounts)
@@ -239,7 +276,7 @@ def examine(browser,site,url,sku,at,noncommercial):
             if descending:out["descending_visible_sample_high"]=max(descending);out["descending_sample_observations"]=len(descending)
         # A higher visible sample is not a true maximum. Accept only an explicit comparable published extreme.
         hi=results.get("explicit_high")
-        if hi is not None and stamp and hi in amounts+descending and any(scoped(sku,line) and MONTH.search(line) and re.search(r"有货|在售",line) and re.search(r"代充|直充|充值",line) and re.search(r"最高(?:挂牌)?价",line) and not REJECT.search(line) for line in lines):
+        if hi is not None and stamp and hi in amounts+descending and any(scoped(sku,line) and monthly(line) and re.search(r"有货|在售",line) and re.search(r"代充|直充|充值",line) and re.search(r"最高(?:挂牌)?价",line) and not REJECT.search(line) for line in lines):
             out["verified_explicit_high"]=hi
         if floor is not None and stamp and floor in amounts:
             out["verified_low"]=floor
@@ -283,6 +320,14 @@ def self_test():
     assert strict_row(["有货 GitHub Copilot Pro 直充月卡 ¥75"],"github-copilot-pro",75)
     assert not strict_row(["有货 GitHub Copilot Pro+ 直充月卡 ¥75"],"github-copilot-pro",75)
     assert not strict_row(["有货 GitHub Copilot Pro 代充 ¥75"],"github-copilot-pro",75)
+    assert not strict_row(["有货 GitHub Copilot Pro 代充 质保一个月 ¥75"],"github-copilot-pro",75)
+    assert strict_row(["有货 GitHub Copilot Pro 代充 月度订阅 质保30天 ¥75"],"github-copilot-pro",75)
+    assert not strict_row(["有货 ChatGPT Pro 100刀 / 200刀 代充月卡 ¥580"],"gpt-pro-5x",580)
+    assert not strict_row(["有货 Gemini Pro 2TB 代充月卡 ¥80"],"gemini-pro",80)
+    assert strict_row(["有货 Gemini Pro 5TB 代充月卡 ¥145"],"gemini-pro",145)
+    assert strict_prices(["有货 GitHub Copilot Pro 代充 月度订阅 ¥75 5分钟前"],"github-copilot-pro",True)==[75]
+    assert strict_prices(["有货 GitHub Copilot Pro 代充 月度订阅 ¥75 1天前"],"github-copilot-pro",True)==[]
+    assert strict_prices(["有货 GitHub Copilot Pro 代充 月度订阅 ¥75"],"github-copilot-pro",True)==[]
     first_high={"high":None}
     assert apply_high(first_high,{"verified_explicit_high":100,"source_at":iso(t)},at,"hmd.ngo")
     assert apply_high(first_high,{"verified_explicit_high":100,"source_at":iso(later)},at,"hmd.ngo")
@@ -314,9 +359,35 @@ def self_test():
         SOURCE_HOLDS.clear();SOURCE_HOLDS.update(previous)
     print("PASS: price, sample-count, and pre-request operator-hold fixtures")
 
+
+def browser_fixture_test():
+    """Real Chromium on isolated HTML; never opens a public source."""
+    from playwright.sync_api import sync_playwright
+    header="<table><thead><tr><th>状态</th><th>渠道</th><th>原始商品名</th><th>价格</th><th>更新时间</th></tr></thead><tbody>"
+    def row(name,price,age="5分钟前",style=""):
+        return f'<tr style="{style}"><td>有货</td><td>test shop</td><td>{name}</td><td>{price}</td><td>{age}</td></tr>'
+    body="".join(row("其他档位","¥999") for _ in range(35))
+    body+=row("GitHub Copilot Pro 代充月卡","¥75")+row("GitHub Copilot Pro 代充月卡","¥75","1天前")
+    body+=row("GitHub Copilot Pro 代充月卡","¥75起")+row("GitHub Copilot Pro 代充月卡","¥75",style="display:none")
+    body+=row("GitHub Copilot Pro 代充 质保一个月","¥75")
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE") or None)
+        try:
+            page=browser.new_page()
+            page.set_content(header+body+"</tbody></table>")
+            initial=candidate_rows(page)
+            exact=candidate_rows(page,(75,))
+            assert len(initial)==30 and strict_prices(initial,"github-copilot-pro",True)==[]
+            assert len(exact)==3,exact
+            assert strict_prices(exact,"github-copilot-pro",True)==[75],exact
+            assert not any("test shop" in text for text in exact)
+        finally:browser.close()
+    print("PASS real rendered fixture: qualifying row beyond first 30; hidden, grouped, old and warranty-only rows rejected")
+
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--apply",action="store_true");ap.add_argument("--noncommercial",action="store_true");ap.add_argument("--self-test",action="store_true");ap.add_argument("--per-site",type=int,choices=range(1,12),default=11);args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--apply",action="store_true");ap.add_argument("--noncommercial",action="store_true");ap.add_argument("--self-test",action="store_true");ap.add_argument("--fixture-test",action="store_true");ap.add_argument("--per-site",type=int,choices=range(1,12),default=11);args=ap.parse_args()
     if args.self_test:self_test();return 0
+    if args.fixture_test:browser_fixture_test();return 0
     from playwright.sync_api import sync_playwright
     db=json.loads(DB.read_text(encoding="utf-8"));rows=db["rows"];at=datetime.now(CN)
     report={"checked_at":iso(at),"selection":"ordinary exact subscription categories (where available); PriceAI link only; no source API or merchant catalog","mode":"apply" if args.apply else "dry_run","sources":[],"coverage":{}}

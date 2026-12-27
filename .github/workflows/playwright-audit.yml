@@ -43,7 +43,10 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Verify local app, mobile layout and 75 source positions
         run: python collector/check_price_ui.py
+      - name: Test rendered price evidence without external requests
+        run: python collector/playwright_audit.py --fixture-test
       - name: Observe bounded public pages
+        if: github.event_name != 'push'
         run: |
           if [[ "$APPLY" == 'true' ]]; then
             python collector/playwright_audit.py --per-site 11 --noncommercial --apply

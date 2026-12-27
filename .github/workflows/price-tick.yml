@@ -60,7 +60,11 @@ jobs:
           PY
           node --check /tmp/price-audit-script.js
           node collector/verify_dom.cjs
-          python collector/price_tick.py --plan >> "$GITHUB_OUTPUT"
+          if [[ "${{ github.event_name }}" == 'push' ]]; then
+            echo 'needs_browser=false' >> "$GITHUB_OUTPUT"
+          else
+            python collector/price_tick.py --plan >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/cache@v4
         if: steps.plan.outputs.needs_browser == 'true' || github.event_name == 'push'
         with:
@@ -71,10 +75,13 @@ jobs:
         run: |
           python -m pip install 'playwright==1.55.0'
           python -m playwright install --with-deps chromium
-      - name: Verify one-minute refresh, failure retention and visibility recovery in an isolated tab
+      - name: Verify price evidence and one-minute refresh in isolated browser fixtures
         if: github.event_name == 'push'
-        run: python collector/verify_open_tab.py
+        run: |
+          python collector/playwright_audit.py --fixture-test
+          python collector/verify_open_tab.py
       - name: Check this rotating product/source slot
+        if: github.event_name != 'push'
         run: |
           SECONDS=0
           echo "Trigger: ${{ github.event_name }}; UTC start: $(date -u +%FT%TZ)"
@@ -86,7 +93,7 @@ jobs:
           echo "Source rotation elapsed: ${SECONDS}s"
       - name: Verify live page and actual current data
         run: |
-          if [[ "${{ steps.plan.outputs.needs_browser }}" == 'true' ]]; then
+          if [[ "${{ steps.plan.outputs.needs_browser }}" == 'true' || "${{ github.event_name }}" == 'push' ]]; then
             python collector/verify_live.py --browser
           else
             python collector/verify_live.py
