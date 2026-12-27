@@ -3227,7 +3227,7 @@
         var defs={official_low:['官方最低','#78746B','ref'],official_us:['美国官方','#3B5BDB','us'],official_high:['官方最高','#59564E','ref'],merchant_low:['已核商低','#0F6E56','mid'],merchant_high:['已核商高','#C46A2B','mid']};
         return Object.keys(defs).map(function(key){
           var z=defs[key],pts=(Array.isArray(raw[key])?raw[key]:[]).filter(function(p){
-            return p&&priceNum(p.value)&&Number.isFinite(Date.parse(p.at))&&Date.parse(p.at)>=cut&&Date.parse(p.at)<=now&&typeof p.url==='string'&&/^https:\/\//.test(p.url);
+            return p&&priceNum(p.value)&&Number.isFinite(Date.parse(p.at))&&Date.parse(p.at)>=cut&&Date.parse(p.at)<=now&&typeof p.url==='string'&&/^https:\/\//.test(p.url)&&!(Array.isArray(extremaData.history_retractions)&&extremaData.history_retractions.some(function(r){return r&&r.sku===id&&r.series===key&&r.at===p.at&&r.source===p.source&&r.value===p.value;}));
           }).sort(function(a,b){return Date.parse(a.at)-Date.parse(b.at);});
           return {name:z[0],color:z[1],risk:z[2],points:pts};
         }).filter(function(s){return s.points.length;});

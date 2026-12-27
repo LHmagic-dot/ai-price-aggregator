@@ -24,6 +24,10 @@ def main():
         for other,v in fixture["rows"][sku]["sites"].items():
             v["comparable"] = other==site
             if other==site:v["low"]=value
+    # Simulate an old saved point coming back with the retraction ledger intact.
+    # Only the in-memory fixture is changed; this must never be published as price data.
+    rejected=next(x for x in original["history_retractions"] if x["sku"]=="gpt-plus-acct" and x["series"]=="merchant_low" and x["value"]==29.8)
+    a["price_history"]["gpt-plus-acct"]={"merchant_low":[rejected]}
     stage={"value":a,"failure":False,"fetches":0,"documents":0}
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE") or None)
@@ -50,6 +54,10 @@ def main():
                 assert matched(v)
             await_price("¥123.45")
             assert stage["documents"]==1
+            excluded=page.locator('article.sku-card[data-id="gpt-plus-acct"]')
+            for mode in ("h7","h30"):
+                assert excluded.locator(f'button[data-mode-val="{mode}"]').count()==0
+            assert excluded.locator('[data-price="¥29.8"]').count()==0
             if a.get("price_history",{}).get(sku):
                 def verify_history(mode,days):
                     card.locator(f'button[data-mode-val="{mode}"]').click()

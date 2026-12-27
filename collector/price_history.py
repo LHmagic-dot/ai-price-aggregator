@@ -45,6 +45,12 @@ def anchors(row,valid_high_sources=None):
             result["merchant_"+field]=(min if field=="low" else max)(pts,key=lambda x:x["value"])
     return result
 
+def retracted(db,sku,key,p):
+    """A retraction identifies one observation, never every past quote from a source."""
+    return any(x.get("sku")==sku and x.get("series")==key
+               and all(x.get(v)==p.get(v) for v in ("at","source","value"))
+               for x in db.get("history_retractions",[]) if isinstance(x,dict))
+
 def record_history(db,snapshot=None,filter_retracted=False):
     """Retain only evidence times; no forward-fill or fabricated daily samples."""
     data=snapshot or db;cut=time(db.get("checked_at")) or datetime.now(CN)
@@ -57,14 +63,15 @@ def record_history(db,snapshot=None,filter_retracted=False):
         for key,p in anchors(row,valid_high_sources).items():
             # Retraction: HMD Premium 301 was relayed, not an independent HMD observation.
             if sku=="grok-premium" and key=="merchant_high" and p["source"]=="hmd.ngo" and p["value"]==301:continue
+            if retracted(db,sku,key,p):continue
             at=time(p["at"])
             if not cutoff<=at<=cut:continue
             bucket=hist.setdefault(sku,{}).setdefault(key,[])
             bucket[:]=[x for x in bucket if (x.get("at"),x.get("source"))!=(p["at"],p["source"])]
             bucket.append(p)
-    for sku,series in hist.items():
-        for key,points in series.items():
-            valid=sorted([p for p in points if time(p.get("at")) and cutoff<=time(p["at"])<=cut],key=lambda p:p["at"])
+    for sku,series in list(hist.items()):
+        for key,points in list(series.items()):
+            valid=sorted([p for p in points if time(p.get("at")) and cutoff<=time(p["at"])<=cut and not retracted(db,sku,key,p)],key=lambda p:p["at"])
             # Bound payload: retain the actual minimum and maximum observation per Beijing day.
             # On flat days retain the latest observation, not a synthetic closing price.
             days={}
@@ -73,7 +80,9 @@ def record_history(db,snapshot=None,filter_retracted=False):
             for day,ps in days.items():
                 lo=min(ps,key=lambda p:p["value"]);hi=max(ps,key=lambda p:p["value"])
                 kept.extend([ps[-1]] if lo["value"]==hi["value"] else sorted([lo,hi],key=lambda p:p["at"]))
-            series[key]=sorted(kept,key=lambda p:p["at"])[-62:]
+            if kept:series[key]=sorted(kept,key=lambda p:p["at"])[-62:]
+            else:series.pop(key,None)
+        if not series:hist.pop(sku,None)
     return db
 
 def self_test():
@@ -84,6 +93,18 @@ def self_test():
     row["sites"]["hmd.ngo"].update(low=101,source_at="2026-12-26T10:00:00+08:00")
     record_history(db)
     assert [p["value"] for p in db["price_history"]["sku"]["merchant_low"]]==[100,101]
-    print("PASS: timestamped history, deduplication, no fabricated days or unverified highs")
+    # Existing cached points and old seed snapshots must both honor exact retractions.
+    import copy
+    old=copy.deepcopy(db)
+    p=copy.deepcopy(db["price_history"]["sku"]["merchant_low"][0])
+    db["history_retractions"]=[dict(p,sku="sku",series="merchant_low",reason="not comparable")]
+    old["rows"]["sku"]["sites"]["hmd.ngo"].update(low=p["value"],source_at=p["at"],comparable=True)
+    row["sites"]["hmd.ngo"]["comparable"]=False
+    record_history(db,snapshot=old)
+    assert [p["value"] for p in db["price_history"]["sku"]["merchant_low"]]==[101]
+    # A newer source failure does not erase the legitimate older observation.
+    record_history(db)
+    assert [p["value"] for p in db["price_history"]["sku"]["merchant_low"]]==[101]
+    print("PASS: timestamped history, deduplication, exact retractions, valid older evidence preserved")
 
 if __name__=="__main__":self_test()

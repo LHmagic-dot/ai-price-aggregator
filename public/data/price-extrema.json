@@ -2702,19 +2702,6 @@
         }
       ]
     },
-    "gpt-plus-acct": {
-      "merchant_low": [
-        {
-          "at": "2026-12-23T17:15:00+08:00",
-          "value": 29.8,
-          "source": "hmd.ngo",
-          "url": "https://hmd.ngo/p/acct-chatgpt-plus",
-          "scope": "成品号分类的在售最低，时长各异",
-          "price_at": "2026-12-23T17:15:00+08:00",
-          "fx_date": null
-        }
-      ]
-    },
     "github-copilot-pro": {
       "official_us": [
         {
@@ -2777,5 +2764,21 @@
         }
       ]
     }
-  }
+  },
+  "history_retractions": [
+    {
+      "sku": "gpt-plus-acct",
+      "series": "merchant_low",
+      "at": "2026-12-23T17:15:00+08:00",
+      "value": 29.8,
+      "source": "hmd.ngo",
+      "url": "https://hmd.ngo/p/acct-chatgpt-plus",
+      "scope": "成品号分类的在售最低，时长各异",
+      "price_at": "2026-12-23T17:15:00+08:00",
+      "fx_date": null,
+      "reason": "成品号分类时长、权益及保障混合；仅分类观察，未证实同口径价格。",
+      "retracted_at": "2026-12-27T12:24:00+08:00"
+    }
+  ],
+  "history_review_at": "2026-12-27T12:24:00+08:00"
 }
