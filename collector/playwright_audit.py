@@ -54,6 +54,10 @@ FULLSTAMP = re.compile(r"(20\d{2})[年/-](\d{1,2})[月/-](\d{1,2})日?\s+(\d{1,2
 HMDSTAMP = re.compile(r"(\d{1,2})月(\d{1,2})日\s*(\d{1,2}):(\d{2})\s*读取")
 MONTH = re.compile(r"月卡|月付|月度订阅|月订阅|每月|/\s*月|一个月|1\s*个?月|单月|30\s*天(?:订阅|月卡|会员)")
 WARRANTY_DURATION = re.compile(r"(?:质保|保修|售后|保障)\s*[:：]?\s*(?:全程|一个月|\d+\s*个?月|\d+\s*天)")
+STRICT_WARRANTY_SKUS = {"gemini-ultra-5x", "gemini-ultra-20x"}
+FULL_WARRANTY = re.compile(r"(?:订阅质保|会员质保|订阅保障|质保|保订阅)\s*[:：]?\s*(?:全程|一个月|1\s*个?月|(?:28|29|30|31)\s*天)|(?:全程|(?:28|29|30|31)\s*天|一个月|1\s*个?月)\s*(?:订阅质保|会员质保|订阅保障|质保)")
+WARRANTY_EXCLUSIONS = re.compile(r"保到账|仅到账|只保|无质保|无售后|不保|缺失|未注明|未知|不详")
+WARRANTY_SCOPE = "subscription_28d_plus"
 ROW_AGE = re.compile(r"(\d+)\s*(秒|分钟|小时|天)前")
 REJECT = re.compile(r"首月|优惠券|半价|试用|学生|教育|拼车|共享|车位|成品号|镜像|团队|企业|年卡|年付|季付|日抛|首登|保到账|仅保|不保|新人|首充|返现|补差|多档|缺货|售罄|\d\s*起|起价|约合|估算|\d\s*[-~～至]\s*\d|(?:[2-9]|\d{2,})\s*个?月",re.I)
 
@@ -119,6 +123,9 @@ def strict_prices(rows,sku,require_row_time=False):
     for row in rows:
         t=" ".join(row.split())
         if len(t)>900 or REJECT.search(t) or not scoped(sku,t) or not monthly(t) or not fresh_row(t,require_row_time): continue
+        # Ultra prices often mix receipt-only and full subscription warranty.
+        # Require a separately stated monthly term and affirmative >=28-day/full-month warranty.
+        if sku in STRICT_WARRANTY_SKUS and (WARRANTY_EXCLUSIONS.search(t) or not FULL_WARRANTY.search(t) or not monthly(FULL_WARRANTY.sub("",t))): continue
         if not re.search(r"有货|在售",t) or not re.search(r"代充|直充|充值",t): continue
         vals={number(x) for x in re.findall(MONEY,t)}
         if len(vals)==1 and next(iter(vals))>0: amounts.append(next(iter(vals)))
@@ -151,7 +158,7 @@ def previous_stamp(raw):
     except (AttributeError,TypeError,ValueError):
         return None
 
-def apply_low(node,price,stamp,at,site):
+def apply_low(node,price,stamp,at,site,sku=None):
     stamp=verified_stamp(stamp,at)
     if not stamp or not isinstance(price,(int,float)) or isinstance(price,bool) or price<=0:return False
     if isinstance(node.get("high"),(int,float)) and node.get("high_comparable") is not False and price>node["high"]:return False
@@ -160,6 +167,9 @@ def apply_low(node,price,stamp,at,site):
     node.update(low=price,comparable=True,source_at=iso(stamp),checked_at=iso(at),
                 source_time_kind="分类网页更新时间，非商户逐笔读取" if site=="aiprice.club" else "源页挂牌读取时刻",
                 scope=f"{NAMES[site]}公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高")
+    if sku in STRICT_WARRANTY_SKUS:
+        node["warranty_scope"]=WARRANTY_SCOPE
+        node["scope"]+="；已见明确同档月付及不少于28天或全月订阅质保"
     return True
 
 def apply_high(node,entry,at,site):
@@ -170,6 +180,9 @@ def apply_high(node,entry,at,site):
     if old and (stamp<old or (stamp==old and node.get("high_comparable") is True)): return False
     if node.get("comparable") is True and isinstance(node.get("low"),(int,float)) and value<node["low"]:return False
     node.update(high=value,high_comparable=True,high_source_at=iso(stamp),high_checked_at=iso(at),high_note=f"{NAMES[site]}公开同档有货月付代充最高价摘要，与可见同价行相符；非成交价")
+    if entry.get("sku") in STRICT_WARRANTY_SKUS:
+        node["high_warranty_scope"]=WARRANTY_SCOPE
+        node["high_note"]+="；已见明确同档月付和不少于28天或全月订阅质保"
     return True
 
 def robots(ctx,url,site):
@@ -193,13 +206,13 @@ def robots(ctx,url,site):
 # Filter only the already rendered public page. No pagination, source API, or hidden data.
 # At most 30 ordinary rows and 8 exact-summary-price rows are returned per observation.
 CANDIDATE_ROWS_JS = r"""(ts,opts)=>{const out=[];const visible=e=>!!e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
-for(const t of ts){const hdr=[...(t.querySelector('thead tr')||t.querySelector('tr'))?.querySelectorAll('th')||[]].map(x=>x.innerText.trim());const pi=hdr.findIndex(x=>/商品名|原始商品|^商品$|^产品$/.test(x)),pr=hdr.findIndex(x=>/价格|报价/.test(x)),si=hdr.findIndex(x=>/状态|库存/.test(x)),ti=hdr.findIndex(x=>/更新时间|报价时间|读取时间/.test(x));
+for(const t of ts){const hdr=[...(t.querySelector('thead tr')||t.querySelector('tr'))?.querySelectorAll('th')||[]].map(x=>x.innerText.trim());const pi=hdr.findIndex(x=>/商品名|原始商品|^商品$|^产品$/.test(x)),pr=hdr.findIndex(x=>/价格|报价/.test(x)),si=hdr.findIndex(x=>/状态|库存/.test(x)),ti=hdr.findIndex(x=>/更新时间|报价时间|读取时间/.test(x)),wi=hdr.findIndex(x=>/质保|保修|售后|保障/.test(x));
 for(const tr of t.querySelectorAll('tr')){
 if(!visible(tr))continue;const cells=[...tr.querySelectorAll('td')];if(!cells.length)continue;
 if(pi>=0&&pr>=0&&cells.length===hdr.length){
 const price=(cells[pr]?.innerText||'').trim();
 if(opts.targets.length){const m=price.match(/^[¥￥]\s*(\d{1,6}(?:,\d{3})*(?:\.\d{1,2})?)$/);if(!m||!opts.targets.includes(Number(m[1].replace(/,/g,''))))continue;}
-out.push([cells[pi]?.innerText,price,si>=0?cells[si]?.innerText:'',ti>=0?cells[ti]?.innerText:''].join(' '));
+out.push([cells[pi]?.innerText,price,si>=0?cells[si]?.innerText:'',ti>=0?cells[ti]?.innerText:'',wi>=0?'质保 '+(cells[wi]?.innerText||''):''].join(' '));
 }else if(!opts.targets.length){out.push(tr.innerText||'');}
 if(out.length>=opts.limit)return out;
 }}
@@ -253,6 +266,7 @@ def examine(browser,site,url,sku,at,noncommercial):
         results,stamp=summary(lines,site,at)
         out.update(status="summary_observed" if results else "link_verified_no_summary",summary=results,source_at=iso(stamp) if stamp else None)
         floor=results.get("topup_low") if site=="aiprice.club" else results.get("category_low")
+        if sku in STRICT_WARRANTY_SKUS and site=="aiprice.club":floor=results.get("warranty_28d_floor")
         out["source_published_counts"]=published_counts(lines,site)
         # A bounded initial-page sample; no paging through, merchant IDs, or raw row retention.
         rows=candidate_rows(p)
@@ -266,6 +280,7 @@ def examine(browser,site,url,sku,at,noncommercial):
         out["visible_rows_reviewed"]=len(combined)
         out["exact_summary_rows_reviewed"]=len(exact)
         out["matching_monthly_observations"]=len(amounts)
+        if sku in STRICT_WARRANTY_SKUS:out["required_warranty_scope"]=WARRANTY_SCOPE
         if amounts:
             out["observed_sample_low"]=min(amounts)
             out["observed_sample_high"]=max(amounts)
@@ -285,9 +300,33 @@ def examine(browser,site,url,sku,at,noncommercial):
     except Exception as exc:return dict(out,status="request_or_render_failed",error_type=type(exc).__name__),None
     finally:ctx.close()
 
+def coverage_paths(db):
+    paths={}
+    totals={"price_parser":0,"navigation_only":0,"missing_mapping":0}
+    products=set()
+    for sku,row in db["rows"].items():
+        paths[sku]={}
+        for site in HOSTS:
+            v=row.get("sites",{}).get(site) or {}
+            if not valid(v.get("url") or "",site):
+                mode,reason="missing_mapping","无可验证的直接来源映射"
+            elif site=="priceai.cc":
+                mode,reason="navigation_only","仅有限入口核验；不建立未授权商家价格源"
+            elif sku not in TIERS:
+                mode,reason="navigation_only","分类缺同一产品规格及期限；仅核入口"
+            else:
+                mode,reason="price_parser","可按同档公开月付报价核查；实际低高仍需证据"
+                products.add(sku)
+            totals[mode]+=1
+            paths[sku][site]={"mode":mode,"reason":reason,
+                "low_verified":v.get("comparable") is True and isinstance(v.get("low"),(int,float)),
+                "high_verified":v.get("high_comparable") is True and isinstance(v.get("high"),(int,float))}
+    return {"positions":sum(totals.values()),**totals,"price_parser_products":len(products),"by_product":paths}
+
 def stats(db):
     rows=list(db["rows"].values());db["audit"]={**db.get("audit",{}),
         "audited_products":len(rows),
+        "verification_paths":coverage_paths(db),
         "valid_merchant_low_products":sum(any(v.get("comparable") is True and isinstance(v.get("low"),(int,float)) for v in r["sites"].values()) for r in rows),
         "merchant_high_observed_products":sum(any(v.get("high_comparable") is True and isinstance(v.get("high"),(int,float)) for v in r["sites"].values()) for r in rows),
         "official_low_high_us_products":sum(all(isinstance((r.get("official") or {}).get(k),(int,float)) for k in ("low","high","us")) for r in rows),
@@ -328,6 +367,17 @@ def self_test():
     assert strict_prices(["有货 GitHub Copilot Pro 代充 月度订阅 ¥75 5分钟前"],"github-copilot-pro",True)==[75]
     assert strict_prices(["有货 GitHub Copilot Pro 代充 月度订阅 ¥75 1天前"],"github-copilot-pro",True)==[]
     assert strict_prices(["有货 GitHub Copilot Pro 代充 月度订阅 ¥75"],"github-copilot-pro",True)==[]
+    assert not strict_row(["有货 Gemini Ultra 5x 代充月卡 ¥500"],"gemini-ultra-5x",500)
+    assert not strict_row(["有货 Gemini Ultra 5x 代充月卡 ¥480 仅保到账"],"gemini-ultra-5x",480)
+    assert not strict_row(["有货 Gemini Ultra 5x 代充 质保30天 ¥500"],"gemini-ultra-5x",500)
+    assert not strict_row(["有货 Gemini Ultra 20x 代充月卡 质保7天 ¥1049"],"gemini-ultra-20x",1049)
+    assert strict_row(["有货 Gemini Ultra 5x 代充月卡 订阅质保30天 ¥630"],"gemini-ultra-5x",630)
+    assert strict_row(["有货 Gemini Ultra 20x 代充月卡 全程质保 ¥1300"],"gemini-ultra-20x",1300)
+    assert not strict_row(["有货 Gemini Ultra 5x 代充月卡 全程质保 仅保到账 ¥500"],"gemini-ultra-5x",500)
+    w={"low":None,"high":None}
+    assert apply_low(w,630,t,at,"aiprice.club","gemini-ultra-5x") and w["warranty_scope"]==WARRANTY_SCOPE
+    paths=coverage_paths({"rows":{"gemini-ultra-5x":{"sites":{"priceai.cc":{"url":"https://priceai.cc/p/x"},"aiprice.club":{"url":"https://aiprice.club/p/x"}}}}})
+    assert paths["positions"]==3 and paths["price_parser"]==1 and paths["navigation_only"]==1 and paths["missing_mapping"]==1
     first_high={"high":None}
     assert apply_high(first_high,{"verified_explicit_high":100,"source_at":iso(t)},at,"hmd.ngo")
     assert apply_high(first_high,{"verified_explicit_high":100,"source_at":iso(later)},at,"hmd.ngo")
@@ -381,6 +431,8 @@ def browser_fixture_test():
             assert len(exact)==3,exact
             assert strict_prices(exact,"github-copilot-pro",True)==[75],exact
             assert not any("test shop" in text for text in exact)
+            page.set_content('<table><thead><tr><th>状态</th><th>商品名</th><th>价格</th><th>更新时间</th><th>质保</th></tr></thead><tbody><tr><td>有货</td><td>Gemini Ultra 5x 代充月卡</td><td>¥500</td><td>5分钟前</td><td>仅保到账</td></tr><tr><td>有货</td><td>Gemini Ultra 5x 代充月卡</td><td>¥630</td><td>5分钟前</td><td>订阅质保30天</td></tr></tbody></table>')
+            assert strict_prices(candidate_rows(page),"gemini-ultra-5x",True)==[630]
         finally:browser.close()
     print("PASS real rendered fixture: qualifying row beyond first 30; hidden, grouped, old and warranty-only rows rejected")
 
@@ -409,7 +461,7 @@ def main():
                     node=rows[k]["sites"][site];url=node["url"]
                     if url in seen:continue
                     seen.add(url);entry,ev=examine(browser,site,url,k,at,args.noncommercial);outcomes.append(entry["status"]);report["sources"].append(entry)
-                    low_changed=bool(args.apply and ev and apply_low(node,*ev,at,site))
+                    low_changed=bool(args.apply and ev and apply_low(node,*ev,at,site,k))
                     high_changed=bool(args.apply and apply_high(node,entry,at,site))
                     if low_changed or high_changed:changed.append([k,site])
                     if len(seen)>=n or entry.get("http") in (403,429) or entry["status"] in ("robots_or_access_unavailable","challenge_or_error","request_or_render_failed"):break

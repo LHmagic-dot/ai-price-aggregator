@@ -23,7 +23,7 @@ def point(v,at,source,url,scope,price_at=None,fx_date=None):
     return {"at":stamp.isoformat(timespec="seconds"),"value":v,"source":source,"url":url,
             "scope":scope or "", "price_at":price_at,"fx_date":fx_date}
 
-def anchors(row,valid_high_sources=None):
+def anchors(row,valid_high_sources=None,sku=None):
     result={};o=row.get("official") or {};ref=row.get("official_reference") or {}
     # The currency conversion date is not the date on which the original price was collected.
     for field in ("low","us","high"):
@@ -38,6 +38,7 @@ def anchors(row,valid_high_sources=None):
         for site in SITES:
             v=row.get("sites",{}).get(site) or {}
             if v.get(flag) is not True:continue
+            if sku in {"gemini-ultra-5x","gemini-ultra-20x"} and v.get("warranty_scope" if field=="low" else "high_warranty_scope")!="subscription_28d_plus":continue
             if field=="high" and valid_high_sources is not None and site not in valid_high_sources:continue
             p=point(v.get(field),v.get(stamp),site,v.get("url"),v.get("scope"),v.get(stamp))
             if p:pts.append(p)
@@ -60,7 +61,7 @@ def record_history(db,snapshot=None,filter_retracted=False):
         valid_high_sources=None
         if filter_retracted:
             valid_high_sources={site for site,v in db["rows"][sku].get("sites",{}).items() if v.get("high_comparable") is True}
-        for key,p in anchors(row,valid_high_sources).items():
+        for key,p in anchors(row,valid_high_sources,sku).items():
             # Retraction: HMD Premium 301 was relayed, not an independent HMD observation.
             if sku=="grok-premium" and key=="merchant_high" and p["source"]=="hmd.ngo" and p["value"]==301:continue
             if retracted(db,sku,key,p):continue
@@ -105,6 +106,10 @@ def self_test():
     # A newer source failure does not erase the legitimate older observation.
     record_history(db)
     assert [p["value"] for p in db["price_history"]["sku"]["merchant_low"]]==[101]
+    ultra={"sites":{"aiprice.club":{"low":500,"comparable":True,"source_at":"2026-12-25T10:00:00+08:00","url":"https://aiprice.club/p/ultra"}}}
+    assert "merchant_low" not in anchors(ultra,sku="gemini-ultra-5x")
+    ultra["sites"]["aiprice.club"]["warranty_scope"]="subscription_28d_plus"
+    assert anchors(ultra,sku="gemini-ultra-5x")["merchant_low"]["value"]==500
     print("PASS: timestamped history, deduplication, exact retractions, valid older evidence preserved")
 
 if __name__=="__main__":self_test()

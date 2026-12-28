@@ -267,7 +267,7 @@ def main():
                 if sku in TIERS:
                     obs,ev=examine(browser,site,url,sku,now,True);entry.update(obs)
                     if args.apply:
-                        lo=bool(ev and apply_low(node,*ev,now,site));hi=bool(apply_high(node,obs,now,site))
+                        lo=bool(ev and apply_low(node,*ev,now,site,sku));hi=bool(apply_high(node,obs,now,site))
                         entry["changed"]=lo or hi
                 else:
                     entry.update(broad_link(browser,site,url,sku,now))
