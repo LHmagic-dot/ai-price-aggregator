@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-28T11:07:06+08:00",
+  "checked_at": "2026-12-28T11:44:06+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -120,7 +120,7 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 580.0,
+          "low": 580,
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高",
           "comparable": true,
@@ -983,13 +983,13 @@
       "official": null,
       "official_reference": {
         "amount": 10,
-        "us_cny": 66.89,
+        "us_cny": 66.9,
         "currency": "USD",
         "period": "month",
-        "checked_at": "2026-12-27T00:15:00+08:00",
-        "fx_date": "2026-12-26",
+        "checked_at": "2026-12-28T11:44:06+08:00",
+        "fx_date": "2026-12-27",
         "url": "https://github.com/features/copilot/plans",
-        "scope": "GitHub官方Copilot Pro $10/人/月；用12月25日美元约6.6887折算；无同档全球地区上下限；12月26日美元折算约6.6886，原币月费未变。",
+        "scope": "GitHub官网12月28日确认Copilot Pro $10/人/月，按12月27日美元折算基准约6.6903换算66.90元；无统一同档全球地区上下限。",
         "us_note": "$10/人/月"
       },
       "sites": {
@@ -1341,13 +1341,13 @@
       "official_status": "团队席位、拼车非相同的个人订阅，时长权益不一",
       "official_reference": {
         "amount": 25,
-        "us_cny": 167.22,
+        "us_cny": 167.26,
         "currency": "USD",
         "period": "month",
-        "checked_at": "2026-12-25T16:17:00+08:00",
-        "fx_date": "2026-12-26",
+        "checked_at": "2026-12-28T11:44:06+08:00",
+        "fx_date": "2026-12-27",
         "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
-        "scope": "OpenAI官方Business标准席位按月25美元/人；非共享拼车价格；用12月25日美元约6.6887折算；无跨地区极值；12月26日美元折算约6.6886，原币月费未变。",
+        "scope": "OpenAI官网12月28日确认Business标准席位按月25美元/人（年付20美元/人/月另计），按12月27日美元折算基准约6.6903换算167.26元；非共享拼车，无统一跨地区极值。",
         "us_note": "$25 标准席/月"
       }
     },
@@ -1512,7 +1512,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-28T10:44:05+08:00",
+  "official_checked_at": "2026-12-28T11:44:06+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 11,
