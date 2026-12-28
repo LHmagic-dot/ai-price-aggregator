@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T04:44:17+08:00",
+  "checked_at": "2026-12-29T05:21:47+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -120,12 +120,12 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 580,
+          "low": 580.0,
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高",
           "comparable": true,
-          "source_at": "2026-12-29T02:52:00+08:00",
-          "checked_at": "2026-12-29T02:56:44+08:00",
+          "source_at": "2026-12-29T05:00:00+08:00",
+          "checked_at": "2026-12-29T05:21:47+08:00",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -3485,6 +3485,15 @@
           "fx_date": "2026-12-27"
         },
         {
+          "at": "2026-12-28T00:00:00+08:00",
+          "value": 195.71,
+          "source": "加拿大 iOS",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "12月29日加拿大及匈牙利App Store Grok Build的X Premium原币标价分别CAD41.99、HUF14990，直接官方应用商店复核；Grok官网美国$30/月。地区公开样本参考最低/最高；按12月28日汇率折算，不含税费。原币与前次一致。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-28"
+        },
+        {
           "at": "2026-12-29T00:00:00+08:00",
           "value": 195.71,
           "source": "加拿大 iOS",
@@ -3530,6 +3539,15 @@
           "scope": "有限地区标价参考：加拿大 iOS CAD 41.99、匈牙利 iOS HUF 14990，原币记录12月22日，12月27日汇率折算；新 The X Subscription 对应档，旧版内购不混入；Grok 官网美国月费仍为$30。汇率变化不是原币标价更新。",
           "price_at": "2026-12-22",
           "fx_date": "2026-12-27"
+        },
+        {
+          "at": "2026-12-28T00:00:00+08:00",
+          "value": 200.57,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "12月29日加拿大及匈牙利App Store Grok Build的X Premium原币标价分别CAD41.99、HUF14990，直接官方应用商店复核；Grok官网美国$30/月。地区公开样本参考最低/最高；按12月28日汇率折算，不含税费。原币与前次一致。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-28"
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
@@ -3586,6 +3604,15 @@
           "scope": "有限地区标价参考：加拿大 iOS CAD 41.99、匈牙利 iOS HUF 14990，原币记录12月22日，12月27日汇率折算；新 The X Subscription 对应档，旧版内购不混入；Grok 官网美国月费仍为$30。汇率变化不是原币标价更新。",
           "price_at": "2026-12-22",
           "fx_date": "2026-12-27"
+        },
+        {
+          "at": "2026-12-28T00:00:00+08:00",
+          "value": 293.32,
+          "source": "匈牙利 iOS",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "12月29日加拿大及匈牙利App Store Grok Build的X Premium原币标价分别CAD41.99、HUF14990，直接官方应用商店复核；Grok官网美国$30/月。地区公开样本参考最低/最高；按12月28日汇率折算，不含税费。原币与前次一致。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-28"
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
@@ -3659,6 +3686,15 @@
           "fx_date": "2026-12-27"
         },
         {
+          "at": "2026-12-28T00:00:00+08:00",
+          "value": 668.57,
+          "source": "美国网页",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+          "scope": "Grok官网美国$100/月直接复核；12月29日地区价页完成同档更新，哥伦比亚Grok Build内购X Super COP499900与官方App Store公开快照一致（商店快照约2天前）。地区可见参考最低/最高按12月28日汇率折算，旧档不混入。原币标价未变。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-28"
+        },
+        {
           "at": "2026-12-29T00:00:00+08:00",
           "value": 668.57,
           "source": "美国网页",
@@ -3706,6 +3742,15 @@
           "fx_date": "2026-12-27"
         },
         {
+          "at": "2026-12-28T00:00:00+08:00",
+          "value": 668.57,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+          "scope": "Grok官网美国$100/月直接复核；12月29日地区价页完成同档更新，哥伦比亚Grok Build内购X Super COP499900与官方App Store公开快照一致（商店快照约2天前）。地区可见参考最低/最高按12月28日汇率折算，旧档不混入。原币标价未变。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-28"
+        },
+        {
           "at": "2026-12-29T00:00:00+08:00",
           "value": 668.57,
           "source": "美国官网",
@@ -3742,6 +3787,15 @@
           "scope": "新X Super同档公开地区价有限参考；12月27日汇率折算，非新地区标价。来源美国网页$100原记录10月13日，12月28日直接官网确认仍为$100/月；哥伦比亚Cursor iOS X Super COP499900为来源标注13天前的旧挂牌，非当天可购价。旧SuperGrok档位不混入。",
           "price_at": "2026-12-22",
           "fx_date": "2026-12-27"
+        },
+        {
+          "at": "2026-12-28T00:00:00+08:00",
+          "value": 982.23,
+          "source": "哥伦比亚 iOS",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+          "scope": "Grok官网美国$100/月直接复核；12月29日地区价页完成同档更新，哥伦比亚Grok Build内购X Super COP499900与官方App Store公开快照一致（商店快照约2天前）。地区可见参考最低/最高按12月28日汇率折算，旧档不混入。原币标价未变。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-28"
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
