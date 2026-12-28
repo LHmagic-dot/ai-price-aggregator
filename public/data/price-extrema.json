@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-28T13:36:30+08:00",
+  "checked_at": "2026-12-28T14:45:00+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
     "gpt-plus-recharge": {
       "official": {
-        "low": 102.49,
+        "low": 102.41,
         "high": 195.02,
-        "us": 133.81,
+        "us": 133.71,
         "low_region": "菲律宾网页",
         "high_region": "哥伦比亚",
         "us_dollars": 20,
@@ -16,17 +16,17 @@
         "price_date": "2026-12-22",
         "fx_date": "2026-12-27",
         "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
-        "scope": "有限直接核对Plus同档公开地区价；12月22日原币标价记录，12月27日汇率重算，非当日新官价。美国$20月费直接官网核实。",
-        "us_verified_at": "2026-12-27T15:15:00+08:00",
+        "scope": "有限核对Plus月付参考；原币记录12月22日，12月28日总览已更新最低和美国折算，详情仍为12月27日汇率，最高沿用该日期。不是新官价。",
+        "us_verified_at": "2026-12-28T14:45:00+08:00",
         "us_official_source": "https://chatgpt.com/pricing/",
-        "overview_checked_at": "2026-12-27T15:15:00+08:00",
-        "overview_fx_date": "2026-12-27",
+        "overview_checked_at": "2026-12-28T14:45:00+08:00",
+        "overview_fx_date": "2026-12-28",
         "high_checked_at": "2026-12-27T15:15:00+08:00",
         "high_source_note": "哥伦比亚同档网页/iOS原币COP99900，12月22日记录；12月27日汇率折算。",
-        "low_fx_date": "2026-12-27",
+        "low_fx_date": "2026-12-28",
         "high_fx_date": "2026-12-27",
-        "us_fx_date": "2026-12-27",
-        "us_fx_reference": "2026-12-27公开折算美元约6.6903；原币月费未变。",
+        "us_fx_date": "2026-12-28",
+        "us_fx_reference": "12月28日公开美元折算约6.6857；官网直接核实原币月费$20。",
         "low_native": "PHP982.14",
         "high_native": "COP99900"
       },
@@ -120,7 +120,7 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 580.0,
+          "low": 580,
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高",
           "comparable": true,
@@ -1520,7 +1520,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-28T11:44:06+08:00",
+  "official_checked_at": "2026-12-28T14:45:00+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 9,
@@ -2094,6 +2094,15 @@
           "scope": "有限直接核对Plus同档公开地区价；12月22日原币标价记录，12月27日汇率重算，非当日新官价。美国$20月费直接官网核实。",
           "price_at": "2026-12-22",
           "fx_date": "2026-12-27"
+        },
+        {
+          "at": "2026-12-28T00:00:00+08:00",
+          "value": 102.41,
+          "source": "菲律宾网页",
+          "url": "https://priceai.cc/official-prices",
+          "scope": "有限核对Plus月付参考；原币记录12月22日，12月28日总览已更新最低和美国折算，详情仍为12月27日汇率，最高沿用该日期。不是新官价。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-28"
         }
       ],
       "official_us": [
@@ -2132,6 +2141,15 @@
           "scope": "有限直接核对Plus同档公开地区价；12月22日原币标价记录，12月27日汇率重算，非当日新官价。美国$20月费直接官网核实。",
           "price_at": "2026-12-22",
           "fx_date": "2026-12-27"
+        },
+        {
+          "at": "2026-12-28T00:00:00+08:00",
+          "value": 133.71,
+          "source": "美国",
+          "url": "https://chatgpt.com/pricing/",
+          "scope": "有限核对Plus月付参考；原币记录12月22日，12月28日总览已更新最低和美国折算，详情仍为12月27日汇率，最高沿用该日期。不是新官价。",
+          "price_at": "2026-12-22",
+          "fx_date": "2026-12-28"
         }
       ],
       "official_high": [
