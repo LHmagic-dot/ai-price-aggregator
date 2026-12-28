@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T03:44:19+08:00",
+  "checked_at": "2026-12-29T04:14:19+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -995,29 +995,29 @@
       "official": null,
       "official_reference": {
         "amount": 10,
-        "us_cny": 66.9,
+        "us_cny": 66.86,
         "currency": "USD",
         "period": "month",
-        "checked_at": "2026-12-28T11:44:06+08:00",
-        "fx_date": "2026-12-27",
+        "checked_at": "2026-12-29T04:14:19+08:00",
+        "fx_date": "2026-12-28",
         "url": "https://github.com/features/copilot/plans",
-        "scope": "GitHub官网12月28日确认Copilot Pro $10/人/月，按12月27日美元折算基准约6.6903换算66.90元；无统一同档全球地区上下限。",
+        "scope": "GitHub官网12月29日直接复核Copilot Pro $10/人/月，12月28日美元折算基准约6.6857；无统一同档全球地区上下限。",
         "us_note": "$10/人/月"
       },
       "sites": {
         "aiprice.club": {
-          "low": 74,
+          "low": 72,
           "high": null,
-          "scope": "14:07来源分类及代充起价¥74；14:26定时巡检15条可见报价，0条明确同档标准月付。分类低价不可比较，不纳入曲线。",
+          "scope": "03:21来源分类及代充起价¥72；03:51实际巡检21条可见报价，0条明确标准Pro月付；分类底价不可比较，不入曲线。",
           "comparable": false,
-          "source_at": "2026-12-27T14:07:00+08:00",
-          "checked_at": "2026-12-27T14:26:28+08:00",
+          "source_at": "2026-12-29T03:21:00+08:00",
+          "checked_at": "2026-12-29T03:51:40+08:00",
           "url": "https://aiprice.club/market/category/copilot",
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "相关分类，非精确商品",
           "high_comparable": false,
-          "previous_low": 86,
-          "audit_run": "https://github.com/LHmagic-dot/ai-price-aggregator/actions/runs/52068695981"
+          "previous_low": 74,
+          "audit_run": "https://github.com/LHmagic-dot/ai-price-aggregator/actions/runs/52372666936"
         },
         "priceai.cc": {
           "low": null,
@@ -1040,8 +1040,8 @@
           "link_status": "无对应链接"
         }
       },
-      "audit_checked_at": "2026-12-27T00:11:40+08:00",
-      "audit_status": "23:48分类新快照仍无标准Pro明确月付；官方$10/人/月复核一致。",
+      "audit_checked_at": "2026-12-29T04:14:19+08:00",
+      "audit_status": "最新分类观察仍无明确标准Pro月付同规格；美国官方$10/人/月独立复核一致。",
       "official_status": "官网单用户Pro $10/月为美国参考价；缺全球地区极值"
     },
     "muse-acct": {
@@ -1353,13 +1353,13 @@
       "official_status": "团队席位、拼车非相同的个人订阅，时长权益不一",
       "official_reference": {
         "amount": 25,
-        "us_cny": 167.26,
+        "us_cny": 167.14,
         "currency": "USD",
         "period": "month",
-        "checked_at": "2026-12-28T11:44:06+08:00",
-        "fx_date": "2026-12-27",
+        "checked_at": "2026-12-29T04:14:19+08:00",
+        "fx_date": "2026-12-28",
         "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
-        "scope": "OpenAI官网12月28日确认Business标准席位按月25美元/人（年付20美元/人/月另计），按12月27日美元折算基准约6.6903换算167.26元；非共享拼车，无统一跨地区极值。",
+        "scope": "OpenAI官网12月29日直接复核Business Standard按月$25/人，年度计费$20/人/月为另一计费周期；12月28日美元折算基准约6.6857；非共享拼车，未核实全球地区极值。",
         "us_note": "$25 标准席/月"
       }
     },
@@ -1524,7 +1524,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-29T03:44:19+08:00",
+  "official_checked_at": "2026-12-29T04:14:19+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 9,
@@ -3794,6 +3794,15 @@
           "scope": "GitHub官网12月28日确认Copilot Pro $10/人/月，按12月27日美元折算基准约6.6903换算66.90元；无统一同档全球地区上下限。",
           "price_at": "2026-12-28T11:44:06+08:00",
           "fx_date": "2026-12-27"
+        },
+        {
+          "at": "2026-12-28T00:00:00+08:00",
+          "value": 66.86,
+          "source": "美国官方",
+          "url": "https://github.com/features/copilot/plans",
+          "scope": "GitHub官网12月29日直接复核Copilot Pro $10/人/月，12月28日美元折算基准约6.6857；无统一同档全球地区上下限。",
+          "price_at": "2026-12-29T04:14:19+08:00",
+          "fx_date": "2026-12-28"
         }
       ]
     },
@@ -3834,6 +3843,15 @@
           "scope": "OpenAI官网12月28日确认Business标准席位按月25美元/人（年付20美元/人/月另计），按12月27日美元折算基准约6.6903换算167.26元；非共享拼车，无统一跨地区极值。",
           "price_at": "2026-12-28T11:44:06+08:00",
           "fx_date": "2026-12-27"
+        },
+        {
+          "at": "2026-12-28T00:00:00+08:00",
+          "value": 167.14,
+          "source": "美国官方",
+          "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
+          "scope": "OpenAI官网12月29日直接复核Business Standard按月$25/人，年度计费$20/人/月为另一计费周期；12月28日美元折算基准约6.6857；非共享拼车，未核实全球地区极值。",
+          "price_at": "2026-12-29T04:14:19+08:00",
+          "fx_date": "2026-12-28"
         }
       ]
     }
