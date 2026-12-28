@@ -16,6 +16,7 @@ on:
       - 'collector/playwright_audit.py'
       - 'collector/price_history.py'
       - 'collector/verify_live.py'
+      - 'collector/ensure_chromium.sh'
       - 'collector/verify_open_tab.py'
       - 'collector/verify_dom.cjs'
       - 'public/index.html'
@@ -74,8 +75,7 @@ jobs:
       - name: Install Chromium for a due page or regression
         if: steps.plan.outputs.needs_browser == 'true' || github.event_name == 'push'
         run: |
-          python -m pip install 'playwright==1.55.0'
-          python -m playwright install --with-deps chromium
+          bash collector/ensure_chromium.sh
       - name: Verify price evidence and one-minute refresh in isolated browser fixtures
         if: github.event_name == 'push'
         run: |
@@ -168,8 +168,7 @@ jobs:
           path: ~/.cache/ms-playwright
           key: chromium-ubuntu-24.04-playwright-1.55.0
       - run: |
-          python -m pip install 'playwright==1.55.0'
-          python -m playwright install --with-deps chromium
+          bash collector/ensure_chromium.sh
       - name: Wait for Pages and verify all rendered numbers and curve labels
         run: python collector/verify_live.py --expect-local --browser
       - uses: actions/upload-artifact@v4
