@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T01:45:00+08:00",
+  "checked_at": "2026-12-29T02:44:18+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -638,30 +638,31 @@
     },
     "grok-plus": {
       "official": {
-        "low": 53.52,
+        "low": 53.49,
         "high": null,
-        "us": 53.52,
+        "us": 53.49,
         "low_region": "美国网页",
         "high_region": "待核实",
         "us_dollars": 8,
         "high_age_days": null,
-        "price_date": "2026-12-22",
-        "fx_date": "2026-12-27",
+        "price_date": "2026-10-13",
+        "fx_date": "2026-12-28",
         "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
-        "scope": "当前Grok Plus网页官价$8/月于12月28日直接官网确认；地区总览12月27日汇率折算53.52元，原地区记录10/13，详情仍为12月26日汇率。新版无对应iOS内购，旧SuperGrok Lite不纳入当前最高；同档最高仍未核实。",
-        "us_verified_at": "2026-12-28T10:44:05+08:00",
+        "scope": "Grok Plus官网当前$8/月已直接复核；地区总览12月28日汇率折算53.49元，原网页价记录10/13，详情仍为12月27日汇率。新版无对应iOS内购，旧SuperGrok Lite不得纳入新版最高；同档最高未核实。",
+        "us_verified_at": "2026-12-29T02:44:18+08:00",
         "us_official_source": "https://grok.com/pricing",
-        "overview_checked_at": "2026-12-28T10:44:05+08:00",
-        "overview_fx_date": "2026-12-27",
+        "overview_checked_at": "2026-12-29T02:44:18+08:00",
+        "overview_fx_date": "2026-12-28",
         "legacy_high": 97.2,
         "legacy_high_region": "哥伦比亚 iOS",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
-        "low_source_note": "总览该档原记录10/13；美国$8月费12月28日直接官网确认，总览12月27日汇率折算53.52元；详情汇率仍26日，旧iOS价不重算。",
+        "low_source_note": "新版官网$8/月；地区总览12月28日折算53.49元，原网页记录10/13；详情为12月27日汇率，仅一个新版网页样本，不把旧iOS价格作为新档最高。",
         "legacy_high_fx_date": "2026-12-23",
-        "low_fx_date": "2026-12-27",
-        "us_fx_date": "2026-12-27",
-        "us_fx_reference": "2026-12-27公开美元折算基准约6.6903；美国官网原币月费独立核实。",
-        "low_native": "USD8"
+        "low_fx_date": "2026-12-28",
+        "us_fx_date": "2026-12-28",
+        "us_fx_reference": "2026-12-28公开美元折算基准约6.6857；官网独立复核$8月费。",
+        "low_native": "USD8",
+        "legacy_high_price_date": "2026-12-22"
       },
       "sites": {
         "priceai.cc": {
@@ -1520,7 +1521,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-29T01:45:00+08:00",
+  "official_checked_at": "2026-12-29T02:44:18+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 9,
@@ -3360,6 +3361,15 @@
           "scope": "当前Grok Plus网页官价$8/月于12月28日直接官网确认；地区总览12月27日汇率折算53.52元，原地区记录10/13，详情仍为12月26日汇率。新版无对应iOS内购，旧SuperGrok Lite不纳入当前最高；同档最高仍未核实。",
           "price_at": "2026-12-22",
           "fx_date": "2026-12-27"
+        },
+        {
+          "at": "2026-12-28T00:00:00+08:00",
+          "value": 53.49,
+          "source": "美国网页",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
+          "scope": "Grok Plus官网当前$8/月已直接复核；地区总览12月28日汇率折算53.49元，原网页价记录10/13，详情仍为12月27日汇率。新版无对应iOS内购，旧SuperGrok Lite不得纳入新版最高；同档最高未核实。",
+          "price_at": "2026-10-13",
+          "fx_date": "2026-12-28"
         }
       ],
       "official_us": [
@@ -3398,19 +3408,18 @@
           "scope": "当前Grok Plus网页官价$8/月于12月28日直接官网确认；地区总览12月27日汇率折算53.52元，原地区记录10/13，详情仍为12月26日汇率。新版无对应iOS内购，旧SuperGrok Lite不纳入当前最高；同档最高仍未核实。",
           "price_at": "2026-12-22",
           "fx_date": "2026-12-27"
-        }
-      ],
-      "official_high": [
+        },
         {
-          "at": "2026-12-23T00:00:00+08:00",
-          "value": 97.2,
-          "source": "哥伦比亚 iOS",
+          "at": "2026-12-28T00:00:00+08:00",
+          "value": 53.49,
+          "source": "美国",
           "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
-          "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。",
-          "price_at": "2026-12-22",
-          "fx_date": "2026-12-23"
+          "scope": "Grok Plus官网当前$8/月已直接复核；地区总览12月28日汇率折算53.49元，原网页价记录10/13，详情仍为12月27日汇率。新版无对应iOS内购，旧SuperGrok Lite不得纳入新版最高；同档最高未核实。",
+          "price_at": "2026-10-13",
+          "fx_date": "2026-12-28"
         }
       ],
+      "official_high": [],
       "merchant_low": [
         {
           "at": "2026-12-24T12:18:00+08:00",
@@ -3878,6 +3887,19 @@
       "series": "merchant_low",
       "reason": "该历史报价仅保到账，不能进入同质保商家低价曲线。",
       "retracted_at": "2026-12-28T12:23:27+08:00"
+    },
+    {
+      "at": "2026-12-23T00:00:00+08:00",
+      "value": 97.2,
+      "source": "哥伦比亚 iOS",
+      "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
+      "scope": "来源收录的网页/iOS地区价格折算；不是全球每个国家全覆盖。部分高价行较旧。",
+      "price_at": "2026-12-22",
+      "fx_date": "2026-12-23",
+      "sku": "grok-plus",
+      "series": "official_high",
+      "reason": "来源明确为旧SuperGrok Lite iOS，非当前8美元Grok Plus同档；保存历史证据，不纳入新版曲线。",
+      "retracted_at": "2026-12-29T02:44:18+08:00"
     }
   ],
   "history_review_at": "2026-12-28T12:23:27+08:00"
