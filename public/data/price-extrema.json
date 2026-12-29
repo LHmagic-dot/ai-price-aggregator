@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T18:45:00+08:00",
+  "checked_at": "2026-12-29T19:21:18+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
@@ -127,12 +127,12 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 580,
+          "low": 580.0,
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
           "comparable": true,
-          "source_at": "2026-12-29T13:22:00+08:00",
-          "checked_at": "2026-12-29T13:31:42+08:00",
+          "source_at": "2026-12-29T19:12:00+08:00",
+          "checked_at": "2026-12-29T19:21:18+08:00",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -2227,7 +2227,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 133.83,
           "source": "美国",
-          "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+          "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；菲律宾网页PHP982.14为地区页参考，哥伦比亚App Store COP99900和美国网页$20已于当天08:45由官方来源直接核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -2283,7 +2283,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 196.13,
           "source": "哥伦比亚",
-          "url": "https://apps.apple.com/co/app/chatgpt/id6448311069",
+          "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；菲律宾网页PHP982.14为地区页参考，哥伦比亚App Store COP99900和美国网页$20已于当天08:45由官方来源直接核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -2340,7 +2340,7 @@
         {
           "at": "2026-12-29T00:00:00+08:00",
           "value": 569.35,
-          "source": "智利网页地区公开参考",
+          "source": "智利网页",
           "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；智利网页CLP86364.78为地区页参考，挪威App Store NOK1190和美国网页$100已于当天06:44由官方来源直接核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
@@ -2396,8 +2396,8 @@
         {
           "at": "2026-12-29T00:00:00+08:00",
           "value": 669.16,
-          "source": "美国官网",
-          "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；智利网页CLP86364.78为地区页参考，挪威App Store NOK1190和美国网页$100已于当天06:44由官方来源直接核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -2453,7 +2453,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 800.53,
           "source": "挪威 iOS",
-          "url": "https://apps.apple.com/no/app/chatgpt/id6448311069",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；智利网页CLP86364.78为地区页参考，挪威App Store NOK1190和美国网页$100已于当天06:44由官方来源直接核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -2461,12 +2461,12 @@
       ],
       "merchant_low": [
         {
-          "at": "2026-12-29T13:22:00+08:00",
-          "value": 580,
+          "at": "2026-12-29T19:12:00+08:00",
+          "value": 580.0,
           "source": "aiprice.club",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
-          "price_at": "2026-12-29T13:22:00+08:00",
+          "price_at": "2026-12-29T19:12:00+08:00",
           "fx_date": null
         }
       ]
@@ -2578,7 +2578,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 1338.32,
           "source": "美国",
-          "url": "https://apps.apple.com/us/app/chatgpt/id6448311069",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；菲律宾网页PHP8919.64为地区页参考，哥伦比亚App Store COP999900和美国App Store $200已于当天07:45由官方来源直接核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -2634,7 +2634,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 1963.04,
           "source": "哥伦比亚",
-          "url": "https://apps.apple.com/co/app/chatgpt/id6448311069",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；菲律宾网页PHP8919.64为地区页参考，哥伦比亚App Store COP999900和美国App Store $200已于当天07:45由官方来源直接核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -2759,7 +2759,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 133.83,
           "source": "美国",
-          "url": "https://claude.com/pricing",
+          "url": "https://priceai.cc/official-prices/claude__pro-monthly",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；巴基斯坦iOS PKR4900为地区页参考，哥伦比亚App Store COP99900和美国网页$20已于当天09:45由官方来源直接核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -2815,7 +2815,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 196.13,
           "source": "哥伦比亚 iOS",
-          "url": "https://apps.apple.com/co/app/claude-by-anthropic/id6473753684",
+          "url": "https://priceai.cc/official-prices/claude__pro-monthly",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；巴基斯坦iOS PKR4900为地区页参考，哥伦比亚App Store COP99900和美国网页$20已于当天09:45由官方来源直接核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -2929,7 +2929,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 669.16,
           "source": "美国",
-          "url": "https://claude.com/pricing",
+          "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；新西兰网页NZD173.91为地区页参考，哥伦比亚App Store COP599900和美国网页$100已于当天09:45由官方来源直接核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -2985,7 +2985,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 1177.75,
           "source": "哥伦比亚 iOS",
-          "url": "https://apps.apple.com/co/app/claude-by-anthropic/id6473753684",
+          "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；新西兰网页NZD173.91为地区页参考，哥伦比亚App Store COP599900和美国网页$100已于当天09:45由官方来源直接核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -3386,8 +3386,8 @@
           "value": 801.98,
           "source": "玻利维亚网页",
           "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
-          "scope": "有限直接核对同档公开地区价；12月22日原币标价记录，12月28日汇率重算，非当日新官价。美国$199.99月费12月29日直接官网核实。",
-          "price_at": "2026-12-22",
+          "scope": "12月29日地区记录刷新；Google One官方地区价格文件分别确认玻利维亚Ultra 200月付BOB1399.99及肯尼亚同档KES37000；Google官网确认美国Ultra 20x $199.99/月。按12月28日汇率折算，原币及人民币均未变化；有限地区参考，非全球全面报价。",
+          "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
         },
         {
@@ -3442,8 +3442,8 @@
           "value": 1337.07,
           "source": "美国",
           "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
-          "scope": "有限直接核对同档公开地区价；12月22日原币标价记录，12月28日汇率重算，非当日新官价。美国$199.99月费12月29日直接官网核实。",
-          "price_at": "2026-12-22",
+          "scope": "12月29日地区记录刷新；Google One官方地区价格文件分别确认玻利维亚Ultra 200月付BOB1399.99及肯尼亚同档KES37000；Google官网确认美国Ultra 20x $199.99/月。按12月28日汇率折算，原币及人民币均未变化；有限地区参考，非全球全面报价。",
+          "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
         },
         {
@@ -3507,8 +3507,8 @@
           "value": 1902.56,
           "source": "肯尼亚网页",
           "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
-          "scope": "有限直接核对同档公开地区价；12月22日原币标价记录，12月28日汇率重算，非当日新官价。美国$199.99月费12月29日直接官网核实。",
-          "price_at": "2026-12-22",
+          "scope": "12月29日地区记录刷新；Google One官方地区价格文件分别确认玻利维亚Ultra 200月付BOB1399.99及肯尼亚同档KES37000；Google官网确认美国Ultra 20x $199.99/月。按12月28日汇率折算，原币及人民币均未变化；有限地区参考，非全球全面报价。",
+          "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
         },
         {
