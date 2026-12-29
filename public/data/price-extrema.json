@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T17:45:00+08:00",
+  "checked_at": "2026-12-29T18:45:00+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
@@ -333,31 +333,31 @@
     },
     "claude-max-5x": {
       "official": {
-        "low": 626.82,
-        "high": 1178.71,
-        "us": 668.57,
+        "low": 625.77,
+        "high": 1177.75,
+        "us": 669.16,
         "low_region": "新西兰网页",
         "high_region": "哥伦比亚 iOS",
         "us_dollars": 100,
         "high_age_days": null,
         "price_date": "2026-12-29",
-        "fx_date": "2026-12-28",
+        "fx_date": "2026-12-29",
         "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
-        "scope": "12月29日公开地区记录已刷新；新西兰网页NZD173.91为地区页参考，哥伦比亚iOS Claude Max月付COP599900与Anthropic官网Max 5x $100/月当天直接复核；12月28日汇率折算，原币及人民币均未改变。有限地区参考，非全球全面报价。",
+        "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；新西兰网页NZD173.91为地区页参考，哥伦比亚App Store COP599900和美国网页$100已于当天09:45由官方来源直接核实。有限地区报价，不代表全球完整覆盖。",
         "us_verified_at": "2026-12-29T09:45:00+08:00",
         "us_official_source": "https://claude.com/pricing",
-        "overview_checked_at": "2026-12-29T10:45:00+08:00",
-        "overview_fx_date": "2026-12-28",
+        "overview_checked_at": "2026-12-29T18:45:00+08:00",
+        "overview_fx_date": "2026-12-29",
         "high_checked_at": "2026-12-29T09:45:00+08:00",
-        "high_source_note": "12月29日官方App Store复核哥伦比亚Claude Max月付COP599900，按12月28日汇率折算1178.71元。",
-        "low_fx_date": "2026-12-28",
-        "high_fx_date": "2026-12-28",
-        "us_fx_date": "2026-12-28",
-        "us_fx_reference": "12月28日美元公开折算约6.6857；Anthropic官网直接核实Max 5x $100月付。",
+        "high_source_note": "12月29日09:45官方App Store核实COP599900；18:45地区参考显示按12月29日汇率折算1177.75元。",
+        "low_fx_date": "2026-12-29",
+        "high_fx_date": "2026-12-29",
+        "us_fx_date": "2026-12-29",
+        "us_fx_reference": "12月29日公开汇率折算约6.6916；美国Max5x $100月付原价由Anthropic官网当天09:45核实。",
         "low_native": "NZD173.91",
         "high_native": "COP599900",
         "high_official_source": "https://apps.apple.com/co/app/claude-by-anthropic/id6473753684",
-        "low_source_note": "12月29日地区页新西兰网页NZD173.91折626.82元，未独立获取当地结账价。"
+        "low_source_note": "12月29日地区参考NZD173.91，按当日汇率折算625.77元；未独立获取当地结账价格。"
       },
       "sites": {
         "priceai.cc": {
@@ -1583,7 +1583,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-29T17:45:00+08:00",
+  "official_checked_at": "2026-12-29T18:45:00+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 5,
@@ -2871,12 +2871,12 @@
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
-          "value": 626.82,
+          "value": 625.77,
           "source": "新西兰网页",
           "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
-          "scope": "12月29日公开地区记录已刷新；新西兰网页NZD173.91为地区页参考，哥伦比亚iOS Claude Max月付COP599900与Anthropic官网Max 5x $100/月当天直接复核；12月28日汇率折算，原币及人民币均未改变。有限地区参考，非全球全面报价。",
+          "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；新西兰网页NZD173.91为地区页参考，哥伦比亚App Store COP599900和美国网页$100已于当天09:45由官方来源直接核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
-          "fx_date": "2026-12-28"
+          "fx_date": "2026-12-29"
         }
       ],
       "official_us": [
@@ -2927,12 +2927,12 @@
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
-          "value": 668.57,
+          "value": 669.16,
           "source": "美国",
           "url": "https://claude.com/pricing",
-          "scope": "12月29日公开地区记录已刷新；新西兰网页NZD173.91为地区页参考，哥伦比亚iOS Claude Max月付COP599900与Anthropic官网Max 5x $100/月当天直接复核；12月28日汇率折算，原币及人民币均未改变。有限地区参考，非全球全面报价。",
+          "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；新西兰网页NZD173.91为地区页参考，哥伦比亚App Store COP599900和美国网页$100已于当天09:45由官方来源直接核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
-          "fx_date": "2026-12-28"
+          "fx_date": "2026-12-29"
         }
       ],
       "official_high": [
@@ -2983,12 +2983,12 @@
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
-          "value": 1178.71,
+          "value": 1177.75,
           "source": "哥伦比亚 iOS",
           "url": "https://apps.apple.com/co/app/claude-by-anthropic/id6473753684",
-          "scope": "12月29日公开地区记录已刷新；新西兰网页NZD173.91为地区页参考，哥伦比亚iOS Claude Max月付COP599900与Anthropic官网Max 5x $100/月当天直接复核；12月28日汇率折算，原币及人民币均未改变。有限地区参考，非全球全面报价。",
+          "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；新西兰网页NZD173.91为地区页参考，哥伦比亚App Store COP599900和美国网页$100已于当天09:45由官方来源直接核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
-          "fx_date": "2026-12-28"
+          "fx_date": "2026-12-29"
         }
       ]
     },
