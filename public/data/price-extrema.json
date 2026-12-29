@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-30T01:15:00+08:00",
+  "checked_at": "2026-12-30T01:45:00+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
@@ -1414,14 +1414,15 @@
       "official_status": "团队席位、拼车非相同的个人订阅，时长权益不一",
       "official_reference": {
         "amount": 25,
-        "us_cny": 167.14,
+        "us_cny": 167.29,
         "currency": "USD",
         "period": "month",
-        "checked_at": "2026-12-29T04:14:19+08:00",
-        "fx_date": "2026-12-28",
+        "checked_at": "2026-12-30T01:45:00+08:00",
+        "fx_date": "2026-12-29",
         "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
-        "scope": "OpenAI官网12月29日直接复核Business Standard按月$25/人，年度计费$20/人/月为另一计费周期；12月28日美元折算基准约6.6857；非共享拼车，未核实全球地区极值。",
-        "us_note": "$25 标准席/月"
+        "scope": "OpenAI官网12月30日核实Business Standard按月$25/人，年度计费$20/人/月与Premium月付$125/人均是不同周期或档位；按12月29日公开美元折算基准6.6916换算167.29元。官方独立工作区不等于共享拼车，地区极值未核实。",
+        "us_note": "$25 标准席/月",
+        "fx_reference_url": "https://priceai.cc/official-prices/grok__supergrok-plus"
       }
     },
     "gpt-plus-daily": {
@@ -1585,7 +1586,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-30T01:15:00+08:00",
+  "official_checked_at": "2026-12-30T01:45:00+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 5,
@@ -4128,6 +4129,15 @@
           "scope": "OpenAI官网12月29日直接复核Business Standard按月$25/人，年度计费$20/人/月为另一计费周期；12月28日美元折算基准约6.6857；非共享拼车，未核实全球地区极值。",
           "price_at": "2026-12-29T04:14:19+08:00",
           "fx_date": "2026-12-28"
+        },
+        {
+          "at": "2026-12-29T00:00:00+08:00",
+          "value": 167.29,
+          "source": "美国官方",
+          "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
+          "scope": "OpenAI官网12月30日核实Business Standard按月$25/人，年度计费$20/人/月与Premium月付$125/人均是不同周期或档位；按12月29日公开美元折算基准6.6916换算167.29元。官方独立工作区不等于共享拼车，地区极值未核实。",
+          "price_at": "2026-12-30T01:45:00+08:00",
+          "fx_date": "2026-12-29"
         }
       ]
     }
