@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-30T00:45:00+08:00",
+  "checked_at": "2026-12-30T01:06:46+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
@@ -127,12 +127,12 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 580,
+          "low": 580.0,
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
           "comparable": true,
-          "source_at": "2026-12-29T22:27:00+08:00",
-          "checked_at": "2026-12-29T22:46:34+08:00",
+          "source_at": "2026-12-30T01:03:00+08:00",
+          "checked_at": "2026-12-30T01:06:46+08:00",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -2469,6 +2469,15 @@
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
           "price_at": "2026-12-29T22:27:00+08:00",
           "fx_date": null
+        },
+        {
+          "at": "2026-12-30T01:03:00+08:00",
+          "value": 580.0,
+          "source": "aiprice.club",
+          "url": "https://aiprice.club/market/category/gpt-pro-100",
+          "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
+          "price_at": "2026-12-30T01:03:00+08:00",
+          "fx_date": null
         }
       ]
     },
@@ -3565,7 +3574,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 53.53,
           "source": "美国网页",
-          "url": "https://grok.com/pricing",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
           "scope": "Grok Plus官网$8/月于12月29日02:44直接核实；原地区网页记录10/13。按同一公开地区参考12月29日美元换算（Grok Super $100≈669.16元）计算，12月30日00:45地区详情暂不可读，未核得新地区原价。仅现有美国网页参考；旧Lite iOS不纳入新版最高。",
           "price_at": "2026-10-13",
           "fx_date": "2026-12-29"
@@ -3621,7 +3630,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 53.53,
           "source": "美国",
-          "url": "https://grok.com/pricing",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
           "scope": "Grok Plus官网$8/月于12月29日02:44直接核实；原地区网页记录10/13。按同一公开地区参考12月29日美元换算（Grok Super $100≈669.16元）计算，12月30日00:45地区详情暂不可读，未核得新地区原价。仅现有美国网页参考；旧Lite iOS不纳入新版最高。",
           "price_at": "2026-10-13",
           "fx_date": "2026-12-29"
@@ -3882,9 +3891,9 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 669.16,
           "source": "美国网页",
-          "url": "https://grok.com/pricing",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
           "scope": "12月29日同档地区参考，美国官网$100/月已于04:44直接核实；哥伦比亚X Super COP499900与官方App Store公开快照一致（快照约2天前）。23:45按12月29日公开地区汇率更新，原币未变；有限地区参考，不含税费。",
-          "price_at": "2026-10-13",
+          "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
         }
       ],
@@ -3937,10 +3946,10 @@
         {
           "at": "2026-12-29T00:00:00+08:00",
           "value": 669.16,
-          "source": "美国官网",
-          "url": "https://grok.com/pricing",
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
           "scope": "12月29日同档地区参考，美国官网$100/月已于04:44直接核实；哥伦比亚X Super COP499900与官方App Store公开快照一致（快照约2天前）。23:45按12月29日公开地区汇率更新，原币未变；有限地区参考，不含税费。",
-          "price_at": "2026-12-29T04:44:17+08:00",
+          "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
         }
       ],
@@ -3985,7 +3994,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 981.42,
           "source": "哥伦比亚 iOS",
-          "url": "https://apps.apple.com/co/app/grok-build/id6767085653",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
           "scope": "12月29日同档地区参考，美国官网$100/月已于04:44直接核实；哥伦比亚X Super COP499900与官方App Store公开快照一致（快照约2天前）。23:45按12月29日公开地区汇率更新，原币未变；有限地区参考，不含税费。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
