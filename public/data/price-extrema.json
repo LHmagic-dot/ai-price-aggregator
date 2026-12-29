@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T19:21:18+08:00",
+  "checked_at": "2026-12-29T19:45:00+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
@@ -127,7 +127,7 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 580.0,
+          "low": 580,
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
           "comparable": true,
@@ -414,32 +414,32 @@
     },
     "gemini-pro": {
       "official": {
-        "low": 80.19,
-        "high": 190.26,
-        "us": 133.65,
+        "low": 80.12,
+        "high": 190.25,
+        "us": 133.77,
         "low_region": "玻利维亚网页",
         "high_region": "肯尼亚网页",
         "us_dollars": 19.99,
         "high_age_days": null,
         "price_date": "2026-12-29",
-        "fx_date": "2026-12-28",
+        "fx_date": "2026-12-29",
         "url": "https://priceai.cc/official-prices/gemini__ai-pro",
-        "scope": "12月29日地区页公开记录刷新；Google官方价格依据链接直接核对玻利维亚BOB139.99、肯尼亚KES3700同档月费，Google官网美区$19.99；12月28日汇率折算，原币与人民币未变。有限地区参考，非全球全面报价。",
+        "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；玻利维亚BOB139.99、肯尼亚KES3700和美国网页$19.99已于当天11:45由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
         "us_verified_at": "2026-12-29T11:45:00+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-29T11:45:00+08:00",
-        "overview_fx_date": "2026-12-28",
+        "overview_checked_at": "2026-12-29T19:45:00+08:00",
+        "overview_fx_date": "2026-12-29",
         "high_checked_at": "2026-12-29T11:45:00+08:00",
-        "high_source_note": "12月29日从地区页公开价格依据直达Google官方KE价格文件，AI Pro月付KES3700按12月28日汇率折190.26元。",
-        "low_fx_date": "2026-12-28",
-        "high_fx_date": "2026-12-28",
-        "us_fx_date": "2026-12-28",
-        "us_fx_reference": "12月28日美元公开折算约6.6857；Google官网直接核实AI Pro月付$19.99。",
+        "high_source_note": "12月29日11:45官方KE价格核实KES3700；19:45地区参考显示按12月29日汇率折算190.25元。",
+        "low_fx_date": "2026-12-29",
+        "high_fx_date": "2026-12-29",
+        "us_fx_date": "2026-12-29",
+        "us_fx_reference": "12月29日公开汇率折算约6.6916；Google官网AI Pro $19.99月付原价当天11:45核实。",
         "low_native": "BOB139.99",
         "high_native": "KES3700",
         "low_official_source": "https://one.google.com/intl/ALL_bo/about/feeds/pricing_2026_11_16.json",
         "high_official_source": "https://one.google.com/intl/ALL_ke/about/feeds/pricing_2026_11_16.json",
-        "low_source_note": "12月29日从地区页公开价格依据直达Google官方BO价格文件，AI Pro月付BOB139.99按12月28日汇率折80.19元。"
+        "low_source_note": "12月29日11:45官方BO价格核实BOB139.99，按当日汇率折算80.12元。"
       },
       "sites": {
         "priceai.cc": {
@@ -1583,7 +1583,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-29T18:45:00+08:00",
+  "official_checked_at": "2026-12-29T19:45:00+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 5,
@@ -2462,7 +2462,7 @@
       "merchant_low": [
         {
           "at": "2026-12-29T19:12:00+08:00",
-          "value": 580.0,
+          "value": 580,
           "source": "aiprice.club",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
@@ -3041,12 +3041,12 @@
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
-          "value": 80.19,
+          "value": 80.12,
           "source": "玻利维亚网页",
           "url": "https://one.google.com/intl/ALL_bo/about/feeds/pricing_2026_11_16.json",
-          "scope": "12月29日地区页公开记录刷新；Google官方价格依据链接直接核对玻利维亚BOB139.99、肯尼亚KES3700同档月费，Google官网美区$19.99；12月28日汇率折算，原币与人民币未变。有限地区参考，非全球全面报价。",
+          "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；玻利维亚BOB139.99、肯尼亚KES3700和美国网页$19.99已于当天11:45由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
-          "fx_date": "2026-12-28"
+          "fx_date": "2026-12-29"
         }
       ],
       "official_us": [
@@ -3097,12 +3097,12 @@
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
-          "value": 133.65,
+          "value": 133.77,
           "source": "美国",
           "url": "https://gemini.google/subscriptions/",
-          "scope": "12月29日地区页公开记录刷新；Google官方价格依据链接直接核对玻利维亚BOB139.99、肯尼亚KES3700同档月费，Google官网美区$19.99；12月28日汇率折算，原币与人民币未变。有限地区参考，非全球全面报价。",
+          "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；玻利维亚BOB139.99、肯尼亚KES3700和美国网页$19.99已于当天11:45由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
-          "fx_date": "2026-12-28"
+          "fx_date": "2026-12-29"
         }
       ],
       "official_high": [
@@ -3153,12 +3153,12 @@
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
-          "value": 190.26,
+          "value": 190.25,
           "source": "肯尼亚网页",
           "url": "https://one.google.com/intl/ALL_ke/about/feeds/pricing_2026_11_16.json",
-          "scope": "12月29日地区页公开记录刷新；Google官方价格依据链接直接核对玻利维亚BOB139.99、肯尼亚KES3700同档月费，Google官网美区$19.99；12月28日汇率折算，原币与人民币未变。有限地区参考，非全球全面报价。",
+          "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；玻利维亚BOB139.99、肯尼亚KES3700和美国网页$19.99已于当天11:45由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
-          "fx_date": "2026-12-28"
+          "fx_date": "2026-12-29"
         }
       ],
       "merchant_low": [
