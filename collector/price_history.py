@@ -38,9 +38,9 @@ def anchors(row,valid_high_sources=None,sku=None):
         for site in SITES:
             v=row.get("sites",{}).get(site) or {}
             if v.get(flag) is not True:continue
-            if sku in {"gemini-ultra-5x","gemini-ultra-20x"} and v.get("warranty_scope" if field=="low" else "high_warranty_scope")!="subscription_28d_plus":continue
+            if sku in {"gpt-plus-recharge","gpt-pro-5x","gpt-pro-20x","claude-pro","claude-max-5x","gemini-pro","gemini-ultra-5x","gemini-ultra-20x","grok-plus","grok-premium","grok-super","github-copilot-pro"} and v.get("warranty_scope" if field=="low" else "high_warranty_scope")!="subscription_28d_plus":continue
             if field=="high" and valid_high_sources is not None and site not in valid_high_sources:continue
-            p=point(v.get(field),v.get(stamp),site,v.get("url"),v.get("scope"),v.get(stamp))
+            p=point(v.get(field),v.get(stamp),site,v.get("url"),v.get("high_note" if field=="high" else "scope") or v.get("scope"),v.get(stamp))
             if p:pts.append(p)
         if pts:
             result["merchant_"+field]=(min if field=="low" else max)(pts,key=lambda x:x["value"])
@@ -108,6 +108,8 @@ def self_test():
     assert [p["value"] for p in db["price_history"]["sku"]["merchant_low"]]==[101]
     ultra={"sites":{"aiprice.club":{"low":500,"comparable":True,"source_at":"2026-12-25T10:00:00+08:00","url":"https://aiprice.club/p/ultra"}}}
     assert "merchant_low" not in anchors(ultra,sku="gemini-ultra-5x")
+    assert "merchant_low" not in anchors(ultra,sku="grok-plus")
+    assert "merchant_low" not in anchors(ultra,sku="gpt-plus-recharge")
     ultra["sites"]["aiprice.club"]["warranty_scope"]="subscription_28d_plus"
     assert anchors(ultra,sku="gemini-ultra-5x")["merchant_low"]["value"]==500
     print("PASS: timestamped history, deduplication, exact retractions, valid older evidence preserved")

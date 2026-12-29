@@ -54,12 +54,13 @@ FULLSTAMP = re.compile(r"(20\d{2})[年/-](\d{1,2})[月/-](\d{1,2})日?\s+(\d{1,2
 HMDSTAMP = re.compile(r"(\d{1,2})月(\d{1,2})日\s*(\d{1,2}):(\d{2})\s*读取")
 MONTH = re.compile(r"月卡|月付|月度订阅|月订阅|每月|/\s*月|一个月|1\s*个?月|单月|30\s*天(?:订阅|月卡|会员)")
 WARRANTY_DURATION = re.compile(r"(?:质保|保修|售后|保障)\s*[:：]?\s*(?:全程|一个月|\d+\s*个?月|\d+\s*天)")
-STRICT_WARRANTY_SKUS = {"gemini-ultra-5x", "gemini-ultra-20x"}
+STRICT_WARRANTY_SKUS = set(TIERS)
+ULTRA_WARRANTY_FLOOR_SKUS = {"gemini-ultra-5x", "gemini-ultra-20x"}
 FULL_WARRANTY = re.compile(r"(?:订阅质保|会员质保|订阅保障|质保|保订阅)\s*[:：]?\s*(?:全程|一个月|1\s*个?月|(?:28|29|30|31)\s*天)|(?:全程|(?:28|29|30|31)\s*天|一个月|1\s*个?月)\s*(?:订阅质保|会员质保|订阅保障|质保)")
 WARRANTY_EXCLUSIONS = re.compile(r"保到账|仅到账|只保|无质保|无售后|不保|缺失|未注明|未知|不详")
 WARRANTY_SCOPE = "subscription_28d_plus"
 ROW_AGE = re.compile(r"(\d+)\s*(秒|分钟|小时|天)前")
-REJECT = re.compile(r"首月|优惠券|半价|试用|学生|教育|拼车|共享|车位|成品号|镜像|团队|企业|年卡|年付|季付|日抛|首登|保到账|仅保|不保|新人|首充|返现|补差|多档|缺货|售罄|\d\s*起|起价|约合|估算|\d\s*[-~～至]\s*\d|(?:[2-9]|\d{2,})\s*个?月",re.I)
+REJECT = re.compile(r"首月|优惠券|限时优惠|优惠价|\d+%\s*优惠|半价|试用|学生|教育|拼车|共享|车位|成品号|镜像|团队|企业|年卡|年付|季付|日抛|首登|保到账|仅保|不保|新人|首充|返现|补差|多档|缺货|售罄|\d\s*起|起价|约合|估算|\d\s*[-~～至]\s*\d|(?:[2-9]|\d{2,})\s*个?月",re.I)
 
 def iso(dt): return dt.isoformat(timespec="seconds")
 def number(s): return float(s.replace(",",""))
@@ -123,7 +124,7 @@ def strict_prices(rows,sku,require_row_time=False):
     for row in rows:
         t=" ".join(row.split())
         if len(t)>900 or REJECT.search(t) or not scoped(sku,t) or not monthly(t) or not fresh_row(t,require_row_time): continue
-        # Ultra prices often mix receipt-only and full subscription warranty.
+        # All comparable monthly prices must demonstrate full subscription warranty.
         # Require a separately stated monthly term and affirmative >=28-day/full-month warranty.
         if sku in STRICT_WARRANTY_SKUS and (WARRANTY_EXCLUSIONS.search(t) or not FULL_WARRANTY.search(t) or not monthly(FULL_WARRANTY.sub("",t))): continue
         if not re.search(r"有货|在售",t) or not re.search(r"代充|直充|充值",t): continue
@@ -170,6 +171,7 @@ def apply_low(node,price,stamp,at,site,sku=None):
     if sku in STRICT_WARRANTY_SKUS:
         node["warranty_scope"]=WARRANTY_SCOPE
         node["scope"]+="；已见明确同档月付及不少于28天或全月订阅质保"
+        node.pop("low_comparison_exclusion",None)
     return True
 
 def apply_high(node,entry,at,site):
@@ -183,6 +185,7 @@ def apply_high(node,entry,at,site):
     if entry.get("sku") in STRICT_WARRANTY_SKUS:
         node["high_warranty_scope"]=WARRANTY_SCOPE
         node["high_note"]+="；已见明确同档月付和不少于28天或全月订阅质保"
+        node.pop("high_comparison_exclusion",None)
     return True
 
 def robots(ctx,url,site):
@@ -266,7 +269,7 @@ def examine(browser,site,url,sku,at,noncommercial):
         results,stamp=summary(lines,site,at)
         out.update(status="summary_observed" if results else "link_verified_no_summary",summary=results,source_at=iso(stamp) if stamp else None)
         floor=results.get("topup_low") if site=="aiprice.club" else results.get("category_low")
-        if sku in STRICT_WARRANTY_SKUS and site=="aiprice.club":floor=results.get("warranty_28d_floor")
+        if sku in ULTRA_WARRANTY_FLOOR_SKUS and site=="aiprice.club":floor=results.get("warranty_28d_floor")
         out["source_published_counts"]=published_counts(lines,site)
         # A bounded initial-page sample; no paging through, merchant IDs, or raw row retention.
         rows=candidate_rows(p)
@@ -300,6 +303,11 @@ def examine(browser,site,url,sku,at,noncommercial):
     except Exception as exc:return dict(out,status="request_or_render_failed",error_type=type(exc).__name__),None
     finally:ctx.close()
 
+def comparable_value(v, field):
+    flag="comparable" if field=="low" else "high_comparable"
+    warranty="warranty_scope" if field=="low" else "high_warranty_scope"
+    return v.get(flag) is True and v.get(warranty)==WARRANTY_SCOPE and isinstance(v.get(field),(int,float)) and not isinstance(v.get(field),bool) and v[field]>0
+
 def coverage_paths(db):
     paths={}
     totals={"price_parser":0,"navigation_only":0,"missing_mapping":0}
@@ -319,29 +327,36 @@ def coverage_paths(db):
                 products.add(sku)
             totals[mode]+=1
             paths[sku][site]={"mode":mode,"reason":reason,
-                "low_verified":v.get("comparable") is True and isinstance(v.get("low"),(int,float)),
-                "high_verified":v.get("high_comparable") is True and isinstance(v.get("high"),(int,float))}
+                "low_verified":comparable_value(v,"low"),
+                "high_verified":comparable_value(v,"high")}
     return {"positions":sum(totals.values()),**totals,"price_parser_products":len(products),"by_product":paths}
 
 def stats(db):
     rows=list(db["rows"].values());db["audit"]={**db.get("audit",{}),
         "audited_products":len(rows),
         "verification_paths":coverage_paths(db),
-        "valid_merchant_low_products":sum(any(v.get("comparable") is True and isinstance(v.get("low"),(int,float)) for v in r["sites"].values()) for r in rows),
-        "merchant_high_observed_products":sum(any(v.get("high_comparable") is True and isinstance(v.get("high"),(int,float)) for v in r["sites"].values()) for r in rows),
+        "valid_merchant_low_products":sum(any(comparable_value(v,"low") for v in r["sites"].values()) for r in rows),
+        "merchant_high_observed_products":sum(any(comparable_value(v,"high") for v in r["sites"].values()) for r in rows),
         "official_low_high_us_products":sum(all(isinstance((r.get("official") or {}).get(k),(int,float)) for k in ("low","high","us")) for r in rows),
-        "all_three_sources_complete":sum(len(r["sites"])==3 and all(v.get("comparable") is True and v.get("high_comparable") is True and isinstance(v.get("low"),(int,float)) and isinstance(v.get("high"),(int,float)) for v in r["sites"].values()) for r in rows),
+        "all_three_sources_complete":sum(len(r["sites"])==3 and all(comparable_value(v,"low") and comparable_value(v,"high") for v in r["sites"].values()) for r in rows),
         "official_us_reference_products":sum(isinstance((r.get("official_reference") or {}).get("us_cny"),(int,float)) for r in rows),
         "by_source":{site:{"linked":sum(bool((r.get("sites",{}).get(site) or {}).get("url")) for r in rows),
-                           "comparable_low":sum(v.get("comparable") is True and isinstance(v.get("low"),(int,float)) for r in rows for v in [r.get("sites",{}).get(site) or {}]),
-                           "comparable_high":sum(v.get("high_comparable") is True and isinstance(v.get("high"),(int,float)) for r in rows for v in [r.get("sites",{}).get(site) or {}])} for site in HOSTS}
+                           "comparable_low":sum(comparable_value(v,"low") for r in rows for v in [r.get("sites",{}).get(site) or {}]),
+                           "comparable_high":sum(comparable_value(v,"high") for r in rows for v in [r.get("sites",{}).get(site) or {}])} for site in HOSTS}
     }
 
 def self_test():
     at=datetime(2026,12,24,11,tzinfo=CN)
     results,t=summary(["截至 2026年12月24日 10:40（北京时间）","按交付方式：成品号最低 ¥30，代充最低 ¥580，质保 28 天以上的最低 ¥600。"],"aiprice.club",at)
     assert results["topup_low"]==580 and results["warranty_28d_floor"]==600 and t.hour==10
-    assert strict_row(["有货 ChatGPT Pro 100刀 直充月卡 ¥580"],"gpt-pro-5x",580)
+    assert strict_row(["有货 ChatGPT Pro 100刀 直充月卡 订阅质保30天 ¥580"],"gpt-pro-5x",580)
+    for sku, title in (("gpt-plus-recharge","ChatGPT Plus"),("grok-plus","Grok Plus"),("claude-pro","Claude Pro"),("gpt-pro-20x","ChatGPT Pro 200刀")):
+        assert not strict_row([f"有货 {title} 直充月卡 ¥104"],sku,104)
+        assert not strict_row([f"有货 {title} 直充月卡 质保7天 ¥104"],sku,104)
+        assert strict_row([f"有货 {title} 直充月卡 订阅质保30天 ¥104"],sku,104)
+        assert not strict_row([f"有货 {title} 直充月卡 订阅质保30天 33%优惠 ¥104"],sku,104)
+    assert not comparable_value({"low":48,"comparable":True},"low")
+    assert comparable_value({"low":50,"comparable":True,"warranty_scope":WARRANTY_SCOPE},"low")
     for row in ("有货 ChatGPT Pro 200刀 直充月卡 ¥580","有货 ChatGPT Pro 100刀 首月 直充月卡 ¥580","缺货 ChatGPT Pro 100刀 直充月卡 ¥580","有货 ChatGPT Pro 100刀 代充 年付 ¥580","有货 ChatGPT Pro 100刀 代充月卡 ¥580起","有货 ChatGPT Pro 100刀 代充月卡 ¥580 仅保到账"):
         assert not strict_row([row],"gpt-pro-5x",580),row
     res,stamp=summary(["有货的最低价 ¥998 12月24日 09:15 读取"],"hmd.ngo",at);assert res["category_low"]==998 and stamp.hour==9
@@ -356,15 +371,16 @@ def self_test():
     assert apply_low(first,99,t,at,"aiprice.club") and first["low"]==99
     assert not apply_low(first,100,at+timedelta(minutes=1),at,"aiprice.club")
     assert not apply_low(first,100,at-timedelta(days=2),at,"aiprice.club")
-    assert strict_row(["有货 GitHub Copilot Pro 直充月卡 ¥75"],"github-copilot-pro",75)
+    assert not strict_row(["有货 GitHub Copilot Pro 直充月卡 ¥75"],"github-copilot-pro",75)
+    assert strict_row(["有货 GitHub Copilot Pro 直充月卡 质保30天 ¥75"],"github-copilot-pro",75)
     assert not strict_row(["有货 GitHub Copilot Pro+ 直充月卡 ¥75"],"github-copilot-pro",75)
     assert not strict_row(["有货 GitHub Copilot Pro 代充 ¥75"],"github-copilot-pro",75)
     assert not strict_row(["有货 GitHub Copilot Pro 代充 质保一个月 ¥75"],"github-copilot-pro",75)
     assert strict_row(["有货 GitHub Copilot Pro 代充 月度订阅 质保30天 ¥75"],"github-copilot-pro",75)
     assert not strict_row(["有货 ChatGPT Pro 100刀 / 200刀 代充月卡 ¥580"],"gpt-pro-5x",580)
     assert not strict_row(["有货 Gemini Pro 2TB 代充月卡 ¥80"],"gemini-pro",80)
-    assert strict_row(["有货 Gemini Pro 5TB 代充月卡 ¥145"],"gemini-pro",145)
-    assert strict_prices(["有货 GitHub Copilot Pro 代充 月度订阅 ¥75 5分钟前"],"github-copilot-pro",True)==[75]
+    assert strict_row(["有货 Gemini Pro 5TB 代充月卡 质保30天 ¥145"],"gemini-pro",145)
+    assert strict_prices(["有货 GitHub Copilot Pro 代充 月度订阅 质保30天 ¥75 5分钟前"],"github-copilot-pro",True)==[75]
     assert strict_prices(["有货 GitHub Copilot Pro 代充 月度订阅 ¥75 1天前"],"github-copilot-pro",True)==[]
     assert strict_prices(["有货 GitHub Copilot Pro 代充 月度订阅 ¥75"],"github-copilot-pro",True)==[]
     assert not strict_row(["有货 Gemini Ultra 5x 代充月卡 ¥500"],"gemini-ultra-5x",500)
@@ -386,7 +402,7 @@ def self_test():
     assert not apply_low({"low":500,"high":900,"source_at":"2026-12-24T09:00:00+08:00"},950,t,at,"aiprice.club")
     assert not apply_high({"high":None},{"descending_visible_sample_high":999,"source_at":iso(t)},at,"hmd.ngo")
     assert apply_high({"high":None},{"verified_explicit_high":999,"source_at":iso(t)},at,"hmd.ngo")
-    assert strict_prices(["有货 ChatGPT Pro 100刀 直充月卡 ¥580","缺货 ChatGPT Pro 100刀 直充月卡 ¥500"],"gpt-pro-5x")==[580]
+    assert strict_prices(["有货 ChatGPT Pro 100刀 直充月卡 质保30天 ¥580","缺货 ChatGPT Pro 100刀 直充月卡 质保30天 ¥500"],"gpt-pro-5x")==[580]
     assert published_counts(["1315 条报价"],"aiprice.club")=={"published_quote_count":1315}
     assert daily_limit("hmd.ngo",11)==1 and daily_limit("aiprice.club",11)==11 and daily_limit("priceai.cc",11)==11
     previous_event=os.environ.get("GITHUB_EVENT_NAME")
@@ -417,8 +433,8 @@ def browser_fixture_test():
     def row(name,price,age="5分钟前",style=""):
         return f'<tr style="{style}"><td>有货</td><td>test shop</td><td>{name}</td><td>{price}</td><td>{age}</td></tr>'
     body="".join(row("其他档位","¥999") for _ in range(35))
-    body+=row("GitHub Copilot Pro 代充月卡","¥75")+row("GitHub Copilot Pro 代充月卡","¥75","1天前")
-    body+=row("GitHub Copilot Pro 代充月卡","¥75起")+row("GitHub Copilot Pro 代充月卡","¥75",style="display:none")
+    body+=row("GitHub Copilot Pro 代充月卡 质保30天","¥75")+row("GitHub Copilot Pro 代充月卡 质保30天","¥75","1天前")
+    body+=row("GitHub Copilot Pro 代充月卡 质保30天","¥75起")+row("GitHub Copilot Pro 代充月卡 质保30天","¥75",style="display:none")
     body+=row("GitHub Copilot Pro 代充 质保一个月","¥75")
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE") or None)

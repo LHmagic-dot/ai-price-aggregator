@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T11:45:00+08:00",
+  "checked_at": "2026-12-29T12:23:00+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -68,7 +68,7 @@
           "low": 104,
           "high": null,
           "scope": "源页有货最低，给自己的账号充一个月Plus；菲律宾CDK，质保未明",
-          "comparable": true,
+          "comparable": false,
           "source_at": "2026-12-24T10:39:00+08:00",
           "checked_at": "2026-12-24T11:55:00+08:00",
           "url": "https://hmd.ngo/p/chatgpt-plus",
@@ -77,11 +77,14 @@
           "previous_low": 78,
           "high_sample": 239,
           "high_source_at": "2026-12-24T10:49:00+08:00",
-          "high_note": "降序有货及展开后可见月付直充30天质保样本；更高混入其他档或时长不明，非真实最高"
+          "high_note": "降序有货及展开后可见月付直充30天质保样本；更高混入其他档或时长不明，非真实最高",
+          "warranty_scope": "unconfirmed",
+          "low_comparison_exclusion": "未证明不少于28天或全月订阅质保",
+          "comparison_reviewed_at": "2026-12-29T12:23:00+08:00"
         }
       },
-      "audit_checked_at": "2026-12-26T10:45:00+08:00",
-      "audit_status": "部分同规格低价已核，三站最高未齐"
+      "audit_checked_at": "2026-12-29T12:23:00+08:00",
+      "audit_status": "已重新审核质保与优惠口径；不符或证据不足的挂牌保留观察，不计入同口径极值。"
     },
     "gpt-pro-5x": {
       "official": {
@@ -126,10 +129,10 @@
         "aiprice.club": {
           "low": 580,
           "high": null,
-          "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高",
+          "scope": "12月29日12:19源分类公布代充及卡密最低580元，可见同价独立在售$100月卡CDK，明确全月订阅质保；成品号及混规格的质保组起价排除；非成交价。",
           "comparable": true,
-          "source_at": "2026-12-29T10:14:00+08:00",
-          "checked_at": "2026-12-29T10:16:34+08:00",
+          "source_at": "2026-12-29T12:19:00+08:00",
+          "checked_at": "2026-12-29T12:23:00+08:00",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -137,13 +140,15 @@
           "source_time_kind": "分类网页更新时间，非商户逐笔读取",
           "high_sample": 750,
           "high_sample_checked_at": "2026-12-26T11:45:00+08:00",
-          "high_note": "AI价网12月26日08:23网页：美区$100档、30天订阅质保CDK 750元，报价行24分钟前；只是同档可见高价样本，不代表全站最高。"
+          "high_note": "AI价网12月26日08:23网页：美区$100档、30天订阅质保CDK 750元，报价行24分钟前；只是同档可见高价样本，不代表全站最高。",
+          "warranty_scope": "subscription_28d_plus",
+          "comparison_reviewed_at": "2026-12-29T12:23:00+08:00"
         },
         "hmd.ngo": {
           "low": 575,
           "high": 9000,
           "scope": "同套餐商品页有货最低与常规有货组降序最高挂牌",
-          "comparable": true,
+          "comparable": false,
           "source_at": "2026-12-24T10:39:00+08:00",
           "checked_at": "2026-12-24T11:15:57+08:00",
           "url": "https://hmd.ngo/p/chatgpt-pro-5x",
@@ -152,11 +157,14 @@
           "high_note": "公开网页价格从高到低、只看有货、全部展开后的常规组最高挂牌；少量，转引AI价网，异常高，非成交价；次高为1116.50，不当最高。 不纳入同口径常规曲线。",
           "high_source_at": "2026-12-23T15:21:00+08:00",
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
-          "link_status": "商品分类链接（不等于同规格报价）"
+          "link_status": "商品分类链接（不等于同规格报价）",
+          "warranty_scope": "unconfirmed",
+          "low_comparison_exclusion": "未证明不少于28天或全月订阅质保",
+          "comparison_reviewed_at": "2026-12-29T12:23:00+08:00"
         }
       },
-      "audit_checked_at": "2026-12-26T11:45:00+08:00",
-      "audit_status": "部分同规格低价已核，三站最高未齐"
+      "audit_checked_at": "2026-12-29T12:23:00+08:00",
+      "audit_status": "已重新审核质保与优惠口径；不符或证据不足的挂牌保留观察，不计入同口径极值。"
     },
     "gpt-pro-20x": {
       "official": {
@@ -221,7 +229,7 @@
           "low": 950,
           "high": 2260,
           "scope": "同套餐页面有货最低950元，明确$200档菲律宾CDK；质保未明确。高价保留此前已核挂牌及其独立日期。",
-          "comparable": true,
+          "comparable": false,
           "source_at": "2026-12-25T22:12:00+08:00",
           "checked_at": "2026-12-26T09:45:00+08:00",
           "url": "https://hmd.ngo/p/chatgpt-pro-20x",
@@ -231,11 +239,15 @@
           "high_source_at": "2026-12-24T12:27:00+08:00",
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
-          "high_checked_at": "2026-12-24T12:46:00+08:00"
+          "high_checked_at": "2026-12-24T12:46:00+08:00",
+          "warranty_scope": "unconfirmed",
+          "low_comparison_exclusion": "未证明不少于28天或全月订阅质保",
+          "comparison_reviewed_at": "2026-12-29T12:23:00+08:00",
+          "high_warranty_scope": "subscription_28d_plus"
         }
       },
-      "audit_checked_at": "2026-12-26T09:45:00+08:00",
-      "audit_status": "部分同规格低价已核，三站最高未齐"
+      "audit_checked_at": "2026-12-29T12:23:00+08:00",
+      "audit_status": "已重新审核质保与优惠口径；不符或证据不足的挂牌保留观察，不计入同口径极值。"
     },
     "claude-pro": {
       "official": {
@@ -281,7 +293,7 @@
           "low": 139,
           "high": null,
           "scope": "代充组最低¥139，可见同档标准月卡直接充值，未承诺全月售后",
-          "comparable": true,
+          "comparable": false,
           "source_at": "2026-12-25T17:00:00+08:00",
           "checked_at": "2026-12-25T17:15:00+08:00",
           "url": "https://aiprice.club/market/category/claude-pro",
@@ -292,13 +304,16 @@
           "high_sample": 200,
           "high_sample_checked_at": "2026-12-25T17:15:00+08:00",
           "high_note": "12月25日17:00公开页，有货Claude Pro正价卡付代充，标题明确订阅质保30天但不保封号且标签无质保；报价行43分钟前。同档较高样本，非全站最高；更高行未明确月付或是成品号。",
-          "high_sample_page_at": "2026-12-25T17:00:00+08:00"
+          "high_sample_page_at": "2026-12-25T17:00:00+08:00",
+          "warranty_scope": "unconfirmed",
+          "low_comparison_exclusion": "未证明不少于28天或全月订阅质保",
+          "comparison_reviewed_at": "2026-12-29T12:23:00+08:00"
         },
         "hmd.ngo": {
           "low": 128,
           "high": null,
           "scope": "商品页有货最低；该套餐分类；最高未公示",
-          "comparable": true,
+          "comparable": false,
           "source_at": "2026-12-25T15:26:00+08:00",
           "checked_at": "2026-12-25T17:15:00+08:00",
           "url": "https://hmd.ngo/p/claude-pro",
@@ -307,11 +322,14 @@
           "high_source_at": "2026-12-25T15:39:00+08:00",
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
-          "high_sample_checked_at": "2026-12-24T12:15:37+08:00"
+          "high_sample_checked_at": "2026-12-24T12:15:37+08:00",
+          "warranty_scope": "unconfirmed",
+          "low_comparison_exclusion": "未证明不少于28天或全月订阅质保",
+          "comparison_reviewed_at": "2026-12-29T12:23:00+08:00"
         }
       },
-      "audit_checked_at": "2026-12-25T17:15:00+08:00",
-      "audit_status": "部分同规格低价已核，三站最高未齐"
+      "audit_checked_at": "2026-12-29T12:23:00+08:00",
+      "audit_status": "已重新审核质保与优惠口径；不符或证据不足的挂牌保留观察，不计入同口径极值。"
     },
     "claude-max-5x": {
       "official": {
@@ -357,7 +375,7 @@
           "low": 720,
           "high": null,
           "scope": "代充分组最低720元；可见同档明确月卡（美区卡付）720元，另见869–994元月卡样本。该网页快照为12月26日20:07，不等于12月27日新报价；未确认统一质保和全站最高。",
-          "comparable": true,
+          "comparable": false,
           "source_at": "2026-12-26T20:07:00+08:00",
           "checked_at": "2026-12-27T09:44:18+08:00",
           "url": "https://aiprice.club/market/category/claude-max-5x",
@@ -367,13 +385,16 @@
           "source_time_kind": "分类页面刷新时间，非各商家报价逐笔读取时间",
           "high_sample": 1056,
           "high_sample_checked_at": "2026-12-24T11:55:00+08:00",
-          "high_note": "源网页快照12月24日11:44（北京时间）；Max5x iOS正价直充，约30天订阅质保；9分钟前；已见同规格高价样本，页面按店铺低价升序且部分报价隐藏，不代表全站最高"
+          "high_note": "源网页快照12月24日11:44（北京时间）；Max5x iOS正价直充，约30天订阅质保；9分钟前；已见同规格高价样本，页面按店铺低价升序且部分报价隐藏，不代表全站最高",
+          "warranty_scope": "unconfirmed",
+          "low_comparison_exclusion": "未证明不少于28天或全月订阅质保",
+          "comparison_reviewed_at": "2026-12-29T12:23:00+08:00"
         },
         "hmd.ngo": {
           "low": 720,
           "high": null,
           "scope": "商品页有货最低；该套餐分类；最高未公示",
-          "comparable": true,
+          "comparable": false,
           "source_at": "2026-12-24T12:26:00+08:00",
           "checked_at": "2026-12-24T12:46:00+08:00",
           "url": "https://hmd.ngo/p/claude-max-5x",
@@ -382,11 +403,14 @@
           "high_source_at": "2026-12-24T11:59:00+08:00",
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
-          "high_sample_checked_at": "2026-12-24T12:46:00+08:00"
+          "high_sample_checked_at": "2026-12-24T12:46:00+08:00",
+          "warranty_scope": "unconfirmed",
+          "low_comparison_exclusion": "未证明不少于28天或全月订阅质保",
+          "comparison_reviewed_at": "2026-12-29T12:23:00+08:00"
         }
       },
-      "audit_checked_at": "2026-12-24T14:45:00+08:00",
-      "audit_status": "部分同规格低价已核，三站最高未齐"
+      "audit_checked_at": "2026-12-29T12:23:00+08:00",
+      "audit_status": "已重新审核质保与优惠口径；不符或证据不足的挂牌保留观察，不计入同口径极值。"
     },
     "gemini-pro": {
       "official": {
@@ -468,7 +492,8 @@
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
           "link_status": "商品分类链接（不等于同规格报价）",
           "previous_low": 87,
-          "high_sample_checked_at": "2026-12-25T18:15:00+08:00"
+          "high_sample_checked_at": "2026-12-25T18:15:00+08:00",
+          "warranty_scope": "subscription_28d_plus"
         }
       },
       "audit_checked_at": "2026-12-26T22:44:00+08:00",
@@ -704,13 +729,14 @@
           "high_sample": 86,
           "high_sample_checked_at": "2026-12-24T17:15:00+08:00",
           "high_note": "AI价网15:55公开页；明示新版Grok/X/Cursor三合一Plus月卡充值、保订阅，报价行28分钟前。另见¥81.25新版月卡30天质保。仅作同档较高样本，非已核全站最高。",
-          "previous_low": 51
+          "previous_low": 51,
+          "warranty_scope": "subscription_28d_plus"
         },
         "hmd.ngo": {
           "low": 48,
           "high": 116,
           "scope": "新版8美元档一个月会员订阅；低价48为同档月卡，质保不明",
-          "comparable": true,
+          "comparable": false,
           "source_at": "2026-12-24T12:18:00+08:00",
           "checked_at": "2026-12-24T12:46:00+08:00",
           "url": "https://hmd.ngo/p/grok-plus",
@@ -718,12 +744,17 @@
           "link_status": "商品分类链接（不等于同规格报价）",
           "high_source_at": "2026-12-24T12:30:00+08:00",
           "high_checked_at": "2026-12-24T12:46:00+08:00",
-          "high_comparable": true,
-          "high_note": "只看有货、降序、全部展开；排除¥170未注明时长且有未解决举报；¥116明确8美元Plus月卡，是此站当前可见正常组最高挂牌，非三站整体极值。"
+          "high_comparable": false,
+          "high_note": "只看有货、降序、全部展开；排除¥170未注明时长且有未解决举报；¥116明确8美元Plus月卡，是此站当前可见正常组最高挂牌，非三站整体极值。",
+          "warranty_scope": "unconfirmed",
+          "low_comparison_exclusion": "未证明不少于28天或全月订阅质保",
+          "high_warranty_scope": "unconfirmed",
+          "high_comparison_exclusion": "可见月卡高价未证明全月订阅质保",
+          "comparison_reviewed_at": "2026-12-29T12:23:00+08:00"
         }
       },
-      "audit_checked_at": "2026-12-24T22:15:00+08:00",
-      "audit_status": "货名单同规格低和可见正常组高已核，三站最高未齐"
+      "audit_checked_at": "2026-12-29T12:23:00+08:00",
+      "audit_status": "已重新审核质保与优惠口径；不符或证据不足的挂牌保留观察，不计入同口径极值。"
     },
     "grok-premium": {
       "official": {
@@ -793,13 +824,14 @@
             "matching_monthly_observations": 2,
             "scope": "定时普通网页巡检30条可见行中的两个同档月卡候选；不能证明全站真实低高。旧123元是12月24日独立核实的历史低价，不视为当前报价。",
             "audit_run": "https://github.com/LHmagic-dot/ai-price-aggregator/actions/runs/51969711415"
-          }
+          },
+          "warranty_scope": "subscription_28d_plus"
         },
         "hmd.ngo": {
           "low": 139,
           "high": 300,
           "scope": "30美元档Premium月卡；139元为33%优惠挂牌，300元为独立读取的30天质保高价；不可视为同优惠条件区间。",
-          "comparable": true,
+          "comparable": false,
           "source_at": "2026-12-24T11:41:00+08:00",
           "checked_at": "2026-12-24T12:15:37+08:00",
           "url": "https://hmd.ngo/p/grok-premium",
@@ -810,11 +842,15 @@
           "high_comparable": true,
           "high_note": "此前货名单降序公开页独立读取同档30天订阅质保高价300元；另有301元系12月23日转引AI价网，保留为转引样本、不重复算作独立货名单最高。均非三站全局最高。",
           "relayed_high_sample": 301,
-          "relayed_high_source_at": "2026-12-23T15:31:00+08:00"
+          "relayed_high_source_at": "2026-12-23T15:31:00+08:00",
+          "warranty_scope": "unconfirmed",
+          "low_comparison_exclusion": "优惠条件不一致",
+          "comparison_reviewed_at": "2026-12-29T12:23:00+08:00",
+          "high_warranty_scope": "subscription_28d_plus"
         }
       },
-      "audit_checked_at": "2026-12-26T23:41:35+08:00",
-      "audit_status": "12月26日23:33新快照只核到两条月卡样本215/216元，无法确认新极值；旧同规格低价和旧高价保持各自源时刻。"
+      "audit_checked_at": "2026-12-29T12:23:00+08:00",
+      "audit_status": "已重新审核质保与优惠口径；不符或证据不足的挂牌保留观察，不计入同口径极值。"
     },
     "grok-super": {
       "official": {
@@ -873,7 +909,8 @@
           "high_sample": 938,
           "high_sample_checked_at": "2026-12-24T22:15:00+08:00",
           "high_note": "AI价网22:09公开页，明确100美元15x Super月卡代充，订阅质保30天，报价行1小时前；仅已见较高同档样本，非全站最高。",
-          "high_sample_page_at": "2026-12-24T22:09:00+08:00"
+          "high_sample_page_at": "2026-12-24T22:09:00+08:00",
+          "warranty_scope": "subscription_28d_plus"
         },
         "hmd.ngo": {
           "low": 486.25,
@@ -888,7 +925,9 @@
           "high_source_at": "2026-12-24T11:39:00+08:00",
           "high_checked_at": "2026-12-24T11:55:00+08:00",
           "high_comparable": true,
-          "high_note": "只看有货、价格降序及全部展开，排除¥980需优惠或拍2份、期限不明；¥937.50为当前可见明确100刀15x月卡30天质保最高"
+          "high_note": "只看有货、价格降序及全部展开，排除¥980需优惠或拍2份、期限不明；¥937.50为当前可见明确100刀15x月卡30天质保最高",
+          "warranty_scope": "subscription_28d_plus",
+          "high_warranty_scope": "subscription_28d_plus"
         }
       },
       "audit_checked_at": "2026-12-24T22:15:00+08:00",
@@ -1541,8 +1580,8 @@
   "official_checked_at": "2026-12-29T11:45:00+08:00",
   "audit": {
     "audited_products": 25,
-    "valid_merchant_low_products": 9,
-    "merchant_high_observed_products": 4,
+    "valid_merchant_low_products": 5,
+    "merchant_high_observed_products": 3,
     "official_low_high_us_products": 10,
     "all_three_sources_complete": 0,
     "official_us_reference_products": 2,
@@ -1554,13 +1593,13 @@
       },
       "aiprice.club": {
         "linked": 25,
-        "comparable_low": 6,
+        "comparable_low": 4,
         "comparable_high": 0
       },
       "hmd.ngo": {
         "linked": 21,
-        "comparable_low": 9,
-        "comparable_high": 4
+        "comparable_low": 2,
+        "comparable_high": 3
       }
     },
     "verification_paths": {
@@ -1586,7 +1625,7 @@
           "hmd.ngo": {
             "mode": "price_parser",
             "reason": "可按同档公开月付报价核查；实际低高仍需证据",
-            "low_verified": true,
+            "low_verified": false,
             "high_verified": false
           }
         },
@@ -1606,7 +1645,7 @@
           "hmd.ngo": {
             "mode": "price_parser",
             "reason": "可按同档公开月付报价核查；实际低高仍需证据",
-            "low_verified": true,
+            "low_verified": false,
             "high_verified": false
           }
         },
@@ -1626,7 +1665,7 @@
           "hmd.ngo": {
             "mode": "price_parser",
             "reason": "可按同档公开月付报价核查；实际低高仍需证据",
-            "low_verified": true,
+            "low_verified": false,
             "high_verified": true
           }
         },
@@ -1640,13 +1679,13 @@
           "aiprice.club": {
             "mode": "price_parser",
             "reason": "可按同档公开月付报价核查；实际低高仍需证据",
-            "low_verified": true,
+            "low_verified": false,
             "high_verified": false
           },
           "hmd.ngo": {
             "mode": "price_parser",
             "reason": "可按同档公开月付报价核查；实际低高仍需证据",
-            "low_verified": true,
+            "low_verified": false,
             "high_verified": false
           }
         },
@@ -1660,13 +1699,13 @@
           "aiprice.club": {
             "mode": "price_parser",
             "reason": "可按同档公开月付报价核查；实际低高仍需证据",
-            "low_verified": true,
+            "low_verified": false,
             "high_verified": false
           },
           "hmd.ngo": {
             "mode": "price_parser",
             "reason": "可按同档公开月付报价核查；实际低高仍需证据",
-            "low_verified": true,
+            "low_verified": false,
             "high_verified": false
           }
         },
@@ -1746,8 +1785,8 @@
           "hmd.ngo": {
             "mode": "price_parser",
             "reason": "可按同档公开月付报价核查；实际低高仍需证据",
-            "low_verified": true,
-            "high_verified": true
+            "low_verified": false,
+            "high_verified": false
           }
         },
         "grok-premium": {
@@ -1766,7 +1805,7 @@
           "hmd.ngo": {
             "mode": "price_parser",
             "reason": "可按同档公开月付报价核查；实际低高仍需证据",
-            "low_verified": true,
+            "low_verified": false,
             "high_verified": true
           }
         },
@@ -2073,7 +2112,7 @@
       }
     }
   },
-  "data_quality_review_at": "2026-12-28T12:23:27+08:00",
+  "data_quality_review_at": "2026-12-29T12:23:00+08:00",
   "price_history": {
     "gpt-plus-recharge": {
       "official_low": [
@@ -2242,26 +2281,6 @@
           "scope": "12月29日公开地区记录已刷新；菲律宾网页PHP982.14为地区页参考，哥伦比亚iOS Plus COP99900由官方App Store复核，美国网页$20/月由OpenAI帮助中心直接核实。12月28日汇率折算，原币及人民币均未改变；有限地区参考，非全球全面报价。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
-        }
-      ],
-      "merchant_low": [
-        {
-          "at": "2026-12-23T11:29:00+08:00",
-          "value": 78,
-          "source": "hmd.ngo",
-          "url": "https://hmd.ngo/p/chatgpt-plus",
-          "scope": "商品页有货最低；该套餐分类；最高未公示",
-          "price_at": "2026-12-23T11:29:00+08:00",
-          "fx_date": null
-        },
-        {
-          "at": "2026-12-24T10:39:00+08:00",
-          "value": 104,
-          "source": "hmd.ngo",
-          "url": "https://hmd.ngo/p/chatgpt-plus",
-          "scope": "源页有货最低，给自己的账号充一个月Plus；菲律宾CDK，质保未明",
-          "price_at": "2026-12-24T10:39:00+08:00",
-          "fx_date": null
         }
       ]
     },
@@ -2436,12 +2455,12 @@
       ],
       "merchant_low": [
         {
-          "at": "2026-12-24T10:39:00+08:00",
-          "value": 575,
-          "source": "hmd.ngo",
-          "url": "https://hmd.ngo/p/chatgpt-pro-5x",
-          "scope": "同套餐商品页有货最低与常规有货组降序最高挂牌",
-          "price_at": "2026-12-24T10:39:00+08:00",
+          "at": "2026-12-29T12:19:00+08:00",
+          "value": 580,
+          "source": "aiprice.club",
+          "url": "https://aiprice.club/market/category/gpt-pro-100",
+          "scope": "12月29日12:19源分类公布代充及卡密最低580元，可见同价独立在售$100月卡CDK，明确全月订阅质保；成品号及混规格的质保组起价排除；非成交价。",
+          "price_at": "2026-12-29T12:19:00+08:00",
           "fx_date": null
         }
       ]
@@ -2615,33 +2634,13 @@
           "fx_date": "2026-12-28"
         }
       ],
-      "merchant_low": [
-        {
-          "at": "2026-12-24T11:49:00+08:00",
-          "value": 950,
-          "source": "hmd.ngo",
-          "url": "https://hmd.ngo/p/chatgpt-pro-20x",
-          "scope": "同套餐有货最低与普通有货组最高挂牌",
-          "price_at": "2026-12-24T11:49:00+08:00",
-          "fx_date": null
-        },
-        {
-          "at": "2026-12-25T22:12:00+08:00",
-          "value": 950,
-          "source": "hmd.ngo",
-          "url": "https://hmd.ngo/p/chatgpt-pro-20x",
-          "scope": "同套餐页面有货最低950元，明确$200档菲律宾CDK；质保未明确。高价保留此前已核挂牌及其独立日期。",
-          "price_at": "2026-12-25T22:12:00+08:00",
-          "fx_date": null
-        }
-      ],
       "merchant_high": [
         {
           "at": "2026-12-24T12:27:00+08:00",
           "value": 2260,
           "source": "hmd.ngo",
           "url": "https://hmd.ngo/p/chatgpt-pro-20x",
-          "scope": "同套餐页面有货最低950元，明确$200档菲律宾CDK；质保未明确。高价保留此前已核挂牌及其独立日期。",
+          "scope": "只看有货、价格降序、全部展开；货名单正常可见组首条¥2260为Pro20x iOS CDK，30天订阅质保，可覆盖。价格与此前一致；非三站全局最高。",
           "price_at": "2026-12-24T12:27:00+08:00",
           "fx_date": null
         }
@@ -2815,26 +2814,6 @@
           "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
         }
-      ],
-      "merchant_low": [
-        {
-          "at": "2026-12-24T11:13:00+08:00",
-          "value": 128,
-          "source": "hmd.ngo",
-          "url": "https://hmd.ngo/p/claude-pro",
-          "scope": "商品页有货最低；该套餐分类；最高未公示",
-          "price_at": "2026-12-24T11:13:00+08:00",
-          "fx_date": null
-        },
-        {
-          "at": "2026-12-25T15:26:00+08:00",
-          "value": 128,
-          "source": "hmd.ngo",
-          "url": "https://hmd.ngo/p/claude-pro",
-          "scope": "商品页有货最低；该套餐分类；最高未公示",
-          "price_at": "2026-12-25T15:26:00+08:00",
-          "fx_date": null
-        }
       ]
     },
     "claude-max-5x": {
@@ -3004,26 +2983,6 @@
           "scope": "12月29日公开地区记录已刷新；新西兰网页NZD173.91为地区页参考，哥伦比亚iOS Claude Max月付COP599900与Anthropic官网Max 5x $100/月当天直接复核；12月28日汇率折算，原币及人民币均未改变。有限地区参考，非全球全面报价。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
-        }
-      ],
-      "merchant_low": [
-        {
-          "at": "2026-12-24T11:44:00+08:00",
-          "value": 720,
-          "source": "aiprice.club",
-          "url": "https://aiprice.club/market/category/claude-max-5x",
-          "scope": "代充分组低价；Max 5x月卡已核",
-          "price_at": "2026-12-24T11:44:00+08:00",
-          "fx_date": null
-        },
-        {
-          "at": "2026-12-26T20:07:00+08:00",
-          "value": 720,
-          "source": "aiprice.club",
-          "url": "https://aiprice.club/market/category/claude-max-5x",
-          "scope": "代充分组最低720元；可见同档明确月卡（美区卡付）720元，另见869–994元月卡样本。该网页快照为12月26日20:07，不等于12月27日新报价；未确认统一质保和全站最高。",
-          "price_at": "2026-12-26T20:07:00+08:00",
-          "fx_date": null
         }
       ]
     },
@@ -3197,15 +3156,6 @@
         }
       ],
       "merchant_low": [
-        {
-          "at": "2026-12-24T01:00:00+08:00",
-          "value": 88.5,
-          "source": "hmd.ngo",
-          "url": "https://hmd.ngo/p/gemini-pro",
-          "scope": "商品页有货最低；该套餐分类；最高未公示",
-          "price_at": "2026-12-24T01:00:00+08:00",
-          "fx_date": null
-        },
         {
           "at": "2026-12-24T11:38:00+08:00",
           "value": 87,
@@ -3600,23 +3550,12 @@
       ],
       "merchant_low": [
         {
-          "at": "2026-12-24T12:18:00+08:00",
-          "value": 48,
-          "source": "hmd.ngo",
-          "url": "https://hmd.ngo/p/grok-plus",
-          "scope": "新版8美元档一个月会员订阅；低价48为同档月卡，质保不明",
-          "price_at": "2026-12-24T12:18:00+08:00",
-          "fx_date": null
-        }
-      ],
-      "merchant_high": [
-        {
-          "at": "2026-12-24T12:30:00+08:00",
-          "value": 116,
-          "source": "hmd.ngo",
-          "url": "https://hmd.ngo/p/grok-plus",
-          "scope": "新版8美元档一个月会员订阅；低价48为同档月卡，质保不明",
-          "price_at": "2026-12-24T12:30:00+08:00",
+          "at": "2026-12-24T22:02:00+08:00",
+          "value": 50,
+          "source": "aiprice.club",
+          "url": "https://aiprice.club/market/category/grok-plus",
+          "scope": "卡密分组最低¥50；有货行明确新版Grok Plus CDK充值一个月、保订阅；代充分组¥51，同档8美元30天订阅质保。成品号¥46.80仅首登保障，排除。",
+          "price_at": "2026-12-24T22:02:00+08:00",
           "fx_date": null
         }
       ]
@@ -3801,15 +3740,6 @@
       ],
       "merchant_low": [
         {
-          "at": "2026-12-24T00:12:00+08:00",
-          "value": 128,
-          "source": "aiprice.club",
-          "url": "https://aiprice.club/market/category/grok-premium",
-          "scope": "网站代充最低且核对到同价月卡",
-          "price_at": "2026-12-24T00:12:00+08:00",
-          "fx_date": null
-        },
-        {
           "at": "2026-12-24T20:10:00+08:00",
           "value": 123,
           "source": "aiprice.club",
@@ -3825,7 +3755,7 @@
           "value": 300,
           "source": "hmd.ngo",
           "url": "https://hmd.ngo/p/grok-premium",
-          "scope": "30美元档Premium月卡；139元为33%优惠挂牌，300元为独立读取的30天质保高价；不可视为同优惠条件区间。",
+          "scope": "此前货名单降序公开页独立读取同档30天订阅质保高价300元；另有301元系12月23日转引AI价网，保留为转引样本、不重复算作独立货名单最高。均非三站全局最高。",
           "price_at": "2026-12-24T11:39:00+08:00",
           "fx_date": null
         }
@@ -3984,21 +3914,21 @@
       ],
       "merchant_low": [
         {
-          "at": "2026-12-24T00:00:00+08:00",
-          "value": 486.25,
-          "source": "hmd.ngo",
-          "url": "https://hmd.ngo/p/supergrok",
-          "scope": "商品页有货最低；该套餐分类；最高未公示",
-          "price_at": "2026-12-24T00:00:00+08:00",
-          "fx_date": null
-        },
-        {
           "at": "2026-12-24T11:01:00+08:00",
           "value": 404,
           "source": "aiprice.club",
           "url": "https://aiprice.club/market/category/grok-super",
           "scope": "新版Super $100 月卡代充，有货且标30天质保",
           "price_at": "2026-12-24T11:01:00+08:00",
+          "fx_date": null
+        },
+        {
+          "at": "2026-12-24T22:09:00+08:00",
+          "value": 404,
+          "source": "aiprice.club",
+          "url": "https://aiprice.club/market/category/grok-super",
+          "scope": "新版Super $100 月卡代充，有货且标30天质保",
+          "price_at": "2026-12-24T22:09:00+08:00",
           "fx_date": null
         }
       ],
@@ -4008,7 +3938,7 @@
           "value": 937.5,
           "source": "hmd.ngo",
           "url": "https://hmd.ngo/p/supergrok",
-          "scope": "100刀/15x新版Super月卡，订阅质保30天",
+          "scope": "只看有货、价格降序及全部展开，排除¥980需优惠或拍2份、期限不明；¥937.50为当前可见明确100刀15x月卡30天质保最高",
           "price_at": "2026-12-24T11:39:00+08:00",
           "fx_date": null
         }
@@ -4204,7 +4134,189 @@
       "series": "official_high",
       "reason": "来源明确为旧SuperGrok Lite iOS，非当前8美元Grok Plus同档；保存历史证据，不纳入新版曲线。",
       "retracted_at": "2026-12-29T02:44:18+08:00"
+    },
+    {
+      "at": "2026-12-23T11:29:00+08:00",
+      "value": 78,
+      "source": "hmd.ngo",
+      "url": "https://hmd.ngo/p/chatgpt-plus",
+      "scope": "商品页有货最低；该套餐分类；最高未公示",
+      "price_at": "2026-12-23T11:29:00+08:00",
+      "fx_date": null,
+      "sku": "gpt-plus-recharge",
+      "series": "merchant_low",
+      "reason": "重新审核：该历史观察未证明同档全月订阅质保或同优惠条件，保留原证据，不用于同口径曲线。",
+      "retracted_at": "2026-12-29T12:23:00+08:00"
+    },
+    {
+      "at": "2026-12-24T10:39:00+08:00",
+      "value": 104,
+      "source": "hmd.ngo",
+      "url": "https://hmd.ngo/p/chatgpt-plus",
+      "scope": "源页有货最低，给自己的账号充一个月Plus；菲律宾CDK，质保未明",
+      "price_at": "2026-12-24T10:39:00+08:00",
+      "fx_date": null,
+      "sku": "gpt-plus-recharge",
+      "series": "merchant_low",
+      "reason": "重新审核：该历史观察未证明同档全月订阅质保或同优惠条件，保留原证据，不用于同口径曲线。",
+      "retracted_at": "2026-12-29T12:23:00+08:00"
+    },
+    {
+      "at": "2026-12-24T10:39:00+08:00",
+      "value": 575,
+      "source": "hmd.ngo",
+      "url": "https://hmd.ngo/p/chatgpt-pro-5x",
+      "scope": "同套餐商品页有货最低与常规有货组降序最高挂牌",
+      "price_at": "2026-12-24T10:39:00+08:00",
+      "fx_date": null,
+      "sku": "gpt-pro-5x",
+      "series": "merchant_low",
+      "reason": "重新审核：该历史观察未证明同档全月订阅质保或同优惠条件，保留原证据，不用于同口径曲线。",
+      "retracted_at": "2026-12-29T12:23:00+08:00"
+    },
+    {
+      "at": "2026-12-24T11:49:00+08:00",
+      "value": 950,
+      "source": "hmd.ngo",
+      "url": "https://hmd.ngo/p/chatgpt-pro-20x",
+      "scope": "同套餐有货最低与普通有货组最高挂牌",
+      "price_at": "2026-12-24T11:49:00+08:00",
+      "fx_date": null,
+      "sku": "gpt-pro-20x",
+      "series": "merchant_low",
+      "reason": "重新审核：该历史观察未证明同档全月订阅质保或同优惠条件，保留原证据，不用于同口径曲线。",
+      "retracted_at": "2026-12-29T12:23:00+08:00"
+    },
+    {
+      "at": "2026-12-25T22:12:00+08:00",
+      "value": 950,
+      "source": "hmd.ngo",
+      "url": "https://hmd.ngo/p/chatgpt-pro-20x",
+      "scope": "同套餐页面有货最低950元，明确$200档菲律宾CDK；质保未明确。高价保留此前已核挂牌及其独立日期。",
+      "price_at": "2026-12-25T22:12:00+08:00",
+      "fx_date": null,
+      "sku": "gpt-pro-20x",
+      "series": "merchant_low",
+      "reason": "重新审核：该历史观察未证明同档全月订阅质保或同优惠条件，保留原证据，不用于同口径曲线。",
+      "retracted_at": "2026-12-29T12:23:00+08:00"
+    },
+    {
+      "at": "2026-12-24T11:13:00+08:00",
+      "value": 128,
+      "source": "hmd.ngo",
+      "url": "https://hmd.ngo/p/claude-pro",
+      "scope": "商品页有货最低；该套餐分类；最高未公示",
+      "price_at": "2026-12-24T11:13:00+08:00",
+      "fx_date": null,
+      "sku": "claude-pro",
+      "series": "merchant_low",
+      "reason": "重新审核：该历史观察未证明同档全月订阅质保或同优惠条件，保留原证据，不用于同口径曲线。",
+      "retracted_at": "2026-12-29T12:23:00+08:00"
+    },
+    {
+      "at": "2026-12-25T15:26:00+08:00",
+      "value": 128,
+      "source": "hmd.ngo",
+      "url": "https://hmd.ngo/p/claude-pro",
+      "scope": "商品页有货最低；该套餐分类；最高未公示",
+      "price_at": "2026-12-25T15:26:00+08:00",
+      "fx_date": null,
+      "sku": "claude-pro",
+      "series": "merchant_low",
+      "reason": "重新审核：该历史观察未证明同档全月订阅质保或同优惠条件，保留原证据，不用于同口径曲线。",
+      "retracted_at": "2026-12-29T12:23:00+08:00"
+    },
+    {
+      "at": "2026-12-24T11:44:00+08:00",
+      "value": 720,
+      "source": "aiprice.club",
+      "url": "https://aiprice.club/market/category/claude-max-5x",
+      "scope": "代充分组低价；Max 5x月卡已核",
+      "price_at": "2026-12-24T11:44:00+08:00",
+      "fx_date": null,
+      "sku": "claude-max-5x",
+      "series": "merchant_low",
+      "reason": "重新审核：该历史观察未证明同档全月订阅质保或同优惠条件，保留原证据，不用于同口径曲线。",
+      "retracted_at": "2026-12-29T12:23:00+08:00"
+    },
+    {
+      "at": "2026-12-26T20:07:00+08:00",
+      "value": 720,
+      "source": "aiprice.club",
+      "url": "https://aiprice.club/market/category/claude-max-5x",
+      "scope": "代充分组最低720元；可见同档明确月卡（美区卡付）720元，另见869–994元月卡样本。该网页快照为12月26日20:07，不等于12月27日新报价；未确认统一质保和全站最高。",
+      "price_at": "2026-12-26T20:07:00+08:00",
+      "fx_date": null,
+      "sku": "claude-max-5x",
+      "series": "merchant_low",
+      "reason": "重新审核：该历史观察未证明同档全月订阅质保或同优惠条件，保留原证据，不用于同口径曲线。",
+      "retracted_at": "2026-12-29T12:23:00+08:00"
+    },
+    {
+      "at": "2026-12-24T01:00:00+08:00",
+      "value": 88.5,
+      "source": "hmd.ngo",
+      "url": "https://hmd.ngo/p/gemini-pro",
+      "scope": "商品页有货最低；该套餐分类；最高未公示",
+      "price_at": "2026-12-24T01:00:00+08:00",
+      "fx_date": null,
+      "sku": "gemini-pro",
+      "series": "merchant_low",
+      "reason": "重新审核：该历史观察未证明同档全月订阅质保或同优惠条件，保留原证据，不用于同口径曲线。",
+      "retracted_at": "2026-12-29T12:23:00+08:00"
+    },
+    {
+      "at": "2026-12-24T12:18:00+08:00",
+      "value": 48,
+      "source": "hmd.ngo",
+      "url": "https://hmd.ngo/p/grok-plus",
+      "scope": "新版8美元档一个月会员订阅；低价48为同档月卡，质保不明",
+      "price_at": "2026-12-24T12:18:00+08:00",
+      "fx_date": null,
+      "sku": "grok-plus",
+      "series": "merchant_low",
+      "reason": "重新审核：该历史观察未证明同档全月订阅质保或同优惠条件，保留原证据，不用于同口径曲线。",
+      "retracted_at": "2026-12-29T12:23:00+08:00"
+    },
+    {
+      "at": "2026-12-24T12:30:00+08:00",
+      "value": 116,
+      "source": "hmd.ngo",
+      "url": "https://hmd.ngo/p/grok-plus",
+      "scope": "新版8美元档一个月会员订阅；低价48为同档月卡，质保不明",
+      "price_at": "2026-12-24T12:30:00+08:00",
+      "fx_date": null,
+      "sku": "grok-plus",
+      "series": "merchant_high",
+      "reason": "重新审核：该历史观察未证明同档全月订阅质保或同优惠条件，保留原证据，不用于同口径曲线。",
+      "retracted_at": "2026-12-29T12:23:00+08:00"
+    },
+    {
+      "at": "2026-12-24T00:12:00+08:00",
+      "value": 128,
+      "source": "aiprice.club",
+      "url": "https://aiprice.club/market/category/grok-premium",
+      "scope": "网站代充最低且核对到同价月卡",
+      "price_at": "2026-12-24T00:12:00+08:00",
+      "fx_date": null,
+      "sku": "grok-premium",
+      "series": "merchant_low",
+      "reason": "重新审核：该历史观察未证明同档全月订阅质保或同优惠条件，保留原证据，不用于同口径曲线。",
+      "retracted_at": "2026-12-29T12:23:00+08:00"
+    },
+    {
+      "at": "2026-12-24T00:00:00+08:00",
+      "value": 486.25,
+      "source": "hmd.ngo",
+      "url": "https://hmd.ngo/p/supergrok",
+      "scope": "商品页有货最低；该套餐分类；最高未公示",
+      "price_at": "2026-12-24T00:00:00+08:00",
+      "fx_date": null,
+      "sku": "grok-super",
+      "series": "merchant_low",
+      "reason": "重新审核：该历史观察未证明同档全月订阅质保或同优惠条件，保留原证据，不用于同口径曲线。",
+      "retracted_at": "2026-12-29T12:23:00+08:00"
     }
   ],
-  "history_review_at": "2026-12-28T12:23:27+08:00"
+  "history_review_at": "2026-12-29T12:23:00+08:00"
 }

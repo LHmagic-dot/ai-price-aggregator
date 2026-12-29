@@ -3238,8 +3238,8 @@
         var sites=row.sites||{},low=[],high=[];
         SOURCES.forEach(function(source){
           var v=sites[source];if(!v||!safeUrl(v.url,source))return;
-          if(priceNum(v.low)&&v.comparable===true)low.push({source:source,value:v.low,obs:v});
-          if(priceNum(v.high)&&v.high_comparable===true)high.push({source:source,value:v.high,obs:v});
+          if(priceNum(v.low)&&v.comparable===true&&v.warranty_scope==='subscription_28d_plus')low.push({source:source,value:v.low,obs:v});
+          if(priceNum(v.high)&&v.high_comparable===true&&v.high_warranty_scope==='subscription_28d_plus')high.push({source:source,value:v.high,obs:v});
         });
         low.sort(function(a,b){return a.value-b.value;});high.sort(function(a,b){return b.value-a.value;});
         var l=low[0],hh=high[0],o=row.official||{},officialOk=safeUrl(o.url,'priceai.cc'),ref=row.official_reference||{},referenceOk=(base.id==='github-copilot-pro'&&ref.url==='https://github.com/features/copilot/plans')||(base.id==='team-seat'&&ref.url==='https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq'),pts=[];

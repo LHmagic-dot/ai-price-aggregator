@@ -23,7 +23,8 @@ def main():
         fixture["checked_at"]=(original_time+timedelta(minutes=minutes)).isoformat()
         for other,v in fixture["rows"][sku]["sites"].items():
             v["comparable"] = other==site
-            if other==site:v["low"]=value
+            if other==site:v.update(low=value,warranty_scope="subscription_28d_plus")
+            elif other=="aiprice.club":v.update(low=1,comparable=True,warranty_scope="unconfirmed",high=9999,high_comparable=True,high_warranty_scope="unconfirmed")
     # Simulate an old saved point coming back with the retraction ledger intact.
     # Only the in-memory fixture is changed; this must never be published as price data.
     rejected=next(x for x in original["history_retractions"] if x["sku"]=="gpt-plus-acct" and x["series"]=="merchant_low" and x["value"]==29.8)
@@ -53,6 +54,8 @@ def main():
                 page.wait_for_function("v=>{const c=document.querySelector('article.sku-card[data-id=gpt-plus-recharge]');return c?.querySelectorAll('.anchor-val')[3]?.textContent.trim()===v && [...c.querySelectorAll('[data-price]')].some(n=>n.getAttribute('data-price')===v)}",arg=v,timeout=10000)
                 assert matched(v)
             await_price("¥123.45")
+            assert card.locator(".anchor-val").nth(4).inner_text()=="—"
+            assert card.locator('[data-price="¥1"]').count()==0 and card.locator('[data-price="¥9,999"]').count()==0
             assert stage["documents"]==1
             excluded=page.locator('article.sku-card[data-id="gpt-plus-acct"]')
             for mode in ("h7","h30"):

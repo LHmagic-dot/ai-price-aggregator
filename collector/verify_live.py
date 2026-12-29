@@ -29,8 +29,8 @@ def expected(row,sku):
     for site in SOURCES:
         s=(row.get("sites") or {}).get(site) or {}
         if not str(s.get("url","")).startswith("https://"+site+"/"):continue
-        if s.get("comparable") is True and valid_number(s.get("low")):lows.append(s["low"])
-        if s.get("high_comparable") is True and valid_number(s.get("high")):highs.append(s["high"])
+        if s.get("comparable") is True and s.get("warranty_scope")=="subscription_28d_plus" and valid_number(s.get("low")):lows.append(s["low"])
+        if s.get("high_comparable") is True and s.get("high_warranty_scope")=="subscription_28d_plus" and valid_number(s.get("high")):highs.append(s["high"])
     return [price(o.get("low") if valid else None,sku),price(us,sku),price(o.get("high") if valid else None,sku),price(min(lows) if lows else None,sku),price(max(highs) if highs else None,sku)]
 class SnapshotPending(RuntimeError):
     """Pages has not propagated the exact expected data to the browser yet."""
