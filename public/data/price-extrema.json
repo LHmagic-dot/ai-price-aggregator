@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T09:45:00+08:00",
+  "checked_at": "2026-12-29T10:16:34+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -124,12 +124,12 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 580,
+          "low": 580.0,
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高",
           "comparable": true,
-          "source_at": "2026-12-29T07:23:00+08:00",
-          "checked_at": "2026-12-29T07:41:59+08:00",
+          "source_at": "2026-12-29T10:14:00+08:00",
+          "checked_at": "2026-12-29T10:16:34+08:00",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -2113,8 +2113,8 @@
           "value": 102.41,
           "source": "菲律宾网页",
           "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
-          "scope": "有限核对Plus同档公开地区价；12月22日原币标价记录，12月28日汇率重算，非当日新官价。美国$20月费当天直接官网核实。",
-          "price_at": "2026-12-22",
+          "scope": "12月29日公开地区记录已刷新；菲律宾网页PHP982.14为地区页参考，哥伦比亚iOS Plus COP99900由官方App Store复核，美国网页$20/月由OpenAI帮助中心直接核实。12月28日汇率折算，原币及人民币均未改变；有限地区参考，非全球全面报价。",
+          "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
         },
         {
@@ -2169,8 +2169,8 @@
           "value": 133.71,
           "source": "美国",
           "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
-          "scope": "有限核对Plus同档公开地区价；12月22日原币标价记录，12月28日汇率重算，非当日新官价。美国$20月费当天直接官网核实。",
-          "price_at": "2026-12-22",
+          "scope": "12月29日公开地区记录已刷新；菲律宾网页PHP982.14为地区页参考，哥伦比亚iOS Plus COP99900由官方App Store复核，美国网页$20/月由OpenAI帮助中心直接核实。12月28日汇率折算，原币及人民币均未改变；有限地区参考，非全球全面报价。",
+          "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
         },
         {
@@ -2225,8 +2225,8 @@
           "value": 196.29,
           "source": "哥伦比亚",
           "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
-          "scope": "有限核对Plus同档公开地区价；12月22日原币标价记录，12月28日汇率重算，非当日新官价。美国$20月费当天直接官网核实。",
-          "price_at": "2026-12-22",
+          "scope": "12月29日公开地区记录已刷新；菲律宾网页PHP982.14为地区页参考，哥伦比亚iOS Plus COP99900由官方App Store复核，美国网页$20/月由OpenAI帮助中心直接核实。12月28日汇率折算，原币及人民币均未改变；有限地区参考，非全球全面报价。",
+          "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
         },
         {
@@ -2484,8 +2484,8 @@
           "value": 930.06,
           "source": "菲律宾网页",
           "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
-          "scope": "有限核对Pro200同档月付公开地区价；原币12月22日记录，12月28日汇率重算，非新原币标价；美区$200当天直接官网核实。",
-          "price_at": "2026-12-22",
+          "scope": "12月29日公开地区记录已刷新；菲律宾网页PHP8919.64为地区页参考，哥伦比亚iOS Pro200 COP999900与美国iOS $200直接官方App Store核实；按12月28日汇率折算，无价格变化；有限地区参考，非全球全面报价。",
+          "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
         },
         {
@@ -2540,8 +2540,8 @@
           "value": 1337.14,
           "source": "美国",
           "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
-          "scope": "有限核对Pro200同档月付公开地区价；原币12月22日记录，12月28日汇率重算，非新原币标价；美区$200当天直接官网核实。",
-          "price_at": "2026-12-22",
+          "scope": "12月29日公开地区记录已刷新；菲律宾网页PHP8919.64为地区页参考，哥伦比亚iOS Pro200 COP999900与美国iOS $200直接官方App Store核实；按12月28日汇率折算，无价格变化；有限地区参考，非全球全面报价。",
+          "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
         },
         {
@@ -2596,8 +2596,8 @@
           "value": 1964.65,
           "source": "哥伦比亚",
           "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
-          "scope": "有限核对Pro200同档月付公开地区价；原币12月22日记录，12月28日汇率重算，非新原币标价；美区$200当天直接官网核实。",
-          "price_at": "2026-12-22",
+          "scope": "12月29日公开地区记录已刷新；菲律宾网页PHP8919.64为地区页参考，哥伦比亚iOS Pro200 COP999900与美国iOS $200直接官方App Store核实；按12月28日汇率折算，无价格变化；有限地区参考，非全球全面报价。",
+          "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
         },
         {
@@ -2685,8 +2685,8 @@
           "value": 118.42,
           "source": "巴基斯坦 iOS",
           "url": "https://priceai.cc/official-prices/claude__pro-monthly",
-          "scope": "公开地区价有限引用，原币记录12月22日；12月28日汇率重算巴基斯坦iOS PKR4900及哥伦比亚iOS COP99900；美国原币$20，12月28日直接官网核实。汇率变化不等于原始标价更新。",
-          "price_at": "2026-12-22",
+          "scope": "12月29日公开地区记录已刷新；巴基斯坦iOS PKR4900为地区页参考，哥伦比亚iOS Claude Pro月付COP99900由官方App Store核实，美国网页月付$20由Anthropic官网核实；12月28日汇率折算，原币及人民币未变。有限地区参考，非全球全面报价。",
+          "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
         },
         {
@@ -2741,8 +2741,8 @@
           "value": 133.71,
           "source": "美国",
           "url": "https://priceai.cc/official-prices/claude__pro-monthly",
-          "scope": "公开地区价有限引用，原币记录12月22日；12月28日汇率重算巴基斯坦iOS PKR4900及哥伦比亚iOS COP99900；美国原币$20，12月28日直接官网核实。汇率变化不等于原始标价更新。",
-          "price_at": "2026-12-22",
+          "scope": "12月29日公开地区记录已刷新；巴基斯坦iOS PKR4900为地区页参考，哥伦比亚iOS Claude Pro月付COP99900由官方App Store核实，美国网页月付$20由Anthropic官网核实；12月28日汇率折算，原币及人民币未变。有限地区参考，非全球全面报价。",
+          "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
         },
         {
@@ -2797,8 +2797,8 @@
           "value": 196.29,
           "source": "哥伦比亚 iOS",
           "url": "https://priceai.cc/official-prices/claude__pro-monthly",
-          "scope": "公开地区价有限引用，原币记录12月22日；12月28日汇率重算巴基斯坦iOS PKR4900及哥伦比亚iOS COP99900；美国原币$20，12月28日直接官网核实。汇率变化不等于原始标价更新。",
-          "price_at": "2026-12-22",
+          "scope": "12月29日公开地区记录已刷新；巴基斯坦iOS PKR4900为地区页参考，哥伦比亚iOS Claude Pro月付COP99900由官方App Store核实，美国网页月付$20由Anthropic官网核实；12月28日汇率折算，原币及人民币未变。有限地区参考，非全球全面报价。",
+          "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
         },
         {
