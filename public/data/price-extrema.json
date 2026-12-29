@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T19:45:00+08:00",
+  "checked_at": "2026-12-29T20:45:00+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
@@ -501,30 +501,30 @@
     },
     "gemini-ultra-5x": {
       "official": {
-        "low": 432.57,
-        "high": 1038.5,
-        "us": 668.5,
+        "low": 432.2,
+        "high": 1039.47,
+        "us": 669.09,
         "low_region": "孟加拉国网页",
         "high_region": "伊拉克网页",
         "us_dollars": 99.99,
         "high_age_days": null,
         "price_date": "2026-12-29",
-        "fx_date": "2026-12-28",
+        "fx_date": "2026-12-29",
         "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
-        "scope": "12月29日地区记录刷新；Google One官方地区价格文件分别确认孟加拉国Ultra 100月付BDT8100及伊拉克同档IQD235000；Google官网确认美国Ultra 5x $99.99/月。按12月28日汇率折算，原币及人民币均未变化；有限地区参考，非全球全面报价。",
+        "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；孟加拉国BDT8100、伊拉克IQD235000和美国网页$99.99已于当天12:44由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
         "high_native": "IQD235000",
         "high_checked_at": "2026-12-29T12:44:08+08:00",
         "us_verified_at": "2026-12-29T12:44:08+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-29T12:44:08+08:00",
-        "overview_fx_date": "2026-12-28",
-        "high_source_note": "Google One伊拉克官方文件确认同档月付IQD235000，12月29日地区记录刷新，汇率12月28日。",
-        "low_fx_date": "2026-12-28",
-        "high_fx_date": "2026-12-28",
-        "us_fx_date": "2026-12-28",
-        "us_fx_reference": "12月28日公开美元折算约6.6857；美国$99.99/月直接由Google官网核实。",
+        "overview_checked_at": "2026-12-29T20:45:00+08:00",
+        "overview_fx_date": "2026-12-29",
+        "high_source_note": "12月29日12:44官方IQ价格核实IQD235000；20:45地区参考显示按12月29日汇率折算1039.47元。",
+        "low_fx_date": "2026-12-29",
+        "high_fx_date": "2026-12-29",
+        "us_fx_date": "2026-12-29",
+        "us_fx_reference": "12月29日公开汇率折算约6.6916；Google官网Ultra 5x $99.99月付原价当天12:44核实。",
         "low_native": "BDT8100",
-        "low_source_note": "Google One孟加拉国官方文件确认同档月付BDT8100，12月29日地区记录刷新，汇率12月28日。",
+        "low_source_note": "12月29日12:44官方BD价格核实BDT8100，按当日汇率折算432.20元。",
         "low_official_source": "https://one.google.com/intl/ALL_bd/about/feeds/pricing_2026_11_16.json",
         "high_official_source": "https://one.google.com/intl/ALL_iq/about/feeds/pricing_2026_11_16.json"
       },
@@ -1583,7 +1583,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-29T19:45:00+08:00",
+  "official_checked_at": "2026-12-29T20:45:00+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 5,
@@ -3222,12 +3222,12 @@
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
-          "value": 432.57,
+          "value": 432.2,
           "source": "孟加拉国网页",
           "url": "https://one.google.com/intl/ALL_bd/about/feeds/pricing_2026_11_16.json",
-          "scope": "12月29日地区记录刷新；Google One官方地区价格文件分别确认孟加拉国Ultra 100月付BDT8100及伊拉克同档IQD235000；Google官网确认美国Ultra 5x $99.99/月。按12月28日汇率折算，原币及人民币均未变化；有限地区参考，非全球全面报价。",
+          "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；孟加拉国BDT8100、伊拉克IQD235000和美国网页$99.99已于当天12:44由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
-          "fx_date": "2026-12-28"
+          "fx_date": "2026-12-29"
         }
       ],
       "official_us": [
@@ -3278,12 +3278,12 @@
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
-          "value": 668.5,
+          "value": 669.09,
           "source": "美国",
           "url": "https://gemini.google/subscriptions/",
-          "scope": "12月29日地区记录刷新；Google One官方地区价格文件分别确认孟加拉国Ultra 100月付BDT8100及伊拉克同档IQD235000；Google官网确认美国Ultra 5x $99.99/月。按12月28日汇率折算，原币及人民币均未变化；有限地区参考，非全球全面报价。",
+          "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；孟加拉国BDT8100、伊拉克IQD235000和美国网页$99.99已于当天12:44由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
-          "fx_date": "2026-12-28"
+          "fx_date": "2026-12-29"
         }
       ],
       "official_high": [
@@ -3334,12 +3334,12 @@
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
-          "value": 1038.5,
+          "value": 1039.47,
           "source": "伊拉克网页",
           "url": "https://one.google.com/intl/ALL_iq/about/feeds/pricing_2026_11_16.json",
-          "scope": "12月29日地区记录刷新；Google One官方地区价格文件分别确认孟加拉国Ultra 100月付BDT8100及伊拉克同档IQD235000；Google官网确认美国Ultra 5x $99.99/月。按12月28日汇率折算，原币及人民币均未变化；有限地区参考，非全球全面报价。",
+          "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；孟加拉国BDT8100、伊拉克IQD235000和美国网页$99.99已于当天12:44由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
-          "fx_date": "2026-12-28"
+          "fx_date": "2026-12-29"
         }
       ]
     },
