@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T21:45:00+08:00",
+  "checked_at": "2026-12-29T22:45:00+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
@@ -764,32 +764,32 @@
     },
     "grok-premium": {
       "official": {
-        "low": 195.71,
-        "high": 293.32,
-        "us": 200.57,
+        "low": 195.77,
+        "high": 292.8,
+        "us": 200.75,
         "low_region": "加拿大 iOS",
         "high_region": "匈牙利 iOS",
         "us_dollars": 30,
         "high_age_days": null,
         "price_date": "2026-12-29",
-        "fx_date": "2026-12-28",
+        "fx_date": "2026-12-29",
         "url": "https://priceai.cc/official-prices/grok__supergrok",
-        "scope": "12月29日加拿大及匈牙利App Store Grok Build的X Premium原币标价分别CAD41.99、HUF14990，直接官方应用商店复核；Grok官网美国$30/月。地区公开样本参考最低/最高；按12月28日汇率折算，不含税费。原币与前次一致。",
+        "scope": "12月29日同档地区参考，加拿大及匈牙利官方应用商店X Premium原币CAD41.99、HUF14990及Grok官网美国$30/月已于03:44直接核实；22:45按12月29日公开地区汇率更新，原币不变。有限地区参考，不含税费。",
         "high_native": "HUF 14990",
         "high_checked_at": "2026-12-29T03:44:19+08:00",
         "us_verified_at": "2026-12-29T03:44:19+08:00",
         "us_official_source": "https://grok.com/pricing",
-        "overview_checked_at": "2026-12-29T03:44:19+08:00",
-        "overview_fx_date": "2026-12-28",
-        "high_source_note": "匈牙利官方应用商店X Premium HUF14990于12月29日直接核实；地区页同日原币记录，按12月28日汇率折算293.32元。",
+        "overview_checked_at": "2026-12-29T22:45:00+08:00",
+        "overview_fx_date": "2026-12-29",
+        "high_source_note": "匈牙利官方应用商店X Premium HUF14990已于12月29日03:44核实；12月29日公开地区人民币折算更新。",
         "tier_mapping_source": "https://docs.grok.com/x-subscription/pricing",
         "scope_checked_at": "2026-12-24T16:15:00+08:00",
-        "low_fx_date": "2026-12-28",
-        "high_fx_date": "2026-12-28",
-        "us_fx_date": "2026-12-28",
-        "us_fx_reference": "2026-12-28公开美元折算基准约6.6857；Grok官网独立核实$30/月。",
+        "low_fx_date": "2026-12-29",
+        "high_fx_date": "2026-12-29",
+        "us_fx_date": "2026-12-29",
+        "us_fx_reference": "12月29日公开美元折算；美国$30/月已于03:44直接核实。",
         "low_native": "CAD 41.99",
-        "low_source_note": "加拿大官方应用商店X Premium CAD41.99于12月29日直接核实；地区页同日原币记录，按12月28日汇率折算195.71元。",
+        "low_source_note": "加拿大官方应用商店X Premium CAD41.99已于12月29日03:44核实；12月29日公开地区人民币折算更新。",
         "low_official_source": "https://apps.apple.com/ca/app/grok-build/id6767085653",
         "high_official_source": "https://apps.apple.com/hu/app/grok-build/id6767085653"
       },
@@ -1583,7 +1583,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-29T21:45:00+08:00",
+  "official_checked_at": "2026-12-29T22:45:00+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 5,
@@ -3669,12 +3669,12 @@
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
-          "value": 195.71,
+          "value": 195.77,
           "source": "加拿大 iOS",
           "url": "https://apps.apple.com/ca/app/grok-build/id6767085653",
-          "scope": "12月29日加拿大及匈牙利App Store Grok Build的X Premium原币标价分别CAD41.99、HUF14990，直接官方应用商店复核；Grok官网美国$30/月。地区公开样本参考最低/最高；按12月28日汇率折算，不含税费。原币与前次一致。",
+          "scope": "12月29日同档地区参考，加拿大及匈牙利官方应用商店X Premium原币CAD41.99、HUF14990及Grok官网美国$30/月已于03:44直接核实；22:45按12月29日公开地区汇率更新，原币不变。有限地区参考，不含税费。",
           "price_at": "2026-12-29",
-          "fx_date": "2026-12-28"
+          "fx_date": "2026-12-29"
         }
       ],
       "official_us": [
@@ -3725,12 +3725,12 @@
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
-          "value": 200.57,
+          "value": 200.75,
           "source": "美国官网",
           "url": "https://grok.com/pricing",
-          "scope": "12月29日加拿大及匈牙利App Store Grok Build的X Premium原币标价分别CAD41.99、HUF14990，直接官方应用商店复核；Grok官网美国$30/月。地区公开样本参考最低/最高；按12月28日汇率折算，不含税费。原币与前次一致。",
+          "scope": "12月29日同档地区参考，加拿大及匈牙利官方应用商店X Premium原币CAD41.99、HUF14990及Grok官网美国$30/月已于03:44直接核实；22:45按12月29日公开地区汇率更新，原币不变。有限地区参考，不含税费。",
           "price_at": "2026-12-29",
-          "fx_date": "2026-12-28"
+          "fx_date": "2026-12-29"
         }
       ],
       "official_high": [
@@ -3790,12 +3790,12 @@
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
-          "value": 293.32,
+          "value": 292.8,
           "source": "匈牙利 iOS",
           "url": "https://apps.apple.com/hu/app/grok-build/id6767085653",
-          "scope": "12月29日加拿大及匈牙利App Store Grok Build的X Premium原币标价分别CAD41.99、HUF14990，直接官方应用商店复核；Grok官网美国$30/月。地区公开样本参考最低/最高；按12月28日汇率折算，不含税费。原币与前次一致。",
+          "scope": "12月29日同档地区参考，加拿大及匈牙利官方应用商店X Premium原币CAD41.99、HUF14990及Grok官网美国$30/月已于03:44直接核实；22:45按12月29日公开地区汇率更新，原币不变。有限地区参考，不含税费。",
           "price_at": "2026-12-29",
-          "fx_date": "2026-12-28"
+          "fx_date": "2026-12-29"
         }
       ],
       "merchant_low": [
