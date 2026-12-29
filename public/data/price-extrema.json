@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T22:46:34+08:00",
+  "checked_at": "2026-12-29T23:45:00+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
@@ -127,7 +127,7 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 580.0,
+          "low": 580,
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
           "comparable": true,
@@ -860,30 +860,30 @@
     },
     "grok-super": {
       "official": {
-        "low": 668.57,
-        "high": 982.23,
-        "us": 668.57,
+        "low": 669.16,
+        "high": 981.42,
+        "us": 669.16,
         "low_region": "美国网页",
         "high_region": "哥伦比亚 iOS",
         "us_dollars": 100,
         "high_age_days": 0,
         "price_date": "2026-12-29",
-        "fx_date": "2026-12-28",
+        "fx_date": "2026-12-29",
         "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
-        "scope": "Grok官网美国$100/月直接复核；12月29日地区价页完成同档更新，哥伦比亚Grok Build内购X Super COP499900与官方App Store公开快照一致（商店快照约2天前）。地区可见参考最低/最高按12月28日汇率折算，旧档不混入。原币标价未变。",
+        "scope": "12月29日同档地区参考，美国官网$100/月已于04:44直接核实；哥伦比亚X Super COP499900与官方App Store公开快照一致（快照约2天前）。23:45按12月29日公开地区汇率更新，原币未变；有限地区参考，不含税费。",
         "us_verified_at": "2026-12-29T04:44:17+08:00",
         "us_official_source": "https://grok.com/pricing",
-        "overview_checked_at": "2026-12-29T04:44:17+08:00",
-        "overview_fx_date": "2026-12-28",
+        "overview_checked_at": "2026-12-29T23:45:00+08:00",
+        "overview_fx_date": "2026-12-29",
         "high_checked_at": "2026-12-29T04:44:17+08:00",
-        "high_source_note": "来源地区价12月29日已刷新；哥伦比亚App Store X Super COP499900公开快照（约2天前）一致，12月28日汇率折算982.23元。",
-        "low_source_note": "美国网页原记录10月13日；12月29日Grok官网再次确认$100/月。",
+        "high_source_note": "哥伦比亚App Store X Super COP499900公开快照（约2天前）与12月29日地区记录一致；23:45公开地区人民币折算更新。",
+        "low_source_note": "美国网页原记录10月13日；12月29日Grok官网再次确认$100/月，23:45按最新公开汇率换算。",
         "tier_mapping_source": "https://docs.grok.com/x-subscription/pricing",
         "scope_checked_at": "2026-12-24T16:15:00+08:00",
-        "low_fx_date": "2026-12-28",
-        "high_fx_date": "2026-12-28",
-        "us_fx_date": "2026-12-28",
-        "us_fx_reference": "12月28日公开美元折算基准约6.6857；美国官网原币月费独立核实。",
+        "low_fx_date": "2026-12-29",
+        "high_fx_date": "2026-12-29",
+        "us_fx_date": "2026-12-29",
+        "us_fx_reference": "12月29日公开美元折算；美国$100/月已于04:44直接核实。",
         "low_native": "USD100",
         "high_native": "COP499900",
         "high_official_source": "https://apps.apple.com/co/app/grok-build/id6767085653"
@@ -1583,7 +1583,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-29T22:45:00+08:00",
+  "official_checked_at": "2026-12-29T23:45:00+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 5,
@@ -2462,7 +2462,7 @@
       "merchant_low": [
         {
           "at": "2026-12-29T22:27:00+08:00",
-          "value": 580.0,
+          "value": 580,
           "source": "aiprice.club",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
@@ -3861,12 +3861,12 @@
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
-          "value": 668.57,
+          "value": 669.16,
           "source": "美国网页",
           "url": "https://grok.com/pricing",
-          "scope": "Grok官网美国$100/月直接复核；12月29日地区价页完成同档更新，哥伦比亚Grok Build内购X Super COP499900与官方App Store公开快照一致（商店快照约2天前）。地区可见参考最低/最高按12月28日汇率折算，旧档不混入。原币标价未变。",
+          "scope": "12月29日同档地区参考，美国官网$100/月已于04:44直接核实；哥伦比亚X Super COP499900与官方App Store公开快照一致（快照约2天前）。23:45按12月29日公开地区汇率更新，原币未变；有限地区参考，不含税费。",
           "price_at": "2026-10-13",
-          "fx_date": "2026-12-28"
+          "fx_date": "2026-12-29"
         }
       ],
       "official_us": [
@@ -3917,12 +3917,12 @@
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
-          "value": 668.57,
+          "value": 669.16,
           "source": "美国官网",
           "url": "https://grok.com/pricing",
-          "scope": "Grok官网美国$100/月直接复核；12月29日地区价页完成同档更新，哥伦比亚Grok Build内购X Super COP499900与官方App Store公开快照一致（商店快照约2天前）。地区可见参考最低/最高按12月28日汇率折算，旧档不混入。原币标价未变。",
+          "scope": "12月29日同档地区参考，美国官网$100/月已于04:44直接核实；哥伦比亚X Super COP499900与官方App Store公开快照一致（快照约2天前）。23:45按12月29日公开地区汇率更新，原币未变；有限地区参考，不含税费。",
           "price_at": "2026-12-29T04:44:17+08:00",
-          "fx_date": "2026-12-28"
+          "fx_date": "2026-12-29"
         }
       ],
       "official_high": [
@@ -3964,12 +3964,12 @@
         },
         {
           "at": "2026-12-29T00:00:00+08:00",
-          "value": 982.23,
+          "value": 981.42,
           "source": "哥伦比亚 iOS",
           "url": "https://apps.apple.com/co/app/grok-build/id6767085653",
-          "scope": "Grok官网美国$100/月直接复核；12月29日地区价页完成同档更新，哥伦比亚Grok Build内购X Super COP499900与官方App Store公开快照一致（商店快照约2天前）。地区可见参考最低/最高按12月28日汇率折算，旧档不混入。原币标价未变。",
+          "scope": "12月29日同档地区参考，美国官网$100/月已于04:44直接核实；哥伦比亚X Super COP499900与官方App Store公开快照一致（快照约2天前）。23:45按12月29日公开地区汇率更新，原币未变；有限地区参考，不含税费。",
           "price_at": "2026-12-29",
-          "fx_date": "2026-12-28"
+          "fx_date": "2026-12-29"
         }
       ],
       "merchant_low": [
