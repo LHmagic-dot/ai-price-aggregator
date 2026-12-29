@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T08:45:00+08:00",
+  "checked_at": "2026-12-29T09:45:00+08:00",
   "status": "partial",
   "note": "货名单 Gemini Ultra20x 同档月卡到账质保低价由¥998上调至¥1049；高价¥1875复核不变。官方原币记录12月22日及更早，人民币汇率12月25日。 12月25日23:58补核Cursor旧档与Muse官方订阅参考、复核Copilot Pro官网；这些不是同规格官价极值，不改五项曲线。 12月26日12:17复核数据口径：货名单Grok Premium独立高挂牌300元，转引301元单列；Gemini Ultra两档低价仅保到账与30天订阅质保高价样本分开，不混成同质保区间。原始报价时间不改。",
   "rows": {
@@ -246,22 +246,24 @@
         "high_region": "哥伦比亚 iOS",
         "us_dollars": 20,
         "high_age_days": null,
-        "price_date": "2026-12-22",
+        "price_date": "2026-12-29",
         "fx_date": "2026-12-28",
         "url": "https://priceai.cc/official-prices/claude__pro-monthly",
-        "scope": "公开地区价有限引用，原币记录12月22日；12月28日汇率重算巴基斯坦iOS PKR4900及哥伦比亚iOS COP99900；美国原币$20，12月28日直接官网核实。汇率变化不等于原始标价更新。",
-        "us_verified_at": "2026-12-28T19:45:00+08:00",
+        "scope": "12月29日公开地区记录已刷新；巴基斯坦iOS PKR4900为地区页参考，哥伦比亚iOS Claude Pro月付COP99900由官方App Store核实，美国网页月付$20由Anthropic官网核实；12月28日汇率折算，原币及人民币未变。有限地区参考，非全球全面报价。",
+        "us_verified_at": "2026-12-29T09:45:00+08:00",
         "us_official_source": "https://claude.com/pricing",
-        "overview_checked_at": "2026-12-28T19:45:00+08:00",
+        "overview_checked_at": "2026-12-29T09:45:00+08:00",
         "overview_fx_date": "2026-12-28",
-        "high_checked_at": "2026-12-28T20:45:00+08:00",
-        "high_source_note": "哥伦比亚同档iOS原价COP99900，12月22日原始记录；12月28日汇率折算196.29元，排除仅Google Play推测端点。",
+        "high_checked_at": "2026-12-29T09:45:00+08:00",
+        "high_source_note": "12月29日官方App Store复核哥伦比亚Claude Pro月付COP99900，按12月28日汇率折算196.29元。",
         "low_fx_date": "2026-12-28",
         "high_fx_date": "2026-12-28",
         "us_fx_date": "2026-12-28",
-        "us_fx_reference": "2026-12-28公开美元折算约6.6857；原币月费$20直接官网确认。",
+        "us_fx_reference": "12月28日美元公开折算约6.6857；Anthropic直接核实$20月付（非年付折扣）。",
         "low_native": "PKR4900",
-        "high_native": "COP99900"
+        "high_native": "COP99900",
+        "high_official_source": "https://apps.apple.com/co/app/claude-by-anthropic/id6473753684",
+        "low_source_note": "12月29日地区页PKR4900折118.42元；直接巴基斯坦App Store链接未能打开，未独立核实当地原价。"
       },
       "sites": {
         "priceai.cc": {
@@ -1531,7 +1533,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-29T08:45:00+08:00",
+  "official_checked_at": "2026-12-29T09:45:00+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 9,
@@ -2686,6 +2688,15 @@
           "scope": "公开地区价有限引用，原币记录12月22日；12月28日汇率重算巴基斯坦iOS PKR4900及哥伦比亚iOS COP99900；美国原币$20，12月28日直接官网核实。汇率变化不等于原始标价更新。",
           "price_at": "2026-12-22",
           "fx_date": "2026-12-28"
+        },
+        {
+          "at": "2026-12-29T00:00:00+08:00",
+          "value": 118.42,
+          "source": "巴基斯坦 iOS",
+          "url": "https://priceai.cc/official-prices/claude__pro-monthly",
+          "scope": "12月29日公开地区记录已刷新；巴基斯坦iOS PKR4900为地区页参考，哥伦比亚iOS Claude Pro月付COP99900由官方App Store核实，美国网页月付$20由Anthropic官网核实；12月28日汇率折算，原币及人民币未变。有限地区参考，非全球全面报价。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-28"
         }
       ],
       "official_us": [
@@ -2733,6 +2744,15 @@
           "scope": "公开地区价有限引用，原币记录12月22日；12月28日汇率重算巴基斯坦iOS PKR4900及哥伦比亚iOS COP99900；美国原币$20，12月28日直接官网核实。汇率变化不等于原始标价更新。",
           "price_at": "2026-12-22",
           "fx_date": "2026-12-28"
+        },
+        {
+          "at": "2026-12-29T00:00:00+08:00",
+          "value": 133.71,
+          "source": "美国",
+          "url": "https://claude.com/pricing",
+          "scope": "12月29日公开地区记录已刷新；巴基斯坦iOS PKR4900为地区页参考，哥伦比亚iOS Claude Pro月付COP99900由官方App Store核实，美国网页月付$20由Anthropic官网核实；12月28日汇率折算，原币及人民币未变。有限地区参考，非全球全面报价。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-28"
         }
       ],
       "official_high": [
@@ -2779,6 +2799,15 @@
           "url": "https://priceai.cc/official-prices/claude__pro-monthly",
           "scope": "公开地区价有限引用，原币记录12月22日；12月28日汇率重算巴基斯坦iOS PKR4900及哥伦比亚iOS COP99900；美国原币$20，12月28日直接官网核实。汇率变化不等于原始标价更新。",
           "price_at": "2026-12-22",
+          "fx_date": "2026-12-28"
+        },
+        {
+          "at": "2026-12-29T00:00:00+08:00",
+          "value": 196.29,
+          "source": "哥伦比亚 iOS",
+          "url": "https://apps.apple.com/co/app/claude-by-anthropic/id6473753684",
+          "scope": "12月29日公开地区记录已刷新；巴基斯坦iOS PKR4900为地区页参考，哥伦比亚iOS Claude Pro月付COP99900由官方App Store核实，美国网页月付$20由Anthropic官网核实；12月28日汇率折算，原币及人民币未变。有限地区参考，非全球全面报价。",
+          "price_at": "2026-12-29",
           "fx_date": "2026-12-28"
         }
       ],
