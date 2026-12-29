@@ -29,7 +29,11 @@ async function render(html,data=db){
  const excluded=fixture.history_retractions.find(x=>x.sku==='gpt-plus-acct'&&x.series==='merchant_low'&&x.value===29.8);
  assert(excluded&&fixture.rows['gpt-plus-acct'].sites['hmd.ngo'].previous_classification_low===29.8);
  fixture.price_history['gpt-plus-acct']={merchant_low:[excluded]};
- fixture.rows['gpt-pro-5x'].sites['hmd.ngo'].comparable=false;
+ const oldPro=fixture.history_retractions.find(x=>x.sku==='gpt-pro-5x'&&x.series==='merchant_low'&&x.value===575);
+ assert(oldPro);fixture.price_history['gpt-pro-5x'].merchant_low.push(oldPro);
+ fixture.rows['gpt-pro-5x'].sites['hmd.ngo'].comparable=true;
+ const oldGrok=fixture.rows['grok-plus'].sites['hmd.ngo'];oldGrok.comparable=true;oldGrok.high_comparable=true;
+
  const b=await render(html,fixture);
  const card=(id)=>b.cards().find(c=>c[1]===id)[2];
  for(const mode of ['h7','h30']){
@@ -38,8 +42,11 @@ async function render(html,data=db){
    assert(!card('gpt-plus-acct').includes('真实历史价格曲线'));
    b.click('gpt-pro-5x',mode);
    assert(card('gpt-pro-5x').includes('真实历史价格曲线'));
-   assert(card('gpt-pro-5x').includes('data-price="¥575"'));
+   assert(!card('gpt-pro-5x').includes('data-price="¥575"'));
+   assert(card('gpt-pro-5x').includes('data-price="¥580"'));
  }
+ assert(!card('grok-plus').includes('data-price="¥48"')&&!card('grok-plus').includes('data-price="¥116"'));
+ assert(card('grok-plus').includes('data-price="¥50"'));
  assert(!card('gpt-plus-acct').includes('data-mode-val="h7"')&&!card('gpt-plus-acct').includes('data-mode-val="h30"'));
  console.log(JSON.stringify({cards:25,anchors_per_card:5,source_positions:sources,verified_history_modes:history,synthetic_data_points:0}));
 })().catch(e=>{console.error(e);process.exitCode=1});
