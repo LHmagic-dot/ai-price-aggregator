@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T22:45:00+08:00",
+  "checked_at": "2026-12-29T22:46:34+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
@@ -127,12 +127,12 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 580,
+          "low": 580.0,
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
           "comparable": true,
-          "source_at": "2026-12-29T19:12:00+08:00",
-          "checked_at": "2026-12-29T19:21:18+08:00",
+          "source_at": "2026-12-29T22:27:00+08:00",
+          "checked_at": "2026-12-29T22:46:34+08:00",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -2461,12 +2461,12 @@
       ],
       "merchant_low": [
         {
-          "at": "2026-12-29T19:12:00+08:00",
-          "value": 580,
+          "at": "2026-12-29T22:27:00+08:00",
+          "value": 580.0,
           "source": "aiprice.club",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
-          "price_at": "2026-12-29T19:12:00+08:00",
+          "price_at": "2026-12-29T22:27:00+08:00",
           "fx_date": null
         }
       ]
@@ -3043,7 +3043,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 80.12,
           "source": "玻利维亚网页",
-          "url": "https://one.google.com/intl/ALL_bo/about/feeds/pricing_2026_11_16.json",
+          "url": "https://priceai.cc/official-prices/gemini__ai-pro",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；玻利维亚BOB139.99、肯尼亚KES3700和美国网页$19.99已于当天11:45由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -3099,7 +3099,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 133.77,
           "source": "美国",
-          "url": "https://gemini.google/subscriptions/",
+          "url": "https://priceai.cc/official-prices/gemini__ai-pro",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；玻利维亚BOB139.99、肯尼亚KES3700和美国网页$19.99已于当天11:45由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -3155,7 +3155,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 190.25,
           "source": "肯尼亚网页",
-          "url": "https://one.google.com/intl/ALL_ke/about/feeds/pricing_2026_11_16.json",
+          "url": "https://priceai.cc/official-prices/gemini__ai-pro",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；玻利维亚BOB139.99、肯尼亚KES3700和美国网页$19.99已于当天11:45由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -3224,7 +3224,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 432.2,
           "source": "孟加拉国网页",
-          "url": "https://one.google.com/intl/ALL_bd/about/feeds/pricing_2026_11_16.json",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；孟加拉国BDT8100、伊拉克IQD235000和美国网页$99.99已于当天12:44由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -3280,7 +3280,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 669.09,
           "source": "美国",
-          "url": "https://gemini.google/subscriptions/",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；孟加拉国BDT8100、伊拉克IQD235000和美国网页$99.99已于当天12:44由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -3336,7 +3336,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 1039.47,
           "source": "伊拉克网页",
-          "url": "https://one.google.com/intl/ALL_iq/about/feeds/pricing_2026_11_16.json",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；孟加拉国BDT8100、伊拉克IQD235000和美国网页$99.99已于当天12:44由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -3394,7 +3394,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 801.23,
           "source": "玻利维亚网页",
-          "url": "https://one.google.com/intl/ALL_bo/about/feeds/pricing_2026_11_16.json",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
           "scope": "12月29日地区记录：玻利维亚BOB1399.99、肯尼亚KES37000及美国$199.99/月已于13:44按Google官方来源核实。21:45依当天公开地区汇率换算更新，原币不变；有限地区参考，非全球全面报价。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -3450,7 +3450,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 1338.25,
           "source": "美国",
-          "url": "https://gemini.google/subscriptions/",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
           "scope": "12月29日地区记录：玻利维亚BOB1399.99、肯尼亚KES37000及美国$199.99/月已于13:44按Google官方来源核实。21:45依当天公开地区汇率换算更新，原币不变；有限地区参考，非全球全面报价。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -3515,7 +3515,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 1902.54,
           "source": "肯尼亚网页",
-          "url": "https://one.google.com/intl/ALL_ke/about/feeds/pricing_2026_11_16.json",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
           "scope": "12月29日地区记录：玻利维亚BOB1399.99、肯尼亚KES37000及美国$199.99/月已于13:44按Google官方来源核实。21:45依当天公开地区汇率换算更新，原币不变；有限地区参考，非全球全面报价。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -3671,7 +3671,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 195.77,
           "source": "加拿大 iOS",
-          "url": "https://apps.apple.com/ca/app/grok-build/id6767085653",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
           "scope": "12月29日同档地区参考，加拿大及匈牙利官方应用商店X Premium原币CAD41.99、HUF14990及Grok官网美国$30/月已于03:44直接核实；22:45按12月29日公开地区汇率更新，原币不变。有限地区参考，不含税费。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -3726,8 +3726,8 @@
         {
           "at": "2026-12-29T00:00:00+08:00",
           "value": 200.75,
-          "source": "美国官网",
-          "url": "https://grok.com/pricing",
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
           "scope": "12月29日同档地区参考，加拿大及匈牙利官方应用商店X Premium原币CAD41.99、HUF14990及Grok官网美国$30/月已于03:44直接核实；22:45按12月29日公开地区汇率更新，原币不变。有限地区参考，不含税费。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
@@ -3792,7 +3792,7 @@
           "at": "2026-12-29T00:00:00+08:00",
           "value": 292.8,
           "source": "匈牙利 iOS",
-          "url": "https://apps.apple.com/hu/app/grok-build/id6767085653",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
           "scope": "12月29日同档地区参考，加拿大及匈牙利官方应用商店X Premium原币CAD41.99、HUF14990及Grok官网美国$30/月已于03:44直接核实；22:45按12月29日公开地区汇率更新，原币不变。有限地区参考，不含税费。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
