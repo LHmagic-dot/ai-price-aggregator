@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-30T03:41:27+08:00",
+  "checked_at": "2026-12-30T06:21:43+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
@@ -131,8 +131,8 @@
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
           "comparable": true,
-          "source_at": "2026-12-30T03:37:00+08:00",
-          "checked_at": "2026-12-30T03:41:27+08:00",
+          "source_at": "2026-12-30T06:15:00+08:00",
+          "checked_at": "2026-12-30T06:21:43+08:00",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -2473,12 +2473,12 @@
           "fx_date": null
         },
         {
-          "at": "2026-12-30T03:37:00+08:00",
+          "at": "2026-12-30T06:15:00+08:00",
           "value": 580.0,
           "source": "aiprice.club",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
-          "price_at": "2026-12-30T03:37:00+08:00",
+          "price_at": "2026-12-30T06:15:00+08:00",
           "fx_date": null
         }
       ]
