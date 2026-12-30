@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-30T19:14:02+08:00",
+  "checked_at": "2026-12-30T19:44:07+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
@@ -334,24 +334,24 @@
     "claude-max-5x": {
       "official": {
         "low": 623.59,
-        "high": 1177.75,
+        "high": 1172.87,
         "us": 668.22,
         "low_region": "新西兰网页",
         "high_region": "哥伦比亚 iOS",
         "us_dollars": 100,
         "high_age_days": null,
         "price_date": "2026-12-29",
-        "fx_date": null,
+        "fx_date": "2026-12-30",
         "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
-        "scope": "12月30日地区参考总览更新最低和美国价折算；原币仍为12月29日记录；最高所在详细页仍显示12月29日汇率，保留旧最高及独立日期。",
+        "scope": "12月30日公开地区详细页核实同规格最低、最高和美国参考价的当日人民币折算；原币标价仍为12月29日记录。有限地区参考，不是全球完整范围；汇率变化不等于订阅原价更新。",
         "us_verified_at": "2026-12-29T09:45:00+08:00",
         "us_official_source": "https://claude.com/pricing",
-        "overview_checked_at": "2026-12-30T17:14:09+08:00",
+        "overview_checked_at": "2026-12-30T19:44:07+08:00",
         "overview_fx_date": "2026-12-30",
-        "high_checked_at": "2026-12-29T09:45:00+08:00",
-        "high_source_note": "12月29日09:45官方App Store核实COP599900；18:45地区参考显示按12月29日汇率折算1177.75元。",
+        "high_checked_at": "2026-12-30T19:44:07+08:00",
+        "high_source_note": "哥伦比亚 iOS COP599900 原币已于12月29日直接核实；12月30日价格详细页显示1172.87元，按当日汇率折算。",
         "low_fx_date": "2026-12-30",
-        "high_fx_date": "2026-12-29",
+        "high_fx_date": "2026-12-30",
         "us_fx_date": "2026-12-30",
         "us_fx_reference": "12月30日公开地区参考美元折算668.22元；$100原价已于12月29日直接核实。",
         "low_native": "NZD173.91",
@@ -590,25 +590,25 @@
     "gemini-ultra-20x": {
       "official": {
         "low": 800.89,
-        "high": 1902.54,
+        "high": 1900.54,
         "us": 1336.37,
         "low_region": "玻利维亚网页",
         "high_region": "肯尼亚网页",
         "us_dollars": 199.99,
         "high_age_days": null,
         "price_date": "2026-12-29",
-        "fx_date": null,
+        "fx_date": "2026-12-30",
         "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
-        "scope": "12月30日地区参考总览更新最低和美国价折算；原币仍为12月29日记录；最高所在详细页仍显示12月29日汇率，保留旧最高及独立日期。",
+        "scope": "12月30日公开地区详细页核实同规格最低、最高和美国参考价的当日人民币折算；原币标价仍为12月29日记录。有限地区参考，不是全球完整范围；汇率变化不等于订阅原价更新。",
         "high_native": "KES 37,000",
-        "high_checked_at": "2026-12-29T13:44:05+08:00",
+        "high_checked_at": "2026-12-30T19:44:07+08:00",
         "us_verified_at": "2026-12-29T13:44:05+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-30T17:44:09+08:00",
+        "overview_checked_at": "2026-12-30T19:44:07+08:00",
         "overview_fx_date": "2026-12-30",
-        "high_source_note": "Google One肯尼亚同档月付KES37000已直接核实；12月29日公开地区人民币折算更新，排除Google Play推测端点。",
+        "high_source_note": "肯尼亚 Google One 网页月付 KES37000 原币已于12月29日直接核实；12月30日价格详细页显示1900.54元，按当日汇率折算。",
         "low_fx_date": "2026-12-30",
-        "high_fx_date": "2026-12-29",
+        "high_fx_date": "2026-12-30",
         "us_fx_date": "2026-12-30",
         "us_fx_reference": "12月30日公开地区参考美元折算1336.37元；$199.99原价已于12月29日直接核实。",
         "low_native": "BOB1399.99",
@@ -1586,7 +1586,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-30T19:14:02+08:00",
+  "official_checked_at": "2026-12-30T19:44:07+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 5,
@@ -3127,6 +3127,15 @@
           "scope": "12月30日地区参考总览更新最低和美国价折算；原币仍为12月29日记录；最高所在详细页仍显示12月29日汇率，保留旧最高及独立日期。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
+        },
+        {
+          "at": "2026-12-30T00:00:00+08:00",
+          "value": 1172.87,
+          "source": "哥伦比亚 iOS",
+          "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
+          "scope": "12月30日公开地区详细页核实同规格最低、最高和美国参考价的当日人民币折算；原币标价仍为12月29日记录。有限地区参考，不是全球完整范围；汇率变化不等于订阅原价更新。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-30"
         }
       ]
     },
@@ -3729,6 +3738,15 @@
           "scope": "12月30日地区参考总览更新最低和美国价折算；原币仍为12月29日记录；最高所在详细页仍显示12月29日汇率，保留旧最高及独立日期。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
+        },
+        {
+          "at": "2026-12-30T00:00:00+08:00",
+          "value": 1900.54,
+          "source": "肯尼亚网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+          "scope": "12月30日公开地区详细页核实同规格最低、最高和美国参考价的当日人民币折算；原币标价仍为12月29日记录。有限地区参考，不是全球完整范围；汇率变化不等于订阅原价更新。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-30"
         }
       ]
     },
