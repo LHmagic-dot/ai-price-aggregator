@@ -1,11 +1,6 @@
 name: Deploy independent Cloudflare price watchdog
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'ops/price-cron/worker.mjs'
-      - 'ops/price-cron/worker.test.mjs'
 permissions:
   contents: read
 concurrency:
