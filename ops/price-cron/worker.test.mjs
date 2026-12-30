@@ -20,8 +20,8 @@ test('backfill overdue run with explicit publish',async()=>{
 });
 test('recent scheduled/manual run suppresses duplicate',async()=>{
   for (const event of ['schedule','workflow_dispatch']) {
-    let m=mock([run('price-tick.yml','completed',3,event)]);
-    assert.equal((await tick(env,now,m.request)).reason,'recent price trigger');assert.equal(m.calls.length,1);
+    let m=mock([run('price-tick.yml','completed',-1,event)]);
+    assert.equal((await tick(env,now+120000,m.request)).reason,'recent price trigger');assert.equal(m.calls.length,1);
   }
 });
 test('any active shared audit prevents duplicate',async()=>{
@@ -45,5 +45,17 @@ test('next cron event is not skipped for a one-second dispatch timestamp skew',a
   assert.equal((await tick(env,now,m.request)).action,'dispatched');
   assert.equal(m.calls.length,2);
   m=mock([run('price-tick.yml','completed',4)]);
-  assert.equal((await tick(env,now,m.request)).reason,'recent price trigger');
+  assert.equal((await tick(env,now,m.request)).action,'dispatched');
+});
+
+test('delayed native duplicate in previous window must not suppress next window', async()=>{
+  const anchor=Date.parse('2026-12-30T02:56:01Z');
+  const a={path:'.github/workflows/price-tick.yml',status:'completed',created_at:'2026-12-30T02:51:01Z',event:'workflow_dispatch'};
+  const b={...a,created_at:'2026-12-30T02:52:33Z',event:'schedule'};
+  let m=mock([a,b]);
+  assert.equal((await tick(env,anchor,m.request)).action,'dispatched');
+  assert.equal(m.calls.length,2);
+  m=mock([a,b,{...a,created_at:'2026-12-30T02:55:20Z'}]);
+  assert.equal((await tick(env,anchor,m.request)).reason,'recent price trigger');
+  assert.equal(m.calls.length,1);
 });
