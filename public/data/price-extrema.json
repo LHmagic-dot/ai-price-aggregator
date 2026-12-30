@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-30T17:14:09+08:00",
+  "checked_at": "2026-12-30T17:44:09+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
@@ -501,30 +501,30 @@
     },
     "gemini-ultra-5x": {
       "official": {
-        "low": 432.2,
-        "high": 1039.47,
-        "us": 669.09,
+        "low": 432.09,
+        "high": 1037.74,
+        "us": 668.15,
         "low_region": "孟加拉国网页",
         "high_region": "伊拉克网页",
         "us_dollars": 99.99,
         "high_age_days": null,
         "price_date": "2026-12-29",
-        "fx_date": "2026-12-29",
+        "fx_date": "2026-12-30",
         "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
-        "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；孟加拉国BDT8100、伊拉克IQD235000和美国网页$99.99已于当天12:44由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
+        "scope": "12月30日地区参考汇率重新折算；原币仍为12月29日记录，孟加拉国BDT8100、伊拉克IQD235000、美国$99.99/月；有限地区范围，并非当日新标价或全球全量。",
         "high_native": "IQD235000",
-        "high_checked_at": "2026-12-29T12:44:08+08:00",
+        "high_checked_at": "2026-12-30T17:44:09+08:00",
         "us_verified_at": "2026-12-29T12:44:08+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-29T20:45:00+08:00",
-        "overview_fx_date": "2026-12-29",
-        "high_source_note": "12月29日12:44官方IQ价格核实IQD235000；20:45地区参考显示按12月29日汇率折算1039.47元。",
-        "low_fx_date": "2026-12-29",
-        "high_fx_date": "2026-12-29",
-        "us_fx_date": "2026-12-29",
-        "us_fx_reference": "12月29日公开汇率折算约6.6916；Google官网Ultra 5x $99.99月付原价当天12:44核实。",
+        "overview_checked_at": "2026-12-30T17:44:09+08:00",
+        "overview_fx_date": "2026-12-30",
+        "high_source_note": "伊拉克IQD235000原币未变（12月29日Google直接核实），12月30日公开地区汇率折算1037.74元。",
+        "low_fx_date": "2026-12-30",
+        "high_fx_date": "2026-12-30",
+        "us_fx_date": "2026-12-30",
+        "us_fx_reference": "12月30日公开地区参考美元折算668.15元；$99.99原价已于12月29日直接核实。",
         "low_native": "BDT8100",
-        "low_source_note": "12月29日12:44官方BD价格核实BDT8100，按当日汇率折算432.20元。",
+        "low_source_note": "BDT8100原币未变，12月30日公开地区参考汇率折算432.09元。",
         "low_official_source": "https://one.google.com/intl/ALL_bd/about/feeds/pricing_2026_11_16.json",
         "high_official_source": "https://one.google.com/intl/ALL_iq/about/feeds/pricing_2026_11_16.json"
       },
@@ -589,30 +589,30 @@
     },
     "gemini-ultra-20x": {
       "official": {
-        "low": 801.23,
+        "low": 800.89,
         "high": 1902.54,
-        "us": 1338.25,
+        "us": 1336.37,
         "low_region": "玻利维亚网页",
         "high_region": "肯尼亚网页",
         "us_dollars": 199.99,
         "high_age_days": null,
         "price_date": "2026-12-29",
-        "fx_date": "2026-12-29",
+        "fx_date": null,
         "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
-        "scope": "12月29日地区记录：玻利维亚BOB1399.99、肯尼亚KES37000及美国$199.99/月已于13:44按Google官方来源核实。21:45依当天公开地区汇率换算更新，原币不变；有限地区参考，非全球全面报价。",
+        "scope": "12月30日地区参考总览更新最低和美国价折算；原币仍为12月29日记录；最高所在详细页仍显示12月29日汇率，保留旧最高及独立日期。",
         "high_native": "KES 37,000",
         "high_checked_at": "2026-12-29T13:44:05+08:00",
         "us_verified_at": "2026-12-29T13:44:05+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-29T21:45:00+08:00",
-        "overview_fx_date": "2026-12-29",
+        "overview_checked_at": "2026-12-30T17:44:09+08:00",
+        "overview_fx_date": "2026-12-30",
         "high_source_note": "Google One肯尼亚同档月付KES37000已直接核实；12月29日公开地区人民币折算更新，排除Google Play推测端点。",
-        "low_fx_date": "2026-12-29",
+        "low_fx_date": "2026-12-30",
         "high_fx_date": "2026-12-29",
-        "us_fx_date": "2026-12-29",
-        "us_fx_reference": "12月29日公开地区美元折算；美国$199.99/月于13:44直接核实。",
+        "us_fx_date": "2026-12-30",
+        "us_fx_reference": "12月30日公开地区参考美元折算1336.37元；$199.99原价已于12月29日直接核实。",
         "low_native": "BOB1399.99",
-        "low_source_note": "Google One玻利维亚同档月付BOB1399.99已直接核实；12月29日公开地区人民币折算更新。",
+        "low_source_note": "BOB1399.99原币未变，12月30日公开地区参考汇率折算800.89元。",
         "low_official_source": "https://one.google.com/intl/ALL_bo/about/feeds/pricing_2026_11_16.json",
         "high_official_source": "https://one.google.com/intl/ALL_ke/about/feeds/pricing_2026_11_16.json"
       },
@@ -1586,7 +1586,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-30T17:14:09+08:00",
+  "official_checked_at": "2026-12-30T17:44:09+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 5,
@@ -3375,6 +3375,15 @@
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；孟加拉国BDT8100、伊拉克IQD235000和美国网页$99.99已于当天12:44由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
+        },
+        {
+          "at": "2026-12-30T00:00:00+08:00",
+          "value": 432.09,
+          "source": "孟加拉国网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
+          "scope": "12月30日地区参考汇率重新折算；原币仍为12月29日记录，孟加拉国BDT8100、伊拉克IQD235000、美国$99.99/月；有限地区范围，并非当日新标价或全球全量。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-30"
         }
       ],
       "official_us": [
@@ -3431,6 +3440,15 @@
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；孟加拉国BDT8100、伊拉克IQD235000和美国网页$99.99已于当天12:44由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
+        },
+        {
+          "at": "2026-12-30T00:00:00+08:00",
+          "value": 668.15,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
+          "scope": "12月30日地区参考汇率重新折算；原币仍为12月29日记录，孟加拉国BDT8100、伊拉克IQD235000、美国$99.99/月；有限地区范围，并非当日新标价或全球全量。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-30"
         }
       ],
       "official_high": [
@@ -3487,6 +3505,15 @@
           "scope": "12月29日同档月付地区参考，原币价格未变，汇率更新为12月29日；孟加拉国BDT8100、伊拉克IQD235000和美国网页$99.99已于当天12:44由Google官方来源核实。有限地区报价，不代表全球完整覆盖。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
+        },
+        {
+          "at": "2026-12-30T00:00:00+08:00",
+          "value": 1037.74,
+          "source": "伊拉克网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
+          "scope": "12月30日地区参考汇率重新折算；原币仍为12月29日记录，孟加拉国BDT8100、伊拉克IQD235000、美国$99.99/月；有限地区范围，并非当日新标价或全球全量。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-30"
         }
       ]
     },
@@ -3545,6 +3572,15 @@
           "scope": "12月29日地区记录：玻利维亚BOB1399.99、肯尼亚KES37000及美国$199.99/月已于13:44按Google官方来源核实。21:45依当天公开地区汇率换算更新，原币不变；有限地区参考，非全球全面报价。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
+        },
+        {
+          "at": "2026-12-30T00:00:00+08:00",
+          "value": 800.89,
+          "source": "玻利维亚网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+          "scope": "12月30日地区参考总览更新最低和美国价折算；原币仍为12月29日记录；最高所在详细页仍显示12月29日汇率，保留旧最高及独立日期。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-30"
         }
       ],
       "official_us": [
@@ -3601,6 +3637,15 @@
           "scope": "12月29日地区记录：玻利维亚BOB1399.99、肯尼亚KES37000及美国$199.99/月已于13:44按Google官方来源核实。21:45依当天公开地区汇率换算更新，原币不变；有限地区参考，非全球全面报价。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-29"
+        },
+        {
+          "at": "2026-12-30T00:00:00+08:00",
+          "value": 1336.37,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+          "scope": "12月30日地区参考总览更新最低和美国价折算；原币仍为12月29日记录；最高所在详细页仍显示12月29日汇率，保留旧最高及独立日期。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-30"
         }
       ],
       "official_high": [
