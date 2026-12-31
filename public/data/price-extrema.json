@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-31T14:21:53+08:00",
+  "checked_at": "2026-12-31T14:44:25+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
@@ -88,31 +88,31 @@
     },
     "gpt-pro-5x": {
       "official": {
-        "low": 567.28,
-        "high": 795.78,
-        "us": 668.22,
+        "low": 561.23,
+        "high": 795.71,
+        "us": 667.54,
         "low_region": "智利网页",
-        "high_region": "挪威 iOS",
+        "high_region": "韩国 iOS",
         "us_dollars": 100,
         "high_age_days": null,
         "price_date": "2026-12-29",
-        "fx_date": "2026-12-30",
+        "fx_date": "2026-12-31",
         "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
-        "scope": "12月30日地区参考汇率重新折算；原币标价仍为12月29日记录，智利网页CLP86364.78、挪威App Store NOK1190、美国$100/月；有限地区范围，不是当日新官方标价或全球全量。",
-        "us_verified_at": "2026-12-29T06:44:24+08:00",
+        "scope": "12月31日有限地区公开价参考按新汇率折算：智利网页CLP86364.78、韩国iOS KRW159000、美国$100/月。原地区记录日期12月29日；韩国最高由汇率变化取代挪威，已直接核对韩国官方App Store标价；非全世界完整覆盖或新原币价。",
+        "us_verified_at": "2026-12-31T14:44:25+08:00",
         "us_official_source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-        "overview_checked_at": "2026-12-30T16:14:12+08:00",
-        "overview_fx_date": "2026-12-30",
-        "high_checked_at": "2026-12-30T16:14:12+08:00",
-        "high_source_note": "公开地区页NOK1190原币不变（12月29日官方App Store复核），12月30日汇率折算795.78元。",
-        "low_fx_date": "2026-12-30",
-        "high_fx_date": "2026-12-30",
-        "us_fx_date": "2026-12-30",
-        "us_fx_reference": "12月30日公开美元折算约6.6822；美国$100原价已于12月29日06:44直接核实。",
+        "overview_checked_at": "2026-12-31T14:44:25+08:00",
+        "overview_fx_date": "2026-12-31",
+        "high_checked_at": "2026-12-31T14:44:25+08:00",
+        "high_source_note": "12月31日可见同档公开报价中韩国iOS KRW159000折算795.71元，高于挪威793.54和乌克兰794.37；韩国App Store直接确认Pro 100=KRW159000。",
+        "low_fx_date": "2026-12-31",
+        "high_fx_date": "2026-12-31",
+        "us_fx_date": "2026-12-31",
+        "us_fx_reference": "12月31日公开美元折算约6.6754；$100官方Pro帮助页当日核实。",
         "low_native": "CLP86364.78",
-        "high_native": "NOK1190",
-        "low_source_note": "CLP86364.78原币未变，12月30日公开地区汇率折算567.28元。",
-        "high_official_source": "https://apps.apple.com/no/app/chatgpt/id6448311069"
+        "high_native": "KRW159000",
+        "low_source_note": "公开地区页原币CLP86364.78不变；12月31日汇率折算561.23元。",
+        "high_official_source": "https://apps.apple.com/kr/app/chatgpt/id6448311069"
       },
       "sites": {
         "priceai.cc": {
@@ -127,7 +127,7 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 580.0,
+          "low": 580,
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
           "comparable": true,
@@ -1588,7 +1588,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-30T20:43:58+08:00",
+  "official_checked_at": "2026-12-31T14:44:25+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 5,
@@ -2386,6 +2386,15 @@
           "scope": "12月30日地区参考汇率重新折算；原币标价仍为12月29日记录，智利网页CLP86364.78、挪威App Store NOK1190、美国$100/月；有限地区范围，不是当日新官方标价或全球全量。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-30"
+        },
+        {
+          "at": "2026-12-31T00:00:00+08:00",
+          "value": 561.23,
+          "source": "智利网页",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
+          "scope": "12月31日有限地区公开价参考按新汇率折算：智利网页CLP86364.78、韩国iOS KRW159000、美国$100/月。原地区记录日期12月29日；韩国最高由汇率变化取代挪威，已直接核对韩国官方App Store标价；非全世界完整覆盖或新原币价。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-31"
         }
       ],
       "official_us": [
@@ -2451,6 +2460,15 @@
           "scope": "12月30日地区参考汇率重新折算；原币标价仍为12月29日记录，智利网页CLP86364.78、挪威App Store NOK1190、美国$100/月；有限地区范围，不是当日新官方标价或全球全量。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-30"
+        },
+        {
+          "at": "2026-12-31T00:00:00+08:00",
+          "value": 667.54,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
+          "scope": "12月31日有限地区公开价参考按新汇率折算：智利网页CLP86364.78、韩国iOS KRW159000、美国$100/月。原地区记录日期12月29日；韩国最高由汇率变化取代挪威，已直接核对韩国官方App Store标价；非全世界完整覆盖或新原币价。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-31"
         }
       ],
       "official_high": [
@@ -2516,6 +2534,15 @@
           "scope": "12月30日地区参考汇率重新折算；原币标价仍为12月29日记录，智利网页CLP86364.78、挪威App Store NOK1190、美国$100/月；有限地区范围，不是当日新官方标价或全球全量。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-30"
+        },
+        {
+          "at": "2026-12-31T00:00:00+08:00",
+          "value": 795.71,
+          "source": "韩国 iOS",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
+          "scope": "12月31日有限地区公开价参考按新汇率折算：智利网页CLP86364.78、韩国iOS KRW159000、美国$100/月。原地区记录日期12月29日；韩国最高由汇率变化取代挪威，已直接核对韩国官方App Store标价；非全世界完整覆盖或新原币价。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-31"
         }
       ],
       "merchant_low": [
@@ -2539,7 +2566,7 @@
         },
         {
           "at": "2026-12-31T14:19:00+08:00",
-          "value": 580.0,
+          "value": 580,
           "source": "aiprice.club",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
