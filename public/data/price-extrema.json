@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-31T16:14:15+08:00",
+  "checked_at": "2026-12-31T16:44:13+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
@@ -682,29 +682,29 @@
     },
     "grok-plus": {
       "official": {
-        "low": 53.46,
+        "low": 53.4,
         "high": null,
-        "us": 53.46,
+        "us": 53.4,
         "low_region": "美国网页",
         "high_region": "待核实",
         "us_dollars": 8,
         "high_age_days": null,
         "price_date": "2026-10-13",
-        "fx_date": "2026-12-30",
+        "fx_date": "2026-12-31",
         "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
-        "scope": "12月30日地区参考总览更新最低和美国价折算；原币标价记录保留原日期；最高详细页未更新或未证实，保留独立日期与缺项。有限地区参考，不是当日新标价或全球全量。",
-        "us_verified_at": "2026-12-29T02:44:18+08:00",
+        "scope": "12月31日公开地区参考最低及美国价人民币折算，$8月付已于当天官网直接核实；最高仍缺少可靠同档证据，不填旧价。地区原币记录保留原日期，有限地区参考。",
+        "us_verified_at": "2026-12-31T16:44:13+08:00",
         "us_official_source": "https://grok.com/pricing",
-        "overview_checked_at": "2026-12-30T18:14:03+08:00",
-        "overview_fx_date": "2026-12-30",
+        "overview_checked_at": "2026-12-31T16:44:13+08:00",
+        "overview_fx_date": "2026-12-31",
         "legacy_high": 97.2,
         "legacy_high_region": "哥伦比亚 iOS",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
-        "low_source_note": "USD8原币未变，12月30日公开地区总览新汇率折算53.46元。",
+        "low_source_note": "USD8原币未变，12月31日公开地区参考折算53.4元。",
         "legacy_high_fx_date": "2026-12-23",
-        "low_fx_date": "2026-12-30",
-        "us_fx_date": "2026-12-30",
-        "us_fx_reference": "12月30日公开总览美元折算53.46元；$8原价沿用此前直接核查记录。",
+        "low_fx_date": "2026-12-31",
+        "us_fx_date": "2026-12-31",
+        "us_fx_reference": "12月31日地区参考美元折算53.4元；$8月付原价已于当天直接官网核实。",
         "low_native": "USD8",
         "legacy_high_price_date": "2026-12-22",
         "us_fx_reference_url": "https://priceai.cc/official-prices/grok__supergrok-plus"
@@ -765,32 +765,32 @@
     },
     "grok-premium": {
       "official": {
-        "low": 195.04,
-        "high": 292.05,
-        "us": 200.47,
+        "low": 194.4,
+        "high": 291.71,
+        "us": 200.26,
         "low_region": "加拿大 iOS",
         "high_region": "匈牙利 iOS",
         "us_dollars": 30,
         "high_age_days": null,
         "price_date": "2026-12-29",
-        "fx_date": "2026-12-30",
+        "fx_date": "2026-12-31",
         "url": "https://priceai.cc/official-prices/grok__supergrok",
-        "scope": "12月30日公开地区详细页核实同规格最低、最高和美国参考价的当日人民币折算；地区原币价格记录为12月29日，美元官方基准价沿用此前直接核实记录。有限地区参考，不是全球完整范围；汇率变化不等于订阅原价更新。",
+        "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；地区原币标价记录仍为12月29日，有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
         "high_native": "HUF 14990",
-        "high_checked_at": "2026-12-30T20:14:04+08:00",
-        "us_verified_at": "2026-12-29T03:44:19+08:00",
+        "high_checked_at": "2026-12-31T16:44:13+08:00",
+        "us_verified_at": "2026-12-31T16:44:13+08:00",
         "us_official_source": "https://grok.com/pricing",
-        "overview_checked_at": "2026-12-30T20:14:04+08:00",
-        "overview_fx_date": "2026-12-30",
-        "high_source_note": "匈牙利 iOS HUF14990 原币与12月29日核实记录一致；12月30日价格详细页显示292.05元，按当日汇率折算。",
+        "overview_checked_at": "2026-12-31T16:44:13+08:00",
+        "overview_fx_date": "2026-12-31",
+        "high_source_note": "匈牙利 iOS HUF 14990 原币与12月29日核实记录一致；12月31日公开地区参考为291.71元。",
         "tier_mapping_source": "https://docs.grok.com/x-subscription/pricing",
         "scope_checked_at": "2026-12-24T16:15:00+08:00",
-        "low_fx_date": "2026-12-30",
-        "high_fx_date": "2026-12-30",
-        "us_fx_date": "2026-12-30",
-        "us_fx_reference": "12月30日公开总览美元折算200.47元；$30原价沿用此前直接核查记录。",
+        "low_fx_date": "2026-12-31",
+        "high_fx_date": "2026-12-31",
+        "us_fx_date": "2026-12-31",
+        "us_fx_reference": "12月31日地区参考美元折算200.26元；$30月付原价已于当天直接官网核实。",
         "low_native": "CAD 41.99",
-        "low_source_note": "CAD41.99原币未变，12月30日公开地区总览新汇率折算195.04元。",
+        "low_source_note": "CAD 41.99原币未变，12月31日公开地区参考折算194.4元。",
         "low_official_source": "https://apps.apple.com/ca/app/grok-build/id6767085653",
         "high_official_source": "https://apps.apple.com/hu/app/grok-build/id6767085653"
       },
@@ -861,30 +861,30 @@
     },
     "grok-super": {
       "official": {
-        "low": 668.22,
-        "high": 977.36,
-        "us": 668.22,
+        "low": 667.54,
+        "high": 976.5,
+        "us": 667.54,
         "low_region": "美国网页",
         "high_region": "哥伦比亚 iOS",
         "us_dollars": 100,
         "high_age_days": 1,
         "price_date": "2026-12-29",
-        "fx_date": "2026-12-30",
+        "fx_date": "2026-12-31",
         "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
-        "scope": "12月30日公开地区详细页核实同规格最低、最高和美国参考价的当日人民币折算；地区原币价格记录为12月29日，美元官方基准价沿用此前直接核实记录。有限地区参考，不是全球完整范围；汇率变化不等于订阅原价更新。",
-        "us_verified_at": "2026-12-29T04:44:17+08:00",
+        "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；地区原币标价记录仍为12月29日，有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
+        "us_verified_at": "2026-12-31T16:44:13+08:00",
         "us_official_source": "https://grok.com/pricing",
-        "overview_checked_at": "2026-12-30T20:14:04+08:00",
-        "overview_fx_date": "2026-12-30",
-        "high_checked_at": "2026-12-30T20:14:04+08:00",
-        "high_source_note": "哥伦比亚 iOS COP499900 原币与12月29日核实记录一致；12月30日价格详细页显示977.36元，按当日汇率折算。",
-        "low_source_note": "USD100原币未变，12月30日公开地区总览新汇率折算668.22元。",
+        "overview_checked_at": "2026-12-31T16:44:13+08:00",
+        "overview_fx_date": "2026-12-31",
+        "high_checked_at": "2026-12-31T16:44:13+08:00",
+        "high_source_note": "哥伦比亚 iOS COP499900 原币与12月29日核实记录一致；12月31日公开地区参考为976.5元。",
+        "low_source_note": "USD100原币未变，12月31日公开地区参考折算667.54元。",
         "tier_mapping_source": "https://docs.grok.com/x-subscription/pricing",
         "scope_checked_at": "2026-12-24T16:15:00+08:00",
-        "low_fx_date": "2026-12-30",
-        "high_fx_date": "2026-12-30",
-        "us_fx_date": "2026-12-30",
-        "us_fx_reference": "12月30日公开总览美元折算668.22元；$100原价沿用此前直接核查记录。",
+        "low_fx_date": "2026-12-31",
+        "high_fx_date": "2026-12-31",
+        "us_fx_date": "2026-12-31",
+        "us_fx_reference": "12月31日地区参考美元折算667.54元；$100月付原价已于当天直接官网核实。",
         "low_native": "USD100",
         "high_native": "COP499900",
         "high_official_source": "https://apps.apple.com/co/app/grok-build/id6767085653"
@@ -1588,7 +1588,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-31T16:14:15+08:00",
+  "official_checked_at": "2026-12-31T16:44:13+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 5,
@@ -4032,6 +4032,15 @@
           "scope": "12月30日地区参考总览更新最低和美国价折算；原币标价记录保留原日期；最高详细页未更新或未证实，保留独立日期与缺项。有限地区参考，不是当日新标价或全球全量。",
           "price_at": "2026-10-13",
           "fx_date": "2026-12-30"
+        },
+        {
+          "at": "2026-12-31T00:00:00+08:00",
+          "value": 53.4,
+          "source": "美国网页",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
+          "scope": "12月31日公开地区参考最低及美国价人民币折算，$8月付已于当天官网直接核实；最高仍缺少可靠同档证据，不填旧价。地区原币记录保留原日期，有限地区参考。",
+          "price_at": "2026-10-13",
+          "fx_date": "2026-12-31"
         }
       ],
       "official_us": [
@@ -4097,6 +4106,15 @@
           "scope": "12月30日地区参考总览更新最低和美国价折算；原币标价记录保留原日期；最高详细页未更新或未证实，保留独立日期与缺项。有限地区参考，不是当日新标价或全球全量。",
           "price_at": "2026-10-13",
           "fx_date": "2026-12-30"
+        },
+        {
+          "at": "2026-12-31T00:00:00+08:00",
+          "value": 53.4,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
+          "scope": "12月31日公开地区参考最低及美国价人民币折算，$8月付已于当天官网直接核实；最高仍缺少可靠同档证据，不填旧价。地区原币记录保留原日期，有限地区参考。",
+          "price_at": "2026-10-13",
+          "fx_date": "2026-12-31"
         }
       ],
       "merchant_low": [
@@ -4175,6 +4193,15 @@
           "scope": "12月30日公开地区详细页核实同规格最低、最高和美国参考价的当日人民币折算；地区原币价格记录为12月29日，美元官方基准价沿用此前直接核实记录。有限地区参考，不是全球完整范围；汇率变化不等于订阅原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-30"
+        },
+        {
+          "at": "2026-12-31T00:00:00+08:00",
+          "value": 194.4,
+          "source": "加拿大 iOS",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；地区原币标价记录仍为12月29日，有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-31"
         }
       ],
       "official_us": [
@@ -4240,6 +4267,15 @@
           "scope": "12月30日公开地区详细页核实同规格最低、最高和美国参考价的当日人民币折算；地区原币价格记录为12月29日，美元官方基准价沿用此前直接核实记录。有限地区参考，不是全球完整范围；汇率变化不等于订阅原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-30"
+        },
+        {
+          "at": "2026-12-31T00:00:00+08:00",
+          "value": 200.26,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；地区原币标价记录仍为12月29日，有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-31"
         }
       ],
       "official_high": [
@@ -4314,6 +4350,15 @@
           "scope": "12月30日公开地区详细页核实同规格最低、最高和美国参考价的当日人民币折算；地区原币价格记录为12月29日，美元官方基准价沿用此前直接核实记录。有限地区参考，不是全球完整范围；汇率变化不等于订阅原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-30"
+        },
+        {
+          "at": "2026-12-31T00:00:00+08:00",
+          "value": 291.71,
+          "source": "匈牙利 iOS",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；地区原币标价记录仍为12月29日，有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-31"
         }
       ],
       "merchant_low": [
@@ -4394,6 +4439,15 @@
           "scope": "12月30日公开地区详细页核实同规格最低、最高和美国参考价的当日人民币折算；地区原币价格记录为12月29日，美元官方基准价沿用此前直接核实记录。有限地区参考，不是全球完整范围；汇率变化不等于订阅原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-30"
+        },
+        {
+          "at": "2026-12-31T00:00:00+08:00",
+          "value": 667.54,
+          "source": "美国网页",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+          "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；地区原币标价记录仍为12月29日，有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-31"
         }
       ],
       "official_us": [
@@ -4459,6 +4513,15 @@
           "scope": "12月30日公开地区详细页核实同规格最低、最高和美国参考价的当日人民币折算；地区原币价格记录为12月29日，美元官方基准价沿用此前直接核实记录。有限地区参考，不是全球完整范围；汇率变化不等于订阅原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-30"
+        },
+        {
+          "at": "2026-12-31T00:00:00+08:00",
+          "value": 667.54,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+          "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；地区原币标价记录仍为12月29日，有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-31"
         }
       ],
       "official_high": [
@@ -4515,6 +4578,15 @@
           "scope": "12月30日公开地区详细页核实同规格最低、最高和美国参考价的当日人民币折算；地区原币价格记录为12月29日，美元官方基准价沿用此前直接核实记录。有限地区参考，不是全球完整范围；汇率变化不等于订阅原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-30"
+        },
+        {
+          "at": "2026-12-31T00:00:00+08:00",
+          "value": 976.5,
+          "source": "哥伦比亚 iOS",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+          "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；地区原币标价记录仍为12月29日，有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
+          "price_at": "2026-12-29",
+          "fx_date": "2026-12-31"
         }
       ],
       "merchant_low": [
