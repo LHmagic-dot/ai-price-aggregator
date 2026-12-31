@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-31T17:13:53+08:00",
+  "checked_at": "2026-12-31T18:56:23+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
@@ -127,12 +127,12 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 580,
+          "low": 580.0,
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
           "comparable": true,
-          "source_at": "2026-12-31T15:48:00+08:00",
-          "checked_at": "2026-12-31T15:49:50+08:00",
+          "source_at": "2026-12-31T18:00:00+08:00",
+          "checked_at": "2026-12-31T18:56:23+08:00",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "high_comparable": false,
           "link_reviewed_at": "2026-12-24T11:15:57+08:00",
@@ -2592,12 +2592,12 @@
           "fx_date": null
         },
         {
-          "at": "2026-12-31T15:48:00+08:00",
-          "value": 580,
+          "at": "2026-12-31T18:00:00+08:00",
+          "value": 580.0,
           "source": "aiprice.club",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
-          "price_at": "2026-12-31T15:48:00+08:00",
+          "price_at": "2026-12-31T18:00:00+08:00",
           "fx_date": null
         }
       ]
@@ -4683,7 +4683,7 @@
           "source": "美国官方",
           "url": "https://github.com/features/copilot/plans",
           "scope": "12月31日官网直接核实GitHub Copilot Pro $10/人/月，其他档位不参与比较。同日美元参考折算6.6754，约66.75元，非全球地区极值。",
-          "price_at": "2026-12-31",
+          "price_at": "2026-12-31T17:13:53+08:00",
           "fx_date": "2026-12-31"
         }
       ]
@@ -4759,7 +4759,7 @@
           "source": "美国官方",
           "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
           "scope": "12月31日官网直接核实Business Standard月付$25/人；年付和Premium不同周期或档位。官方工作区席位不等于共享拼车。同日美元参考折算6.6754，约166.89元，非全球地区极值。",
-          "price_at": "2026-12-31",
+          "price_at": "2026-12-31T17:13:53+08:00",
           "fx_date": "2026-12-31"
         }
       ]
