@@ -1,36 +1,36 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-31T18:56:23+08:00",
+  "checked_at": "2027-01-01T16:45:22+08:00",
   "status": "partial",
   "note": "已复核12档订阅的报价口径：仅同档、明确正常月付且至少28天或全月订阅质保的观察计入同口径低高；未知、短质保和促销等挂牌保留原记录但不参与曲线；历史排除记录见 history_retractions。官方原币、汇率和核查时间分别保留。",
   "rows": {
     "gpt-plus-recharge": {
       "official": {
         "low": 101.93,
-        "high": 195.14,
-        "us": 133.51,
+        "high": 192.51,
+        "us": 133.53,
         "low_region": "菲律宾网页",
         "high_region": "哥伦比亚",
         "us_dollars": 20,
         "high_age_days": null,
         "price_date": "2026-12-29",
-        "fx_date": "2026-12-31",
+        "fx_date": "2027-01-01",
         "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
-        "scope": "12月31日公开地区参考新汇率折算，原币标价仍为12月29日记录；菲律宾PHP982.14、哥伦比亚COP99900、美国$20/月。仅核实可见同档地区报价，不等于全球全量或当日新标价。",
-        "us_verified_at": "2026-12-31T15:14:09+08:00",
-        "us_official_source": "https://chatgpt.com/pricing/",
-        "overview_checked_at": "2026-12-31T15:14:09+08:00",
-        "overview_fx_date": "2026-12-31",
-        "high_checked_at": "2026-12-31T15:14:09+08:00",
-        "high_source_note": "公开地区页COP99900原币未变（12月29日官方App Store复核）；12月31日折算195.14元，Google Play未匹配区间排除。",
-        "low_fx_date": "2026-12-31",
-        "high_fx_date": "2026-12-31",
-        "us_fx_date": "2026-12-31",
-        "us_fx_reference": "12月31日美元折算约6.6754，官方$20/月当日复核未变。",
+        "scope": "1月1日公开地区参考的新汇率折算：菲律宾网页PHP982.14，美国$20/月（品牌官网直接复核）；哥伦比亚COP99900同日详情折算及官方原币复核。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+        "us_verified_at": "2027-01-01T16:45:22+08:00",
+        "us_official_source": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+        "overview_checked_at": "2027-01-01T16:45:22+08:00",
+        "overview_fx_date": "2027-01-01",
+        "high_checked_at": "2027-01-01T16:45:22+08:00",
+        "high_source_note": "1月1日同档地区详情末端可见COP99900折算192.51元；直接官方App Store复核原币同档价格未变。",
+        "low_fx_date": "2027-01-01",
+        "high_fx_date": "2027-01-01",
+        "us_fx_date": "2027-01-01",
+        "us_fx_reference": "1月1日地区总览美元折算133.53元，已直接核实官网$20/月。",
         "low_native": "PHP982.14",
         "high_native": "COP99900",
         "high_official_source": "https://apps.apple.com/co/app/chatgpt/id6448311069",
-        "low_source_note": "公开地区页PHP982.14原币未变，12月31日折算101.93元。"
+        "low_source_note": "1月1日地区详情和总览同档公开地区参考PHP982.14折算101.93元；详情日期一致。"
       },
       "sites": {
         "priceai.cc": {
@@ -88,30 +88,30 @@
     },
     "gpt-pro-5x": {
       "official": {
-        "low": 561.23,
-        "high": 795.71,
-        "us": 667.54,
-        "low_region": "智利网页",
+        "low": 563.15,
+        "high": 798.34,
+        "us": 667.63,
+        "low_region": "瑞典网页",
         "high_region": "韩国 iOS",
         "us_dollars": 100,
         "high_age_days": null,
         "price_date": "2026-12-29",
-        "fx_date": "2026-12-31",
+        "fx_date": "2027-01-01",
         "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
-        "scope": "12月31日有限地区公开价参考按新汇率折算：智利网页CLP86364.78、韩国iOS KRW159000、美国$100/月。原地区记录日期12月29日；韩国最高由汇率变化取代挪威，已直接核对韩国官方App Store标价；非全世界完整覆盖或新原币价。",
-        "us_verified_at": "2026-12-31T14:44:25+08:00",
+        "scope": "1月1日公开地区参考的新汇率折算：瑞典网页SEK896，美国$100/月（品牌官网直接复核）；韩国 iOSKRW159000同日详情折算及官方原币复核。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+        "us_verified_at": "2027-01-01T16:45:22+08:00",
         "us_official_source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-        "overview_checked_at": "2026-12-31T14:44:25+08:00",
-        "overview_fx_date": "2026-12-31",
-        "high_checked_at": "2026-12-31T14:44:25+08:00",
-        "high_source_note": "12月31日可见同档公开报价中韩国iOS KRW159000折算795.71元，高于挪威793.54和乌克兰794.37；韩国App Store直接确认Pro 100=KRW159000。",
-        "low_fx_date": "2026-12-31",
-        "high_fx_date": "2026-12-31",
-        "us_fx_date": "2026-12-31",
-        "us_fx_reference": "12月31日公开美元折算约6.6754；$100官方Pro帮助页当日核实。",
-        "low_native": "CLP86364.78",
+        "overview_checked_at": "2027-01-01T16:45:22+08:00",
+        "overview_fx_date": "2027-01-01",
+        "high_checked_at": "2027-01-01T16:45:22+08:00",
+        "high_source_note": "1月1日同档地区详情末端可见KRW159000折算798.34元；直接官方App Store复核原币同档价格未变。",
+        "low_fx_date": "2027-01-01",
+        "high_fx_date": "2027-01-01",
+        "us_fx_date": "2027-01-01",
+        "us_fx_reference": "1月1日地区总览美元折算667.63元，已直接核实官网$100/月。",
+        "low_native": "SEK896",
         "high_native": "KRW159000",
-        "low_source_note": "公开地区页原币CLP86364.78不变；12月31日汇率折算561.23元。",
+        "low_source_note": "1月1日地区详情和总览同档公开地区参考SEK896折算563.15元；详情日期一致。",
         "high_official_source": "https://apps.apple.com/kr/app/chatgpt/id6448311069"
       },
       "sites": {
@@ -127,7 +127,7 @@
           "link_status": "商品分类链接（不等于同规格报价）"
         },
         "aiprice.club": {
-          "low": 580.0,
+          "low": 580,
           "high": null,
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
           "comparable": true,
@@ -168,9 +168,9 @@
     },
     "gpt-pro-20x": {
       "official": {
-        "low": 925.76,
+        "low": 925.75,
         "high": 1953.19,
-        "us": 1335.08,
+        "us": 1335.26,
         "low_region": "菲律宾网页",
         "high_region": "哥伦比亚",
         "us_dollars": 200,
@@ -178,21 +178,21 @@
         "price_date": "2026-12-29",
         "fx_date": "2026-12-31",
         "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
-        "scope": "12月31日公开地区参考新汇率折算，原币标价仍为12月29日记录；菲律宾PHP8919.64、哥伦比亚COP999900、美国$200/月。仅核实可见同档地区报价，不等于全球全量或当日新标价。",
-        "us_verified_at": "2026-12-31T14:44:25+08:00",
+        "scope": "1月1日公开地区参考的新汇率折算：菲律宾网页PHP8919.64，美国$200/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+        "us_verified_at": "2027-01-01T16:45:22+08:00",
         "us_official_source": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-        "overview_checked_at": "2026-12-31T15:14:09+08:00",
-        "overview_fx_date": "2026-12-31",
+        "overview_checked_at": "2027-01-01T16:45:22+08:00",
+        "overview_fx_date": "2027-01-01",
         "high_checked_at": "2026-12-31T15:14:09+08:00",
-        "high_source_note": "公开地区页COP999900原币未变（12月29日官方App Store复核）；12月31日折算1953.19元，Google Play未匹配区间排除。",
-        "low_fx_date": "2026-12-31",
+        "high_source_note": "公开地区页COP999900原币未变（12月29日官方App Store复核）；12月31日折算1953.19元，Google Play未匹配区间排除。；1月1日总览已更新汇率，但详情快照日期较早，最高端点折算保留12月31日核实值。",
+        "low_fx_date": "2027-01-01",
         "high_fx_date": "2026-12-31",
-        "us_fx_date": "2026-12-31",
-        "us_fx_reference": "12月31日美元折算约6.6754，官方$200/月当日复核未变。",
+        "us_fx_date": "2027-01-01",
+        "us_fx_reference": "1月1日地区总览美元折算1335.26元，已直接核实官网$200/月。",
         "low_native": "PHP8919.64",
         "high_native": "COP999900",
         "high_official_source": "https://apps.apple.com/co/app/chatgpt/id6448311069",
-        "low_source_note": "公开地区页PHP8919.64原币未变，12月31日折算925.76元。"
+        "low_source_note": "1月1日地区总览同档公开地区参考PHP8919.64折算925.75元；详情快照较旧，仅更新总览参考值。"
       },
       "sites": {
         "priceai.cc": {
@@ -251,9 +251,9 @@
     },
     "claude-pro": {
       "official": {
-        "low": 118.31,
+        "low": 118.44,
         "high": 195.14,
-        "us": 133.51,
+        "us": 133.53,
         "low_region": "巴基斯坦 iOS",
         "high_region": "哥伦比亚 iOS",
         "us_dollars": 20,
@@ -261,21 +261,21 @@
         "price_date": "2026-12-29",
         "fx_date": "2026-12-31",
         "url": "https://priceai.cc/official-prices/claude__pro-monthly",
-        "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；原币标价记录仍为12月29日，排除仅推测的端点。有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
-        "us_verified_at": "2026-12-31T15:44:02+08:00",
+        "scope": "1月1日公开地区参考的新汇率折算：巴基斯坦 iOSPKR4900，美国$20/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+        "us_verified_at": "2027-01-01T16:45:22+08:00",
         "us_official_source": "https://claude.com/pricing",
-        "overview_checked_at": "2026-12-31T15:44:02+08:00",
-        "overview_fx_date": "2026-12-31",
+        "overview_checked_at": "2027-01-01T16:45:22+08:00",
+        "overview_fx_date": "2027-01-01",
         "high_checked_at": "2026-12-31T15:44:02+08:00",
-        "high_source_note": "哥伦比亚 iOS COP99900 原币已于12月29日直接核实；12月31日公开地区参考为195.14元。",
-        "low_fx_date": "2026-12-31",
+        "high_source_note": "哥伦比亚 iOS COP99900 原币已于12月29日直接核实；12月31日公开地区参考为195.14元。；1月1日总览已更新汇率，但详情快照日期较早，最高端点折算保留12月31日核实值。",
+        "low_fx_date": "2027-01-01",
         "high_fx_date": "2026-12-31",
-        "us_fx_date": "2026-12-31",
-        "us_fx_reference": "12月31日地区参考美元折算133.51元；$20月付原价已于当天直接官网核实。",
+        "us_fx_date": "2027-01-01",
+        "us_fx_reference": "1月1日地区总览美元折算133.53元，已直接核实官网$20/月。",
         "low_native": "PKR4900",
         "high_native": "COP99900",
         "high_official_source": "https://apps.apple.com/co/app/claude-by-anthropic/id6473753684",
-        "low_source_note": "PKR4900原币未变，12月31日公开地区参考折算118.31元。"
+        "low_source_note": "1月1日地区总览同档公开地区参考PKR4900折算118.44元；详情快照较旧，仅更新总览参考值。"
       },
       "sites": {
         "priceai.cc": {
@@ -333,9 +333,9 @@
     },
     "claude-max-5x": {
       "official": {
-        "low": 621.24,
+        "low": 618.75,
         "high": 1171.84,
-        "us": 667.54,
+        "us": 667.63,
         "low_region": "新西兰网页",
         "high_region": "哥伦比亚 iOS",
         "us_dollars": 100,
@@ -343,21 +343,21 @@
         "price_date": "2026-12-29",
         "fx_date": "2026-12-31",
         "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
-        "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；原币标价记录仍为12月29日，排除仅推测的端点。有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
-        "us_verified_at": "2026-12-31T15:44:02+08:00",
+        "scope": "1月1日公开地区参考的新汇率折算：新西兰网页NZD173.91，美国$100/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+        "us_verified_at": "2027-01-01T16:45:22+08:00",
         "us_official_source": "https://claude.com/pricing",
-        "overview_checked_at": "2026-12-31T15:44:02+08:00",
-        "overview_fx_date": "2026-12-31",
+        "overview_checked_at": "2027-01-01T16:45:22+08:00",
+        "overview_fx_date": "2027-01-01",
         "high_checked_at": "2026-12-31T15:44:02+08:00",
-        "high_source_note": "哥伦比亚 iOS COP599900 原币已于12月29日直接核实；12月31日公开地区参考为1171.84元。",
-        "low_fx_date": "2026-12-31",
+        "high_source_note": "哥伦比亚 iOS COP599900 原币已于12月29日直接核实；12月31日公开地区参考为1171.84元。；1月1日总览已更新汇率，但详情快照日期较早，最高端点折算保留12月31日核实值。",
+        "low_fx_date": "2027-01-01",
         "high_fx_date": "2026-12-31",
-        "us_fx_date": "2026-12-31",
-        "us_fx_reference": "12月31日地区参考美元折算667.54元；$100月付原价已于当天直接官网核实。",
+        "us_fx_date": "2027-01-01",
+        "us_fx_reference": "1月1日地区总览美元折算667.63元，已直接核实官网$100/月。",
         "low_native": "NZD173.91",
         "high_native": "COP599900",
         "high_official_source": "https://apps.apple.com/co/app/claude-by-anthropic/id6473753684",
-        "low_source_note": "NZD173.91原币未变，12月31日公开地区参考折算621.24元。"
+        "low_source_note": "1月1日地区总览同档公开地区参考NZD173.91折算618.75元；详情快照较旧，仅更新总览参考值。"
       },
       "sites": {
         "priceai.cc": {
@@ -414,9 +414,9 @@
     },
     "gemini-pro": {
       "official": {
-        "low": 80.02,
+        "low": 79.83,
         "high": 190.11,
-        "us": 133.44,
+        "us": 133.46,
         "low_region": "玻利维亚网页",
         "high_region": "肯尼亚网页",
         "us_dollars": 19.99,
@@ -424,22 +424,22 @@
         "price_date": "2026-12-29",
         "fx_date": "2026-12-31",
         "url": "https://priceai.cc/official-prices/gemini__ai-pro",
-        "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；原币标价记录仍为12月29日，排除仅推测的端点。有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
-        "us_verified_at": "2026-12-31T16:14:15+08:00",
+        "scope": "1月1日公开地区参考的新汇率折算：玻利维亚网页BOB139.99，美国$19.99/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+        "us_verified_at": "2027-01-01T16:45:22+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-31T16:14:15+08:00",
-        "overview_fx_date": "2026-12-31",
+        "overview_checked_at": "2027-01-01T16:45:22+08:00",
+        "overview_fx_date": "2027-01-01",
         "high_checked_at": "2026-12-31T16:14:15+08:00",
-        "high_source_note": "肯尼亚网页 KES3700 原币已于12月29日直接核实；12月31日公开地区参考为190.11元。",
-        "low_fx_date": "2026-12-31",
+        "high_source_note": "肯尼亚网页 KES3700 原币已于12月29日直接核实；12月31日公开地区参考为190.11元。；1月1日总览已更新汇率，但详情快照日期较早，最高端点折算保留12月31日核实值。",
+        "low_fx_date": "2027-01-01",
         "high_fx_date": "2026-12-31",
-        "us_fx_date": "2026-12-31",
-        "us_fx_reference": "12月31日地区参考美元折算133.44元；$19.99月付原价已于当天直接官网核实。",
+        "us_fx_date": "2027-01-01",
+        "us_fx_reference": "1月1日地区总览美元折算133.46元，已直接核实官网$19.99/月。",
         "low_native": "BOB139.99",
         "high_native": "KES3700",
         "low_official_source": "https://one.google.com/intl/ALL_bo/about/feeds/pricing_2026_11_16.json",
         "high_official_source": "https://one.google.com/intl/ALL_ke/about/feeds/pricing_2026_11_16.json",
-        "low_source_note": "BOB139.99原币未变，12月31日公开地区参考折算80.02元。"
+        "low_source_note": "1月1日地区总览同档公开地区参考BOB139.99折算79.83元；详情快照较旧，仅更新总览参考值。"
       },
       "sites": {
         "priceai.cc": {
@@ -501,9 +501,9 @@
     },
     "gemini-ultra-5x": {
       "official": {
-        "low": 431.55,
+        "low": 431.75,
         "high": 1036.63,
-        "us": 667.47,
+        "us": 667.56,
         "low_region": "孟加拉国网页",
         "high_region": "伊拉克网页",
         "us_dollars": 99.99,
@@ -511,20 +511,20 @@
         "price_date": "2026-12-29",
         "fx_date": "2026-12-31",
         "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
-        "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；原币标价记录仍为12月29日，排除仅推测的端点。有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
+        "scope": "1月1日公开地区参考的新汇率折算：孟加拉国网页BDT8100，美国$99.99/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
         "high_native": "IQD235000",
         "high_checked_at": "2026-12-31T16:14:15+08:00",
-        "us_verified_at": "2026-12-31T16:14:15+08:00",
+        "us_verified_at": "2027-01-01T16:45:22+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-31T16:14:15+08:00",
-        "overview_fx_date": "2026-12-31",
-        "high_source_note": "伊拉克网页 IQD235000 原币已于12月29日直接核实；12月31日公开地区参考为1036.63元。",
-        "low_fx_date": "2026-12-31",
+        "overview_checked_at": "2027-01-01T16:45:22+08:00",
+        "overview_fx_date": "2027-01-01",
+        "high_source_note": "伊拉克网页 IQD235000 原币已于12月29日直接核实；12月31日公开地区参考为1036.63元。；1月1日总览已更新汇率，但详情快照日期较早，最高端点折算保留12月31日核实值。",
+        "low_fx_date": "2027-01-01",
         "high_fx_date": "2026-12-31",
-        "us_fx_date": "2026-12-31",
-        "us_fx_reference": "12月31日地区参考美元折算667.47元；$99.99月付原价已于当天直接官网核实。",
+        "us_fx_date": "2027-01-01",
+        "us_fx_reference": "1月1日地区总览美元折算667.56元，已直接核实官网$99.99/月。",
         "low_native": "BDT8100",
-        "low_source_note": "BDT8100原币未变，12月31日公开地区参考折算431.55元。",
+        "low_source_note": "1月1日地区总览同档公开地区参考BDT8100折算431.75元；详情快照较旧，仅更新总览参考值。",
         "low_official_source": "https://one.google.com/intl/ALL_bd/about/feeds/pricing_2026_11_16.json",
         "high_official_source": "https://one.google.com/intl/ALL_iq/about/feeds/pricing_2026_11_16.json"
       },
@@ -589,9 +589,9 @@
     },
     "gemini-ultra-20x": {
       "official": {
-        "low": 800.21,
+        "low": 798.37,
         "high": 1901.06,
-        "us": 1335.01,
+        "us": 1335.19,
         "low_region": "玻利维亚网页",
         "high_region": "肯尼亚网页",
         "us_dollars": 199.99,
@@ -599,20 +599,20 @@
         "price_date": "2026-12-29",
         "fx_date": "2026-12-31",
         "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
-        "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；原币标价记录仍为12月29日，排除仅推测的端点。有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
+        "scope": "1月1日公开地区参考的新汇率折算：玻利维亚网页BOB1399.99，美国$199.99/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
         "high_native": "KES 37,000",
         "high_checked_at": "2026-12-31T16:14:15+08:00",
-        "us_verified_at": "2026-12-31T16:14:15+08:00",
+        "us_verified_at": "2027-01-01T16:45:22+08:00",
         "us_official_source": "https://gemini.google/subscriptions/",
-        "overview_checked_at": "2026-12-31T16:14:15+08:00",
-        "overview_fx_date": "2026-12-31",
-        "high_source_note": "肯尼亚网页 KES 37,000 原币已于12月29日直接核实；12月31日公开地区参考为1901.06元。",
-        "low_fx_date": "2026-12-31",
+        "overview_checked_at": "2027-01-01T16:45:22+08:00",
+        "overview_fx_date": "2027-01-01",
+        "high_source_note": "肯尼亚网页 KES 37,000 原币已于12月29日直接核实；12月31日公开地区参考为1901.06元。；1月1日总览已更新汇率，但详情快照日期较早，最高端点折算保留12月31日核实值。",
+        "low_fx_date": "2027-01-01",
         "high_fx_date": "2026-12-31",
-        "us_fx_date": "2026-12-31",
-        "us_fx_reference": "12月31日地区参考美元折算1335.01元；$199.99月付原价已于当天直接官网核实。",
+        "us_fx_date": "2027-01-01",
+        "us_fx_reference": "1月1日地区总览美元折算1335.19元，已直接核实官网$199.99/月。",
         "low_native": "BOB1399.99",
-        "low_source_note": "BOB1399.99原币未变，12月31日公开地区参考折算800.21元。",
+        "low_source_note": "1月1日地区总览同档公开地区参考BOB1399.99折算798.37元；详情快照较旧，仅更新总览参考值。",
         "low_official_source": "https://one.google.com/intl/ALL_bo/about/feeds/pricing_2026_11_16.json",
         "high_official_source": "https://one.google.com/intl/ALL_ke/about/feeds/pricing_2026_11_16.json"
       },
@@ -682,29 +682,29 @@
     },
     "grok-plus": {
       "official": {
-        "low": 53.4,
+        "low": 53.41,
         "high": null,
-        "us": 53.4,
+        "us": 53.41,
         "low_region": "美国网页",
         "high_region": "待核实",
         "us_dollars": 8,
         "high_age_days": null,
         "price_date": "2026-10-13",
-        "fx_date": "2026-12-31",
+        "fx_date": "2027-01-01",
         "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
-        "scope": "12月31日公开地区参考最低及美国价人民币折算，$8月付已于当天官网直接核实；最高仍缺少可靠同档证据，不填旧价。地区原币记录保留原日期，有限地区参考。",
-        "us_verified_at": "2026-12-31T16:44:13+08:00",
+        "scope": "1月1日公开地区参考的新汇率折算：美国网页USD8，美国$8/月（品牌官网直接复核）；同档最高未核实。原地区标价记录2026-10-13，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+        "us_verified_at": "2027-01-01T16:45:22+08:00",
         "us_official_source": "https://grok.com/pricing",
-        "overview_checked_at": "2026-12-31T16:44:13+08:00",
-        "overview_fx_date": "2026-12-31",
+        "overview_checked_at": "2027-01-01T16:45:22+08:00",
+        "overview_fx_date": "2027-01-01",
         "legacy_high": 97.2,
         "legacy_high_region": "哥伦比亚 iOS",
         "high_checked_at": "2026-12-24T01:25:15+08:00",
-        "low_source_note": "USD8原币未变，12月31日公开地区参考折算53.4元。",
+        "low_source_note": "1月1日地区总览同档公开地区参考USD8折算53.41元；详情快照较旧，仅更新总览参考值。",
         "legacy_high_fx_date": "2026-12-23",
-        "low_fx_date": "2026-12-31",
-        "us_fx_date": "2026-12-31",
-        "us_fx_reference": "12月31日地区参考美元折算53.4元；$8月付原价已于当天直接官网核实。",
+        "low_fx_date": "2027-01-01",
+        "us_fx_date": "2027-01-01",
+        "us_fx_reference": "1月1日地区总览美元折算53.41元，已直接核实官网$8/月。",
         "low_native": "USD8",
         "legacy_high_price_date": "2026-12-22",
         "us_fx_reference_url": "https://priceai.cc/official-prices/grok__supergrok-plus"
@@ -765,9 +765,9 @@
     },
     "grok-premium": {
       "official": {
-        "low": 194.4,
+        "low": 194.12,
         "high": 291.71,
-        "us": 200.26,
+        "us": 200.29,
         "low_region": "加拿大 iOS",
         "high_region": "匈牙利 iOS",
         "us_dollars": 30,
@@ -775,22 +775,22 @@
         "price_date": "2026-12-29",
         "fx_date": "2026-12-31",
         "url": "https://priceai.cc/official-prices/grok__supergrok",
-        "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；地区原币标价记录仍为12月29日，有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
+        "scope": "1月1日公开地区参考的新汇率折算：加拿大 iOSCAD 41.99，美国$30/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
         "high_native": "HUF 14990",
         "high_checked_at": "2026-12-31T16:44:13+08:00",
-        "us_verified_at": "2026-12-31T16:44:13+08:00",
+        "us_verified_at": "2027-01-01T16:45:22+08:00",
         "us_official_source": "https://grok.com/pricing",
-        "overview_checked_at": "2026-12-31T16:44:13+08:00",
-        "overview_fx_date": "2026-12-31",
-        "high_source_note": "匈牙利 iOS HUF 14990 原币与12月29日核实记录一致；12月31日公开地区参考为291.71元。",
+        "overview_checked_at": "2027-01-01T16:45:22+08:00",
+        "overview_fx_date": "2027-01-01",
+        "high_source_note": "匈牙利 iOS HUF 14990 原币与12月29日核实记录一致；12月31日公开地区参考为291.71元。；1月1日总览已更新汇率，但详情快照日期较早，最高端点折算保留12月31日核实值。",
         "tier_mapping_source": "https://docs.grok.com/x-subscription/pricing",
         "scope_checked_at": "2026-12-24T16:15:00+08:00",
-        "low_fx_date": "2026-12-31",
+        "low_fx_date": "2027-01-01",
         "high_fx_date": "2026-12-31",
-        "us_fx_date": "2026-12-31",
-        "us_fx_reference": "12月31日地区参考美元折算200.26元；$30月付原价已于当天直接官网核实。",
+        "us_fx_date": "2027-01-01",
+        "us_fx_reference": "1月1日地区总览美元折算200.29元，已直接核实官网$30/月。",
         "low_native": "CAD 41.99",
-        "low_source_note": "CAD 41.99原币未变，12月31日公开地区参考折算194.4元。",
+        "low_source_note": "1月1日地区总览同档公开地区参考CAD 41.99折算194.12元；详情快照较旧，仅更新总览参考值。",
         "low_official_source": "https://apps.apple.com/ca/app/grok-build/id6767085653",
         "high_official_source": "https://apps.apple.com/hu/app/grok-build/id6767085653"
       },
@@ -861,9 +861,9 @@
     },
     "grok-super": {
       "official": {
-        "low": 667.54,
+        "low": 667.63,
         "high": 976.5,
-        "us": 667.54,
+        "us": 667.63,
         "low_region": "美国网页",
         "high_region": "哥伦比亚 iOS",
         "us_dollars": 100,
@@ -871,20 +871,20 @@
         "price_date": "2026-12-29",
         "fx_date": "2026-12-31",
         "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
-        "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；地区原币标价记录仍为12月29日，有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
-        "us_verified_at": "2026-12-31T16:44:13+08:00",
+        "scope": "1月1日公开地区参考的新汇率折算：美国网页USD100，美国$100/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+        "us_verified_at": "2027-01-01T16:45:22+08:00",
         "us_official_source": "https://grok.com/pricing",
-        "overview_checked_at": "2026-12-31T16:44:13+08:00",
-        "overview_fx_date": "2026-12-31",
+        "overview_checked_at": "2027-01-01T16:45:22+08:00",
+        "overview_fx_date": "2027-01-01",
         "high_checked_at": "2026-12-31T16:44:13+08:00",
-        "high_source_note": "哥伦比亚 iOS COP499900 原币与12月29日核实记录一致；12月31日公开地区参考为976.5元。",
-        "low_source_note": "USD100原币未变，12月31日公开地区参考折算667.54元。",
+        "high_source_note": "哥伦比亚 iOS COP499900 原币与12月29日核实记录一致；12月31日公开地区参考为976.5元。；1月1日总览已更新汇率，但详情快照日期较早，最高端点折算保留12月31日核实值。",
+        "low_source_note": "1月1日地区总览同档公开地区参考USD100折算667.63元；详情快照较旧，仅更新总览参考值。",
         "tier_mapping_source": "https://docs.grok.com/x-subscription/pricing",
         "scope_checked_at": "2026-12-24T16:15:00+08:00",
-        "low_fx_date": "2026-12-31",
+        "low_fx_date": "2027-01-01",
         "high_fx_date": "2026-12-31",
-        "us_fx_date": "2026-12-31",
-        "us_fx_reference": "12月31日地区参考美元折算667.54元；$100月付原价已于当天直接官网核实。",
+        "us_fx_date": "2027-01-01",
+        "us_fx_reference": "1月1日地区总览美元折算667.63元，已直接核实官网$100/月。",
         "low_native": "USD100",
         "high_native": "COP499900",
         "high_official_source": "https://apps.apple.com/co/app/grok-build/id6767085653"
@@ -1055,16 +1055,16 @@
       "official": null,
       "official_reference": {
         "amount": 10,
-        "us_cny": 66.75,
+        "us_cny": 66.76,
         "currency": "USD",
         "period": "month",
-        "checked_at": "2026-12-31T17:13:53+08:00",
-        "fx_date": "2026-12-31",
-        "url": "https://github.com/features/copilot/plans",
-        "scope": "12月31日官网直接核实GitHub Copilot Pro $10/人/月，其他档位不参与比较。同日美元参考折算6.6754，约66.75元，非全球地区极值。",
+        "checked_at": "2027-01-01T16:45:22+08:00",
+        "fx_date": "2027-01-01",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-copilot-licenses",
+        "scope": "1月1日官网直接复核Copilot Pro月付$10；美元折算基准6.6763，约66.76元。仅美国参考，不等于全球地区极值。",
         "us_note": "$10/人/月",
-        "fx_reference_url": "https://priceai.cc/official-prices/grok__supergrok-plus",
-        "fx_checked_at": "2026-12-31T17:13:53+08:00"
+        "fx_reference_url": "https://priceai.cc/official-prices",
+        "fx_checked_at": "2027-01-01T16:45:22+08:00"
       },
       "sites": {
         "aiprice.club": {
@@ -1415,16 +1415,16 @@
       "official_status": "团队席位、拼车非相同的个人订阅，时长权益不一",
       "official_reference": {
         "amount": 25,
-        "us_cny": 166.89,
+        "us_cny": 166.91,
         "currency": "USD",
         "period": "month",
-        "checked_at": "2026-12-31T17:13:53+08:00",
-        "fx_date": "2026-12-31",
+        "checked_at": "2027-01-01T16:45:22+08:00",
+        "fx_date": "2027-01-01",
         "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
-        "scope": "12月31日官网直接核实Business Standard月付$25/人；年付和Premium不同周期或档位。官方工作区席位不等于共享拼车。同日美元参考折算6.6754，约166.89元，非全球地区极值。",
+        "scope": "1月1日官网直接复核Business Standard月付$25/人；美元折算基准6.6763，约166.91元。不等于共享拼车，年付及Premium不同规格。仅美国参考，不等于全球地区极值。",
         "us_note": "$25 标准席/月",
-        "fx_reference_url": "https://priceai.cc/official-prices/grok__supergrok-plus",
-        "fx_checked_at": "2026-12-31T17:13:53+08:00"
+        "fx_reference_url": "https://priceai.cc/official-prices",
+        "fx_checked_at": "2027-01-01T16:45:22+08:00"
       }
     },
     "gpt-plus-daily": {
@@ -1588,7 +1588,7 @@
       "official_status": "各模型、计费方式与倍率口径不同，无法同规格比较"
     }
   },
-  "official_checked_at": "2026-12-31T17:13:53+08:00",
+  "official_checked_at": "2027-01-01T16:45:22+08:00",
   "audit": {
     "audited_products": 25,
     "valid_merchant_low_products": 5,
@@ -2198,6 +2198,15 @@
           "scope": "12月31日公开地区参考新汇率折算，原币标价仍为12月29日记录；菲律宾PHP982.14、哥伦比亚COP99900、美国$20/月。仅核实可见同档地区报价，不等于全球全量或当日新标价。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 101.93,
+          "source": "菲律宾网页",
+          "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
+          "scope": "1月1日公开地区参考的新汇率折算：菲律宾网页PHP982.14，美国$20/月（品牌官网直接复核）；哥伦比亚COP99900同日详情折算及官方原币复核。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_us": [
@@ -2272,6 +2281,15 @@
           "scope": "12月31日公开地区参考新汇率折算，原币标价仍为12月29日记录；菲律宾PHP982.14、哥伦比亚COP99900、美国$20/月。仅核实可见同档地区报价，不等于全球全量或当日新标价。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 133.53,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
+          "scope": "1月1日公开地区参考的新汇率折算：菲律宾网页PHP982.14，美国$20/月（品牌官网直接复核）；哥伦比亚COP99900同日详情折算及官方原币复核。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_high": [
@@ -2346,6 +2364,15 @@
           "scope": "12月31日公开地区参考新汇率折算，原币标价仍为12月29日记录；菲律宾PHP982.14、哥伦比亚COP99900、美国$20/月。仅核实可见同档地区报价，不等于全球全量或当日新标价。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 192.51,
+          "source": "哥伦比亚",
+          "url": "https://priceai.cc/official-prices/chatgpt__plus-monthly",
+          "scope": "1月1日公开地区参考的新汇率折算：菲律宾网页PHP982.14，美国$20/月（品牌官网直接复核）；哥伦比亚COP99900同日详情折算及官方原币复核。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ]
     },
@@ -2422,6 +2449,15 @@
           "scope": "12月31日有限地区公开价参考按新汇率折算：智利网页CLP86364.78、韩国iOS KRW159000、美国$100/月。原地区记录日期12月29日；韩国最高由汇率变化取代挪威，已直接核对韩国官方App Store标价；非全世界完整覆盖或新原币价。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 563.15,
+          "source": "瑞典网页",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
+          "scope": "1月1日公开地区参考的新汇率折算：瑞典网页SEK896，美国$100/月（品牌官网直接复核）；韩国 iOSKRW159000同日详情折算及官方原币复核。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_us": [
@@ -2496,6 +2532,15 @@
           "scope": "12月31日有限地区公开价参考按新汇率折算：智利网页CLP86364.78、韩国iOS KRW159000、美国$100/月。原地区记录日期12月29日；韩国最高由汇率变化取代挪威，已直接核对韩国官方App Store标价；非全世界完整覆盖或新原币价。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 667.63,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
+          "scope": "1月1日公开地区参考的新汇率折算：瑞典网页SEK896，美国$100/月（品牌官网直接复核）；韩国 iOSKRW159000同日详情折算及官方原币复核。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_high": [
@@ -2570,6 +2615,15 @@
           "scope": "12月31日有限地区公开价参考按新汇率折算：智利网页CLP86364.78、韩国iOS KRW159000、美国$100/月。原地区记录日期12月29日；韩国最高由汇率变化取代挪威，已直接核对韩国官方App Store标价；非全世界完整覆盖或新原币价。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 798.34,
+          "source": "韩国 iOS",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-5x",
+          "scope": "1月1日公开地区参考的新汇率折算：瑞典网页SEK896，美国$100/月（品牌官网直接复核）；韩国 iOSKRW159000同日详情折算及官方原币复核。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "merchant_low": [
@@ -2593,7 +2647,7 @@
         },
         {
           "at": "2026-12-31T18:00:00+08:00",
-          "value": 580.0,
+          "value": 580,
           "source": "aiprice.club",
           "url": "https://aiprice.club/market/category/gpt-pro-100",
           "scope": "AI价网公开分类低价与可见同价在售普通月付代充条目一致；非真实成交价/全站最高；已见明确同档月付及不少于28天或全月订阅质保",
@@ -2675,6 +2729,15 @@
           "scope": "12月31日公开地区参考新汇率折算，原币标价仍为12月29日记录；菲律宾PHP8919.64、哥伦比亚COP999900、美国$200/月。仅核实可见同档地区报价，不等于全球全量或当日新标价。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 925.75,
+          "source": "菲律宾网页",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
+          "scope": "1月1日公开地区参考的新汇率折算：菲律宾网页PHP8919.64，美国$200/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_us": [
@@ -2749,6 +2812,15 @@
           "scope": "12月31日公开地区参考新汇率折算，原币标价仍为12月29日记录；菲律宾PHP8919.64、哥伦比亚COP999900、美国$200/月。仅核实可见同档地区报价，不等于全球全量或当日新标价。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 1335.26,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/chatgpt__pro-20x",
+          "scope": "1月1日公开地区参考的新汇率折算：菲律宾网页PHP8919.64，美国$200/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_high": [
@@ -2910,6 +2982,15 @@
           "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；原币标价记录仍为12月29日，排除仅推测的端点。有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 118.44,
+          "source": "巴基斯坦 iOS",
+          "url": "https://priceai.cc/official-prices/claude__pro-monthly",
+          "scope": "1月1日公开地区参考的新汇率折算：巴基斯坦 iOSPKR4900，美国$20/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_us": [
@@ -2984,6 +3065,15 @@
           "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；原币标价记录仍为12月29日，排除仅推测的端点。有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 133.53,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/claude__pro-monthly",
+          "scope": "1月1日公开地区参考的新汇率折算：巴基斯坦 iOSPKR4900，美国$20/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_high": [
@@ -3134,6 +3224,15 @@
           "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；原币标价记录仍为12月29日，排除仅推测的端点。有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 618.75,
+          "source": "新西兰网页",
+          "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
+          "scope": "1月1日公开地区参考的新汇率折算：新西兰网页NZD173.91，美国$100/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_us": [
@@ -3208,6 +3307,15 @@
           "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；原币标价记录仍为12月29日，排除仅推测的端点。有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 667.63,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/claude__max-5x-monthly",
+          "scope": "1月1日公开地区参考的新汇率折算：新西兰网页NZD173.91，美国$100/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_high": [
@@ -3358,6 +3466,15 @@
           "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；原币标价记录仍为12月29日，排除仅推测的端点。有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 79.83,
+          "source": "玻利维亚网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-pro",
+          "scope": "1月1日公开地区参考的新汇率折算：玻利维亚网页BOB139.99，美国$19.99/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_us": [
@@ -3432,6 +3549,15 @@
           "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；原币标价记录仍为12月29日，排除仅推测的端点。有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 133.46,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/gemini__ai-pro",
+          "scope": "1月1日公开地区参考的新汇率折算：玻利维亚网页BOB139.99，美国$19.99/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_high": [
@@ -3593,6 +3719,15 @@
           "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；原币标价记录仍为12月29日，排除仅推测的端点。有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 431.75,
+          "source": "孟加拉国网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
+          "scope": "1月1日公开地区参考的新汇率折算：孟加拉国网页BDT8100，美国$99.99/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_us": [
@@ -3667,6 +3802,15 @@
           "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；原币标价记录仍为12月29日，排除仅推测的端点。有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 667.56,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra-5x",
+          "scope": "1月1日公开地区参考的新汇率折算：孟加拉国网页BDT8100，美国$99.99/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_high": [
@@ -3817,6 +3961,15 @@
           "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；原币标价记录仍为12月29日，排除仅推测的端点。有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 798.37,
+          "source": "玻利维亚网页",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+          "scope": "1月1日公开地区参考的新汇率折算：玻利维亚网页BOB1399.99，美国$199.99/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_us": [
@@ -3891,6 +4044,15 @@
           "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；原币标价记录仍为12月29日，排除仅推测的端点。有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 1335.19,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/gemini__ai-ultra",
+          "scope": "1月1日公开地区参考的新汇率折算：玻利维亚网页BOB1399.99，美国$199.99/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_high": [
@@ -4041,6 +4203,15 @@
           "scope": "12月31日公开地区参考最低及美国价人民币折算，$8月付已于当天官网直接核实；最高仍缺少可靠同档证据，不填旧价。地区原币记录保留原日期，有限地区参考。",
           "price_at": "2026-10-13",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 53.41,
+          "source": "美国网页",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
+          "scope": "1月1日公开地区参考的新汇率折算：美国网页USD8，美国$8/月（品牌官网直接复核）；同档最高未核实。原地区标价记录2026-10-13，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-10-13",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_us": [
@@ -4115,6 +4286,15 @@
           "scope": "12月31日公开地区参考最低及美国价人民币折算，$8月付已于当天官网直接核实；最高仍缺少可靠同档证据，不填旧价。地区原币记录保留原日期，有限地区参考。",
           "price_at": "2026-10-13",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 53.41,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-lite",
+          "scope": "1月1日公开地区参考的新汇率折算：美国网页USD8，美国$8/月（品牌官网直接复核）；同档最高未核实。原地区标价记录2026-10-13，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-10-13",
+          "fx_date": "2027-01-01"
         }
       ],
       "merchant_low": [
@@ -4202,6 +4382,15 @@
           "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；地区原币标价记录仍为12月29日，有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 194.12,
+          "source": "加拿大 iOS",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "1月1日公开地区参考的新汇率折算：加拿大 iOSCAD 41.99，美国$30/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_us": [
@@ -4276,6 +4465,15 @@
           "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；地区原币标价记录仍为12月29日，有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 200.29,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok",
+          "scope": "1月1日公开地区参考的新汇率折算：加拿大 iOSCAD 41.99，美国$30/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_high": [
@@ -4448,6 +4646,15 @@
           "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；地区原币标价记录仍为12月29日，有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 667.63,
+          "source": "美国网页",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+          "scope": "1月1日公开地区参考的新汇率折算：美国网页USD100，美国$100/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_us": [
@@ -4522,6 +4729,15 @@
           "scope": "12月31日公开地区参考页同规格最低、最高和美国价人民币折算；地区原币标价记录仍为12月29日，有限地区参考，不代表全球完整范围；汇率变动不等于原价更新。",
           "price_at": "2026-12-29",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 667.63,
+          "source": "美国",
+          "url": "https://priceai.cc/official-prices/grok__supergrok-plus",
+          "scope": "1月1日公开地区参考的新汇率折算：美国网页USD100，美国$100/月（品牌官网直接复核）；最高参考保留12月31日独立折算日期。原地区标价记录2026-12-29，这是有限地区参考，汇率变动不代表原币价格变化或全球完整覆盖。",
+          "price_at": "2026-12-29",
+          "fx_date": "2027-01-01"
         }
       ],
       "official_high": [
@@ -4685,6 +4901,15 @@
           "scope": "12月31日官网直接核实GitHub Copilot Pro $10/人/月，其他档位不参与比较。同日美元参考折算6.6754，约66.75元，非全球地区极值。",
           "price_at": "2026-12-31T17:13:53+08:00",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 66.76,
+          "source": "美国官方",
+          "url": "https://docs.github.com/en/billing/concepts/product-billing/github-copilot-licenses",
+          "scope": "1月1日官网直接复核Copilot Pro月付$10；美元折算基准6.6763，约66.76元。仅美国参考，不等于全球地区极值。",
+          "price_at": "2027-01-01T16:45:22+08:00",
+          "fx_date": "2027-01-01"
         }
       ]
     },
@@ -4761,6 +4986,15 @@
           "scope": "12月31日官网直接核实Business Standard月付$25/人；年付和Premium不同周期或档位。官方工作区席位不等于共享拼车。同日美元参考折算6.6754，约166.89元，非全球地区极值。",
           "price_at": "2026-12-31T17:13:53+08:00",
           "fx_date": "2026-12-31"
+        },
+        {
+          "at": "2027-01-01T00:00:00+08:00",
+          "value": 166.91,
+          "source": "美国官方",
+          "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
+          "scope": "1月1日官网直接复核Business Standard月付$25/人；美元折算基准6.6763，约166.91元。不等于共享拼车，年付及Premium不同规格。仅美国参考，不等于全球地区极值。",
+          "price_at": "2027-01-01T16:45:22+08:00",
+          "fx_date": "2027-01-01"
         }
       ]
     }
