@@ -1060,11 +1060,12 @@
         "period": "month",
         "checked_at": "2027-01-01T16:45:22+08:00",
         "fx_date": "2027-01-01",
-        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-copilot-licenses",
+        "url": "https://github.com/features/copilot/plans",
         "scope": "1月1日官网直接复核Copilot Pro月付$10；美元折算基准6.6763，约66.76元。仅美国参考，不等于全球地区极值。",
         "us_note": "$10/人/月",
         "fx_reference_url": "https://priceai.cc/official-prices",
-        "fx_checked_at": "2027-01-01T16:45:22+08:00"
+        "fx_checked_at": "2027-01-01T16:45:22+08:00",
+        "official_source": "https://docs.github.com/en/billing/concepts/product-billing/github-copilot-licenses"
       },
       "sites": {
         "aiprice.club": {
